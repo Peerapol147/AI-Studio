@@ -11,7 +11,7 @@
   "tts_model": "eleven_v3",
   "atempo": 1.1,
   "vo_lufs": -18,
-  "music_file": null,
+  "music_file": "music-jamendo-0e1622b6.mp3",
   "cover_text": "ฟันคุดไม่ใช่ฟันผิดปกติ",
   "why": "look.py pick: mono-yellow/noto/box/number/stack/slide ต่างจาก 3 ตอนล่าสุด; opening number ใช้ '1 ใน 4' จาก research 2.1 (ค่าล่าง Carter 2016); music quirky เข้ากับเรื่องฟัน/ไฮแรกซ์ที่เล่าขำๆ ไม่ขู่; เสียงล็อกช่อง",
   "kicker": "1 ใน 4 คนต้องเจอ",

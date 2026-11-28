@@ -1,0 +1,230 @@
+{
+ "lang": "th",
+ "lead": 0.08,
+ "duration": 37.097,
+ "inputs": {
+  "shots.json": "ca01ca2fb0032db64d680b370450f3d4ea516cca475accce32ef4b10534565e7",
+  "footage.json": null,
+  "assets/audio/words.json": "39616ecb1f74b45aa284b92f4ff4f934cd27fe68d432c3e990fde77370c2d27d"
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "src": null,
+   "cue": "ฟันคุด",
+   "word_at": 0.12,
+   "start": 0.0,
+   "beat": "hook",
+   "end": 2.94,
+   "dur": 2.94
+  },
+  {
+   "id": "normal",
+   "src": null,
+   "cue": "จริงๆ",
+   "word_at": 3.02,
+   "start": 2.94,
+   "beat": "hook",
+   "hit": "ผิดปกติ",
+   "hit_at": 3.88,
+   "end": 5.24,
+   "dur": 2.3
+  },
+  {
+   "id": "arch",
+   "src": null,
+   "cue": "ฟันคุดก็คือ",
+   "word_at": 5.32,
+   "start": 5.24,
+   "beat": "setup",
+   "end": 7.4,
+   "dur": 2.16
+  },
+  {
+   "id": "stuck",
+   "src": null,
+   "cue": "ที่ขึ้นมาไม่ได้",
+   "word_at": 7.48,
+   "start": 7.4,
+   "beat": "setup",
+   "hit": "ไม่ได้",
+   "hit_at": 7.9,
+   "end": 8.8,
+   "dur": 1.4
+  },
+  {
+   "id": "xray2",
+   "src": null,
+   "cue": "มันดันติดอยู่",
+   "word_at": 8.88,
+   "start": 8.8,
+   "beat": "setup",
+   "hit": "ขากรรไกร",
+   "hit_at": 9.62,
+   "end": 10.8,
+   "dur": 2.0
+  },
+  {
+   "id": "jawreal",
+   "src": null,
+   "cue": "ปัญหาอยู่ที่",
+   "word_at": 10.88,
+   "start": 10.8,
+   "beat": "reveal",
+   "end": 12.7,
+   "dur": 1.9
+  },
+  {
+   "id": "short",
+   "src": null,
+   "cue": "ที่สั้นเกินไป",
+   "word_at": 12.78,
+   "start": 12.7,
+   "beat": "reveal",
+   "hit": "ไม่มีที่",
+   "hit_at": 13.8,
+   "end": 15.42,
+   "dur": 2.72
+  },
+  {
+   "id": "scientist",
+   "src": null,
+   "cue": "นักวิทยาศาสตร์หลายคน",
+   "word_at": 15.5,
+   "start": 15.42,
+   "beat": "explain",
+   "end": 17.26,
+   "dur": 1.84
+  },
+  {
+   "id": "softfood",
+   "src": null,
+   "cue": "เป็นเพราะเรากิน",
+   "word_at": 17.34,
+   "start": 17.26,
+   "beat": "explain",
+   "hit": "นิ่ม",
+   "hit_at": 18.32,
+   "end": 18.64,
+   "dur": 1.38
+  },
+  {
+   "id": "ancestor",
+   "src": null,
+   "cue": "บรรพบุรุษ",
+   "word_at": 18.72,
+   "start": 18.64,
+   "beat": "explain",
+   "end": 20.02,
+   "dur": 1.38
+  },
+  {
+   "id": "compare",
+   "src": null,
+   "cue": "ขากรรไกรเลยโต",
+   "word_at": 20.1,
+   "start": 20.02,
+   "beat": "explain",
+   "hit": "ไม่เต็มที่",
+   "hit_at": 20.88,
+   "end": 22.18,
+   "dur": 2.16
+  },
+  {
+   "id": "hyrax",
+   "src": null,
+   "cue": "มีการทดลอง",
+   "word_at": 22.26,
+   "start": 22.18,
+   "beat": "explain",
+   "end": 24.58,
+   "dur": 2.4
+  },
+  {
+   "id": "cooked",
+   "src": null,
+   "cue": "กินอาหารสุก",
+   "word_at": 24.66,
+   "start": 24.58,
+   "beat": "explain",
+   "end": 25.68,
+   "dur": 1.1
+  },
+  {
+   "id": "face",
+   "src": null,
+   "cue": "ปรากฏว่าหน้าช่วงล่าง",
+   "word_at": 25.76,
+   "start": 25.68,
+   "beat": "explain",
+   "hit": "โตน้อยกว่า",
+   "hit_at": 27.18,
+   "end": 27.66,
+   "dur": 1.98
+  },
+  {
+   "id": "raw",
+   "src": null,
+   "cue": "ตัวที่กินของดิบ",
+   "word_at": 27.74,
+   "start": 27.66,
+   "beat": "explain",
+   "end": 29.16,
+   "dur": 1.5
+  },
+  {
+   "id": "fifth",
+   "src": null,
+   "cue": "แต่ก็มีคน",
+   "word_at": 29.24,
+   "start": 29.16,
+   "beat": "twist",
+   "hit": "หนึ่งในห้า",
+   "hit_at": 29.98,
+   "end": 30.96,
+   "dur": 1.8
+  },
+  {
+   "id": "missing",
+   "src": null,
+   "cue": "ร่างกายไม่สร้าง",
+   "word_at": 31.04,
+   "start": 30.96,
+   "beat": "share",
+   "hit": "ไม่สร้าง",
+   "hit_at": 31.36,
+   "end": 32.88,
+   "dur": 1.92
+  },
+  {
+   "id": "atleast",
+   "src": null,
+   "cue": "อย่างน้อยหนึ่ง",
+   "word_at": 32.96,
+   "start": 32.88,
+   "beat": "share",
+   "end": 34.4,
+   "dur": 1.52
+  },
+  {
+   "id": "cheek",
+   "src": null,
+   "cue": "ใครเคยผ่า",
+   "word_at": 34.48,
+   "start": 34.4,
+   "beat": "cta",
+   "end": 36.46,
+   "dur": 2.06
+  },
+  {
+   "id": "loop",
+   "src": null,
+   "cue": "เม้นมา",
+   "word_at": 36.54,
+   "start": 36.46,
+   "beat": "loop",
+   "end": 37.097,
+   "dur": 0.637
+  }
+ ]
+}
