@@ -12,6 +12,25 @@
   "atempo": 1.1,
   "vo_lufs": -18,
   "music_file": null,
-  "cover_text": null,
-  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน"
+  "cover_text": "ฟันคุดไม่ใช่ฟันผิดปกติ",
+  "why": "look.py pick: mono-yellow/noto/box/number/stack/slide ต่างจาก 3 ตอนล่าสุด; opening number ใช้ '1 ใน 4' จาก research 2.1 (ค่าล่าง Carter 2016); music quirky เข้ากับเรื่องฟัน/ไฮแรกซ์ที่เล่าขำๆ ไม่ขู่; เสียงล็อกช่อง",
+  "kicker": "1 ใน 4 คนต้องเจอ",
+  "covers": [
+    {
+      "id": "a",
+      "lines": [
+        "ฟันคุดขึ้นไม่ได้",
+        "*ใคร*ผิดกันแน่?"
+      ],
+      "badge": "รู้ไหม?"
+    },
+    {
+      "id": "b",
+      "lines": [
+        "*ฟันคุด*",
+        "เป็นสัญญาณอะไร?"
+      ],
+      "badge": "รู้ไหม?"
+    }
+  ]
 }
