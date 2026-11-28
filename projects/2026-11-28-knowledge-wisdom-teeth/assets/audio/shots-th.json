@@ -3,14 +3,14 @@
  "lead": 0.08,
  "duration": 37.097,
  "inputs": {
-  "shots.json": "ca01ca2fb0032db64d680b370450f3d4ea516cca475accce32ef4b10534565e7",
-  "footage.json": null,
+  "shots.json": "01b440af8b8dffe140a0e475e574f607860b213d42638bfd5bcaed669cba68c6",
+  "footage.json": "99ba5d15d4c18e475aeb8c94232e2fe4e54f49d642982e3293ad38f7ec2189ff",
   "assets/audio/words.json": "39616ecb1f74b45aa284b92f4ff4f934cd27fe68d432c3e990fde77370c2d27d"
  },
  "shots": [
   {
    "id": "hook",
-   "src": null,
+   "src": "assets/footage/pixabay-2764828.jpg",
    "cue": "ฟันคุด",
    "word_at": 0.12,
    "start": 0.0,
@@ -54,7 +54,7 @@
   },
   {
    "id": "xray2",
-   "src": null,
+   "src": "assets/footage/pixabay-2764828.jpg",
    "cue": "มันดันติดอยู่",
    "word_at": 8.88,
    "start": 8.8,
@@ -66,7 +66,7 @@
   },
   {
    "id": "jawreal",
-   "src": null,
+   "src": "assets/footage/pixabay-961977.jpg",
    "cue": "ปัญหาอยู่ที่",
    "word_at": 10.88,
    "start": 10.8,
@@ -88,7 +88,7 @@
   },
   {
    "id": "scientist",
-   "src": null,
+   "src": "assets/footage/pixabay-2416944.jpg",
    "cue": "นักวิทยาศาสตร์หลายคน",
    "word_at": 15.5,
    "start": 15.42,
@@ -98,7 +98,7 @@
   },
   {
    "id": "softfood",
-   "src": null,
+   "src": "assets/footage/pixabay-148537.mp4",
    "cue": "เป็นเพราะเรากิน",
    "word_at": 17.34,
    "start": 17.26,
@@ -106,11 +106,12 @@
    "hit": "นิ่ม",
    "hit_at": 18.32,
    "end": 18.64,
-   "dur": 1.38
+   "dur": 1.38,
+   "media_start": 0.94
   },
   {
    "id": "ancestor",
-   "src": null,
+   "src": "assets/footage/pixabay-2242425.jpg",
    "cue": "บรรพบุรุษ",
    "word_at": 18.72,
    "start": 18.64,
@@ -132,7 +133,7 @@
   },
   {
    "id": "hyrax",
-   "src": null,
+   "src": "assets/footage/pixabay-876025.jpg",
    "cue": "มีการทดลอง",
    "word_at": 22.26,
    "start": 22.18,
@@ -142,7 +143,7 @@
   },
   {
    "id": "cooked",
-   "src": null,
+   "src": "assets/footage/pixabay-3591.mp4",
    "cue": "กินอาหารสุก",
    "word_at": 24.66,
    "start": 24.58,
@@ -164,7 +165,7 @@
   },
   {
    "id": "raw",
-   "src": null,
+   "src": "assets/footage/pixabay-11604.mp4",
    "cue": "ตัวที่กินของดิบ",
    "word_at": 27.74,
    "start": 27.66,
@@ -174,7 +175,7 @@
   },
   {
    "id": "fifth",
-   "src": null,
+   "src": "assets/footage/pixabay-3630.mp4",
    "cue": "แต่ก็มีคน",
    "word_at": 29.24,
    "start": 29.16,
@@ -208,7 +209,7 @@
   },
   {
    "id": "cheek",
-   "src": null,
+   "src": "assets/footage/pixabay-5661741.jpg",
    "cue": "ใครเคยผ่า",
    "word_at": 34.48,
    "start": 34.4,

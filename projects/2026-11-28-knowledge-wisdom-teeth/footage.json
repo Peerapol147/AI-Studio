@@ -1,0 +1,40 @@
+{
+ "hook": {
+  "src": "assets/footage/pixabay-2764828.jpg"
+ },
+ "xray2": {
+  "src": "assets/footage/pixabay-2764828.jpg",
+  "note": "ครอปใกล้ฟันซี่ล่างขวาที่นอนเอียง (มุมใหม่จาก hook)"
+ },
+ "jawreal": {
+  "src": "assets/footage/pixabay-961977.jpg",
+  "note": "ภาพเต็ม + เส้นวาดมือไล่แนวกระดูกขากรรไกรล่าง"
+ },
+ "scientist": {
+  "src": "assets/footage/pixabay-2416944.jpg"
+ },
+ "softfood": {
+  "src": "assets/footage/pixabay-148537.mp4",
+  "action_at": 2.0
+ },
+ "ancestor": {
+  "src": "assets/footage/pixabay-2242425.jpg",
+  "note": "กะโหลก Homo erectus พิพิธภัณฑ์ = บรรพบุรุษมนุษย์"
+ },
+ "hyrax": {
+  "src": "assets/footage/pixabay-876025.jpg"
+ },
+ "cooked": {
+  "src": "assets/footage/pixabay-3591.mp4"
+ },
+ "raw": {
+  "src": "assets/footage/pixabay-11604.mp4"
+ },
+ "cheek": {
+  "src": "assets/footage/pixabay-5661741.jpg"
+ },
+ "fifth": {
+  "src": "assets/footage/pixabay-3630.mp4",
+  "note": "ฝูงคนข้ามถนน + กราฟิกไฮไลต์ทุกคนที่ 5"
+ }
+}
