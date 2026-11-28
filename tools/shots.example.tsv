@@ -1,0 +1,5 @@
+# ตัวอย่างตารางช็อตสำหรับ tools/fetch-shots.sh (คั่นด้วยแท็บ)
+# รหัส	ลิงก์	เริ่ม	จบ	หมายเหตุ
+# ลิงก์ด้านล่างเป็นคลิปทดสอบของ Blender (Big Buck Bunny, CC) ใช้ลองระบบที่บ้านก่อนของจริง
+T01	https://www.youtube.com/watch?v=aqz-KE-bpKQ	1:00	1:05	ทดสอบ: ตัด 5 วิ
+T02	https://www.youtube.com/watch?v=aqz-KE-bpKQ	2:10	2:16	ทดสอบ: ช่วงที่สอง
