@@ -14,11 +14,11 @@
   },
   {
    "kind": "text",
-   "text": "ขนลุกทีไร",
-   "x": 308.484375,
-   "y": 240,
-   "w": 463.03125,
-   "h": 174,
+   "text": "ขนลุกซู่แบบนี้",
+   "x": 223.15625,
+   "y": 212,
+   "w": 633.6875,
+   "h": 202,
    "font_px": 106,
    "overflow": false
   },
@@ -47,7 +47,7 @@
  "look": {
   "file": "/home/user/AI-Studio/projects/2026-11-28-knowledge-goosebumps/look.json",
   "lines": [
-   "ขนลุกทีไร",
+   "ขนลุกซู่แบบนี้",
    "เป็น*สัญญาณ*อะไร?"
   ],
   "palette": "sunrise-coral",
