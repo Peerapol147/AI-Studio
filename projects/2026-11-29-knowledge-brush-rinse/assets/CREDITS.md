@@ -6,7 +6,7 @@
 - pixabay-1138985.jpg: davidronchaud via Pixabay https://pixabay.com/photos/water-man-black-and-white-watter-1138985/
 - pixabay-18650.jpg: PublicDomainPictures via Pixabay https://pixabay.com/photos/adult-beverage-drink-enjoy-face-18650/
 - pixabay-18729.jpg: PublicDomainPictures via Pixabay https://pixabay.com/photos/brush-oral-care-clean-dental-18729/
-- pixabay-3029539.jpg: bemisaal via Pixabay https://pixabay.com/photos/food-restaurant-amritsar-kulcha-3029539/
+- pixabay-3347551.jpg: rewrewrew (Pixabay Content License) https://pixabay.com/photos/office-lunch-adult-man-people-3347551/
 - pixabay-3436657.jpg: Icons8_team via Pixabay https://pixabay.com/photos/morning-young-couple-woman-man-3436657/
 - pixabay-4344.mp4: 2427999 via Pixabay https://pixabay.com/videos/id-4344/
 - pixabay-4620915.jpg: FuriousPhoenixAU via Pixabay https://pixabay.com/photos/teeth-toothbrush-hygiene-dental-4620915/

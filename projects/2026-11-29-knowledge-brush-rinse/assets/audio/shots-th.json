@@ -4,13 +4,13 @@
  "duration": 37.543,
  "inputs": {
   "shots.json": "03e215934edacb554c150e4c223936eb224e3a73ccb546a54567b96d9a5cfd49",
-  "footage.json": null,
+  "footage.json": "12f2b5ad8b5cae24806d632446523a16c8f469beca7b22e241920ab04f5a50b2",
   "assets/audio/words.json": "4380b91bc7fc1582c4b2ad596466b22364bd27c28bc9ffc616db34c248ffa513"
  },
  "shots": [
   {
    "id": "hook",
-   "src": null,
+   "src": "assets/footage/pixabay-4818711.jpg",
    "cue": "แปรงฟัน",
    "word_at": 0.08,
    "start": 0.0,
@@ -20,7 +20,7 @@
   },
   {
    "id": "spit1",
-   "src": null,
+   "src": "assets/footage/pixabay-1138985.jpg",
    "cue": "บ้วนน้ำ",
    "word_at": 1.04,
    "start": 0.96,
@@ -32,13 +32,14 @@
   },
   {
    "id": "drain",
-   "src": null,
+   "src": "assets/footage/pixabay-4344.mp4",
    "cue": "ล้างของดี",
    "word_at": 2.78,
    "start": 2.7,
    "beat": "hook",
    "end": 3.96,
-   "dur": 1.26
+   "dur": 1.26,
+   "media_start": 1.92
   },
   {
    "id": "waste",
@@ -52,13 +53,14 @@
   },
   {
    "id": "paste",
-   "src": null,
+   "src": "assets/footage/pixabay-49463.mp4",
    "cue": "ของดีที่ว่า",
    "word_at": 5.24,
    "start": 5.16,
    "beat": "setup",
    "end": 6.34,
-   "dur": 1.18
+   "dur": 1.18,
+   "media_start": 2.72
   },
   {
    "id": "fluor",
@@ -84,7 +86,7 @@
   },
   {
    "id": "foam",
-   "src": null,
+   "src": "assets/footage/pixabay-4620915.jpg",
    "cue": "ตอนแปรงเสร็จ",
    "word_at": 8.72,
    "start": 8.64,
@@ -114,7 +116,7 @@
   },
   {
    "id": "gargle",
-   "src": null,
+   "src": "assets/footage/pixabay-18650.jpg",
    "cue": "อมน้ำกลั้ว",
    "word_at": 13.24,
    "start": 13.16,
@@ -158,7 +160,7 @@
   },
   {
    "id": "spit2",
-   "src": null,
+   "src": "assets/footage/pixabay-18729.jpg",
    "cue": "ถุยฟอง",
    "word_at": 19.98,
    "start": 19.9,
@@ -180,7 +182,7 @@
   },
   {
    "id": "mouthwash",
-   "src": null,
+   "src": "assets/footage/pixabay-4967843.jpg",
    "cue": "น้ำยาบ้วนปาก",
    "word_at": 23.48,
    "start": 23.4,
@@ -200,7 +202,7 @@
   },
   {
    "id": "lunch",
-   "src": null,
+   "src": "assets/footage/pixabay-3347551.jpg",
    "cue": "หลังมื้อเที่ยง",
    "word_at": 26.28,
    "start": 26.2,
@@ -220,7 +222,7 @@
   },
   {
    "id": "relax",
-   "src": null,
+   "src": "assets/footage/pixabay-6348296.jpg",
    "cue": "ไม่ต้องตกใจ",
    "word_at": 28.74,
    "start": 28.66,
@@ -252,7 +254,7 @@
   },
   {
    "id": "same",
-   "src": null,
+   "src": "assets/footage/pixabay-3436657.jpg",
    "cue": "เหมือนกัน",
    "word_at": 33.32,
    "start": 33.24,
@@ -262,7 +264,7 @@
   },
   {
    "id": "cta",
-   "src": null,
+   "src": "assets/footage/pixabay-4818757.jpg",
    "cue": "ปกติเรา",
    "word_at": 34.28,
    "start": 34.2,
