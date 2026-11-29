@@ -1,0 +1,56 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "art",
+   "text": "",
+   "x": 0,
+   "y": 700,
+   "w": 1080,
+   "h": 1220,
+   "font_px": 16,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "แปรงฟันเสร็จ",
+   "x": 92.390625,
+   "y": 292,
+   "w": 895.203125,
+   "h": 154,
+   "font_px": 142,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "อย่าเพิ่งบ้วนน้ำ",
+   "x": 47.947689056396484,
+   "y": 475.3839111328125,
+   "w": 981.4273109436035,
+   "h": 249.5140380859375,
+   "font_px": 142,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "รู้ไหม?",
+   "x": 65.33870697021484,
+   "y": 77.50159454345703,
+   "w": 253.80694580078125,
+   "h": 126.9968032836914,
+   "font_px": 66,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/ai-studio/projects/2026-11-29-knowledge-brush-rinse/look.json",
+  "lines": [
+   "แปรงฟันเสร็จ",
+   "*อย่าเพิ่ง*บ้วนน้ำ"
+  ],
+  "palette": "ocean-teal",
+  "font": "prompt"
+ }
+}

@@ -1,0 +1,268 @@
+[
+ {
+  "t": 1.04,
+  "type": "appear",
+  "desc": "splash on \"บ้วนน้ำ\" (hand splashes water)",
+  "sfx": "pop/fs-447910-plop.ogg",
+  "gain": -7
+ },
+ {
+  "t": 1.1,
+  "type": "appear",
+  "desc": "water drops on \"บ้วนน้ำ\"",
+  "sfx": "pop/kenney-interface-drop-002.ogg",
+  "gain": -13
+ },
+ {
+  "t": 2.68,
+  "type": "scene_cut",
+  "desc": "cut to the drain (flash)",
+  "sfx": "transition/fs-702773-swipe-wav.ogg",
+  "gain": -18
+ },
+ {
+  "t": 3.98,
+  "type": "movement",
+  "desc": "dots swirl down the plug hole",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -14
+ },
+ {
+  "t": 4.55,
+  "type": "appear",
+  "desc": "last dot drops into the hole on \"ทิ้งไป\"",
+  "sfx": "pop/kenney-interface-drop-001.ogg",
+  "gain": -14
+ },
+ {
+  "t": 5.13,
+  "type": "scene_cut",
+  "desc": "flash to the toothpaste squeeze",
+  "sfx": "transition/fs-683096-woosh.ogg",
+  "gain": -20
+ },
+ {
+  "t": 6.32,
+  "type": "movement",
+  "desc": "zoom through the tooth into the enamel surface",
+  "sfx": "whoosh/fs-264777-swoosh.ogg",
+  "gain": -15
+ },
+ {
+  "t": 6.42,
+  "type": "appear",
+  "desc": "fluoride dots + label pop on \"ฟลูออไรด์\"",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -12
+ },
+ {
+  "t": 7.64,
+  "type": "appear",
+  "desc": "label morphs to \"เกราะกันฟันผุ\"",
+  "sfx": "pop/fs202230.ogg",
+  "gain": -15
+ },
+ {
+  "t": 7.82,
+  "type": "reveal",
+  "desc": "acid bounces off the glowing layer on \"ฟันผุ\"",
+  "sfx": "impact/kenney-impact-impactsoft-heavy-000.ogg",
+  "gain": -12
+ },
+ {
+  "t": 8.62,
+  "type": "scene_cut",
+  "desc": "flash to the foam close-up",
+  "sfx": "transition/fs-683096-woosh.ogg",
+  "gain": -20
+ },
+ {
+  "t": 10.34,
+  "type": "appear",
+  "desc": "toothpaste foam settles on the surface",
+  "sfx": "pop/fs-258269-mouth-pop.ogg",
+  "gain": -14
+ },
+ {
+  "t": 11.62,
+  "type": "movement",
+  "desc": "camera pushes into the foam on \"เข้มข้น\"",
+  "sfx": "whoosh/fs-683101-quick-woosh.ogg",
+  "gain": -16
+ },
+ {
+  "t": 11.7,
+  "type": "success",
+  "desc": "dots glow brighter on \"เข้มข้น\"",
+  "sfx": "ui-blip/kenney-digital-twotone1.ogg",
+  "gain": -16
+ },
+ {
+  "t": 13.58,
+  "type": "appear",
+  "desc": "swish on \"กลั้ว\"",
+  "sfx": "pop/fs-447910-plop.ogg",
+  "gain": -8
+ },
+ {
+  "t": 14.9,
+  "type": "movement",
+  "desc": "rinse wave sweeps across the surface on \"เจือจาง\"",
+  "sfx": "transition/fs-786514-swoosh-v2.ogg",
+  "gain": -11
+ },
+ {
+  "t": 15.96,
+  "type": "scene_cut",
+  "desc": "NHS card slides up",
+  "sfx": "whoosh/fs-683101-quick-woosh.ogg",
+  "gain": -15
+ },
+ {
+  "t": 17.6,
+  "type": "appear",
+  "desc": "\"(NHS)\" pops",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -11
+ },
+ {
+  "t": 18.34,
+  "type": "movement",
+  "desc": "card turns into \"คำแนะนำ\"",
+  "sfx": "transition/kenney-interface-scroll-001.ogg",
+  "gain": -14
+ },
+ {
+  "t": 19.24,
+  "type": "click",
+  "desc": "first row ticks on \"แปรงเสร็จ\"",
+  "sfx": "click/kenney-interface-select-001.ogg",
+  "gain": -12
+ },
+ {
+  "t": 19.98,
+  "type": "appear",
+  "desc": "spit on \"ถุย\"",
+  "sfx": "pop/fs-447910-plop.ogg",
+  "gain": -7
+ },
+ {
+  "t": 21.46,
+  "type": "movement",
+  "desc": "divider splits the surface in two",
+  "sfx": "whoosh/fs-127197-fast-simple-chop-5-aif.ogg",
+  "gain": -15
+ },
+ {
+  "t": 22.06,
+  "type": "success",
+  "desc": "tick badge on the unrinsed side",
+  "sfx": "ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+  "gain": -8
+ },
+ {
+  "t": 23.38,
+  "type": "scene_cut",
+  "desc": "flash to the mouthwash pour",
+  "sfx": "transition/fs-683096-woosh.ogg",
+  "gain": -18
+ },
+ {
+  "t": 23.5,
+  "type": "appear",
+  "desc": "pour on \"น้ำยาบ้วนปาก\"",
+  "sfx": "pop/kenney-interface-drop-003.ogg",
+  "gain": -12
+ },
+ {
+  "t": 25.02,
+  "type": "movement",
+  "desc": "clock hands sweep to noon on \"ย้ายไป\"",
+  "sfx": "transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg",
+  "gain": -14
+ },
+ {
+  "t": 25.72,
+  "type": "appear",
+  "desc": "label \"ย้ายไปตอนเที่ยง\"",
+  "sfx": "pop/fs202230.ogg",
+  "gain": -15
+ },
+ {
+  "t": 26.22,
+  "type": "appear",
+  "desc": "noon clock badge on the lunch photo",
+  "sfx": "pop/kenney-interface-pluck-001.ogg",
+  "gain": -13
+ },
+ {
+  "t": 27.1,
+  "type": "error_or_tech",
+  "desc": "cross on the mouthwash on \"ไม่ใช่ทันที\"",
+  "sfx": "click/kenney-interface-toggle-001.ogg",
+  "gain": -10
+ },
+ {
+  "t": 27.56,
+  "type": "movement",
+  "desc": "mouthwash arcs over to after lunch",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -15
+ },
+ {
+  "t": 28.0,
+  "type": "success",
+  "desc": "tick lands",
+  "sfx": "ding/kenney-interface-confirmation-001.ogg",
+  "gain": -13
+ },
+ {
+  "t": 28.64,
+  "type": "scene_cut",
+  "desc": "flash to the smiling woman",
+  "sfx": "transition/fs-683096-woosh.ogg",
+  "gain": -20
+ },
+ {
+  "t": 29.86,
+  "type": "appear",
+  "desc": "poll clipboard pops on \"โพล\"",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -12
+ },
+ {
+  "t": 32.12,
+  "type": "success",
+  "desc": "6 of the 10 people light up on \"10\"",
+  "sfx": "pop/kenney-interface-pluck-002.ogg",
+  "gain": -11
+ },
+ {
+  "t": 34.18,
+  "type": "scene_cut",
+  "desc": "flash to the cta photo",
+  "sfx": "transition/fs-683096-woosh.ogg",
+  "gain": -20
+ },
+ {
+  "t": 35.73,
+  "type": "appear",
+  "desc": "vote buttons pop",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -12
+ },
+ {
+  "t": 36.54,
+  "type": "click",
+  "desc": "\"บ้วน\" button pressed",
+  "sfx": "kit/click.ogg",
+  "gain": -8
+ },
+ {
+  "t": 37.04,
+  "type": "click",
+  "desc": "\"ไม่บ้วน\" button pressed",
+  "sfx": "kit/click.ogg",
+  "gain": -8
+ }
+]
