@@ -58,6 +58,8 @@ branch ของห้องวางแผน: `claude/content-strategy` (`git 
 
 **คิว dev v3.8 (ทำหลัง v3.7 รวม):** (1) make-clip ขั้น 0 เช็กโควตา ElevenLabs ก่อนเริ่ม (2) footage: เช็กป้าย AI บนหน้า Pixabay ทุกไฟล์ (3) cover.html autofit ข้อความยาว (4) ข้อความปก/เฟรม 0 ต้องผ่านขั้นเกลาภาษาพูด (เคยพลาด "ขนลุกทีไร / เป็นสัญญาณอะไร?") (5) upload.md แฮชแท็กตรงกลุ่มคนดู (6) รวม style-long.md + tools/fetch-shots.sh + make-clip:28,95 (YouTube) จาก branch never-colonized (7) look.py check --final ERROR เมื่อ music_file เป็น mixkit + กัน skill sound-effects ถูกอัปเดต upstream ทับ + style-sampling remix.md:49 (8) gitignore snapshots PNG (9) ความเร็วพูด George ไม่คงที่ 9.4-11.9 → ประมาณจากเทคจริง; แหล่งรวม: HANDOFF.md ตอน goosebumps หัวข้อ 5, DELIVERY.md ตอน viral-cat/earth-stops
 
+**ห้องวิเคราะห์ (ผู้ใช้สั่งสร้าง 2026-11-29):** `session_016zMkaSbE2MSSCWUN42x9bq` บน branch นี้ — รับภาพ Studio/CSV จากผู้ใช้ จดลง results.md, โยงกราฟ retention กับ script/shots ของตอน, เขียนข้อปรับปรุงใน `docs/analysis/`; ห้ามแก้แม่แบบเอง (เสนอ → ห้องวางแผนส่ง dev + ห้องตรวจ); ห้าม Apify ถ้าผู้ใช้ไม่อนุญาต
+
 ## 5. ห้องลูก/คลิป
 | คลิป | สถานะ | branch / ห้อง |
 |---|---|---|
