@@ -32,7 +32,7 @@ check, exit 1 (ERROR) when:
     episode sets cover_palette; --final and the cover palette is LIGHT (bg luminance > 0.2): covers are dark
     (caffeine-ranking 2026-11-27: the user liked the glowing map on a dark background, pick had drawn mint-paper).
     pick writes cover_palette = palette when it is dark, else the dark palette used longest ago (not the previous one)
-  - the channel has a lock in looks.json "channel_lock" (knowledge: voice George, tts_model eleven_v3, atempo 1.1)
+  - the channel has a lock in looks.json "channel_lock" (knowledge: voice Liam since 2026-11-29 (George 11-26..11-28), tts_model eleven_v3, atempo 1.1)
     and look.json differs from it (user 2026-11-26: "same voice, same pace from now on")
 A locked axis is never counted as a repeat (same voice every episode is the point); the repeat rules above still
 cover palette, font, caption, opening, cover, transition and music, so the channel does not become one template.

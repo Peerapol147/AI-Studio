@@ -5,7 +5,7 @@
 # ที่มา -18: feedback palmaris ข้อ 4 (vo ดิบ -23.8 LUFS ทำให้เพลงดังเกินเมื่อเทียบกับเสียงพูด)
 # Use: tools/vo_finish.sh <in.mp3> <out.mp3> [look.json | atempo=1.1] [lufs=-18]
 #   with a look.json: atempo / vo_lufs from it (look.py writes the channel_lock values there), so the numbers live in
-#   one place (templates/looks/looks.json channel_lock); a look.json without them falls back to 1.1 / -18
+#   one place (templates/looks/looks.json channel_lock: knowledge = Liam since 2026-11-29); a look.json without them falls back to 1.1 / -18
 set -euo pipefail
 in="$1"; out="$2"; tempo="${3:-1.1}"; lufs="${4:--18}"
 if [[ "$tempo" == *.json ]]; then

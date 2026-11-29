@@ -7,7 +7,7 @@ V3 = ROOT / 'templates' / 'brainrot-v3'
 LOOK_A = {'palette': 'sunrise-coral', 'font': 'prompt', 'caption': 'box', 'opening': 'pov', 'transition': 'slide',
           'music_mood': 'lofi', 'voice': 'liam', 'music_file': 'music-a.mp3'}
 LOOK_B = {'palette': 'ocean-teal', 'font': 'noto', 'caption': 'pop', 'opening': 'number', 'transition': 'flash',
-          'music_mood': 'cinematic', 'voice': 'george', 'music_file': None}
+          'music_mood': 'cinematic', 'voice': 'liam', 'music_file': None}
 
 
 def project(tmp_path, look, shots=None, episode=None):

@@ -15,10 +15,11 @@ tools: Bash, Read, Write, Glob, Skill
 - เสียงพากย์: `tools/tts.sh <voice_id> <text-file> <out.mp3> [model]` ภาษาไทยต้องใช้ `eleven_v3` ขึ้นไป
   ช่อง knowledge: อัดทั้งบทเทคเดียว (ด้านล่าง); ช่องอื่น: ทำทีละฉาก บันทึก `assets/audio/vo-<ภาษา>-<ฉาก>.mp3` แล้ววัดความยาวจริงด้วย ffprobe
   `assets/audio/timing.md` (editor ใช้ตั้งจังหวะภาพ) **ทำด้วย `python3 tools/timing.py <project> <lang>` หลัง `tools/words.sh` เท่านั้น ห้ามพิมพ์/ประมาณเวลาเอง** (caffeine-ranking 2026-11-27: เวลาเริ่มบรรทัดที่ประมาณเองผิด) สคริปต์อ่านบทจาก `script-vo-<lang>.txt` (หรือ `assets/audio/vo-<lang>-tts.txt`) จับคู่กับ words.json ทีละตัวอักษร แถว ≈ = ถอดไม่ตรงบท ให้ฟังเช็ก; หมายเหตุอื่น (เพลง/เทค) เขียนต่อท้ายไฟล์ได้
-- **ช่อง knowledge ล็อกเสียง (ผู้ใช้ 2026-11-26 "จังหวะเดิม เสียงเดิมไปตลอด"):** George `JBFqnCBsd6RMkjVDRZzb` + `eleven_v3` ทุกตอน ห้ามเปลี่ยน/ทดลองเสียงอื่น
+- **ช่อง knowledge ล็อกเสียง (ผู้ใช้ 2026-11-29 "เสียง Liam ทุกคลิป", แทน George ที่ล็อก 2026-11-26):** Liam `TX3LPaxmHKxFdv7VOQHJ` + `eleven_v3` ทุกตอน ห้ามเปลี่ยน/ทดลองเสียงอื่น
+  Liam พูดช้ากว่า George (~10.9 ตัว/วิ หลัง atempo 1.1): อัดเทคแรกแล้ววัดความยาวจริงทันที ยาวเกิน brief บอกผู้กำกับให้ตัดบท ห้ามเร่ง atempo เกิน 1.1; ช่วงหายใจ ~-35 dB ที่ trim_silence -40 dB ตัดไม่ออก → silencedetect -35 dB
   ขั้นตอนตายตัว: อัดทั้งบทเทคเดียว → `bash tools/trim_silence.sh vo-raw.mp3 vo-trim.mp3 0.5` → `bash tools/vo_finish.sh vo-trim.mp3 assets/audio/vo-th.mp3 look.json`
   (atempo 1.1 + normalize -18 LUFS ตาม `look.json` `atempo`/`vo_lufs`) → แล้วค่อย `tools/words.sh` (words ต้องทำจากไฟล์สุดท้าย)
-- **ตัดต่อ v3:** ถ้าโปรเจกต์มี `look.json` ใช้เสียงตาม `voice` (ชื่อใน `templates/looks/looks.json` = voice_id ในนั้น หรือ `id:<voice_id>`) แทน channel.md (ช่อง knowledge = george เสมอ)
+- **ตัดต่อ v3:** ถ้าโปรเจกต์มี `look.json` ใช้เสียงตาม `voice` (ชื่อใน `templates/looks/looks.json` = voice_id ในนั้น หรือ `id:<voice_id>`) แทน channel.md (ช่อง knowledge = liam เสมอ)
   และค้นเพลงด้วย `query` ของ `music_mood` ใน looks.json; เลือกแล้วเขียนชื่อไฟล์ลง `look.json` `"music_file"` (แก้แค่ช่องนั้น)
   แล้วรัน `python3 tools/look.py check <project> --final` ถ้า ERROR ว่าเพลงซ้ำตอนก่อน ให้เลือกตัวเลือกอื่น
 - ถ้า channel.md ยังไม่มี voice_id: ใช้ `tools/voices.sh` เลือกเสียงที่เหมาะ แล้วแจ้งผู้กำกับให้จดลง channel.md
