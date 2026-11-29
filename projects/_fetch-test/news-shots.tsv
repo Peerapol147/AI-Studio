@@ -1,0 +1,6 @@
+# ทดสอบ tools/fetch-shots.sh กับภาพข่าวจริง (หัวข้อที่ห้องหารือเสนอ: ชาเลนเจอร์ 1986) — ช่วงเวลาเดาจากความยาวคลิป ยังไม่ได้ดูภาพ
+# รหัส	ลิงก์	เริ่ม	จบ	หมายเหตุ
+C01	https://www.youtube.com/watch?v=vEvHwO6fd3c	0:20	0:26	CNN "CHALLENGER LAUNCH" (1:59) ทดสอบช่องข่าวใหญ่
+C02	https://www.youtube.com/watch?v=hgA4HUfpyF4	1:00	1:06	CBS News "From the archives: 1986" (14:35) ทดสอบคลังข่าว
+C03	https://www.youtube.com/watch?v=wiBRt5bvDKc	0:30	0:36	NBCLA archives (5:09)
+C04	https://www.youtube.com/watch?v=2etW3w9JwK4	1:00:00	1:00:06	NASA feed 4 ชม. (ทดสอบตัดกลางคลิปยาว)
