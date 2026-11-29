@@ -3,24 +3,35 @@
 # **รันบนเครื่องผู้ใช้** (IP บ้าน) — เครื่องคลาวด์โดน YouTube บล็อก ห้ามพยายามเลี่ยงด้วย cookies/proxy
 #
 # ใช้: bash tools/fetch-shots.sh <shots.tsv> [out-dir=./footage-news] [--dry-run] [--max-height=1080]
+#        [--no-audio] [--keep-cache]
 #
-# shots.tsv: แท็บคั่น, บรรทัดขึ้นต้น # = คอมเมนต์
+# shots.tsv: แท็บคั่น, บรรทัดขึ้นต้น # = คอมเมนต์ (ไฟล์ CRLF จาก Excel/Sheets ใช้ได้)
 #   <รหัสช็อต>  <ลิงก์ YouTube>  <เริ่ม>  <จบ>  [หมายเหตุ/ฉากในบท]
-#   เวลา: วินาที (83) หรือ MM:SS (1:23) หรือ HH:MM:SS  ตัวอย่าง: S07<TAB>https://youtu.be/xxxx<TAB>1:20<TAB>1:28<TAB>โอริงรั่ว
+#   เวลา: วินาที (83 / 83.5) หรือ MM:SS (1:23 / 1:23.5) หรือ HH:MM:SS
+#   ตัวอย่าง: S07<TAB>https://youtu.be/xxxx<TAB>1:20<TAB>1:28<TAB>โอริงรั่ว
 #
-# ผลลัพธ์ใน out-dir:  <รหัสช็อต>.mp4 (ช่วงที่ตัด)  และ SOURCES.tsv (รหัส, ลิงก์, ช่วง, ชื่อคลิป, ช่อง, วันที่อัปโหลด)
+# ผลลัพธ์ใน out-dir:  <รหัสช็อต>.mp4 (H.264 + AAC, ตัดตรงเฟรม)  และ SOURCES.tsv (รหัส, ลิงก์, ช่วง, ชื่อคลิป, ช่อง, วันที่อัปโหลด)
 #   SOURCES.tsv ใช้ไปเติม assets/CREDITS.md หัวข้อ "ภาพข่าว/สารคดี (ผู้ใช้รับความเสี่ยง)" (ข้อ 5b ข้อ 6)
 # รันซ้ำได้: ช็อตที่มีไฟล์แล้วข้าม; ช็อตที่ล้มจดลง FAILED.txt แล้วทำช็อตถัดไปต่อ
 # ไม่มีการอัปโหลด/แชร์ใดๆ ในสคริปต์นี้ — ผู้ใช้เอาโฟลเดอร์ขึ้น Google Drive เอง
-# เสียงเดิมของคลิปถูกเก็บไว้ในไฟล์ (editor ต้องตัดทิ้งตอนตัดต่อ ข้อ 5b ข้อ 3)
+# เสียงเดิมของคลิปถูกเก็บไว้ในไฟล์ (editor ต้องตัดทิ้งตอนตัดต่อ ข้อ 5b ข้อ 3) หรือใส่ --no-audio
+#
+# วิธีดึง (ทดสอบบน Windows/Git Bash 2026-11-29, yt-dlp 2026.11.23, ffmpeg 8.1):
+#   1) HLS (หลัก): yt-dlp แปลงลิงก์ครั้งเดียวต่อคลิปต้นทาง แล้ว ffmpeg seek ดึงเฉพาะช่วง
+#      ~2 วิต่อช็อต ไม่ว่าต้นทางยาวแค่ไหน (สารคดี 2 ชม. ก็ไม่ต้องโหลดทั้งไฟล์)
+#   2) สำรอง: ถ้าไม่มี HLS/ดึงล้ม → โหลดต้นทางทั้งไฟล์ลง out-dir/.cache แล้วตัดในเครื่อง (ช้า/กินที่)
+#   ไม่ใช้ --download-sections ของ yt-dlp: บน format https (DASH) ffmpeg โดนจำกัดความเร็ว ช็อต 5 วิใช้ ~11 นาที
 set -uo pipefail
 
-tsv="${1:?ใช้: bash tools/fetch-shots.sh <shots.tsv> [out-dir] [--dry-run] [--max-height=1080]}"; shift
-out="./footage-news"; dry=0; maxh=1080
+tsv="${1:?ใช้: bash tools/fetch-shots.sh <shots.tsv> [out-dir] [--dry-run] [--max-height=1080] [--no-audio] [--keep-cache]}"; shift
+out="./footage-news"; dry=0; maxh=1080; audio=1; keep=0
 for a in "$@"; do
   case "$a" in
     --dry-run) dry=1 ;;
     --max-height=*) maxh="${a#*=}" ;;
+    --no-audio) audio=0 ;;
+    --keep-cache) keep=1 ;;
+    --*) echo "ไม่รู้จักตัวเลือก $a" >&2; exit 2 ;;
     *) out="$a" ;;
   esac
 done
@@ -28,47 +39,104 @@ done
 
 if [ "$dry" = 0 ]; then
   for c in yt-dlp ffmpeg; do
-    command -v "$c" >/dev/null 2>&1 || { echo "ไม่มี $c — ติดตั้งก่อน (yt-dlp: อัปเดตเป็นรุ่นล่าสุดเสมอ เช่น 'yt-dlp -U' หรือ 'pip install -U yt-dlp'; ffmpeg: brew/apt/winget)" >&2; exit 3; }
+    command -v "$c" >/dev/null 2>&1 || { echo "ไม่มี $c — ติดตั้งก่อน (yt-dlp: อัปเดตเป็นรุ่นล่าสุดเสมอ เช่น 'yt-dlp -U' / 'winget upgrade yt-dlp.yt-dlp' / 'pip install -U yt-dlp'; ffmpeg: brew/apt/winget)" >&2; exit 3; }
   done
 fi
 mkdir -p "$out"
-src="$out/SOURCES.tsv"; fail="$out/FAILED.txt"
+src="$out/SOURCES.tsv"; fail="$out/FAILED.txt"; cache="$out/.cache"
 [ -f "$src" ] || printf 'id\turl\tstart\tend\ttitle\tchannel\tupload_date\tnote\n' > "$src"
 : > "$fail"
 
-# เวลา -> วินาที (รับ 83 | 1:23 | 0:01:23)
-to_sec() { awk -F: '{s=0; for(i=1;i<=NF;i++) s=s*60+$i; print s}' <<<"$1"; }
-# เวลา -> HH:MM:SS สำหรับ yt-dlp --download-sections
-to_hms() { local s; s=$(to_sec "$1"); printf '%02d:%02d:%02d' $((s/3600)) $((s%3600/60)) $((s%60)); }
+# เวลา -> วินาที (รับ 83 | 83.5 | 1:23 | 0:01:23.5)
+to_sec() { awk -F: '{s=0; for(i=1;i<=NF;i++) s=s*60+$i; printf "%.3f\n", s}' <<<"$1"; }
+to_hms() { awk '{s=$1; printf "%02d:%02d:%06.3f", int(s/3600), int(s%3600/60), s-int(s/60)*60}' <<<"$1"; }
+calc()   { awk "BEGIN{print ($1)}"; }
 
-ok=0; bad=0; skip=0; secs=0
+# ข้อมูลต่อคลิปต้นทาง (แปลงครั้งเดียวต่อรอบ; ลิงก์ HLS หมดอายุ ~6 ชม. จึงแปลงใหม่ถ้าเก่ากว่า 2 ชม.)
+declare -A M_META M_V M_A M_T
+resolve() {  # $1=url  -> ตั้งค่า M_META/M_V/M_A ; คืน 1 ถ้าไม่มี HLS
+  local u="$1" lines=() f
+  if [ -n "${M_T[$u]:-}" ] && [ $(( $(date +%s) - M_T[$u] )) -lt 7200 ]; then [ -n "${M_V[$u]}" ]; return; fi
+  if [ "$audio" = 1 ]; then
+    f="bv*[height<=${maxh}][protocol^=m3u8][vcodec^=avc1]+ba[protocol^=m3u8]/bv*[height<=${maxh}][protocol^=m3u8]+ba[protocol^=m3u8]/b[height<=${maxh}][protocol^=m3u8]"
+  else
+    f="bv*[height<=${maxh}][protocol^=m3u8][vcodec^=avc1]/bv*[height<=${maxh}][protocol^=m3u8]/b[height<=${maxh}][protocol^=m3u8]"
+  fi
+  mapfile -t lines < <(yt-dlp --no-playlist --no-warnings -f "$f" \
+      --print '%(id)s	%(title)s	%(channel)s	%(upload_date)s' --print urls "$u" 2>/dev/null)
+  if [ "${#lines[@]}" -eq 0 ]; then  # ไม่มี HLS: เอาแค่ข้อมูลคลิปไว้ทำ SOURCES
+    mapfile -t lines < <(yt-dlp --no-playlist --no-warnings --skip-download \
+        --print '%(id)s	%(title)s	%(channel)s	%(upload_date)s' "$u" 2>/dev/null)
+    M_META[$u]="${lines[0]:-}"; M_V[$u]=""; M_A[$u]=""; M_T[$u]=$(date +%s); return 1
+  fi
+  M_META[$u]="${lines[0]}"; M_V[$u]="${lines[1]:-}"; M_A[$u]="${lines[2]:-}"; M_T[$u]=$(date +%s)
+  [ -n "${M_V[$u]}" ]
+}
+
+# ffmpeg ตัดช่วงจาก input (URL หรือไฟล์) — re-encode เพื่อให้ตรงเฟรม
+cut_clip() {  # $1=out $2=start $3=dur $4=video-input [$5=audio-input]
+  local o="$1" s="$2" d="$3" v="$4" a="${5:-}" net=()
+  case "$v" in http*) net=(-rw_timeout 30000000 -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5) ;; esac
+  local in=("${net[@]}" -ss "$s" -i "$v") map=(-map 0:v:0)
+  if [ "$audio" = 1 ]; then
+    if [ -n "$a" ]; then in+=("${net[@]}" -ss "$s" -i "$a"); map+=(-map 1:a:0); else map+=(-map '0:a:0?'); fi
+    map+=(-c:a aac -b:a 160k)
+  else map+=(-an); fi
+  ffmpeg -nostdin -hide_banner -loglevel error -y "${in[@]}" -t "$d" "${map[@]}" \
+    -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart -f mp4 "$o.part" \
+    && mv -f "$o.part" "$o"
+}
+
+fallback_full() {  # $1=url $2=out $3=start $4=dur  : โหลดทั้งไฟล์ลง cache แล้วตัด
+  local u="$1" vid cached
+  IFS=$'\t' read -r vid _ <<<"${M_META[$u]:-}"; vid="${vid//[^A-Za-z0-9_-]/_}"
+  [ -n "$vid" ] || return 1
+  mkdir -p "$cache"; cached="$cache/${vid}_${maxh}.mp4"
+  echo "  (สำรอง) โหลดต้นทางทั้งไฟล์ → $cached"
+  [ -f "$cached" ] || yt-dlp --no-playlist --no-warnings -q --progress \
+       -f "bv*[height<=${maxh}][vcodec^=avc1]+ba[ext=m4a]/bv*[height<=${maxh}]+ba/b[height<=${maxh}]/b" \
+       --merge-output-format mp4 -o "$cached" "$u" || return 1
+  [ -f "$cached" ] && cut_clip "$2" "$3" "$4" "$cached"
+}
+
+ok=0; bad=0; skip=0; secs=0; n=0; t0=$(date +%s)
+total=$(tr -d '\r' < "$tsv" | grep -cv '^\s*\(#\|$\)')
 while IFS=$'\t' read -r id url st en note || [ -n "${id:-}" ]; do
   case "${id:-}" in ''|'#'*) continue ;; esac
-  id="${id//[^A-Za-z0-9_-]/_}"
+  n=$((n+1)); id="${id//[^A-Za-z0-9_-]/_}"
   if [ -z "${url:-}" ] || [ -z "${st:-}" ] || [ -z "${en:-}" ]; then echo "ข้าม $id: ต้องมี ลิงก์ เริ่ม จบ"; echo "$id: ข้อมูลไม่ครบ" >> "$fail"; bad=$((bad+1)); continue; fi
-  s=$(to_sec "$st"); e=$(to_sec "$en")
-  if [ "$e" -le "$s" ]; then echo "ข้าม $id: เวลาจบ ($en) ต้องมากกว่าเริ่ม ($st)"; echo "$id: เวลาผิด" >> "$fail"; bad=$((bad+1)); continue; fi
-  d=$((e-s)); secs=$((secs+d))
-  if [ "$d" -gt 15 ]; then echo "เตือน $id: ช่วงยาว ${d} วิ (ข้อ 5b แนะนำ ≲5-10 วิต่อครั้ง)"; fi
+  s=$(to_sec "$st"); e=$(to_sec "$en"); d=$(calc "$e-$s")
+  if [ "$(calc "$d<=0")" = 1 ]; then echo "ข้าม $id: เวลาจบ ($en) ต้องมากกว่าเริ่ม ($st)"; echo "$id: เวลาผิด" >> "$fail"; bad=$((bad+1)); continue; fi
+  secs=$(calc "$secs+$d")
+  [ "$(calc "$d>15")" = 1 ] && echo "เตือน $id: ช่วงยาว ${d} วิ (ข้อ 5b แนะนำ ≲5-10 วิต่อครั้ง)"
   if [ -f "$out/$id.mp4" ]; then echo "มีแล้ว $id (ข้าม)"; skip=$((skip+1)); continue; fi
-  if [ "$dry" = 1 ]; then echo "[dry-run] $id  $url  $(to_hms "$st")-$(to_hms "$en")  (${d} วิ)  $note"; continue; fi
+  if [ "$dry" = 1 ]; then echo "[dry-run] $id  $url  $(to_hms "$s")-$(to_hms "$e")  (${d} วิ)  ${note:-}"; continue; fi
 
-  echo "โหลด $id  $(to_hms "$st")-$(to_hms "$en")  $url"
-  meta=$(yt-dlp --no-playlist --skip-download --print '%(title)s|%(channel)s|%(upload_date)s' "$url" 2>/dev/null | head -1)
-  if yt-dlp --no-playlist --no-warnings -q --progress \
-       --download-sections "*$(to_hms "$st")-$(to_hms "$en")" --force-keyframes-at-cuts \
-       -f "bv*[height<=${maxh}]+ba/b[height<=${maxh}]/b" --merge-output-format mp4 \
-       -o "$out/$id.%(ext)s" "$url" && [ -f "$out/$id.mp4" ]; then
-    IFS='|' read -r title chan date <<<"${meta:-||}"
+  echo "[$n/$total] $id  $(to_hms "$s")-$(to_hms "$e")  $url"
+  done_=0
+  if resolve "$url"; then
+    cut_clip "$out/$id.mp4" "$s" "$d" "${M_V[$url]}" "${M_A[$url]}" && done_=1
+    if [ "$done_" = 0 ]; then  # ลิงก์อาจหมดอายุ: แปลงใหม่แล้วลองอีกครั้ง
+      unset 'M_T[$url]'; resolve "$url" && cut_clip "$out/$id.mp4" "$s" "$d" "${M_V[$url]}" "${M_A[$url]}" && done_=1
+    fi
+  fi
+  [ "$done_" = 0 ] && fallback_full "$url" "$out/$id.mp4" "$s" "$d" && done_=1
+
+  if [ "$done_" = 1 ] && [ -f "$out/$id.mp4" ]; then
+    IFS=$'\t' read -r _ title chan date <<<"${M_META[$url]:-}"
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$url" "$st" "$en" "${title:-?}" "${chan:-?}" "${date:-?}" "${note:-}" >> "$src"
     ok=$((ok+1))
   else
-    echo "ล้ม $id — ดู FAILED.txt (อัปเดต yt-dlp แล้วลองใหม่; คลิปอาจถูกบล็อกประเทศ/ลบแล้ว)" >&2
-    echo "$id: $url" >> "$fail"; bad=$((bad+1))
+    echo "ล้ม $id — ดู FAILED.txt (อัปเดต yt-dlp แล้วลองใหม่; คลิปอาจถูกบล็อกประเทศ/ลบ/จำกัดอายุ)" >&2
+    echo "$id: $url" >> "$fail"; bad=$((bad+1)); rm -f "$out/$id.mp4.part"
   fi
-done < "$tsv"
+done < <(tr -d '\r' < "$tsv")
 
-echo "---- สรุป: โหลดได้ $ok | มีแล้ว $skip | ล้ม $bad | รวมความยาวที่ขอ ${secs} วิ → $out"
+if [ -d "$cache" ] && [ "$dry" = 0 ]; then
+  if [ "$keep" = 1 ]; then echo "cache ต้นทาง: $(du -sh "$cache" | cut -f1) ใน $cache"
+  else rm -rf "${cache:?}"; echo "ลบ cache ต้นทางแล้ว (ใส่ --keep-cache ถ้าจะเก็บไว้)"; fi
+fi
+echo "---- สรุป: โหลดได้ $ok | มีแล้ว $skip | ล้ม $bad | รวมความยาวที่ขอ ${secs} วิ | ใช้เวลา $(( $(date +%s) - t0 )) วิ → $out"
 [ "$bad" -gt 0 ] && echo "ช็อตที่ล้มอยู่ใน $fail (ส่งให้ทีมเพื่อหาแหล่งใหม่)"
 [ "$dry" = 1 ] && echo "(dry-run: ยังไม่ได้โหลดอะไร)"
 exit 0
