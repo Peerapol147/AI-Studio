@@ -174,7 +174,7 @@ def scenes():
                 w, h = Image.open(HERE / plate).size
                 cw = 980 if w >= h else 700
                 ch = round(cw * h / w)
-                top = 1000 - ch // 2
+                top = 1040 - ch // 2
                 inner = (f'<img class="vid" src="{html.escape(bg)}" alt=""/>'
                          f'<div class="card" id="cd-{sid}" style="left:{(1080 - cw) // 2}px;top:{top}px;width:{cw}px;height:{ch}px">'
                          f'<img src="{html.escape(plate)}" alt=""/></div>')

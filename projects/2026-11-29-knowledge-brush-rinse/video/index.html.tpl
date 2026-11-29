@@ -283,7 +283,7 @@ const setT=(el,s)=>{if(el.textContent!==s) el.textContent=s;};
 // ---- graphics nodes live in the slot of the shot that is on screen (one scene carried across its shots) ----
 const GROUPS=[['gx-xs',['fluor','shield','dense','dense2','dilute','split']],['gx-waste',['waste']],['gx-nhs',['nhs','advice']],
   ['gx-clock',['clock']],['gx-notnow',['notnow']],['gx-poll',['pollcard','poll']]];
-function slots(t){ GROUPS.forEach(([nid,ids])=>{ let id=ids[0]; ids.forEach(k=>{const s=shotAt(k); if(s&&t>=s.a-0.001) id=k;});
+function slots(t){ GROUPS.forEach(([nid,ids])=>{ let id=ids[0]; ids.forEach((k,j)=>{const s=shotAt(k); if(s&&t>=s.a+(j?0.11:-0.001)) id=k;});  // next slot only once it has faded in
   const host=$('g-'+id), n=$(nid); if(host&&n.parentNode!==host) host.appendChild(n); }); }
 // ---- still cards: parallax + punch on the hit word; the loop shot runs backwards so the last frame = frame 0 ----
 const CARDS=SC.map(s=>({s,el:$('cd-'+s.id)})).filter(c=>c.el);
@@ -464,7 +464,7 @@ function spiral(arr,t,cx,cy,R,rate,lastSpawn,t0,squash){
 function waste(t){
   const s=shotAt('waste'); if(t>=s.a-0.15&&t<=s.b+0.2){ spiral(WD,t,540,1000,470,0.85,W.ting+0.55,s.a-1.2,0.9);
     $('wsw').setAttribute('transform',`rotate(${f2(t*70)} 540 1000)`); $('wdr').setAttribute('transform',`rotate(${f2(t*8)} 540 1000)`); }
-  const d=shotAt('drain'), on=t>=d.a&&t<d.b+0.12;
+  const d=shotAt('drain'), on=t>=d.a&&t<d.b;
   op($('drs'),on?clamp((t-W.ldee)/0.15):0); if(on) spiral(DD,t,470,900,420,0.9,d.b,d.a-1,0.85);
 }
 // ================= NHS card -> advice ==========
@@ -512,7 +512,7 @@ function clock(t){
     const c=pop(t,s.a,14,0.6); ck.style.transform=`scale(${(0.8+0.2*c).toFixed(4)})`; ck.style.transformOrigin='540px 600px';
     const sw=t>=W.yai+0.7; setT($('cklt'),sw?'ย้ายไปตอนเที่ยง':'หลังแปรงฟัน');
     const lp=pop(t,sw?W.yai+0.7:s.a+0.05,18,0.5); $('ckl').style.transform=`scale(${(0.6+0.4*lp).toFixed(3)})`; op($('ckl'),clamp(lp*3)); }
-  const L=shotAt('lunch'), on=t>=L.a&&t<L.b+0.12; op($('lclock'),on?clamp((t-L.a)/0.08):0);
+  const L=shotAt('lunch'), on=t>=L.a&&t<L.b; op($('lclock'),on?clamp((t-L.a)/0.08):0);
   if(on){ const p=pop(t,L.a,16,0.5), hm=12-0.25*(1-pop(t,L.a,9,0.7)); $('lclock').style.transform=`scale(${(0.4+0.6*p).toFixed(3)}) rotate(${f2(-12*(1-p))}deg)`;
     $('lcsv').hh.setAttribute('transform',`rotate(${f2(hm*30)} 150 150)`); $('lcsv').mm.setAttribute('transform',`rotate(${f2(hm*360)} 150 150)`); }
 }
