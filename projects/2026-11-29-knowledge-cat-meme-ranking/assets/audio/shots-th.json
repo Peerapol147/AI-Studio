@@ -3,7 +3,7 @@
  "lead": 0.08,
  "duration": 56.334,
  "inputs": {
-  "shots.json": "abf5eaad180d3453883610dbc796f56aa610a47aa8dc82f7c1653e0139a1a9a7",
+  "shots.json": "a3861082187638a202b0fccb8b1216a9745907b649411f3e55beeffbdd9ba940",
   "footage.json": null,
   "assets/audio/words.json": "9e66dd2a85800255518691c1b074644ba10cae41b2152c35ec3366995bea04bc"
  },
@@ -124,7 +124,7 @@
    "cue": "ที่จริงเจ้าของ",
    "word_at": 33.22,
    "start": 33.14,
-   "beat": "reveal",
+   "beat": "share",
    "end": 36.84,
    "dur": 3.7
   },

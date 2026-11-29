@@ -1,0 +1,170 @@
+[
+ {
+  "t": 2.3,
+  "type": "appear",
+  "desc": "hook tags pop",
+  "sfx": "kit/pop.ogg",
+  "gain": -24
+ },
+ {
+  "t": 4.14,
+  "type": "appear",
+  "desc": "rank list slides in",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -24
+ },
+ {
+  "t": 8.72,
+  "type": "reveal",
+  "desc": "rank sticker #5 on \"อันดับ\"",
+  "sfx": "kit/impact.ogg",
+  "gain": -20
+ },
+ {
+  "t": 9.72,
+  "type": "appear",
+  "desc": "name #5 fills its row",
+  "sfx": "kit/pop.ogg",
+  "gain": -22
+ },
+ {
+  "t": 14.76,
+  "type": "hover_or_small_ui",
+  "desc": "year badge 2020",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 16.78,
+  "type": "reveal",
+  "desc": "rank sticker #4 on \"อันดับ\"",
+  "sfx": "kit/impact.ogg",
+  "gain": -20
+ },
+ {
+  "t": 18.22,
+  "type": "appear",
+  "desc": "name #4 fills its row",
+  "sfx": "kit/pop.ogg",
+  "gain": -22
+ },
+ {
+  "t": 21.36,
+  "type": "hover_or_small_ui",
+  "desc": "year badge 2017",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 23.9,
+  "type": "hover_or_small_ui",
+  "desc": "year badge 2022",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 26.64,
+  "type": "reveal",
+  "desc": "rank sticker #3 on \"อันดับ\"",
+  "sfx": "kit/impact.ogg",
+  "gain": -20
+ },
+ {
+  "t": 27.48,
+  "type": "appear",
+  "desc": "name #3 fills its row",
+  "sfx": "kit/pop.ogg",
+  "gain": -22
+ },
+ {
+  "t": 29.42,
+  "type": "hover_or_small_ui",
+  "desc": "year badge 1984",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 32.38,
+  "type": "hover_or_small_ui",
+  "desc": "year badge 2007",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 36.92,
+  "type": "reveal",
+  "desc": "rank sticker #2 on \"อันดับ\"",
+  "sfx": "kit/impact.ogg",
+  "gain": -20
+ },
+ {
+  "t": 37.76,
+  "type": "appear",
+  "desc": "name #2 fills its row",
+  "sfx": "kit/pop.ogg",
+  "gain": -22
+ },
+ {
+  "t": 42.26,
+  "type": "appear",
+  "desc": "made-up German word piece",
+  "sfx": "pop/kenney-interface-pluck-001.ogg",
+  "gain": -22
+ },
+ {
+  "t": 42.7,
+  "type": "appear",
+  "desc": "made-up German word piece",
+  "sfx": "pop/kenney-interface-pluck-001.ogg",
+  "gain": -22
+ },
+ {
+  "t": 43.08,
+  "type": "appear",
+  "desc": "made-up German word piece",
+  "sfx": "pop/kenney-interface-pluck-001.ogg",
+  "gain": -22
+ },
+ {
+  "t": 43.44,
+  "type": "appear",
+  "desc": "made-up German word piece",
+  "sfx": "pop/kenney-interface-pluck-001.ogg",
+  "gain": -22
+ },
+ {
+  "t": 45.9,
+  "type": "reveal",
+  "desc": "rank sticker #1 on \"อันดับ\"",
+  "sfx": "kit/impact.ogg",
+  "gain": -16
+ },
+ {
+  "t": 46.82,
+  "type": "appear",
+  "desc": "name #1 fills its row",
+  "sfx": "kit/pop.ogg",
+  "gain": -22
+ },
+ {
+  "t": 50.34,
+  "type": "hover_or_small_ui",
+  "desc": "year badge 2011",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 52.52,
+  "type": "appear",
+  "desc": "≠ pops",
+  "sfx": "kit/click.ogg",
+  "gain": -20
+ },
+ {
+  "t": 54.38,
+  "type": "appear",
+  "desc": "question card",
+  "sfx": "kit/pop.ogg",
+  "gain": -22
+ }
+]
