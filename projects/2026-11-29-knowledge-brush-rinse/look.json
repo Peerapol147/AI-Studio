@@ -1,0 +1,17 @@
+{
+  "template": "brainrot-v3",
+  "palette": "ocean-teal",
+  "font": "prompt",
+  "caption": "pop",
+  "opening": "question",
+  "cover": "card",
+  "transition": "flash",
+  "music_mood": "upbeat",
+  "voice": "liam",
+  "tts_model": "eleven_v3",
+  "atempo": 1.1,
+  "vo_lufs": -18,
+  "music_file": null,
+  "cover_text": null,
+  "why": "look.py pick (ต่างจาก 3 ตอนล่าสุด); music_mood เปลี่ยนเป็น upbeat ให้เข้าเรื่องกิจวัตรตอนเช้า; voice = liam ตามคำสั่งผู้ใช้ 2026-11-29 \"ขอเสียงแบบคลิปนี้\" (ลิงก์คลิปอะไหล่สำรอง = Liam) ชนะ channel_lock; คง eleven_v3/atempo 1.1/-18 LUFS"
+}
