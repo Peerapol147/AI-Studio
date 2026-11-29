@@ -112,3 +112,16 @@
 - ขอบภาพ (วิธีเดียวกับรอบ 1): slide **0/1,111** เฟรม, whip/zoom/match/flash **0/556** ต่อแบบ; punch แรงสุด 0.098 ยังขยายอย่างเดียว ไม่ทำให้ขอบโผล่
 - แถบเฟรม punch 5.90 วิ (`review-assets/v3.7-review/r2-punch-5.75-6.45s.jpg`): punch ลงกลางช็อต mast (ห่างคัต 4.66 ไป 1.2 วิ) เด้งแล้วคืนใน ~0.4 วิ ซับไม่ขยับ ไม่ซ้อนทรานซิชันแล้ว
 - ระยะระหว่าง punch หลังลดเหลือ 8: 2.7-7.5 วิ (ช่วง 8.64→16.14 ว่าง 7.5 วิเพราะเลือกกระจายเท่าๆ กัน) ⚪ รับได้ ถ้าอยากให้ช่วง explain มี punch ด้วยให้ editor ใส่ `"punch": [...]`
+
+---
+
+# รอบ 3 (2026-11-29): c405f38..ad78ed1 (ล็อกเสียง knowledge = Liam, 10.9 ตัว/วิ)
+**ผล: ✅ รวมได้ ไม่มี 🔴 ไม่มี 🟡** มี ⚪ 2 ข้อ
+
+- ✅ `pytest -q tests`: **127 passed** 0 skipped
+- ✅ **ไม่เหลือ George เป็นเสียงประจำ**: grep `.claude/agents` `.claude/skills/make-clip` `channels` `docs/pipeline.md` `docs/editing-v3.md` `templates` `tools` ที่เหลือมีแค่ (1) ภาษาอังกฤษ `channels/knowledge/channel.md:14` (2) ประวัติที่ติดป้ายวันที่ "2026-11-26 ถึง 11-28" (voice.md:18-19, make-clip:55,124, channel.md:11, editing-v3.md:15, looks.json:215, look.py:35) (3) `looks.json:237` `legacy_v2.voice = george` ใช้เทียบหน้าตาตอนเก่าเท่านั้น และแกนเสียงที่ล็อกไม่ถูกนับว่าซ้ำ ไม่มีผล
+- ✅ **ตัว/วิ สอดคล้อง**: ไม่เหลือ 11.9 / 12-13 ในไฟล์กฎ; style.md:82-84,94,127,161, make-clip:54, voice.md:19 = 10.9 ตัว/วิ, 20-40 วิ = 220-435, brief 20-35 วิ ≤360 (360 ÷ 10.9 ≈ 33 วิ เผื่อไว้ต่ำกว่า 35 ตั้งใจ) ทุกไฟล์บอก "ประมาณจากเทคจริงก่อนล็อกบท"
+- ✅ **silencedetect -35 dB**: `tools/trim_silence.sh` รับ threshold เป็นอาร์กิวเมนต์ที่ 4 อยู่แล้ว (`[threshold_dB=-40]`) คำแนะนำใน voice.md/channel.md ใช้ได้โดยไม่ต้องแก้สคริปต์
+- ✅ **ล็อกเฉพาะ knowledge**: `looks.json` `channel_lock` มีแค่ `knowledge` (liam, eleven_v3, 1.1, -18); pick โปรเจกต์ football → ไม่มี tts_model/atempo/vo_lufs (ไม่ล็อก), knowledge → liam/eleven_v3/1.1/-18; knowledge ที่ตั้ง voice george → check rc 1 (สคริปต์ `scratchpad` แบบเดียวกับ test_pick_conflict2)
+- ⚪ ตอนเก่าที่ใช้ George (brain-freeze, solar-storm, blind-spot, bite-force-ranking, caffeine-ranking, itch, never-colonized, revenge-bedtime) ตอนนี้ `look.py check` ERROR "locked to 'liam'" **แม้ไม่ใส่ --final** (stomach-growl/palmaris-test ที่ใช้ Liam กลับผ่าน) เป็นผลที่ตั้งใจและ make-clip:124 / channel.md:11 มีทางเลือกให้แล้ว แต่เอกสารเขียนว่า "`check --final` จะ ERROR" ทั้งที่ check ธรรมดาก็ ERROR ควรแก้คำ
+- ⚪ voice.md:19 / channel.md:9 แนะนำ -35 dB เป็นข้อความเท่านั้น `vo_finish.sh` ไม่ได้ส่ง -35 ให้ trim_silence อัตโนมัติ ถ้าทุกตอนใช้ Liam อาจตั้ง default ของช่อง knowledge ให้เป็น -35 ทีเดียว (หลังฟังเทียบว่าไม่ตัดพยัญชนะท้ายเบาๆ)
