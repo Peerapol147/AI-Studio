@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SPARE PATH (only if HyperFrames cannot be installed/rendered): a plain but usable MP4 with ffmpeg alone.
-Meme clip per shot in a card (cover-cropped, any aspect) + header + rank label on "อันดับ…" + year on the spoken year
+Meme clip per shot in a tall 960x880 card at Y 612 (cover-cropped, any aspect) + header + rank label on "อันดับ…" + year on the spoken year
 + voice + music (-24 dB, ducked ~8 dB under the voice by sidechain) -> loudnorm -16 LUFS / TP -4.
 No subtitles animation, no graphics shots (they show the header + rank text on the paper colour). Times come from the
 generated index.html (shots-th.json + words.json via build_index.py), so run python build_index.py first.
@@ -48,8 +48,8 @@ for sid, s in SC.items():
     dur = round(s['b'] - s['a'], 3)
     inputs += ['-stream_loop', '-1', '-t', str(dur), '-i', str(src)]
     k += 1
-    chains.append(f"[{k}:v]fps=30,scale=960:485:force_original_aspect_ratio=increase,crop=960:485,setpts=PTS-STARTPTS+{s['a']}/TB[v{k}]")
-    chains.append(f"{last}[v{k}]overlay=60:615:eof_action=pass:enable='between(t,{s['a']},{s['b']})'[o{k}]")
+    chains.append(f"[{k}:v]fps=30,scale=960:880:force_original_aspect_ratio=increase,crop=960:880,setpts=PTS-STARTPTS+{s['a']}/TB[v{k}]")
+    chains.append(f"{last}[v{k}]overlay=60:612:eof_action=pass:enable='between(t,{s['a']},{s['b']})'[o{k}]")
     last = f'[o{k}]'
 R = [('5', 'Pop Cat', 'r5'), ('4', 'แมวหมุน Maxwell', 'r4'), ('3', 'Keyboard Cat', 'r3'), ('2', 'แมวเยอรมัน', 'r2'), ('1', 'Nyan Cat', 'r1')]
 on_a, on_b = SC['intro']['a'], SC['loop']['a']
@@ -60,10 +60,10 @@ for (n, name, key), end in zip(R, nxt):
     draw.append(dt('r' + n, f'อันดับ {n}  {name}', '(w-text_w)/2', 330, 86, 'white' if n != '1' else 'yellow', W[key], end, box=True))
 YR = [('y2020', SC['r4']['a']), ('y2017', SC['r4b']['a']), ('y2022', SC['r3']['a']), ('y1984', W['y2007']), ('y2007', SC['r3b']['a']), ('y2011', SC['r1b']['a'])]
 for y, end in YR:
-    draw.append(dt(y, 'ปี ' + y[1:], '(w-text_w)/2', 1280, 170, 'white', W[y], end))
+    draw.append(dt(y, 'ปี ' + y[1:], 80, 1360, 150, 'white', W[y], end))   # bottom-left corner of the card (Y 612-1492)
 draw.append(dt('hook', 'แมวดัง 5 ตัว\nบางตัวไม่ใช่แมวจริง', '(w-text_w)/2', 300, 96, 'white', 0, SC['intro']['a']))
 draw.append(dt('loop', 'แมวดัง 5 ตัว\nบางตัวไม่ใช่แมวจริง', '(w-text_w)/2', 300, 96, 'white', on_b, DUR))
-draw.append(dt('cta', 'ตัวไหนควรได้ที่ 1?', '(w-text_w)/2', 760, 96, 'white', SC['cta']['a'], on_b, box=True))
+draw.append(dt('cta', 'ตัวไหนควรได้ที่ 1?', '(w-text_w)/2', 1000, 96, 'white', SC['cta']['a'], on_b, box=True))
 vo, mu = len(inputs) // 6 + 1, len(inputs) // 6 + 2
 fc = ';'.join([f"color=c={BG}:s=1080x1920:r=30:d={DUR}[bg]"] + chains + [f"{last}{','.join(draw)},format=yuv420p[vout]",
       f"[{vo}:a]aresample=48000,aformat=channel_layouts=stereo,asplit[va][vk]",

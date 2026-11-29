@@ -48,7 +48,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .kick.num{font-size:170px;color:var(--accent);-webkit-text-stroke:24px var(--ink);paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.4)}
 /* ---- captions: centred X 510, Y ~1130-1250 (safe X 120-900 / Y 1100-1300) ---- */
 #caps{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:60;pointer-events:none}
-.cap{position:absolute;left:10px;width:1000px;top:1190px;height:0;text-align:center}
+.cap{position:absolute;left:10px;width:1000px;top:1606px;height:0;text-align:center}
 .cap span{position:absolute;left:0;width:1000px;bottom:-52px;display:block;font-weight:var(--cw);line-height:1.18;white-space:nowrap;transform-origin:50% 80%;color:#fff}
 .cap em{font-style:normal}
 .cap-stroke .cap span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
@@ -66,7 +66,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .sc{background:radial-gradient(color-mix(in srgb,var(--bg2) 55%,transparent) 3px,transparent 4px) 0 0/60px 60px,radial-gradient(ellipse at 50% 40%,var(--bg) 0%,color-mix(in srgb,var(--bg2) 45%,var(--bg)) 100%)}
 .vig{display:none}
 /* meme card: rounded, ink border, the clip fills it with object-fit: cover (9:16 or 16:9 sources) */
-.mcard{position:absolute;left:60px;top:615px;width:960px;height:485px;border-radius:40px;overflow:hidden;background:var(--ink);
+.mcard{position:absolute;left:60px;top:612px;width:960px;height:880px;border-radius:40px;overflow:hidden;background:var(--ink);
   box-shadow:0 0 0 8px var(--ink),0 24px 0 color-mix(in srgb,var(--ink) 22%,transparent);transform-origin:50% 50%}
 .mz{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}
 .mv{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
@@ -86,22 +86,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #hlp{position:absolute;left:0;top:0;width:760px;height:68px;border-radius:999px;background:var(--panel);box-shadow:0 0 0 5px var(--ink);opacity:0}
 .row{position:absolute;left:0;height:72px;width:780px;display:flex;align-items:center;opacity:0}
 .row .rn{width:104px;text-align:center;font-weight:900;font-size:62px;line-height:1;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
-.row .nm{font-weight:900;font-size:54px;line-height:1.2;color:var(--ink);white-space:nowrap;transform-origin:0 50%}
+.row .nm{font-weight:900;font-size:58px;line-height:1.2;color:var(--ink);white-space:nowrap;transform-origin:0 50%}
 .row .nm.empty{color:color-mix(in srgb,var(--ink) 35%,transparent);letter-spacing:8px}
 .n1{color:var(--accent2)} .n2{color:var(--accent)} .n3{color:var(--bg2)} .n4,.n5{color:var(--panel)}
 #rk{position:absolute;left:842px;top:520px;width:190px;height:190px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 8px var(--panel),0 12px 0 color-mix(in srgb,var(--ink) 35%,transparent);
   display:flex;align-items:center;justify-content:center;opacity:0;z-index:2}
 #rk span{font-weight:900;font-size:120px;line-height:1;display:block;margin-top:22px;-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill}
 #rk small{position:absolute;top:16px;left:0;width:190px;text-align:center;font-weight:700;font-size:28px;color:var(--bg2)}
-#yr{position:absolute;left:0;top:1262px;width:1080px;text-align:center;opacity:0;white-space:nowrap}
-#yr span{display:inline-block;font-weight:900;font-size:180px;line-height:1.1;color:var(--text);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;
+#yr{position:absolute;left:64px;top:1350px;text-align:left;opacity:0;white-space:nowrap;transform-origin:20% 60%}
+#yr span{display:inline-block;font-weight:900;font-size:160px;line-height:1.1;color:var(--text);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;
   text-shadow:0 14px 0 var(--accent2)}
-#yr i{font-style:normal;font-size:84px;vertical-align:58px;margin-right:18px}
+#yr i{font-style:normal;font-size:84px;vertical-align:46px;margin-right:12px}
 .chip{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
-#tapc{position:absolute;left:90px;top:1000px;opacity:0}
-#tapc span{display:inline-block;font-weight:900;font-size:54px;line-height:1.3;padding:2px 28px 8px;border-radius:24px;background:var(--accent2);color:var(--text);box-shadow:0 0 0 6px var(--ink)}
-/* graphic slots: a panel card in the card region (Y 615-1100) */
-.pcard{position:absolute;left:60px;top:615px;width:960px;height:485px;border-radius:40px;background:var(--panel);box-shadow:0 0 0 8px var(--ink),0 24px 0 color-mix(in srgb,var(--ink) 22%,transparent);overflow:hidden}
+#tapc{position:absolute;right:84px;top:1390px;opacity:0;transform-origin:100% 50%}
+#tapc span{display:inline-block;font-weight:900;font-size:64px;line-height:1.3;padding:2px 28px 8px;border-radius:24px;background:var(--accent2);color:var(--text);box-shadow:0 0 0 6px var(--ink)}
+/* graphic slots: a panel card in the card region (Y 612-1492) */
+.pcard{position:absolute;left:60px;top:612px;width:960px;height:880px;border-radius:40px;background:var(--panel);box-shadow:0 0 0 8px var(--ink),0 24px 0 color-mix(in srgb,var(--ink) 22%,transparent);overflow:hidden}
 .pcard.dark{background:var(--ink)}
 .cat{position:absolute;width:300px;height:270px;overflow:visible}
 #in-cat,#i2-cat{left:60px;top:110px}
@@ -147,6 +147,44 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .q1{position:absolute;left:0;top:70px;width:960px;text-align:center;font-weight:900;font-size:96px;line-height:1.4;color:var(--ink);opacity:0}
 .q1 b{display:inline-block;color:var(--text);background:var(--accent2);padding:0 34px 6px;border-radius:26px;font-size:120px}
 .bub{position:absolute;left:770px;top:300px;width:140px;height:140px;fill:var(--accent);stroke:var(--ink);stroke-width:1.6;opacity:0}
+/* ---- tall card layout (director r2: card + year + caption fill to ~85 % of the height) ---- */
+#in-cat,#i2-cat{left:270px;top:60px;width:420px;height:378px}
+.fiveone{left:40px;top:470px;width:880px;height:360px;gap:20px}
+.bign{font-size:300px}
+.arr{width:220px;height:78px}
+.ha{left:0;top:430px;width:960px;text-align:center;font-size:230px}
+#i2-st{left:0;top:720px;width:960px;text-align:center}
+#i2-st span{font-size:76px}
+#r4a-pola{left:40px;top:60px;width:440px;height:500px}
+#r4a-pola .pimg{left:24px;top:24px;width:392px;height:370px}
+#r4a-pola .pimg .cat{left:16px;top:24px;width:360px;height:324px}
+#r4a-pola .pcap{top:398px;width:440px;font-size:80px}
+.side{left:500px;top:120px;width:440px;text-align:center}
+.side .s1{font-size:64px}
+.side .s2{font-size:112px;white-space:normal;line-height:1.25}
+.pola.sm{left:40px;top:220px;width:330px;height:390px}
+.pola.sm .pimg{left:20px;top:20px;width:290px;height:270px}.pola.sm .pimg .cat{width:270px;height:243px;left:10px;top:14px}
+.pola.sm .pcap{top:290px;width:330px;font-size:64px}
+.arr.mid{left:385px;top:380px}
+.cubew{left:630px;top:280px;width:280px;height:280px}
+.cube,.cf{width:280px;height:280px}
+.cf .cat{left:24px;top:30px;width:232px;height:209px}
+.f1{transform:translateZ(140px)} .f2{transform:rotateY(90deg) translateZ(140px)} .f3{transform:rotateY(180deg) translateZ(140px)}
+.f4{transform:rotateY(-90deg) translateZ(140px)} .f5{transform:rotateX(90deg) translateZ(140px)} .f6{transform:rotateX(-90deg) translateZ(140px)}
+.lbl3{left:0;top:60px;width:960px}
+.lbl3 span{font-size:72px}
+.stampx.top{top:50px}
+.stampx.top span{font-size:80px}
+.wgrid{left:30px;top:230px;width:900px;gap:0 34px}
+.wp{font-size:140px}
+.who{top:640px;width:450px;height:830px}
+.who .ico{width:240px;height:240px;margin-top:110px}
+.who .w1{font-size:100px;margin-top:40px}
+.who .w2{font-size:64px}
+.neq{left:470px;top:940px;font-size:220px}
+.q1{top:170px;font-size:120px}
+.q1 b{font-size:180px;margin-top:20px}
+.bub{left:680px;top:620px;width:200px;height:200px}
 
 </style></head><body>
 <div id="root" class="%%CAPSTYLE%% %%OPENING%%" data-composition-id="main" data-start="0" data-duration="%%DUR%%" data-width="1080" data-height="1920"
@@ -180,7 +218,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <div class="row" id="row5" style="top:296px"><span class="rn n5">5.</span><span class="nm" id="nm5"></span></div>
  </div>
  <div id="rk"><small>อันดับ</small><span id="rk-n">5</span></div>
- <div id="tapc"><span id="tapc-t">กด ×0</span></div>
+ <div id="tapc"><span id="tapc-t">กด!</span></div>
  <div class="chip" id="chA"><span id="chA-t"></span></div>
  <div class="chip" id="chB"><span id="chB-t"></span></div>
  <div id="yr"><span><i>ปี</i><b id="yr-t" style="font-weight:900">2020</b></span></div>
@@ -308,7 +346,7 @@ function board(t){
   const hin=S(t-ON_A,16,0.8), hout=eo((t-ON_B)/0.25), on=t>=ON_A&&t<ON_B+0.3;
   show($('hdr'),on?1:0,`translateY(${f2(-230*(1-clamp(hin,0,1.1))-230*hout)}px)`);
   $('list').style.opacity=f2(on?1-hout:0);
-  if(!on) return;
+  if(!on){ show($('rk'),0); return; }
   for(let n=1;n<=5;n++){ const ta=W.rank+(5-n)*0.07, a=pop(t,ta,18,0.7), r=R[5-n], el=$('row'+n), nm=$('nm'+n);
     const cta=t>=CTA?0.05*Math.max(0,Math.sin((t-CTA)*7-(n-1)*0.9)):0;
     show(el,clamp((t-ta)/0.06),`translateX(${f2(-520*(1-clamp(a,0,1.1)))}px) scale(${(1+cta).toFixed(4)})`);
@@ -337,9 +375,9 @@ function year(t){
   show($('yr'),win(t,c[0],c[1],0.05,0.12),`translateY(${f2(-6*Math.sin((t-c[0])*2.6))}px) rotate(${f2(-2+1.5*Math.sin((t-c[0])*1.8))}deg) scale(${sc.toFixed(4)},${(sc*sy).toFixed(4)})`);
 }
 // ---- chips (card bottom A / card top B) + tap counter ----
-const CA=[[W.mouth,SH('r5b').a,'แค่<b>อ้าปาก</b>-หุบปาก',1004],[W.owner,SH('r2').a,'<b>เจ้าของ</b>ขยับให้',1004],
-  [W.kym,SH('r2b').a,'ที่มา: <b>Know Your Meme</b>',1004],[W.rainbow,SH('r1b').a,'แมว + <b>ป๊อปทาร์ต</b> + สายรุ้ง',1004]];
-const CB=[[SH('r3b').a+0.05,SH('r2').a,'ถ่าย <b>1984</b> → ดัง <b>2007</b>',640]];
+const CA=[[W.mouth,SH('r5b').a,'แค่<b>อ้าปาก</b>-หุบปาก',1384],[W.owner,SH('r2').a,'<b>เจ้าของ</b>ขยับให้',1384],
+  [W.kym,SH('r2b').a,'ที่มา: <b>Know Your Meme</b>',1384],[W.rainbow,SH('r1b').a,'แมว + <b>ป๊อปทาร์ต</b> + สายรุ้ง',650]];
+const CB=[[SH('r3b').a+0.05,SH('r2').a,'ถ่าย <b>1984</b> → ดัง <b>2007</b>',650]];
 function chip(id,L,t){
   const el=$(id); let c=null; L.forEach(x=>{if(t>=x[0]-0.01&&t<x[1]+0.1) c=x;});
   if(!c){ show(el,0); return; }
@@ -348,7 +386,7 @@ function chip(id,L,t){
 }
 function tap(t){
   const e=SH('r4').a, on=win(t,W.tap,e,0.05,0.12); if(on<=0){ show($('tapc'),0); return; }
-  const n=Math.floor(Math.pow((t-W.tap)*9,2.3)); $('tapc-t').textContent='กด ×'+n.toLocaleString('en-US');
+  const n=Math.floor((t-W.tap)*9)%4; $('tapc-t').textContent='กด'+' กด'.repeat(n)+'!'; // ไม่แสดงตัวเลขจำนวนครั้ง (ไม่มีใน research)
   const k=t<W.tap+1.1?0.06*Math.abs(Math.sin((t-W.tap)*Math.PI/0.12)):0, a=pop(t,W.tap);
   show($('tapc'),on,`rotate(-3deg) scale(${((0.5+0.5*clamp(a,0,1.15))*(1+k)).toFixed(4)})`);
 }
