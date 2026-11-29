@@ -3,7 +3,7 @@
  "lead": 0.08,
  "duration": 37.543,
  "inputs": {
-  "shots.json": "03e215934edacb554c150e4c223936eb224e3a73ccb546a54567b96d9a5cfd49",
+  "shots.json": "240eee4e078ff73648b6387864d190b2858119fbc62ac15f6bfbf7b48a30bd62",
   "footage.json": "12f2b5ad8b5cae24806d632446523a16c8f469beca7b22e241920ab04f5a50b2",
   "assets/audio/words.json": "4380b91bc7fc1582c4b2ad596466b22364bd27c28bc9ffc616db34c248ffa513"
  },
@@ -144,7 +144,7 @@
    "cue": "หน่วยงานสุขภาพ",
    "word_at": 16.059,
    "start": 15.979,
-   "beat": "reveal",
+   "beat": "explain",
    "end": 18.32,
    "dur": 2.341
   },
@@ -278,7 +278,7 @@
    "cue": "เมนต์บอกหน่อย",
    "word_at": 35.68,
    "start": 35.6,
-   "beat": "cta",
+   "beat": "loop",
    "end": 37.543,
    "dur": 1.943
   }
