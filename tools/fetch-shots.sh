@@ -54,19 +54,32 @@ calc()   { awk "BEGIN{print ($1)}"; }
 
 # ข้อมูลต่อคลิปต้นทาง (แปลงครั้งเดียวต่อรอบ; ลิงก์ HLS หมดอายุ ~6 ชม. จึงแปลงใหม่ถ้าเก่ากว่า 2 ชม.)
 declare -A M_META M_V M_A M_T
+errf=$(mktemp 2>/dev/null || echo "$out/.yterr"); trap 'rm -f "$errf"' EXIT
+# yt-dlp แบบลองซ้ำ (สูงสุด 3 ครั้ง ห่าง 3 วิ) — TikTok ตอบ 403 แบบสุ่ม ~1 ใน 6 ครั้ง (ทดสอบ 2026-11-29)
+# ไม่ลองซ้ำถ้า format ที่ขอไม่มีจริง (เช่นเว็บที่ไม่มี HLS)
+ytr() {
+  local i out_
+  for i in 1 2 3; do
+    out_=$(yt-dlp "$@" 2>"$errf") && { printf '%s\n' "$out_"; return 0; }
+    grep -qiE "Requested format is not available|logged-in|log in|IP address is blocked|Private video|Video unavailable|not available in your country" "$errf" && return 1
+    [ "$i" -lt 3 ] && sleep 3
+  done
+  return 1
+}
 resolve() {  # $1=url  -> ตั้งค่า M_META/M_V/M_A ; คืน 1 ถ้าไม่มี HLS
   local u="$1" lines=() f
   if [ -n "${M_T[$u]:-}" ] && [ $(( $(date +%s) - M_T[$u] )) -lt 7200 ]; then [ -n "${M_V[$u]}" ]; return; fi
   if [ "$audio" = 1 ]; then
-    f="bv*[height<=${maxh}][protocol^=m3u8][vcodec^=avc1]+ba[protocol^=m3u8]/bv*[height<=${maxh}][protocol^=m3u8]+ba[protocol^=m3u8]/b[height<=${maxh}][protocol^=m3u8]"
+    f="bv*[protocol^=m3u8][vcodec^=avc1]+ba[protocol^=m3u8]/bv*[protocol^=m3u8]+ba[protocol^=m3u8]/b[protocol^=m3u8]"
   else
-    f="bv*[height<=${maxh}][protocol^=m3u8][vcodec^=avc1]/bv*[height<=${maxh}][protocol^=m3u8]/b[height<=${maxh}][protocol^=m3u8]"
+    f="bv*[protocol^=m3u8][vcodec^=avc1]/bv*[protocol^=m3u8]/b[protocol^=m3u8]"
   fi
-  mapfile -t lines < <(yt-dlp --no-playlist --no-warnings -f "$f" \
-      --print '%(id)s	%(title)s	%(channel)s	%(upload_date)s' --print urls "$u" 2>/dev/null)
+  # -S res:N = เลือกด้านสั้น ≤N (ไม่ใช้ height<=N เพราะตัดคลิปแนวตั้ง 720x1280/1080x1920 ทิ้ง)
+  mapfile -t lines < <(ytr --no-playlist --no-warnings -f "$f" -S "res:${maxh}" \
+      --print '%(id)s	%(title)s	%(channel)s	%(upload_date)s' --print urls "$u")
   if [ "${#lines[@]}" -eq 0 ]; then  # ไม่มี HLS: เอาแค่ข้อมูลคลิปไว้ทำ SOURCES
-    mapfile -t lines < <(yt-dlp --no-playlist --no-warnings --skip-download \
-        --print '%(id)s	%(title)s	%(channel)s	%(upload_date)s' "$u" 2>/dev/null)
+    mapfile -t lines < <(ytr --no-playlist --no-warnings --skip-download \
+        --print '%(id)s	%(title)s	%(channel)s	%(upload_date)s' "$u")
     M_META[$u]="${lines[0]:-}"; M_V[$u]=""; M_A[$u]=""; M_T[$u]=$(date +%s); return 1
   fi
   M_META[$u]="${lines[0]}"; M_V[$u]="${lines[1]:-}"; M_A[$u]="${lines[2]:-}"; M_T[$u]=$(date +%s)
@@ -89,13 +102,14 @@ cut_clip() {  # $1=out $2=start $3=dur $4=video-input [$5=audio-input]
 
 fallback_full() {  # $1=url $2=out $3=start $4=dur  : โหลดทั้งไฟล์ลง cache แล้วตัด
   local u="$1" vid cached
+  [ -n "${M_META[$u]:-}" ] || { unset 'M_T[$u]'; resolve "$u"; }  # ข้อมูลคลิปว่าง: ขอใหม่
   IFS=$'\t' read -r vid _ <<<"${M_META[$u]:-}"; vid="${vid//[^A-Za-z0-9_-]/_}"
-  [ -n "$vid" ] || return 1
+  [ -n "$vid" ] || { sed 's/^/  /' "$errf" | tail -1 >&2; return 1; }
   mkdir -p "$cache"; cached="$cache/${vid}_${maxh}.mp4"
   echo "  (สำรอง) โหลดต้นทางทั้งไฟล์ → $cached"
-  [ -f "$cached" ] || yt-dlp --no-playlist --no-warnings -q --progress \
-       -f "bv*[height<=${maxh}][vcodec^=avc1]+ba[ext=m4a]/bv*[height<=${maxh}]+ba/b[height<=${maxh}]/b" \
-       --merge-output-format mp4 -o "$cached" "$u" || return 1
+  [ -f "$cached" ] || ytr --no-playlist --no-warnings -q \
+       -f "bv*+ba/b" -S "res:${maxh}" \
+       --merge-output-format mp4 -o "$cached" "$u" >/dev/null || { sed 's/^/  /' "$errf" | tail -2 >&2; return 1; }
   [ -f "$cached" ] && cut_clip "$2" "$3" "$4" "$cached"
 }
 
@@ -120,7 +134,9 @@ while IFS=$'\t' read -r id url st en note || [ -n "${id:-}" ]; do
       unset 'M_T[$url]'; resolve "$url" && cut_clip "$out/$id.mp4" "$s" "$d" "${M_V[$url]}" "${M_A[$url]}" && done_=1
     fi
   fi
-  [ "$done_" = 0 ] && fallback_full "$url" "$out/$id.mp4" "$s" "$d" && done_=1
+  if [ "$done_" = 0 ]; then  # สำรอง + ลองซ้ำ 1 ครั้ง (TikTok ฯลฯ ตอบ 403 เป็นพักๆ)
+    fallback_full "$url" "$out/$id.mp4" "$s" "$d" || { sleep 3; fallback_full "$url" "$out/$id.mp4" "$s" "$d"; } && done_=1
+  fi
 
   if [ "$done_" = 1 ] && [ -f "$out/$id.mp4" ]; then
     IFS=$'\t' read -r _ title chan date <<<"${M_META[$url]:-}"
