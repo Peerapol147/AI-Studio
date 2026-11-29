@@ -1,0 +1,16 @@
+# ตารางช็อตมีมแมว 5 อัน (Popcat, Maxwell, Keyboard Cat, German cat, Nyan Cat; ตัด Grumpy Cat ออกแล้ว) (ใช้กับ tools/fetch-shots.sh) — ห้องคลาวด์ดูภาพไม่ได้: ช่วงเวลาเป็นค่าประมาณจากชื่อ/ความยาวคลิป ให้ห้อง Footage ตรวจภาพจริงด้วย contact sheet แล้วแก้
+# ตรวจ: ช่วงตรงมีมไหม / ไม่มีลายน้ำใหญ่ / **ห้ามฮิตเลอร์-นาซี-ความเกลียดชัง, ภาพบาดเจ็บ, สัตว์ถูกทำร้าย** / ห้ามใช้ H01 H02 ใน _fetch-test
+# แต่ละมีมมี 2 ตัวเลือก (a=ตัวหลัก b=สำรอง) ใช้ ≲7 วิ/ช็อต; เสียงเดิมจะถูกตัดตอนตัดต่อ (เก็บเฉพาะมุกหลักช่วงสั้นถ้าจำเป็น)
+# รหัส	ลิงก์	เริ่ม	จบ	หมายเหตุ
+# --- อันดับ 5: Popcat (Oatmeal)
+M05a	https://www.youtube.com/watch?v=6ccVZMaZkuI	0:00	0:07	The Popcat original video — ตรวจว่าเป็นคลิป Oatmeal อ้าปากป๊อบ
+M05b	https://www.youtube.com/watch?v=NcnBoxV-QmI	0:00	0:07	overly animated popcat (สำรอง)
+# --- อันดับ 4: Maxwell / แมวหมุน (ไม่ใช่ Oiia)
+M04a	https://www.youtube.com/watch?v=rXh8Hvo7gfs	0:00	0:07	Maxwell the Cat green screen (spin+dance)
+# --- อันดับ 3: Keyboard Cat
+M03a	https://www.youtube.com/watch?v=J---aiyznGQ	0:00	0:07	Keyboard Cat ต้นฉบับ (ID จากคำอธิบายคลิป ยังไม่ได้เปิดตรวจ)
+# --- อันดับ 2: German cat (Stardenburdenhardenbart)
+M02a	https://www.youtube.com/watch?v=yaqyPh2jQgw	0:00	0:05	"german cat meme" ทั้งคลิป 5 วิ (จากตารางทดสอบ G02)
+M02b	https://www.youtube.com/watch?v=pUz8awgYKmw	0:00	0:07	NoCapPets "German Cat Meme Original" (G01) ช่วงแรก
+# --- อันดับ 1: Nyan Cat
+M01a	https://www.youtube.com/watch?v=QH2-TGUlwu4	0:05	0:12	Nyan Cat ต้นฉบับ (ID ยังไม่ได้เปิดตรวจ) — เสียงเพลงมีลิขสิทธิ์ ตัดทิ้ง
