@@ -364,7 +364,9 @@ const setT=(el,s)=>{if(el.textContent!==s) el.textContent=s;};
 // ---- graphics nodes live in the slot of the shot that is on screen (one scene carried across its shots) ----
 const GROUPS=[['gx-xs',['fluor','shield','dense','dense2','dilute','split']],['gx-waste',['waste']],['gx-nhs',['nhs','advice']],
   ['gx-clock',['clock']],['gx-notnow',['notnow']],['gx-poll',['pollcard','poll']]];
-function slots(t){ GROUPS.forEach(([nid,ids])=>{ let id=ids[0]; ids.forEach((k,j)=>{const s=shotAt(k); if(s&&t>=s.a+(j?0.11:-0.001)) id=k;});  // next slot only once it has faded in
+// consecutive shots of one graphic scene: plain cut (a 0.1 s fade-in of the empty slot would dim the carried scene)
+GROUPS.forEach(([,ids])=>ids.forEach((k,j)=>{ if(!j) return; const s=shotAt(k), i=SC.indexOf(s); if(i>0&&SC[i-1].id===ids[j-1]) s.k='cut'; }));
+function slots(t){ GROUPS.forEach(([nid,ids])=>{ let id=ids[0]; ids.forEach(k=>{const s=shotAt(k); if(s&&t>=s.a-0.001) id=k;});
   const host=$('g-'+id), n=$(nid); if(host&&n.parentNode!==host) host.appendChild(n); }); }
 // ---- still cards: parallax + punch on the hit word; the loop shot runs backwards so the last frame = frame 0 ----
 const CARDS=SC.map(s=>({s,el:$('cd-'+s.id)})).filter(c=>c.el);
