@@ -1,0 +1,234 @@
+{
+ "lang": "th",
+ "lead": 0.08,
+ "duration": 39.354,
+ "inputs": {
+  "shots.json": "9197c585d9fe751f4aeecae8ed206f539fd527c325c720fba51f297a57de35d6",
+  "footage.json": null,
+  "assets/audio/words.json": "ba017d9f76907f7369d93a8b496a9cdf26c93796de050c1d392cd1eb9ff19d5b"
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "src": null,
+   "cue": "แปรงฟัน",
+   "word_at": 0.08,
+   "start": 0.0,
+   "beat": "hook",
+   "end": 0.96,
+   "dur": 0.96
+  },
+  {
+   "id": "spit1",
+   "src": null,
+   "cue": "บ้วนน้ำ",
+   "word_at": 1.04,
+   "start": 0.96,
+   "beat": "hook",
+   "hit": "บ้วนน้ำ",
+   "hit_at": 1.04,
+   "end": 2.7,
+   "dur": 1.74
+  },
+  {
+   "id": "drain",
+   "src": null,
+   "cue": "ล้างของดี",
+   "word_at": 2.78,
+   "start": 2.7,
+   "beat": "hook",
+   "end": 5.48,
+   "dur": 2.78
+  },
+  {
+   "id": "paste",
+   "src": null,
+   "cue": "ของดีที่ว่า",
+   "word_at": 5.56,
+   "start": 5.48,
+   "beat": "setup",
+   "end": 6.64,
+   "dur": 1.16
+  },
+  {
+   "id": "fluor",
+   "src": null,
+   "cue": "ฟลูออไรด์",
+   "word_at": 6.72,
+   "start": 6.64,
+   "beat": "setup",
+   "end": 7.86,
+   "dur": 1.22
+  },
+  {
+   "id": "shield",
+   "src": null,
+   "cue": "กันฟันผุ",
+   "word_at": 7.94,
+   "start": 7.86,
+   "beat": "setup",
+   "hit": "ฟันผุ",
+   "hit_at": 8.119,
+   "end": 9.26,
+   "dur": 1.4
+  },
+  {
+   "id": "foam",
+   "src": null,
+   "cue": "ตอนแปรงเสร็จ",
+   "word_at": 9.34,
+   "start": 9.26,
+   "beat": "explain",
+   "end": 10.88,
+   "dur": 1.62
+  },
+  {
+   "id": "dense",
+   "src": null,
+   "cue": "ค้างอยู่ในปาก",
+   "word_at": 10.96,
+   "start": 10.88,
+   "beat": "explain",
+   "end": 13.94,
+   "dur": 3.06
+  },
+  {
+   "id": "gargle",
+   "src": null,
+   "cue": "อมน้ำกลั้ว",
+   "word_at": 14.02,
+   "start": 13.94,
+   "beat": "explain",
+   "hit": "กลั้ว",
+   "hit_at": 14.38,
+   "end": 15.66,
+   "dur": 1.72
+  },
+  {
+   "id": "dilute",
+   "src": null,
+   "cue": "เจือจาง",
+   "word_at": 15.74,
+   "start": 15.66,
+   "beat": "explain",
+   "hit": "เจือจาง",
+   "hit_at": 15.74,
+   "end": 17.02,
+   "dur": 1.36
+  },
+  {
+   "id": "nhs",
+   "src": null,
+   "cue": "หน่วยงานสุขภาพ",
+   "word_at": 17.1,
+   "start": 17.02,
+   "beat": "reveal",
+   "end": 20.98,
+   "dur": 3.96
+  },
+  {
+   "id": "spit2",
+   "src": null,
+   "cue": "ถุยฟอง",
+   "word_at": 21.06,
+   "start": 20.98,
+   "beat": "reveal",
+   "hit": "ถุย",
+   "hit_at": 21.06,
+   "end": 22.48,
+   "dur": 1.5
+  },
+  {
+   "id": "split",
+   "src": null,
+   "cue": "ไม่ต้องบ้วนน้ำตาม",
+   "word_at": 22.56,
+   "start": 22.48,
+   "beat": "reveal",
+   "end": 24.72,
+   "dur": 2.24
+  },
+  {
+   "id": "mouthwash",
+   "src": null,
+   "cue": "น้ำยาบ้วนปาก",
+   "word_at": 24.8,
+   "start": 24.72,
+   "beat": "twist",
+   "end": 27.54,
+   "dur": 2.82
+  },
+  {
+   "id": "lunch",
+   "src": null,
+   "cue": "หลังมื้อเที่ยง",
+   "word_at": 27.62,
+   "start": 27.54,
+   "beat": "twist",
+   "end": 28.34,
+   "dur": 0.8
+  },
+  {
+   "id": "notnow",
+   "src": null,
+   "cue": "ไม่ใช่ทันที",
+   "word_at": 28.42,
+   "start": 28.34,
+   "beat": "twist",
+   "end": 30.16,
+   "dur": 1.82
+  },
+  {
+   "id": "relax",
+   "src": null,
+   "cue": "ไม่ต้องตกใจ",
+   "word_at": 30.24,
+   "start": 30.16,
+   "beat": "share",
+   "end": 33.26,
+   "dur": 3.1
+  },
+  {
+   "id": "poll",
+   "src": null,
+   "cue": "หกในสิบ",
+   "word_at": 33.34,
+   "start": 33.26,
+   "beat": "share",
+   "hit": "สิบ",
+   "hit_at": 33.72,
+   "end": 34.82,
+   "dur": 1.56
+  },
+  {
+   "id": "same",
+   "src": null,
+   "cue": "เหมือนกัน",
+   "word_at": 34.9,
+   "start": 34.82,
+   "beat": "share",
+   "end": 36.0,
+   "dur": 1.18
+  },
+  {
+   "id": "cta",
+   "src": null,
+   "cue": "ปกติเรา",
+   "word_at": 36.08,
+   "start": 36.0,
+   "beat": "cta",
+   "end": 37.42,
+   "dur": 1.42
+  },
+  {
+   "id": "vote",
+   "src": null,
+   "cue": "เมนต์บอกหน่อย",
+   "word_at": 37.5,
+   "start": 37.42,
+   "beat": "cta",
+   "end": 39.354,
+   "dur": 1.934
+  }
+ ]
+}
