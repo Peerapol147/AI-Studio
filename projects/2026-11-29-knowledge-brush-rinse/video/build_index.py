@@ -116,10 +116,6 @@ SHOTS = TL['shots']
 for s in SHOTS:
     if s.get('beat') not in BEATS:
         raise SystemExit(f'shot {s["id"]}: beat {s.get("beat")!r} missing/unknown in shots.json (one of {", ".join(BEATS)})')
-# episode edit (brush-rinse): shots.json ends on vote (beat cta) although the storyboard says vote is the loop shot;
-# episode.json "loop_shot" treats it as the loop until the director sets its beat to "loop" (then this is a no-op)
-if EP.get('loop_shot') == SHOTS[-1]['id']:
-    SHOTS[-1]['beat'] = 'loop'
 if SHOTS[0]['beat'] != 'hook' or SHOTS[-1]['beat'] != 'loop':
     raise SystemExit('first shot must be beat "hook" and the last beat "loop" (tools/pacing.py explains why)')
 PLATES = EP['plates']

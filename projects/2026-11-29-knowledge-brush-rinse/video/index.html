@@ -157,7 +157,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <div class="sc" id="sh-split"><div class="kb" id="kb-split"><div class="gslot" id="g-split"></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-mouthwash"><div class="kb" id="kb-mouthwash"><img class="vid" src="assets/mouthwash-bg.jpg" alt=""/><div class="card" id="cd-mouthwash" style="left:190px;top:634px;width:700px;height:813px"><img src="assets/mouthwash.jpg" alt=""/></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-clock"><div class="kb" id="kb-clock"><div class="gslot" id="g-clock"></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-lunch"><div class="kb" id="kb-lunch"><img class="vid" src="assets/lunch-bg.jpg" alt=""/><div class="card" id="cd-lunch" style="left:190px;top:513px;width:700px;height:1054px"><img src="assets/lunch.jpg" alt=""/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-lunch"><div class="kb" id="kb-lunch"><img class="vid" src="assets/lunch-bg.jpg" alt=""/><div class="card" id="cd-lunch" style="left:190px;top:340px;width:700px;height:1400px"><img src="assets/lunch.jpg" alt=""/></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-notnow"><div class="kb" id="kb-notnow"><div class="gslot" id="g-notnow"></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-relax"><div class="kb" id="kb-relax"><img class="vid" src="assets/relax-bg.jpg" alt=""/><div class="card" id="cd-relax" style="left:50px;top:714px;width:980px;height:653px"><img src="assets/relax.jpg" alt=""/></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-pollcard"><div class="kb" id="kb-pollcard"><div class="gslot" id="g-pollcard"></div></div><div class="vig"></div></div>
@@ -193,9 +193,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
    </div>
    <div id="nB" style="position:absolute;left:0;top:0;width:900px;height:720px;opacity:0">
     <div class="hd" id="nhd">คำแนะนำ</div>
-    <div class="row" id="nr1" style="top:250px"><div class="bx"><svg id="nr1c"><use href="#ic-check"/></svg></div><div class="tx">แปรงเสร็จ</div></div>
-    <div class="row" id="nr2" style="top:410px"><div class="bx"></div><div class="sk" id="sk1" style="width:420px"></div></div>
-    <div class="row" id="nr3" style="top:570px;opacity:.55"><div class="bx"></div><div class="sk" style="width:300px"></div></div>
+    <div class="pill sm" id="nchip" style="left:0;top:196px;width:900px;text-align:center"><span>NHS แนะนำ</span></div>
+    <div class="row" id="nr1" style="top:330px"><div class="bx"><svg id="nr1c"><use href="#ic-check"/></svg></div><div class="tx">แปรงเสร็จ</div></div>
+    <div class="row" id="nr2" style="top:500px"><div class="bx" id="nr2b"></div><div class="tx">ถุยฟองทิ้ง</div></div>
    </div>
   </div>
  </div>
@@ -220,6 +220,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  </div>
 </div>
 <div id="ep">
+ <svg class="g" id="spo" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
+  <path id="spa" d="M612 1006C760 1000 930 1090 905 1230C890 1310 865 1350 842 1392" fill="none" style="stroke:var(--accent2)" stroke-width="15" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+  <path id="sph" d="M806 1352L840 1400L892 1372" fill="none" style="stroke:var(--accent2)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="spb"></g>
+ </svg>
+ <div class="g pill" id="spp" style="left:640px;top:1418px;width:420px;text-align:center"><span><svg width="50" height="50" style="vertical-align:-8px;margin-right:12px;stroke-width:3.4"><use href="#ic-check"/></svg>ถุยฟองทิ้ง</span></div>
  <svg class="g" id="drs" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0"></svg>
  <div class="g" id="lclock"><svg id="lcsv" width="300" height="300" viewBox="0 0 300 300"></svg>
   <div class="pill sm" style="left:-20px;top:300px;width:340px;text-align:center"><span>เที่ยง</span></div></div>
@@ -295,7 +301,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
    transition) comes from look.json via CSS variables + classes. Pacing: hook/twist shots = fast camera (punchier
    push + drift + the look's transition); setup/explain/reveal/share/cta = hold the picture (slow push only). */
 (function(){
-const D={"dur": 37.533, "capt": [0.08, 0.6, 1.68, 2.32, 2.78, 3.34, 4.04, 5.24, 6.42, 7.14, 7.64, 8.18, 8.72, 9.32, 9.72, 10.34, 11.02, 11.68, 12.72, 13.24, 14.32, 14.94, 15.36, 16.059, 16.86, 17.32, 18.22, 19.24, 19.78, 20.42, 21.46, 22.74, 23.34, 24.3, 25.02, 25.52, 26.28, 27.1, 27.74, 28.64, 29.42, 30.08, 30.52, 31.52, 32.659, 33.32, 34.1, 34.78, 35.68, 36.54, 36.94], "sc": [{"id": "hook", "a": 0.0, "b": 0.96, "beat": "hook", "still": true}, {"id": "spit1", "a": 0.96, "b": 2.7, "beat": "hook", "still": false}, {"id": "drain", "a": 2.7, "b": 3.96, "beat": "hook", "still": false}, {"id": "waste", "a": 3.96, "b": 5.16, "beat": "hook", "still": false}, {"id": "paste", "a": 5.16, "b": 6.34, "beat": "setup", "still": false}, {"id": "fluor", "a": 6.34, "b": 7.56, "beat": "setup", "still": false}, {"id": "shield", "a": 7.56, "b": 8.64, "beat": "setup", "still": false}, {"id": "foam", "a": 8.64, "b": 10.26, "beat": "explain", "still": false}, {"id": "dense", "a": 10.26, "b": 11.6, "beat": "explain", "still": false}, {"id": "dense2", "a": 11.6, "b": 13.16, "beat": "explain", "still": false}, {"id": "gargle", "a": 13.16, "b": 14.86, "beat": "explain", "still": false}, {"id": "dilute", "a": 14.86, "b": 15.979, "beat": "explain", "still": false}, {"id": "nhs", "a": 15.979, "b": 18.32, "beat": "reveal", "still": false}, {"id": "advice", "a": 18.32, "b": 19.9, "beat": "reveal", "still": false}, {"id": "spit2", "a": 19.9, "b": 21.38, "beat": "reveal", "still": false}, {"id": "split", "a": 21.38, "b": 23.4, "beat": "reveal", "still": false}, {"id": "mouthwash", "a": 23.4, "b": 24.94, "beat": "twist", "still": false}, {"id": "clock", "a": 24.94, "b": 26.2, "beat": "twist", "still": false}, {"id": "lunch", "a": 26.2, "b": 27.02, "beat": "twist", "still": false}, {"id": "notnow", "a": 27.02, "b": 28.66, "beat": "twist", "still": false}, {"id": "relax", "a": 28.66, "b": 29.78, "beat": "share", "still": false}, {"id": "pollcard", "a": 29.78, "b": 31.66, "beat": "share", "still": false}, {"id": "poll", "a": 31.66, "b": 33.24, "beat": "share", "still": false}, {"id": "same", "a": 33.24, "b": 34.2, "beat": "share", "still": false}, {"id": "cta", "a": 34.2, "b": 35.6, "beat": "cta", "still": false}, {"id": "vote", "a": 35.6, "b": 37.533, "beat": "loop", "still": true}], "hookEnd": 5.16, "look": {"palette": "ocean-teal", "font": "prompt", "caption": "pop", "opening": "question", "cover": "card", "transition": "flash"}}, DUR=D.dur, CAPT=D.capt, SC=D.sc, TR=D.look.transition;
+const D={"dur": 37.533, "capt": [0.08, 0.6, 1.68, 2.32, 2.78, 3.34, 4.04, 5.24, 6.42, 7.14, 7.64, 8.18, 8.72, 9.32, 9.72, 10.34, 11.02, 11.68, 12.72, 13.24, 14.32, 14.94, 15.36, 16.059, 16.86, 17.32, 18.22, 19.24, 19.78, 20.42, 21.46, 22.74, 23.34, 24.3, 25.02, 25.52, 26.28, 27.1, 27.74, 28.64, 29.42, 30.08, 30.52, 31.52, 32.659, 33.32, 34.1, 34.78, 35.68, 36.54, 36.94], "sc": [{"id": "hook", "a": 0.0, "b": 0.96, "beat": "hook", "still": true}, {"id": "spit1", "a": 0.96, "b": 2.7, "beat": "hook", "still": false}, {"id": "drain", "a": 2.7, "b": 3.96, "beat": "hook", "still": false}, {"id": "waste", "a": 3.96, "b": 5.16, "beat": "hook", "still": false}, {"id": "paste", "a": 5.16, "b": 6.34, "beat": "setup", "still": false}, {"id": "fluor", "a": 6.34, "b": 7.56, "beat": "setup", "still": false}, {"id": "shield", "a": 7.56, "b": 8.64, "beat": "setup", "still": false}, {"id": "foam", "a": 8.64, "b": 10.26, "beat": "explain", "still": false}, {"id": "dense", "a": 10.26, "b": 11.6, "beat": "explain", "still": false}, {"id": "dense2", "a": 11.6, "b": 13.16, "beat": "explain", "still": false}, {"id": "gargle", "a": 13.16, "b": 14.86, "beat": "explain", "still": false}, {"id": "dilute", "a": 14.86, "b": 15.979, "beat": "explain", "still": false}, {"id": "nhs", "a": 15.979, "b": 18.32, "beat": "explain", "still": false}, {"id": "advice", "a": 18.32, "b": 19.9, "beat": "reveal", "still": false}, {"id": "spit2", "a": 19.9, "b": 21.38, "beat": "reveal", "still": false}, {"id": "split", "a": 21.38, "b": 23.4, "beat": "reveal", "still": false}, {"id": "mouthwash", "a": 23.4, "b": 24.94, "beat": "twist", "still": false}, {"id": "clock", "a": 24.94, "b": 26.2, "beat": "twist", "still": false}, {"id": "lunch", "a": 26.2, "b": 27.02, "beat": "twist", "still": false}, {"id": "notnow", "a": 27.02, "b": 28.66, "beat": "twist", "still": false}, {"id": "relax", "a": 28.66, "b": 29.78, "beat": "share", "still": false}, {"id": "pollcard", "a": 29.78, "b": 31.66, "beat": "share", "still": false}, {"id": "poll", "a": 31.66, "b": 33.24, "beat": "share", "still": false}, {"id": "same", "a": 33.24, "b": 34.2, "beat": "share", "still": false}, {"id": "cta", "a": 34.2, "b": 35.6, "beat": "cta", "still": false}, {"id": "vote", "a": 35.6, "b": 37.533, "beat": "loop", "still": true}], "hookEnd": 5.16, "look": {"palette": "ocean-teal", "font": "prompt", "caption": "pop", "opening": "question", "cover": "card", "transition": "flash"}}, DUR=D.dur, CAPT=D.capt, SC=D.sc, TR=D.look.transition;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
 const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)}, eio=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
 const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
@@ -352,7 +358,7 @@ function captions(t){
   capEls[i].style.transform=BOX?`translateX(-50%) ${tr}`:tr;
 }
 // EPISODE MOTION (brush-rinse). Word times from words.json (const W), shot times from shots-th.json; every change lands on a word.
-const W={"bwn": 1.04, "ldee": 2.78, "ting": 4.04, "fl": 6.42, "kan": 7.44, "fp": 7.82, "tonp": 8.72, "kang": 10.34, "khem": 11.68, "om": 13.24, "klua": 13.58, "jue": 14.94, "yur": 15.36, "nuay": 16.059, "ang": 16.98, "nhs": 17.6, "nae": 18.4, "prng": 19.24, "tui": 19.98, "mai": 21.46, "nyb": 23.48, "yai": 25.02, "tonun": 25.52, "lang": 26.28, "maichai": 27.1, "langp": 27.74, "tokjai": 29.04, "poll": 29.86, "ang2": 30.2, "hok": 31.74, "sib": 32.119, "muen": 33.32, "pokati": 34.28, "ment": 35.68, "b1": 36.54, "b2": 37.04};
+const W={"bwn": 1.04, "ldee": 2.78, "ting": 4.04, "fl": 6.42, "kan": 7.44, "fp": 7.82, "tonp": 8.72, "kang": 10.34, "khem": 11.68, "om": 13.24, "klua": 13.58, "jue": 14.94, "yur": 15.36, "nuay": 16.059, "ang": 16.98, "nhs": 17.6, "nae": 18.4, "prng": 19.24, "hai": 19.78, "tui": 19.98, "mai": 21.46, "nyb": 23.48, "yai": 25.02, "tonun": 25.52, "lang": 26.28, "maichai": 27.1, "langp": 27.74, "tokjai": 29.04, "poll": 29.86, "ang2": 30.2, "hok": 31.74, "sib": 32.119, "muen": 33.32, "pokati": 34.28, "ment": 35.68, "b1": 36.54, "b2": 37.04};
 const NS='http://www.w3.org/2000/svg';
 const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); if(par) par.appendChild(e); return e;};
 const hh=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453; return v-Math.floor(v);};
@@ -564,11 +570,14 @@ function nhs(t){
   const b=pop(t,W.nae-0.06,14,0.7);
   op($('nA'),1-clamp(b*2)); $('nA').style.transform=`translateY(${f2(-120*b)}px)`;
   op($('nB'),clamp(b*2)); $('nB').style.transform=`translateY(${f2(120*(1-b))}px)`;
-  [['nr1',0.12],['nr2',0.24],['nr3',0.36]].forEach(([id,d])=>{const r=pop(t,W.nae+d,16,0.65); $(id).style.transform=`translateX(${f2(-700*(1-r))}px)`;});
+  // rows enter one by one on their own words (no empty placeholder rows)
+  [['nr1',W.prng-0.04],['nr2',W.hai-0.04]].forEach(([id,a])=>{const r=pop(t,a,16,0.65); $(id).style.opacity=f2(clamp(r*3)); $(id).style.transform=`translateX(${f2(-700*(1-r))}px)`;});
+  const chp=pop(t,W.nae+0.1,18,0.5); $('nchip').style.opacity=f2(clamp(chp*3)); $('nchip').style.transform=`scale(${(0.5+0.5*chp).toFixed(3)})`;
+  $('nr2b').style.transform=`scale(${(1+0.08*Math.sin(t*9)).toFixed(3)})`;
   $('nhd').style.transform=`scale(${(0.7+0.3*pop(t,W.nae,18,0.5)).toFixed(3)})`;
-  const ck=pop(t,W.prng,18,0.45); $('nr1c').style.opacity=f2(clamp(ck*3)); $('nr1c').style.transform=`scale(${(0.3+0.7*ck).toFixed(3)})`;
+  const ck=pop(t,W.prng+0.2,18,0.45); $('nr1c').style.opacity=f2(clamp(ck*3)); $('nr1c').style.transform=`scale(${(0.3+0.7*ck).toFixed(3)})`;
   $('nr1').querySelector('.bx').style.background=ck>0.05?'var(--accent)':'transparent';
-  $('sk1').style.opacity=f2(0.55+0.45*Math.sin(t*7));
+
 }
 // ================= clock 07:00 -> 12:00 ==========
 const ck=$('cksv'), CX=540, CY=600, CR=320;
@@ -624,9 +633,9 @@ const PP=[]; { const box=$('ppl');
     d.innerHTML='<svg viewBox="0 0 150 200"><circle cx="75" cy="52" r="40" fill="currentColor"/><path d="M8 196C8 118 142 118 142 196Z" fill="currentColor"/></svg>'; box.appendChild(d); PP.push(d);} }
 function poll(t){
   const a=shotAt('pollcard').a, b=shotAt('poll'); if(t<a-0.2||t>b.b+0.2) return;
-  const c=pop(t,W.poll,15,0.55); $('pc').style.transform=`scale(${(0.6+0.4*c).toFixed(4)})`; op($('pc'),clamp(c*3));
+  const c=pop(t,a+0.01,15,0.55); $('pc').style.transform=`scale(${(0.6+0.4*c).toFixed(4)})`; op($('pc'),clamp(c*3));
   const sh=pop(t,b.a+0.02,12,0.8); $('pt').style.transform=`translateY(${f2(-22*sh)}px) scale(${(1-0.4*sh).toFixed(3)})`;
-  PP.forEach((d,i)=>{ const p=pop(t,W.poll+0.5+0.06*i,18,0.55), lit=i<6?pop(t,W.sib+0.07*i,18,0.45):0;
+  PP.forEach((d,i)=>{ const p=pop(t,a+0.08+0.035*i,18,0.55), lit=i<6?pop(t,W.sib+0.07*i,18,0.45):0;
     d.style.opacity=f2(clamp(p*3)); d.style.color=lit>0.05?'var(--accent)':'';
     d.style.transform=`translateY(${f2(60*(1-p)-30*lit*Math.exp(-(t-W.sib-0.07*i)*4)*(lit>0?1:0))}px) scale(${(0.5+0.5*p+0.12*lit).toFixed(3)})`;
     d.style.filter=lit>0.05?'drop-shadow(0 0 18px var(--accent))':'none'; });
@@ -637,7 +646,18 @@ function vote(t){
   [['vb1',W.ment+0.05,W.b1],['vb2',W.ment+0.17,W.b2]].forEach(([id,a,hit])=>{ const p=pop(t,a,16,0.55), k=t>=hit?0.16*Math.sin(Math.min(Math.PI,(t-hit)*14))*Math.exp(-(t-hit)*3):0;
     op($(id),clamp(p*3)*out); $(id).style.transform=`translateY(${f2(80*(1-p))}px) scale(${(0.6+0.4*p+k).toFixed(4)})`; });
 }
-function episode(t){ slots(t); cards(t); xs(t); waste(t); nhs(t); clock(t); notnow(t); poll(t); vote(t); }
+// spit2: hand-drawn arrow from the mouth + foam drops down it on "ถุย" (the picture is brushing, the graphic shows the spit)
+const SPB=[]; for(let i=0;i<7;i++) SPB.push(mk('circle',{style:'fill:var(--text);stroke:var(--ink)','stroke-width':3},$('spb')));
+function spit(t){
+  const s=shotAt('spit2'), on=t>=s.a&&t<s.b; op($('spo'),on?1:0); if(!on){op($('spp'),0);return;}
+  const a=W.tui, d=eo((t-a)/0.38), path=$('spa'), L=path.getTotalLength();
+  path.setAttribute('stroke-dashoffset',f2(1-d)); $('sph').setAttribute('opacity',f2(clamp((d-0.85)/0.15)));
+  SPB.forEach((c,i)=>{ const u=clamp((t-a-0.06-0.07*i)/0.55), pt=path.getPointAtLength(L*eio(u)*0.94);
+    c.setAttribute('cx',f2(pt.x+6*Math.sin(i*2.1))); c.setAttribute('cy',f2(pt.y)); c.setAttribute('r',f2(15+9*hh(i,4)));
+    c.setAttribute('opacity',f2(u>0&&u<1?clamp(u*8)*clamp((1-u)*5):0)); });
+  const p=pop(t,a+0.62,16,0.5); op($('spp'),clamp(p*3)); $('spp').style.transform=`scale(${(0.5+0.5*p).toFixed(3)}) rotate(${f2(-3*p)}deg)`;
+}
+function episode(t){ spit(t); slots(t); cards(t); xs(t); waste(t); nhs(t); clock(t); notnow(t); poll(t); vote(t); }
 function render(t){ scenes(t); title(t); captions(t); episode(t); }
 const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
 const tl=gsap.timeline({paused:true});

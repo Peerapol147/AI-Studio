@@ -94,7 +94,6 @@
   "clock",
   "user"
  ],
- "loop_shot": "vote",
  "word_times": [
   [
    "bwn",
@@ -167,6 +166,10 @@
   [
    "prng",
    "แปรงเสร็จ"
+  ],
+  [
+   "hai",
+   "ให้"
   ],
   [
    "tui",

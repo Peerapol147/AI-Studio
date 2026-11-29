@@ -147,6 +147,13 @@
   "gain": -7
  },
  {
+  "t": 20.6,
+  "type": "success",
+  "desc": "\"ถุยฟองทิ้ง\" tick pill on the spit arrow",
+  "sfx": "ding/kenney-interface-confirmation-002.ogg",
+  "gain": -14
+ },
+ {
   "t": 21.46,
   "type": "movement",
   "desc": "divider splits the surface in two",

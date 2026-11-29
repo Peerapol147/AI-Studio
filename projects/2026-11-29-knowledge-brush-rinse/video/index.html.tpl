@@ -163,9 +163,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
    </div>
    <div id="nB" style="position:absolute;left:0;top:0;width:900px;height:720px;opacity:0">
     <div class="hd" id="nhd">คำแนะนำ</div>
-    <div class="row" id="nr1" style="top:250px"><div class="bx"><svg id="nr1c"><use href="#ic-check"/></svg></div><div class="tx">แปรงเสร็จ</div></div>
-    <div class="row" id="nr2" style="top:410px"><div class="bx"></div><div class="sk" id="sk1" style="width:420px"></div></div>
-    <div class="row" id="nr3" style="top:570px;opacity:.55"><div class="bx"></div><div class="sk" style="width:300px"></div></div>
+    <div class="pill sm" id="nchip" style="left:0;top:196px;width:900px;text-align:center"><span>NHS แนะนำ</span></div>
+    <div class="row" id="nr1" style="top:330px"><div class="bx"><svg id="nr1c"><use href="#ic-check"/></svg></div><div class="tx">แปรงเสร็จ</div></div>
+    <div class="row" id="nr2" style="top:500px"><div class="bx" id="nr2b"></div><div class="tx">ถุยฟองทิ้ง</div></div>
    </div>
   </div>
  </div>
@@ -190,6 +190,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  </div>
 </div>
 <div id="ep">
+ <svg class="g" id="spo" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
+  <path id="spa" d="M612 1006C760 1000 930 1090 905 1230C890 1310 865 1350 842 1392" fill="none" style="stroke:var(--accent2)" stroke-width="15" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+  <path id="sph" d="M806 1352L840 1400L892 1372" fill="none" style="stroke:var(--accent2)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="spb"></g>
+ </svg>
+ <div class="g pill" id="spp" style="left:640px;top:1418px;width:420px;text-align:center"><span><svg width="50" height="50" style="vertical-align:-8px;margin-right:12px;stroke-width:3.4"><use href="#ic-check"/></svg>ถุยฟองทิ้ง</span></div>
  <svg class="g" id="drs" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0"></svg>
  <div class="g" id="lclock"><svg id="lcsv" width="300" height="300" viewBox="0 0 300 300"></svg>
   <div class="pill sm" style="left:-20px;top:300px;width:340px;text-align:center"><span>เที่ยง</span></div></div>
@@ -483,11 +489,14 @@ function nhs(t){
   const b=pop(t,W.nae-0.06,14,0.7);
   op($('nA'),1-clamp(b*2)); $('nA').style.transform=`translateY(${f2(-120*b)}px)`;
   op($('nB'),clamp(b*2)); $('nB').style.transform=`translateY(${f2(120*(1-b))}px)`;
-  [['nr1',0.12],['nr2',0.24],['nr3',0.36]].forEach(([id,d])=>{const r=pop(t,W.nae+d,16,0.65); $(id).style.transform=`translateX(${f2(-700*(1-r))}px)`;});
+  // rows enter one by one on their own words (no empty placeholder rows)
+  [['nr1',W.prng-0.04],['nr2',W.hai-0.04]].forEach(([id,a])=>{const r=pop(t,a,16,0.65); $(id).style.opacity=f2(clamp(r*3)); $(id).style.transform=`translateX(${f2(-700*(1-r))}px)`;});
+  const chp=pop(t,W.nae+0.1,18,0.5); $('nchip').style.opacity=f2(clamp(chp*3)); $('nchip').style.transform=`scale(${(0.5+0.5*chp).toFixed(3)})`;
+  $('nr2b').style.transform=`scale(${(1+0.08*Math.sin(t*9)).toFixed(3)})`;
   $('nhd').style.transform=`scale(${(0.7+0.3*pop(t,W.nae,18,0.5)).toFixed(3)})`;
-  const ck=pop(t,W.prng,18,0.45); $('nr1c').style.opacity=f2(clamp(ck*3)); $('nr1c').style.transform=`scale(${(0.3+0.7*ck).toFixed(3)})`;
+  const ck=pop(t,W.prng+0.2,18,0.45); $('nr1c').style.opacity=f2(clamp(ck*3)); $('nr1c').style.transform=`scale(${(0.3+0.7*ck).toFixed(3)})`;
   $('nr1').querySelector('.bx').style.background=ck>0.05?'var(--accent)':'transparent';
-  $('sk1').style.opacity=f2(0.55+0.45*Math.sin(t*7));
+
 }
 // ================= clock 07:00 -> 12:00 ==========
 const ck=$('cksv'), CX=540, CY=600, CR=320;
@@ -543,9 +552,9 @@ const PP=[]; { const box=$('ppl');
     d.innerHTML='<svg viewBox="0 0 150 200"><circle cx="75" cy="52" r="40" fill="currentColor"/><path d="M8 196C8 118 142 118 142 196Z" fill="currentColor"/></svg>'; box.appendChild(d); PP.push(d);} }
 function poll(t){
   const a=shotAt('pollcard').a, b=shotAt('poll'); if(t<a-0.2||t>b.b+0.2) return;
-  const c=pop(t,W.poll,15,0.55); $('pc').style.transform=`scale(${(0.6+0.4*c).toFixed(4)})`; op($('pc'),clamp(c*3));
+  const c=pop(t,a+0.01,15,0.55); $('pc').style.transform=`scale(${(0.6+0.4*c).toFixed(4)})`; op($('pc'),clamp(c*3));
   const sh=pop(t,b.a+0.02,12,0.8); $('pt').style.transform=`translateY(${f2(-22*sh)}px) scale(${(1-0.4*sh).toFixed(3)})`;
-  PP.forEach((d,i)=>{ const p=pop(t,W.poll+0.5+0.06*i,18,0.55), lit=i<6?pop(t,W.sib+0.07*i,18,0.45):0;
+  PP.forEach((d,i)=>{ const p=pop(t,a+0.08+0.035*i,18,0.55), lit=i<6?pop(t,W.sib+0.07*i,18,0.45):0;
     d.style.opacity=f2(clamp(p*3)); d.style.color=lit>0.05?'var(--accent)':'';
     d.style.transform=`translateY(${f2(60*(1-p)-30*lit*Math.exp(-(t-W.sib-0.07*i)*4)*(lit>0?1:0))}px) scale(${(0.5+0.5*p+0.12*lit).toFixed(3)})`;
     d.style.filter=lit>0.05?'drop-shadow(0 0 18px var(--accent))':'none'; });
@@ -556,7 +565,18 @@ function vote(t){
   [['vb1',W.ment+0.05,W.b1],['vb2',W.ment+0.17,W.b2]].forEach(([id,a,hit])=>{ const p=pop(t,a,16,0.55), k=t>=hit?0.16*Math.sin(Math.min(Math.PI,(t-hit)*14))*Math.exp(-(t-hit)*3):0;
     op($(id),clamp(p*3)*out); $(id).style.transform=`translateY(${f2(80*(1-p))}px) scale(${(0.6+0.4*p+k).toFixed(4)})`; });
 }
-function episode(t){ slots(t); cards(t); xs(t); waste(t); nhs(t); clock(t); notnow(t); poll(t); vote(t); }
+// spit2: hand-drawn arrow from the mouth + foam drops down it on "ถุย" (the picture is brushing, the graphic shows the spit)
+const SPB=[]; for(let i=0;i<7;i++) SPB.push(mk('circle',{style:'fill:var(--text);stroke:var(--ink)','stroke-width':3},$('spb')));
+function spit(t){
+  const s=shotAt('spit2'), on=t>=s.a&&t<s.b; op($('spo'),on?1:0); if(!on){op($('spp'),0);return;}
+  const a=W.tui, d=eo((t-a)/0.38), path=$('spa'), L=path.getTotalLength();
+  path.setAttribute('stroke-dashoffset',f2(1-d)); $('sph').setAttribute('opacity',f2(clamp((d-0.85)/0.15)));
+  SPB.forEach((c,i)=>{ const u=clamp((t-a-0.06-0.07*i)/0.55), pt=path.getPointAtLength(L*eio(u)*0.94);
+    c.setAttribute('cx',f2(pt.x+6*Math.sin(i*2.1))); c.setAttribute('cy',f2(pt.y)); c.setAttribute('r',f2(15+9*hh(i,4)));
+    c.setAttribute('opacity',f2(u>0&&u<1?clamp(u*8)*clamp((1-u)*5):0)); });
+  const p=pop(t,a+0.62,16,0.5); op($('spp'),clamp(p*3)); $('spp').style.transform=`scale(${(0.5+0.5*p).toFixed(3)}) rotate(${f2(-3*p)}deg)`;
+}
+function episode(t){ spit(t); slots(t); cards(t); xs(t); waste(t); nhs(t); clock(t); notnow(t); poll(t); vote(t); }
 function render(t){ scenes(t); title(t); captions(t); episode(t); }
 const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
 const tl=gsap.timeline({paused:true});

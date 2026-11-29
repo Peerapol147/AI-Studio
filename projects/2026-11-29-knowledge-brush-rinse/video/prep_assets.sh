@@ -24,7 +24,9 @@ still foam      pixabay-4620915.jpg
 still gargle    pixabay-18650.jpg
 still spit2     pixabay-18729.jpg
 still mouthwash pixabay-4967843.jpg
-still lunch     pixabay-3347551.jpg
+# lunch: the source has a beer glass at the right edge -> crop to the man + sandwich (x 0-640 of 850) for card and backdrop
+ffmpeg -v error -y -i "$F/pixabay-3347551.jpg" -vf "crop=640:1280:0:0,$GR" -q:v 2 assets/lunch.jpg
+ffmpeg -v error -y -i "$F/pixabay-3347551.jpg" -vf "crop=640:1280:0:0,$BG" -q:v 3 assets/lunch-bg.jpg
 still relax     pixabay-6348296.jpg
 still same      pixabay-3436657.jpg
 still cta       pixabay-4818757.jpg
