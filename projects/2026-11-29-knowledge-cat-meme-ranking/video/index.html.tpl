@@ -70,6 +70,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   box-shadow:0 0 0 8px var(--ink),0 24px 0 color-mix(in srgb,var(--ink) 22%,transparent);transform-origin:50% 50%}
 .mz{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}
 .mv{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+/* keyed green-screen clip (prep_assets.py chroma key -> VP9 alpha webm, M04 Maxwell): the cat stands on the palette */
+.mcard:has(video[src$=".webm"]),.cc:has(video[src$=".webm"]){background:radial-gradient(color-mix(in srgb,var(--bg2) 55%,transparent) 3px,transparent 4px) 0 0/48px 48px,linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
 .cc{position:absolute;border-radius:34px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 7px var(--ink),0 16px 0 color-mix(in srgb,var(--ink) 25%,transparent);transform-origin:50% 50%}
 .cc .tag{position:absolute;left:0;bottom:22px;width:100%;text-align:center;opacity:0}
 .tag span,.chip span,.lbl3 span{display:inline-block;font-weight:900;font-size:50px;line-height:1.35;padding:4px 30px 10px;border-radius:999px;
@@ -93,7 +95,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   display:flex;align-items:center;justify-content:center;opacity:0;z-index:2}
 #rk span{font-weight:900;font-size:120px;line-height:1;display:block;margin-top:22px;-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill}
 #rk small{position:absolute;top:16px;left:0;width:190px;text-align:center;font-weight:700;font-size:28px;color:var(--bg2)}
-#yr{position:absolute;left:88px;top:1350px;text-align:left;opacity:0;white-space:nowrap;transform-origin:20% 60%}
+/* render round 2: 'ปี' sat on the card edge (x 60). left 120 + origin at the left edge = ink stays >= 40 px inside the card */
+#yr{position:absolute;left:120px;top:1350px;text-align:left;opacity:0;white-space:nowrap;transform-origin:0% 60%}
 #yr span{display:inline-block;font-weight:900;font-size:160px;line-height:1.1;color:var(--text);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;
   text-shadow:0 14px 0 var(--accent2)}
 #yr i{font-style:normal;font-size:84px;vertical-align:46px;margin-right:12px}
@@ -332,7 +335,12 @@ function memeCards(t){
     if(c.tap&&t>=W.tap&&t<W.tap+1.1) z+=0.03*Math.abs(Math.sin((t-W.tap)*Math.PI/0.12));
     // short clip played again (build_index fit_media: wrap / repeat) -> another crop of the same footage, hard cut on the segment
     let alt=0; (s.seg||[]).forEach(g=>{if(t>=g[0]) alt=g[1];});
-    const m=$('mz-'+s.id); m.style.transformOrigin=alt?ALT[alt].o:(c.o||'50% 50%'); if(alt) z+=ALT[alt].z;
+    // build_index footage_frame: fz/fo = extra zoom + origin (M05 curtain), fao = alt origin; low-res clips (zmax) never
+    // zoom past zmax (soft knee) and their repeats change object-position + play reversed instead of a tighter crop
+    let o=c.o||s.fo||'50% 50%';
+    if(alt&&!s.low){ o=s.fao||ALT[alt].o; z+=ALT[alt].z; } else if(!alt&&s.fz) z*=s.fz;
+    if(s.zmax&&z>s.zmax-0.1) z=s.zmax-0.1*Math.exp(-(z-s.zmax+0.1)/0.1);
+    const m=$('mz-'+s.id); m.style.transformOrigin=o;
     m.style.transform=`translate(${f2(c.p*Math.sin(tt*1.3*f))}px,${f2(c.p*0.5*Math.cos(tt*1.1*f))}px) scale(${z.toFixed(4)})`;
     const e=FIRST[s.id]?0.9+0.1*S(tt,16,0.6):1;
     $('cd-'+s.id).style.transform=`translateY(${f2(5*Math.sin(t*1.7))}px) rotate(${f2(0.5*Math.sin(t*1.2))}deg) scale(${e.toFixed(4)})`; });

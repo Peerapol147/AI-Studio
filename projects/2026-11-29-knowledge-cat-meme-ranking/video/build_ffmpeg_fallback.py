@@ -46,8 +46,12 @@ for sid, a, d, ms, rate, src in VID:
         continue
     a, d, ms, rate = float(a), float(d), float(ms), float(rate or 1)
     src = H / src
+    if src.suffix == '.webm':   # keyed green screen (M04): ffmpeg here has no alpha path -> the flat keyed composite
+        src = src.with_name(src.stem + '.flat.mp4')
+        if not src.exists():
+            sys.exit(f'STOP: {src} missing: run python prep_assets.py (chroma key of the green-screen clip)')
     if '_placeholder' in str(src):
-        fid = src.stem; warn += [fid] if fid not in warn else []
+        fid = src.name.split('.')[0]; warn += [fid] if fid not in warn else []
     b = min(a + d, SC[sid]['b'])
     inputs += ['-stream_loop', '-1', '-ss', str(ms), '-t', str(round(d * rate + 0.5, 3)), '-i', str(src)]
     k += 1

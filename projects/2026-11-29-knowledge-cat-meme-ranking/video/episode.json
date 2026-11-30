@@ -25,6 +25,11 @@
   "cta": "graphic", "loop": "graphic"
  },
  "vo": "assets/vo-th.mp3",
+ "keyed": {"M04": "alpha"},
+ "footage_frame": {
+  "zoom_cap": [[300, 1.15], [480, 1.25]],
+  "M05": {"pos": "35% 50%", "zoom": 1.25, "origin": "15% 50%", "alt_origin": "15% 40%"}
+ },
  "word_times": [
   ["notreal", "ไม่ใช่"], ["realcat", "แมวจริง"], ["rank", "จัดอันดับ"], ["meme", "มีมแมว"], ["opin", "ตามความ"], ["ha", "ฮา"],
   ["r5", "อันดับห้า"], ["n5", "Pop"], ["mouth", "อ้าปาก"], ["web", "ทำเว็บ"], ["tap", "กดรัว"], ["y2020", "2020"], ["world5", "ทั่วโลก"],

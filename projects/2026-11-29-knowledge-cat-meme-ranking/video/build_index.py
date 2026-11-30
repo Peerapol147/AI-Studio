@@ -147,8 +147,19 @@ USED_PH = []
 FIT = []
 
 
+KEYED = EP.get('keyed', {})          # {"M04": "alpha" | "flat"}: green-screen clips keyed by prep_assets.py
+
+
 def footage(fid):
     real, ph = f'assets/{fid}.mp4', f'assets/_placeholder/{fid}.mp4'
+    if fid in KEYED:   # never the green original: VP9-alpha webm over the card's palette gradient, or the flat composite
+        ext = {'alpha': '.webm', 'flat': '.flat.mp4'}.get(KEYED[fid])
+        if not ext:
+            raise SystemExit(f'episode.json keyed.{fid} = {KEYED[fid]!r}: use "alpha" or "flat"')
+        real, ph = f'assets/{fid}{ext}', f'assets/_placeholder/{fid}{ext}'
+        if A.footage != 'placeholder' and not (HERE / real).exists() and (HERE.parent / 'assets' / 'footage' / f'{fid}.mp4').exists():
+            raise SystemExit(f'STOP: {real} missing but ../assets/footage/{fid}.mp4 exists: the chroma key has not run or '
+                             f'failed. Run python prep_assets.py (tune with --key-test); the green-screen clip is never used as is')
     if A.footage != 'placeholder' and (HERE / real).exists():
         return real
     if A.footage == 'real':
@@ -158,6 +169,39 @@ def footage(fid):
     if fid not in USED_PH:
         USED_PH.append(fid)
     return ph
+
+
+# ---- per-clip framing (render round 2 on the user's PC): episode.json "footage_frame"
+#   zoom_cap [[short_side_px, max_zoom], ...]: a source whose short side (assets/footage_info.json from prep_assets.py,
+#     after the black-bar crop) is <= px never zooms past max_zoom inside the card (M03 320x240 broke into blocks at 1.6x);
+#     its repeats (alt) play the reversed copy (M0x.rev.mp4) with another object-position instead of a tighter crop
+#   "M05": {"pos": "35% 50%", "zoom": 1.2, "origin": "18% 50%", "alt_origin": "18% 40%"}: object-position of the <video>,
+#     extra card zoom and its origin (M05: the dark curtain on the right of the real set)
+FR = EP.get('footage_frame', {})
+_ij = HERE / 'assets' / 'footage_info.json'
+INFO = json.loads(_ij.read_text(encoding='utf-8')) if _ij.exists() else {}
+LOWRES_POS = ['0% 50%', '100% 50%']
+ALTN = {}      # alt1 / alt2 crop position of a low-res clip (cover leaves side room)
+
+
+def src_info(src):
+    if src not in INFO:
+        import subprocess
+        try:
+            r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                                '-of', 'csv=p=0', str(HERE / src)], capture_output=True, text=True, check=True)
+            w, h = map(int, r.stdout.strip().split(',')[:2])
+            INFO[src] = {'w': w, 'h': h}
+        except Exception as e:
+            raise SystemExit(f'cannot read the size of {src} ({e}): run python prep_assets.py (writes assets/footage_info.json)')
+    return INFO[src]
+
+
+def zoom_cap(src):
+    i = src_info(src)
+    side = min(i['w'], i['h'])
+    caps = sorted(FR.get('zoom_cap', []))
+    return next((z for px, z in caps if side <= px), None)
 
 
 SHOTS_SRC = {x['id']: x for x in json.loads((AUD.parents[1] / 'shots.json').read_text(encoding='utf-8'))['shots']}
@@ -238,10 +282,11 @@ def fit_media(fid, src, a, end, ms):
     return out
 
 
-def vtag(vid, src, a, end, ms, cls, track, rate=1.0):
+def vtag(vid, src, a, end, ms, cls, track, rate=1.0, pos=None):
     pr = f' data-playback-rate="{rate}"' if rate != 1.0 else ''
+    st = f' style="object-position:{pos}"' if pos else ''
     return (f'<video id="{vid}" class="clip {cls}" data-start="{a}" data-duration="{round(end - a, 3)}" '
-            f'data-media-start="{ms}"{pr} data-track-index="{track}" muted playsinline src="{html.escape(src)}"></video>')
+            f'data-media-start="{ms}"{pr} data-track-index="{track}"{st} muted playsinline src="{html.escape(src)}"></video>')
 
 
 def slot_html(sid, a, end, i):
@@ -257,7 +302,7 @@ def slot_html(sid, a, end, i):
             ms = round(ms - (DUR - a), 3)
             if ms < 0:
                 raise SystemExit(f'gfx/{sid}.html {fid}: hook in-point {m.group(2)} < loop length {DUR - a:.2f}')
-        return vtag(f'v-{sid}-{fid}', footage(fid), a, end, ms, 'mv', 3 + i % 2)
+        return vtag(f'v-{sid}-{fid}', footage(fid), a, end, ms, 'mv', 3 + i % 2, pos=FR.get(fid, {}).get('pos'))
     return re.sub(r'\{\{V:(M0\d):([\d.]+)\}\}', v, body)
 
 
@@ -274,7 +319,7 @@ def scenes():
         loop = s['beat'] == 'loop'
         inner = ''
         card = plate.startswith('footage:')
-        seg = []
+        seg, frame = [], {}
         if card:
             fid = plate.split(':', 1)[1]
             plate = footage(fid)
@@ -283,12 +328,23 @@ def scenes():
         elif card:
             end = min(DUR, b + XF)
             parts = fit_media(fid, plate, a, end, media_start(s))
-            vids = ''.join(vtag('v-' + sid + (f'-{k + 1}' if k else ''), plate, t0, min(DUR, t1 + (XF if k < len(parts) - 1 else 0)),
-                                m0, 'mv', 1 + i % 2 + 2 * (k % 2), r)
-                           for k, (t0, t1, m0, r, _) in enumerate(parts))
+            zcap, rev = zoom_cap(plate), src_info(plate).get('rev')
+            fr = FR.get(fid, {})
+            vids = ''
+            for k, (t0, t1, m0, r, alt) in enumerate(parts):
+                src, ms0, pos = plate, m0, fr.get('pos')
+                if alt and zcap:      # low-res repeat: reversed copy + another side of the frame, no extra zoom
+                    pos = LOWRES_POS[ALTN.get(fid, 0) % 2]       # each repeat shows the other side of the frame
+                    ALTN[fid] = ALTN.get(fid, 0) + 1
+                    if rev:
+                        src, ms0 = rev, round(max(0.0, clip_len(plate) - (m0 + (t1 - t0) * r)), 3)
+                vids += vtag('v-' + sid + (f'-{k + 1}' if k else ''), src, t0, min(DUR, t1 + (XF if k < len(parts) - 1 else 0)),
+                             ms0, 'mv', 1 + i % 2 + 2 * (k % 2), r, pos)
             seg = [[t0, alt] for t0, _, _, _, alt in parts]
             FIT.append(f'{sid}:{fid} ' + ' + '.join(f'{m0:.2f}-{m0 + (t1 - t0) * r:.2f}s' + (f' x{r}' if r != 1 else '') +
-                                                   (f' alt{alt}' if alt else '') for t0, t1, m0, r, alt in parts))
+                                                   (f' alt{alt}' if alt else '') + (' rev' if alt and zcap and rev else '')
+                                                   for t0, t1, m0, r, alt in parts) + (f' zmax{zcap}' if zcap else ''))
+            frame = {'zmax': zcap, 'fz': fr.get('zoom'), 'fo': fr.get('origin'), 'fao': fr.get('alt_origin'), 'low': bool(zcap)}
             inner = f'<div class="mcard" id="cd-{sid}"><div class="mz" id="mz-{sid}">{vids}</div></div>'
 
         elif is_video(plate):
@@ -302,7 +358,7 @@ def scenes():
         else:
             inner = f'<img class="vid" src="{html.escape(plate)}" alt=""/>'
         out.append(f'  <div class="sc" id="sh-{sid}"><div class="kb" id="kb-{sid}">{inner}</div><div class="vig"></div></div>')
-        sc.append({'id': sid, 'a': a, 'b': b, 'beat': s['beat'], 'still': loop or i == 0, 'seg': seg,
+        sc.append({'id': sid, 'a': a, 'b': b, 'beat': s['beat'], 'still': loop or i == 0, 'seg': seg, **{k: v for k, v in frame.items() if v},
                    'card': card or (plate == 'graphic' and i > 1 and not loop)})
     return '\n'.join(out), sc
 

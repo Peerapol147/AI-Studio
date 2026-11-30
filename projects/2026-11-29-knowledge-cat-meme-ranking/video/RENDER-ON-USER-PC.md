@@ -34,6 +34,25 @@ python build_index.py --footage real
 - `--footage real` = ถ้าขาดคลิปไหน **หยุด** (ไม่แอบใช้ placeholder) / `--footage auto` (ค่าเริ่มต้น) = ใช้ placeholder แทนแล้วขึ้น `WARN PLACEHOLDER` / `--footage placeholder` = บังคับใช้ placeholder ทั้งหมด
 - ถ้าขึ้น `WARN PLACEHOLDER` ห้ามเอาไฟล์ที่ได้ไปอัป
 
+## 1b. ปรับ key M04 (Maxwell กรีนสกรีน) — ทำครั้งแรก และทุกครั้งที่เปลี่ยนไฟล์ M04
+`prep_assets.py` ไม่ใช้คลิปเขียวตรงๆ อีกแล้ว: key สีเขียวออก (ffmpeg `chromakey` + `despill`) แล้วเขียน
+`video\assets\M04.webm` (VP9 มีช่อง alpha: ตัวแมววางบนไล่เฉด palette ของการ์ด `var(--bg)`→`var(--bg2)`) และ `video\assets\M04.flat.mp4` (key แล้ววางบนไล่เฉดเดียวกันใน ffmpeg)
+ถ้า key พลาด (แทบไม่โปร่งใส / เหลือสีเขียวเกิน 3 %) สคริปต์ **หยุด** พร้อม `STOP: ...` และลบไฟล์ผลลัพธ์ทิ้ง build จะไม่ยอมใช้คลิปเขียวแทน
+```powershell
+python prep_assets.py --key-test
+```
+เปิด `video\key-test\M04-key-1.png` `-2` `-3` (ซ้าย = ต้นฉบับเขียว, ขวา = หลัง key บนสีการ์ด) และดูบรรทัด `key check: xx% transparent, y% still key colour`
+- ยังมีขอบ/เงาเขียวรอบตัวแมว → เพิ่ม `CHROMA_SIM` ทีละ 0.02 หรือเพิ่ม `DESPILL_MIX`
+- ขนดำ/ตาแมวเป็นรู โปร่งใส → ลด `CHROMA_SIM`
+- ขอบหยักแข็ง → เพิ่ม `CHROMA_BLEND` (0.06→0.1)
+- `CHROMA_COLOR auto found no green` → ใส่สีเขียวของฉากเอง เช่น `CHROMA_COLOR = '00B140'`
+ลองค่าได้ทันทีโดยไม่แก้ไฟล์: `python prep_assets.py --key-test --sim 0.2 --blend 0.08 --despill-mix 0.7` ได้ค่าที่ชอบแล้วเขียนลงค่าคงที่หัวไฟล์ `prep_assets.py` (`CHROMA_COLOR/CHROMA_SIM/CHROMA_BLEND/DESPILL_MIX`) แล้วรัน `python prep_assets.py` + `python build_index.py --footage real` ใหม่
+ถ้าเรนเดอร์ HyperFrames แล้วการ์ด M04 เป็นสีดำ/เขียว (เครื่องถอด alpha ไม่ได้): แก้ `episode.json` `"keyed": {"M04": "flat"}` แล้ว build ใหม่ (ใช้ `M04.flat.mp4` ไม่ต้อง prep ใหม่)
+
+### ค่ากรอบภาพต่อคลิป (`episode.json` → `footage_frame`, build ใหม่ได้เลย ไม่ต้อง prep)
+- `"M05": {"pos": "35% 50%", "zoom": 1.25, "origin": "15% 50%", "alt_origin": "15% 40%"}` = Pop Cat: ซูมเพิ่ม 1.25 เท่าโดยยึดซ้าย เพื่อตัดผ้าม่านดำขวาของฉากจริงออก ถ้ายังเห็นม่าน เพิ่ม `zoom` (1.3) หรือลด `origin` (10%) / ถ้าหน้าแมวโดนตัดซ้าย เพิ่ม `origin`
+- `"zoom_cap": [[300, 1.15], [480, 1.25]]` = คลิปที่ด้านสั้น ≤300 px (M03 Keyboard Cat 320x240) ซูมในการ์ดไม่เกิน 1.15 เท่า, ≤480 px ไม่เกิน 1.25 (ขนาดจริงจาก ffprobe ใน `assets\footage_info.json`) ช็อตเล่นซ้ำ (`alt`) ของคลิปพวกนี้เล่น **ย้อนหลัง** (`M03.rev.mp4`) และครอปฝั่งซ้าย/ขวาสลับกันแทนการซูม (บรรทัด `footage fit:` ขึ้น `alt1 rev zmax1.15`)
+
 ## 2. ติดตั้ง HyperFrames (ครั้งแรกครั้งเดียว)
 ```powershell
 npx --yes hyperframes@0.9.104 --version
@@ -49,6 +68,7 @@ npx --yes hyperframes@0.9.104 render -o ..\renders\cat-meme-ranking-th-silent.mp
 ```
 - `check` ต้องไม่มี error (warning เรื่องซับสั้น/ขอบจอ เป็นค่าที่รู้อยู่แล้ว)
 - `preview` เปิดในเบราว์เซอร์ (ช่วง Keyboard Cat เป็นคลิป M03 เดียวยาว ~11.8 วิ: ต้องเห็นขยับตลอด มีตัดครอปตอนเริ่มคลิปใหม่) ดูว่าคลิปจริงอยู่ในการ์ดขอบมน **ทรงสูง 960x880 (เกือบสี่เหลี่ยมจัตุรัส, Y 612-1492)** คลิปแนวนอน 16:9/4:3 จะถูกครอปซ้าย-ขวา (object-fit: cover) ดูว่าไม่โดนครอปหัวแมวหาย (ถ้าโดน แจ้ง editor ให้ตั้ง `object-position` ต่อคลิป)
+- รอบ 3: M04 Maxwell ต้องเป็นตัวแมวบนพื้นไล่เฉดเขียวมิ้นต์อ่อนของการ์ด (ไม่ใช่เขียวสด), M05 ไม่เห็นผ้าม่านดำขวา, Keyboard Cat ช่วง 31.8-37.5 วิไม่แตกเป็นบล็อก (ซูมน้อย เล่นย้อน), ป้ายปีห่างขอบซ้ายการ์ด ~57 px
 - เลย์เอาต์ (รอบ 2): แถบหัว + รายการอันดับ 1-5 ด้านบน, การ์ดมีมกลางจอ, ป้ายปีซ้อนมุมล่างซ้ายของการ์ด, ตัวนับ "กด ×" มุมล่างขวา, ซับใต้การ์ด (~Y 1540-1650); ซับไม่ขึ้น "ปี XXXX" ซ้ำกับป้าย
 
 ## 4. มิกซ์เสียง (เพลง -24 dB duck 8 dB ใต้พากย์, -16 LUFS)
