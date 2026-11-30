@@ -1,0 +1,63 @@
+{
+ "photos": [
+  {
+   "role": "hero",
+   "file": "photos/hero.jpg",
+   "source": "pixabay",
+   "id": "18729",
+   "page": "https://pixabay.com/photos/brush-oral-care-clean-dental-18729/",
+   "title": "Young woman brushing teeth photo",
+   "author": "PublicDomainPictures",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 853,
+   "height": 1280,
+   "note": "",
+   "cutout": "photos/hero-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    0,
+    28,
+    853,
+    1280
+   ],
+   "cut_holes": 0.002,
+   "touch": [
+    "bottom",
+    "left",
+    "right"
+   ]
+  },
+  {
+   "role": "bg",
+   "file": "photos/bg.jpg",
+   "source": "pixabay",
+   "id": "8385147",
+   "page": "https://pixabay.com/photos/bathroom-real-estate-interior-house-8385147/",
+   "title": "Modern tiled bathroom photo",
+   "author": "23555986",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 853,
+   "height": 1280,
+   "note": ""
+  },
+  {
+   "role": "zoom",
+   "file": "photos/zoom.jpg",
+   "source": "pixabay",
+   "id": "1786388",
+   "page": "https://pixabay.com/photos/toothpaste-toothbrush-white-1786388/",
+   "title": "Toothbrush with blue toothpaste Photo",
+   "author": "AS_Photography",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 853,
+   "note": ""
+  }
+ ]
+}
