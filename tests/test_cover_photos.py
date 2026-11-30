@@ -132,3 +132,32 @@ def test_key_cut_keeps_white_inside_the_outline():
     a = cp.key_cut(im).split()[3]
     assert a.getpixel((5, 5)) == 0 and a.getpixel((195, 295)) == 0                            # backdrop gone
     assert a.getpixel((120, 150)) == 255 and a.getpixel((70, 150)) == 255                     # white + black half kept
+
+
+def test_network_waits_for_the_footage_search_lock(net, tmp_path, monkeypatch):
+    """cover_photos and footage_search share one lock: parallel searches = 429 from every source."""
+    import fcntl
+    lock = tmp_path / 'search.lock'
+    monkeypatch.setenv('FOOTAGE_LOCK', str(lock))
+    monkeypatch.setenv('FOOTAGE_LOCK_WAIT', '0.3')
+    net['pixabay.com/api'] = {'hits': [pix_hit(1)]}
+    with open(lock, 'a+') as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)                           # another search is running
+        with pytest.raises(SystemExit) as e:
+            cp.search('pixabay', 'camel')
+        assert e.value.code == 3
+    assert cp.search('pixabay', 'camel') == 0                    # free again
+
+
+def test_restore_rebuilds_photos_from_photos_json(net, tmp_path, monkeypatch):
+    p = tmp_path / 'projects' / '2026-11-30-knowledge-x'
+    p.mkdir(parents=True)
+    net['pixabay.com/api'] = {'hits': [pix_hit(7)]}
+    cp.get(p, 'hero', 'pixabay:7')
+    cp.cutout(p, 'hero', key=True)
+    import shutil
+    shutil.rmtree(p / 'covers' / 'photos')                       # a fresh checkout: photos/ is not in git
+    assert cp.restore(p) == 0
+    e = json.loads((p / 'covers' / 'photos.json').read_text())['photos'][0]
+    assert (p / 'covers' / 'photos' / 'hero.jpg').exists() and (p / 'covers' / 'photos' / 'hero-cut.png').exists()
+    assert e['cut_model'] == 'key'

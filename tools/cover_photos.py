@@ -15,6 +15,10 @@ AI check, and cuts the hero out. Every photo the cover uses must be in <project>
         --key: plain one-colour backdrop (studio white/black, flat art): flood-fill key, keeps white parts inside
         the outline that rembg would remove with a white backdrop
   python3 tools/cover_photos.py credits <project>                       -> lines for upload.md / assets/credits
+  python3 tools/cover_photos.py restore <project>     re-download + re-cut every photo in photos.json (covers/photos/
+        is not in git: a new session/checkout runs this before cover_shot.js / cover_check.py)
+Network calls take the same lock as tools/footage_search.py (FOOTAGE_LOCK): searches never run in parallel with a
+footage search or another photo search (parallel = 429 from every source).
 
 AI check: Pixabay API "isAiGenerated" + tags/description words (the photo page itself is behind Cloudflare: 403 for
 scripts, so the API flag is the label the page shows). An AI image is refused. Smithsonian/Wikimedia: refused if the
@@ -139,9 +143,17 @@ def wikimedia_hits(q=None, id_=None, n=12, **_):
 SOURCES = {'pixabay': pixabay_hits, 'smithsonian': smithsonian_hits, 'wikimedia': wikimedia_hits}
 
 
+def one_at_a_time():
+    """The footage search lock (tools/footage_search.py): one network search at a time across both tools."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import footage_search
+    return footage_search.one_at_a_time()
+
+
 def search(src, q, n=12, orientation='all'):
     try:
-        hits = SOURCES[src](q=q, n=n, orientation=orientation)
+        with one_at_a_time():
+            hits = SOURCES[src](q=q, n=n, orientation=orientation)
     except RuntimeError as e:
         print(f'{src}: {e}', file=sys.stderr)
         return 75
@@ -163,7 +175,8 @@ def get(project, role, ref, note=''):
     src, _, id_ = ref.partition(':')
     if src not in SOURCES or not id_:
         sys.exit(f'use <source>:<id> with source in {list(SOURCES)}')
-    hits = SOURCES[src](id_=id_)
+    with one_at_a_time():
+        hits = SOURCES[src](id_=id_)
     if not hits:
         sys.exit(f'{ref}: not found, or licence/media not usable (only free licences, CC0 for Smithsonian)')
     h = hits[0]
@@ -172,7 +185,8 @@ def get(project, role, ref, note=''):
     d = project / 'covers' / 'photos'
     d.mkdir(parents=True, exist_ok=True)
     out = d / f'{role}.jpg'
-    fetch(h['url'], out)
+    with one_at_a_time():
+        fetch(h['url'], out)
     from PIL import Image
     with Image.open(out) as im:
         w, hh = im.size
@@ -291,6 +305,25 @@ def Image_new(w, h):
     return Image.new('L', (w, h), 0)
 
 
+def restore(project):
+    """Rebuild covers/photos/ (not in git) from photos.json: same source:id, same cut-out model."""
+    _, data = _photos(project)
+    bad = 0
+    for p in list(data['photos']):
+        if (project / 'covers' / p['file']).exists() and (not p.get('cutout') or (project / 'covers' / p['cutout']).exists()):
+            continue
+        if p.get('source') not in SOURCES:
+            print(f'{p["role"]}: source {p.get("source")!r} cannot be fetched again: put the file back by hand', file=sys.stderr)
+            bad = 1
+            continue
+        keep = {k: p[k] for k in ('note',) if k in p}
+        get(project, p['role'], f'{p["source"]}:{p["id"]}', keep.get('note', ''))
+        if p.get('cutout'):
+            m = p.get('cut_model') or MODEL
+            cutout(project, p['role'], MODEL if m == 'key' else m, key=(m == 'key'))
+    return bad
+
+
 def credits(project):
     _, data = _photos(project)
     for p in data['photos']:
@@ -311,6 +344,7 @@ def main(argv=None):
     c.add_argument('--model', default=MODEL)
     c.add_argument('--key', action='store_true', help='plain one-colour backdrop: flood-fill key instead of rembg')
     k = sp.add_parser('credits'); k.add_argument('project', type=pathlib.Path)
+    r = sp.add_parser('restore'); r.add_argument('project', type=pathlib.Path)
     a = ap.parse_args(argv)
     if a.cmd == 'search':
         return search(a.source, a.query, a.n, a.orientation)
@@ -318,6 +352,8 @@ def main(argv=None):
         return get(a.project.resolve(), a.role, a.ref, a.note)
     if a.cmd == 'cutout':
         return cutout(a.project.resolve(), a.role, a.model, a.key)
+    if a.cmd == 'restore':
+        return restore(a.project.resolve())
     return credits(a.project.resolve())
 
 
