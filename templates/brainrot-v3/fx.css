@@ -42,3 +42,13 @@
 .stk-lab{font-size:60px}
 /* kinetic captions: every word is its own box (build_index.py splits at spaces and *highlight* edges) */
 .cap .w{font-style:normal;display:inline-block;transform-origin:50% 80%}
+/* sticker styles (look.json fx.sticker, rotated per episode; user 2026-11-30 "เปลี่ยนรูปเฉยๆ มันก็น่าเบื่อ") */
+.stk-tag .stk-badge{border-radius:40px;transform:rotate(-8deg);background:var(--panel);color:var(--accent);
+  box-shadow:0 0 0 11px var(--accent),0 0 0 18px var(--ink),0 24px 40px rgba(0,0,0,.5)}
+.stk-tag .stk-lab{left:0;width:auto;transform:translateX(-50%) rotate(3deg);top:128px;background:var(--accent);color:var(--ink);
+  -webkit-text-stroke:0;border-radius:999px;padding:0 30px 8px;box-shadow:0 0 0 7px var(--ink)}
+.stk-burst .stk{filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}
+.stk-burst .stk-badge{border-radius:0;box-shadow:none;width:260px;height:260px;left:-130px;top:-130px;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 30%),var(--accent);
+  clip-path:polygon(50% 0%,59% 18%,79% 7%,78% 28%,98% 30%,85% 47%,100% 62%,80% 68%,85% 90%,65% 82%,50% 100%,37% 83%,15% 91%,20% 69%,0% 62%,15% 47%,2% 30%,22% 28%,21% 7%,41% 18%)}
+.stk-burst .stk-lab{top:140px;color:var(--accent)}

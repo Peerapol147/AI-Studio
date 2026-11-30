@@ -301,11 +301,11 @@ def test_fx_set_rotates_per_episode(tmp_path):
     repeat of the whole set."""
     cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
     slots = [k for k in cat['fx'] if not k.startswith('_')]
-    assert set(slots) == {'text', 'hit', 'impact', 'cut', 'ramp', 'beat'}
+    assert set(slots) == {'text', 'hit', 'impact', 'cut', 'ramp', 'beat', 'sticker'}
     assert {'pop', 'bounce', 'typewriter', 'slam', 'scalein'} <= set(cat['fx']['text'])
     assert {'wipe', 'iris'} <= set(cat['transition'])
     r = repo(tmp_path)
-    prev_fx = {'text': 'pop', 'hit': 'slam', 'impact': 'shake', 'cut': ['kick', 'blur'], 'ramp': 'on', 'beat': 'pulse'}
+    prev_fx = {'text': 'pop', 'hit': 'slam', 'impact': 'shake', 'cut': ['kick', 'blur'], 'ramp': 'on', 'beat': 'pulse', 'sticker': 'badge'}
     ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': 'night-violet', 'opening': 'question', 'fx': prev_fx})
     seen = set()
     for i in range(6):
@@ -327,7 +327,38 @@ def test_fx_set_rotates_per_episode(tmp_path):
     look = {**BASE, 'palette': 'ocean-teal', 'opening': 'number', 'music_file': 'n.mp3', 'cover_text': 'ใหม่เอี่ยม', 'fx': prev_fx}
     (new / 'look.json').write_text(json.dumps(look))
     res = run('check', new, '--no-git')
-    assert res.returncode == 0 and 'WARN  fx' in res.stdout and '= previous episode' in res.stdout, res.stdout
+    # same fx + same caption/transition/cover as the previous episode: only the opening differs -> refused (v3.8)
+    assert res.returncode == 1 and 'WARN  fx' in res.stdout and 'style differs from 2026-11-20-knowledge-a in only 1' in res.stdout, res.stdout
     (new / 'look.json').write_text(json.dumps({**look, 'fx': {**prev_fx, 'text': 'wobble'}}))
     res = run('check', new, '--no-git')
     assert res.returncode == 1 and 'ERROR fx.text' in res.stdout, res.stdout
+
+
+def test_style_differs_from_last_three_in_3_ways(tmp_path):
+    """User 2026-11-30 (covers): "มันซ้ำและไม่หลากหลาย … เปลี่ยนรูปเฉยๆ มันก็น่าเบื่อ" -> a new episode must differ from EACH of the
+    last 3 in >= 3 style dimensions (caption, transition, opening, cover, fx text/hit/impact/sticker/cut); colour and font
+    do not count. pick prefers values not used in the last 3, so a chain of picks always passes."""
+    r = repo(tmp_path)
+    days = ['2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']
+    looks = []
+    for i, day in enumerate(days):
+        new = r / 'projects' / f'{day}-knowledge-ep{i}'
+        assert run('pick', new, '--write', '--no-git').returncode == 0
+        look = json.loads((new / 'look.json').read_text())
+        look.update(music_file=f'm{i}.mp3', cover_text=['แมวกลัวน้ำ', 'ฟ้าผ่าซ้ำ', 'ปลาหมึกสามใจ', 'ฝันตกตึก', 'กาแฟกับนอน', 'นิ้วเหี่ยวในน้ำ'][i])
+        (new / 'look.json').write_text(json.dumps(look))
+        res = run('check', new, '--no-git')
+        assert res.returncode == 0, res.stdout
+        for old in looks[-3:]:
+            dims = sum(1 for d in ('caption', 'transition', 'opening', 'cover') if look[d] != old[d]) + \
+                sum(1 for k in ('text', 'hit', 'impact', 'sticker') if look['fx'][k] != old['fx'][k])
+            assert dims >= 3, (look, old)
+        looks.append(look)
+    # a copy of the last look with only colours/font changed is refused
+    last = r / 'projects' / '2026-11-27-knowledge-copy'
+    last.mkdir(parents=True)
+    copy = {**looks[-1], 'palette': 'mint-paper' if looks[-1]['palette'] != 'mint-paper' else 'ocean-teal',
+            'font': 'kanit' if looks[-1]['font'] != 'kanit' else 'noto', 'music_file': 'z.mp3', 'cover_text': 'ใหม่หมดเลยจ้า'}
+    (last / 'look.json').write_text(json.dumps(copy))
+    res = run('check', last, '--no-git')
+    assert res.returncode == 1 and 'in only 0 of 9 ways' in res.stdout and 'colour and font do not count' in res.stdout, res.stdout

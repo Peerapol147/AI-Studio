@@ -75,7 +75,7 @@ for axis in ('palette', 'font', 'caption', 'opening', 'cover', 'transition'):
     if LOOK.get(axis) not in CAT[axis] or str(LOOK.get(axis)).startswith('_'):
         raise SystemExit(f'look.json {axis}={LOOK.get(axis)!r} not in templates/looks/looks.json')
 PAL, FONT = CAT['palette'][LOOK['palette']], CAT['font'][LOOK['font']]
-FX_SLOTS = ('text', 'hit', 'impact', 'cut', 'ramp', 'beat')
+FX_SLOTS = ('text', 'hit', 'impact', 'cut', 'ramp', 'beat', 'sticker')
 
 
 def fx_opts(slot):
@@ -578,7 +578,7 @@ DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END,
 
 def fx_html():
     """Overlay layer above the picture, below title/captions: focus dim + ring, counters, stickers, glitch bars."""
-    out = ['<div id="fxl" data-layout-allow-overflow data-layout-allow-overlap>',
+    out = [f'<div id="fxl" class="stk-{FX["sticker"]}" data-layout-allow-overflow data-layout-allow-overlap>',
            '<div id="gbars"><i></i><i></i><i></i></div>', '<div id="edge"></div>']
     for i, e in enumerate(EVENTS):
         if e['do'] == 'focus':
@@ -629,4 +629,4 @@ if __name__ == '__main__':
     print('dur', DUR, 'shots', len(SHOTS), 'captions', len(CAPS), 'look', rep['%%LOOKNAME%%'])
     print(f"fx: {len(EVENTS)} events + {len(IMPACTS)} impacts + {len(CUTFX)} cut accents / {DUR} s "
           f"({DENS_RATE:.2f} events/s); text={FX['text']} hit={FX['hit']} impact={FX['impact']} cut={'/'.join(FX['cut'])} "
-          f"ramp={FX['ramp']} beat={FX['beat']}" + (f" beats={len(BEATS['beats'])} @ {BEATS['bpm']} BPM" if BEATS else ' (no beats.json)'))
+          f"ramp={FX['ramp']} beat={FX['beat']} sticker={FX['sticker']}" + (f" beats={len(BEATS['beats'])} @ {BEATS['bpm']} BPM" if BEATS else ' (no beats.json)'))

@@ -304,7 +304,7 @@ def test_motion_v38_library(tmp_path):
     """dev v3.8 (user 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ"): word-by-word captions, fx events from
     episode.json (focus / counter / sticker / shake), split screen, 2.5D parallax on every still, fx set from look.json."""
     look = {**LOOK_A, 'transition': 'iris',
-            'fx': {'text': 'typewriter', 'hit': 'slam', 'impact': 'glitch', 'cut': ['kick', 'whip'], 'ramp': 'on', 'beat': 'edge'}}
+            'fx': {'text': 'typewriter', 'hit': 'slam', 'impact': 'glitch', 'cut': ['kick', 'whip'], 'ramp': 'on', 'beat': 'edge', 'sticker': 'tag'}}
     ep = {'plates': {**json.loads((FIX / 'episode.json').read_text())['plates'],
                      'share': {'split': ['assets/b-v.mp4', 'assets/still.jpg'], 'labels': ['หนู', 'คน']},
                      'explain': {'src': 'assets/still.jpg', 'parallax': [0.5, 0.4, 0.3]}},
@@ -320,6 +320,7 @@ def test_motion_v38_library(tmp_path):
     data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
     assert data['fx'] == look['fx'] and [e['do'] for e in data['events']] == ['focus', 'counter', 'sticker', 'shake']
     assert all(a['t'] <= b['t'] for a, b in zip(data['events'], data['events'][1:]))
+    assert 'class="stk-tag"' in page
     assert 'class="fring"' in page and 'id="cn1"' in page and '#ic-flame' in page and 'id="ic-flame"' in page
     assert 'id="half-share-0"' in page and 'id="half-share-1"' in page and '>หนู<' in page
     assert 'id="pf-explain"' in page and 'mask-image:radial-gradient' in page
