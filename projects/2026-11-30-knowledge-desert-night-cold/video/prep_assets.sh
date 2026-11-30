@@ -23,6 +23,6 @@ img clear   pixabay-5742416.jpg "eq=gamma=1.25"
 img sand    pixabay-10407209.jpg
 img notall  pixabay-4134934.jpg
 vid share   pixabay-241224.mp4 4 "crop=810:1440:1100:0"
-vid share2  pixabay-47743.mp4 3 "crop=810:1440:1500:0"
+vid share2  pixabay-38084.mp4 3 "crop=404:720:377:0"
 img camp    pixabay-8199764.jpg
 ls assets

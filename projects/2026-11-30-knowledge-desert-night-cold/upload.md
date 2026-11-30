@@ -20,7 +20,7 @@
 - Hong Kong Observatory: radiation cooling https://www.hko.gov.hk/en/eservices/files/webdocs_4006_e.pdf
 - NPS Death Valley: ฤดูร้อน 2024 https://www.nps.gov/deva/learn/news/2024-hottest-dv-summer.htm
 
-เครดิตภาพ: Pixabay (Pixabay Content License) — antonlukin, r-q, NickyPe, PublicDomainPictures, kasabubu, Wolfgang_Hasselmann, 23974438, iddea_photo, crew_jak, bhossfeld (ภาพครอป/ปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md)
+เครดิตภาพ: Pixabay (Pixabay Content License) — Kanenori, NickyPe, PublicDomainPictures, Wolfgang_Hasselmann, andrecosso, iddea_photo, mephala1980, r-q (ภาพครอป/ปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md)
 เพลง: "Valley Sunset" by Alejandro Magaña (A. M.) — Mixkit Stock Music Free License https://mixkit.co/free-stock-music/
 เสียงพากย์สร้างด้วย AI (ElevenLabs)
 

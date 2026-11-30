@@ -4,7 +4,7 @@
  "duration": 41.664,
  "inputs": {
   "shots.json": "a97e055e7bd989a230792f0fe6022d7ff40d3aaff3ab548652d7cc1b3e151148",
-  "footage.json": "15b6e758f856bdb030be1b9bd76be7519743c8f2c125d9979ae94d6eb2a77e79",
+  "footage.json": "4810ab6daa6fee321d10e8d94d1ec2ee62d72305769144e2c4cca67d3db056b6",
   "assets/audio/words.json": "8a94fbd8b38af78a024aa38b79a3d8e6e86930f05a99ecf3496d2053af433b3c"
  },
  "shots": [
@@ -192,7 +192,7 @@
   },
   {
    "id": "share2",
-   "src": "assets/footage/pixabay-47743.mp4",
+   "src": "assets/footage/pixabay-38084.mp4",
    "cue": "ทะเลทรายหนาวทุกที่",
    "word_at": 36.34,
    "start": 36.26,
