@@ -75,7 +75,7 @@ YR = [('2020', W['y2020'], SC['r4']['a']), ('2017', W['y2017'], SC['r4b']['a']),
       ('2011', W['y2011'], SC['r1b']['a'])]
 for y, a, end in YR:
     draw.append(dt('y' + y, 'ปี ' + y, 104, 1360, 150, 'white', a, end))   # bottom-left of the card (Y 612-1492), 44 px in
-draw.append(dt('kbt', '1984 ถ่าย → 2007 อัปยูทูบ → 2009 ดังจริง', '(w-text_w)/2', 650, 46, 'white', W['famous'], SC['r2']['a'], box=True))
+draw.append(dt('kbt', '1984 ถ่าย → 2007 อัปยูทูบ → 2009 ดังจริง', '(w-text_w)/2', 650, 36, 'white', W['famous'], SC['r2']['a'], box=True))
 draw.append(dt('own', 'เจ้าของขยับให้', '(w-text_w)/2', 1384, 56, 'white', W['owner'], SC['r2']['a'], box=True))
 draw.append(dt('hook', 'แมวดัง 5 ตัว\nบางตัวไม่ใช่แมวจริง', '(w-text_w)/2', 300, 96, 'white', 0, SC['intro']['a']))
 draw.append(dt('loop', 'แมวดัง 5 ตัว\nบางตัวไม่ใช่แมวจริง', '(w-text_w)/2', 300, 96, 'white', on_b, DUR))

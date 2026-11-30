@@ -592,15 +592,14 @@
   },
   "checks": {
     "latest": {
-      "revision": "4f99f714-eed7-4ebf-9443-ee56bbe582f9",
-      "id": "0ed47dec-cfa6-438d-b8e5-f47c76c0461e"
+      "revision": null,
+      "id": "2f0b876d-189f-45df-925c-bb24bb5662ff"
     },
     "revisions": {
       "ac28dbcb-4d9d-4cde-be5a-579cf3df47bb": [
         {
           "id": "c58a2d1c-64f8-484c-9242-a91ec853bcb8",
           "scope": "project",
-          "report": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/checks/c58a2d1c-64f8-484c-9242-a91ec853bcb8.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -630,14 +629,15 @@
           "revision": "ac28dbcb-4d9d-4cde-be5a-579cf3df47bb",
           "inputFingerprint": "b138addd336d6c7298baa8d9492905f5505cfa262a1fb7109dbe11ea8056fa86",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         }
       ],
       "c19ab115-70a5-40cf-b435-70474da6c537": [
         {
           "id": "823c2797-697f-4140-b3f3-572866560d7a",
           "scope": "project",
-          "report": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/checks/823c2797-697f-4140-b3f3-572866560d7a.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -667,14 +667,15 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         }
       ],
       "4f99f714-eed7-4ebf-9443-ee56bbe582f9": [
         {
           "id": "0ed47dec-cfa6-438d-b8e5-f47c76c0461e",
           "scope": "project",
-          "report": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/checks/0ed47dec-cfa6-438d-b8e5-f47c76c0461e.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -704,7 +705,9 @@
           "revision": "4f99f714-eed7-4ebf-9443-ee56bbe582f9",
           "inputFingerprint": "73633222cf57e1d21976cf44865711a1a1143d89e67c4990f335c43fe6a2d29d",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         }
       ]
     },
@@ -1315,7 +1318,6 @@
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-0",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-00-at-0.5s.png",
           "time": 0.5,
           "metadata": {
             "width": 1080,
@@ -1330,12 +1332,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-1",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-01-at-3s.png",
           "time": 3,
           "metadata": {
             "width": 1080,
@@ -1350,12 +1353,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-2",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-02-at-5.9s.png",
           "time": 5.9,
           "metadata": {
             "width": 1080,
@@ -1370,12 +1374,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-3",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-03-at-7.6s.png",
           "time": 7.6,
           "metadata": {
             "width": 1080,
@@ -1390,12 +1395,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-4",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-04-at-15s.png",
           "time": 15,
           "metadata": {
             "width": 1080,
@@ -1410,12 +1416,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-5",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-05-at-21.5s.png",
           "time": 21.5,
           "metadata": {
             "width": 1080,
@@ -1430,12 +1437,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-6",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-06-at-24.5s.png",
           "time": 24.5,
           "metadata": {
             "width": 1080,
@@ -1450,12 +1458,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-7",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-07-at-29.8s.png",
           "time": 29.8,
           "metadata": {
             "width": 1080,
@@ -1470,12 +1479,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-8",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-08-at-34s.png",
           "time": 34,
           "metadata": {
             "width": 1080,
@@ -1490,12 +1500,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-9",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-09-at-39.6s.png",
           "time": 39.6,
           "metadata": {
             "width": 1080,
@@ -1510,12 +1521,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-10",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-10-at-43.5s.png",
           "time": 43.5,
           "metadata": {
             "width": 1080,
@@ -1530,12 +1542,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-11",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-11-at-50.5s.png",
           "time": 50.5,
           "metadata": {
             "width": 1080,
@@ -1550,12 +1563,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-12",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-12-at-53.5s.png",
           "time": 53.5,
           "metadata": {
             "width": 1080,
@@ -1570,12 +1584,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-13",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-13-at-55s.png",
           "time": 55,
           "metadata": {
             "width": 1080,
@@ -1590,12 +1605,13 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "db3bec7b-3c82-4853-82e6-fbdb0aa0351d-14",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/3e431a4c-9243-4e60-8fde-b910f41807d7/frame-14-at-56.083s.png",
           "time": 56.083,
           "metadata": {
             "width": 1080,
@@ -1610,14 +1626,15 @@
           "revision": "c19ab115-70a5-40cf-b435-70474da6c537",
           "inputFingerprint": "44493c019c8f880c4b818e3841427535d8d4316e036f977fbe8ea22a025179f8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         }
       ],
       "9fdae876-24ea-4376-a714-fb4806acb292": [
         {
           "scope": "full",
           "id": "f8fc8806-5919-4277-98f5-4722a0196dc0-0",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/c2f6c62d-efd1-4391-b44c-2b5314956f1d/frame-00-at-3s.png",
           "time": 3,
           "metadata": {
             "width": 1080,
@@ -1632,12 +1649,13 @@
           "revision": "9fdae876-24ea-4376-a714-fb4806acb292",
           "inputFingerprint": "13bf508919917ba820ba3047f1ed59aa8c24d87bdf7d132fc21a5c4cd473fbdb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "f8fc8806-5919-4277-98f5-4722a0196dc0-1",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/c2f6c62d-efd1-4391-b44c-2b5314956f1d/frame-01-at-15s.png",
           "time": 15,
           "metadata": {
             "width": 1080,
@@ -1652,12 +1670,13 @@
           "revision": "9fdae876-24ea-4376-a714-fb4806acb292",
           "inputFingerprint": "13bf508919917ba820ba3047f1ed59aa8c24d87bdf7d132fc21a5c4cd473fbdb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "f8fc8806-5919-4277-98f5-4722a0196dc0-2",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/c2f6c62d-efd1-4391-b44c-2b5314956f1d/frame-02-at-21.5s.png",
           "time": 21.5,
           "metadata": {
             "width": 1080,
@@ -1672,12 +1691,13 @@
           "revision": "9fdae876-24ea-4376-a714-fb4806acb292",
           "inputFingerprint": "13bf508919917ba820ba3047f1ed59aa8c24d87bdf7d132fc21a5c4cd473fbdb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "f8fc8806-5919-4277-98f5-4722a0196dc0-3",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/c2f6c62d-efd1-4391-b44c-2b5314956f1d/frame-03-at-24.5s.png",
           "time": 24.5,
           "metadata": {
             "width": 1080,
@@ -1692,12 +1712,13 @@
           "revision": "9fdae876-24ea-4376-a714-fb4806acb292",
           "inputFingerprint": "13bf508919917ba820ba3047f1ed59aa8c24d87bdf7d132fc21a5c4cd473fbdb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "f8fc8806-5919-4277-98f5-4722a0196dc0-4",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/c2f6c62d-efd1-4391-b44c-2b5314956f1d/frame-04-at-56.083s.png",
           "time": 56.083,
           "metadata": {
             "width": 1080,
@@ -1712,14 +1733,15 @@
           "revision": "9fdae876-24ea-4376-a714-fb4806acb292",
           "inputFingerprint": "13bf508919917ba820ba3047f1ed59aa8c24d87bdf7d132fc21a5c4cd473fbdb",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         }
       ],
       "7523e577-504c-415e-902b-66009633dab8": [
         {
           "scope": "full",
           "id": "eb87f004-1899-4ffc-a18f-309ad6b194cf-0",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/2d116fce-a90f-49b1-a68f-1449a799ddfb/frame-00-at-56.083s.png",
           "time": 56.083,
           "metadata": {
             "width": 1080,
@@ -1734,12 +1756,13 @@
           "revision": "7523e577-504c-415e-902b-66009633dab8",
           "inputFingerprint": "9975822a2eca6754d96066e26967464231e87cefc564bec6036177e95ca383c8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         },
         {
           "scope": "full",
           "id": "eb87f004-1899-4ffc-a18f-309ad6b194cf-1",
-          "image": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/video/.hyperframes/artifacts/snapshots/2d116fce-a90f-49b1-a68f-1449a799ddfb/frame-01-at-0s.png",
           "time": 0,
           "metadata": {
             "width": 1080,
@@ -1754,7 +1777,9 @@
           "revision": "7523e577-504c-415e-902b-66009633dab8",
           "inputFingerprint": "9975822a2eca6754d96066e26967464231e87cefc564bec6036177e95ca383c8",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "56ead41a-4435-4ec4-a0d9-b7f7bb128038"
         }
       ],
       "4c28dd1c-b609-4b7e-9496-759d15da111a": [
@@ -1824,13 +1849,15 @@
   },
   "renders": {
     "latest": {
-      "id": "3651fe2d-e743-435a-90a1-cd44f273313c",
-      "completedAt": 1796019085841,
+      "id": "56ead41a-4435-4ec4-a0d9-b7f7bb128038",
+      "completedAt": 1796019572229,
       "output": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/renders/preview-placeholder-th-silent-src.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "4c28dd1c-b609-4b7e-9496-759d15da111a"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "4c28dd1c-b609-4b7e-9496-759d15da111a"
+    ]
   },
   "pendingArtifactCleanup": []
 }
