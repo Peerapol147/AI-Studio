@@ -35,7 +35,7 @@
   },
   {
    "id": "b",
-   "layout": "hero",
+   "layout": "zoom",
    "lines": [
     "ร้อนจัดตอนบ่าย",
     "ทำไม*คืนหนาว?*"
@@ -44,17 +44,43 @@
    "grade": "night",
    "tags": [
     {
+     "text": "ตอนบ่าย",
+     "tone": "hot"
+    },
+    {
      "text": "ตอนดึก",
      "tone": "cold"
     }
    ],
    "photos": {
-    "hero": "hero",
-    "bg": "bg"
+    "hero": "cold",
+    "bg": "bg",
+    "zoom": "bg2"
    },
    "pos": {
     "blur": 0,
-    "bg": "50% 20%"
+    "bg": "50% 15%",
+    "zoom": "50% 85%",
+    "ring": {
+     "left": 590,
+     "top": 660,
+     "width": 440,
+     "height": 440
+    },
+    "hero": {
+     "left": -40,
+     "top": 700,
+     "width": 760,
+     "height": 1220
+    },
+    "tags": [
+     {},
+     {
+      "left": 60,
+      "top": 1660
+     }
+    ],
+    "zoomScale": 1.4
    },
    "draft": [
     "กลางวันร้อนมาก",

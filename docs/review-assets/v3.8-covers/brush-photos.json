@@ -58,6 +58,33 @@
    "width": 1280,
    "height": 853,
    "note": ""
+  },
+  {
+   "role": "couple",
+   "file": "photos/couple.jpg",
+   "source": "pixabay",
+   "id": "3436657",
+   "page": "https://pixabay.com/photos/morning-young-couple-woman-man-3436657/",
+   "title": "Couple during morning routine in studio Photo",
+   "author": "Icons8_team",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 854,
+   "height": 1280,
+   "note": "",
+   "cutout": "photos/couple-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    93,
+    43,
+    841,
+    1280
+   ],
+   "cut_holes": 0.033,
+   "touch": [
+    "bottom"
+   ]
   }
  ]
 }

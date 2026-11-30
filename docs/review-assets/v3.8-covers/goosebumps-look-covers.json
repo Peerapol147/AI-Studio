@@ -2,7 +2,7 @@
  "covers": [
   {
    "id": "a",
-   "layout": "hero",
+   "layout": "zoom",
    "lines": [
     "ขนลุกซู่แบบนี้",
     "เป็น*สัญญาณ*อะไร?"
@@ -11,26 +11,55 @@
    "grade": "warm",
    "tags": [
     {
+     "text": "ผิวคนตอนขนลุก",
+     "tone": "white"
+    },
+    {
      "text": "เหมือนแมวพองขน",
      "tone": "hot"
     }
    ],
    "photos": {
     "hero": "hero",
-    "bg": "bg"
+    "bg": "dark",
+    "zoom": "bg"
    },
    "pos": {
-    "blur": 0,
+    "blur": 6,
+    "zoom": "55% 40%",
+    "ring": {
+     "left": 610,
+     "top": 690,
+     "width": 420,
+     "height": 420
+    },
+    "hero": {
+     "left": -40,
+     "top": 900,
+     "width": 1000,
+     "height": 1020
+    },
+    "tags": [
+     {
+      "right": 64,
+      "top": 570
+     },
+     {
+      "left": 50,
+      "top": 1720
+     }
+    ],
+    "zoomScale": 2.4,
     "arrow": {
      "from": [
-      860,
-      900
+      640,
+      1040
      ],
      "to": [
-      700,
-      1130
+      470,
+      1180
      ],
-     "bend": -0.3
+     "bend": 0.3
     }
    },
    "draft": [
@@ -40,41 +69,47 @@
   },
   {
    "id": "b",
-   "layout": "versus",
+   "layout": "hero",
    "lines": [
     "ฟังเพลงแล้ว*ขนลุก*",
     "สมองเกิดอะไรขึ้น?"
    ],
    "badge": "รู้ไหม?",
-   "grade": "cold-hot",
+   "grade": "cold",
    "tags": [
     {
-     "text": "ขนคน",
+     "text": "ท่อนนี้แหละ!",
      "tone": "cold"
-    },
-    {
-     "text": "ขนแมว",
-     "tone": "hot"
     }
    ],
    "photos": {
-    "hero": "hero",
-    "bg": "bg",
-    "bg2": "catfull"
+    "hero": "music",
+    "bg": "stage"
+   },
+   "pos": {
+    "blur": 8,
+    "hero": {
+     "left": 0,
+     "top": 600,
+     "width": 1080,
+     "height": 1600
+    },
+    "arrow": {
+     "from": [
+      880,
+      880
+     ],
+     "to": [
+      930,
+      1110
+     ],
+     "bend": -0.25
+    }
    },
    "draft": [
     "ฟังเพลงแล้วขนลุก",
     "สมองทำงานอย่างไร?"
-   ],
-   "pos": {
-    "bg2": "30% 40%",
-    "hero": {
-     "left": 200,
-     "top": 900,
-     "width": 880,
-     "height": 1020
-    }
-   }
+   ]
   }
  ]
 }

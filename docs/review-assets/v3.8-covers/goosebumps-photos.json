@@ -43,18 +43,63 @@
    ]
   },
   {
-   "role": "catfull",
-   "file": "photos/catfull.jpg",
+   "role": "music",
+   "file": "photos/music.jpg",
    "source": "pixabay",
-   "id": "6522126",
-   "page": "https://pixabay.com/photos/cat-tabby-pet-feline-animal-fur-6522126/",
-   "title": "Alert tabby cat with arched back photo",
-   "author": "artellliii72",
+   "id": "5725319",
+   "page": "https://pixabay.com/photos/woman-tears-headphones-cry-music-5725319/",
+   "title": "Crying woman with headphones closeup Photo",
+   "author": "Alessandra_Ceja19",
    "license": "Pixabay Content License",
    "ai": "ok",
    "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
-   "width": 1280,
-   "height": 853,
+   "width": 853,
+   "height": 1280,
+   "note": "",
+   "cutout": "photos/music-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    0,
+    0,
+    853,
+    1280
+   ],
+   "cut_holes": 0.0,
+   "touch": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ]
+  },
+  {
+   "role": "dark",
+   "file": "photos/dark.jpg",
+   "source": "pixabay",
+   "id": "7664142",
+   "page": "https://pixabay.com/photos/fairy-lights-christmas-template-7664142/",
+   "title": "Festive string lights at night, photo",
+   "author": "Mylene2401",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 960,
+   "height": 1280,
+   "note": ""
+  },
+  {
+   "role": "stage",
+   "file": "photos/stage.jpg",
+   "source": "pixabay",
+   "id": "19187",
+   "page": "https://pixabay.com/photos/abstract-background-blue-bright-19187/",
+   "title": "Blue flower light decoration Photo",
+   "author": "PublicDomainPictures",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 853,
+   "height": 1280,
    "note": ""
   }
  ]

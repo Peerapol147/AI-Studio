@@ -27,17 +27,6 @@
      "top": 690,
      "width": 440,
      "height": 440
-    },
-    "arrow": {
-     "from": [
-      610,
-      1070
-     ],
-     "to": [
-      430,
-      1180
-     ],
-     "bend": -0.3
     }
    },
    "draft": [
@@ -61,8 +50,35 @@
     }
    ],
    "photos": {
-    "hero": "hero",
+    "hero": "couple",
     "bg": "bg"
+   },
+   "pos": {
+    "blur": 4,
+    "hero": {
+     "left": 0,
+     "top": 490,
+     "width": 1080,
+     "height": 1900
+    },
+    "arrow": {
+     "from": [
+      820,
+      1545
+     ],
+     "to": [
+      690,
+      1140
+     ],
+     "bend": 0.3
+    },
+    "tags": [
+     {
+      "right": 64,
+      "top": 1560,
+      "transform": "rotate(-3deg)"
+     }
+    ]
    },
    "draft": [
     "คุณบ้วนน้ำตามทุกครั้งหรือไม่",

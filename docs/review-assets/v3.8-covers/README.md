@@ -1,28 +1,27 @@
-# v3.8 ปกภาพจริงตัดต่อ: ตัวอย่าง 3 ตอน (ก่อน/หลัง) · 2026-11-30
+# v3.8 ปกภาพจริงตัดต่อ: ตัวอย่าง 3 ตอน (ก่อน/หลัง) · 2026-11-30 (รอบ 2 หลังห้องตรวจ)
 
 ผู้ใช้: "ปกโคตรจะกากเลยปกติอะ ใช้ภาพต่างๆ มาตัดต่อ ทำสี ลูกเล่นให้โดดเด่น วางจัด Layout ให้ดี" แบบที่ชอบ = ปกทะเลทราย (handoff `claude/sleepy-lovelace-ibes4q`) + ปก A never-colonized
+รอบ 2 แก้ตามห้องตรวจ (`docs/review-v3.8-covers.md` บน `claude/review-v3.8-covers`, เฉลี่ย 5.8/10): **A/B คนละตัวเด่นทุกตอน**, ตัวเด่นกลืนฉาก (light wrap + ย้อมโทนฉาก + เงาสัมผัส แทนออร่าดำ), ลูกศรชี้สิ่งที่ข้อความพูดถึง, ภาพตรงความหมาย
 
-ทำด้วยระบบใหม่ทั้งหมด: `tools/cover_photos.py` (หา/ไลเซนส์/ป้าย AI/ตัดพื้น) → `look.json` covers[] → `templates/brainrot-v3/cover.html` → `tools/cover_shot.js` → `tools/cover_check.py --final` (ผ่านทั้ง 3 ตอน)
-ข้อความปก A ใช้ข้อความเดิมของตอน (ทะเลทรายใช้ข้อความที่ผู้ใช้อนุมัติ) เพื่อเทียบที่หน้าตาอย่างเดียว · **ไม่ได้แตะ `projects/` ของตอนเหล่านี้** ทำในโฟลเดอร์ชั่วคราวแล้วคัดลอกผลมาที่นี่
+ทำด้วยระบบใหม่ทั้งหมด: `tools/cover_photos.py` → `look.json` covers[] → `templates/brainrot-v3/cover.html` → `tools/cover_shot.js` → `tools/cover_check.py --final` (ผ่านทั้ง 6 ภาพ)
+ข้อความใช้ข้อความเดิมของตอน (ทะเลทราย A = ข้อความที่ผู้ใช้อนุมัติ) · **ไม่ได้แตะ `projects/` ของตอนเหล่านี้** ทำในโฟลเดอร์ชั่วคราวแล้วคัดลอกผลมาที่นี่
 
-| ตอน | layout ปก A | ก่อน → หลัง | ปก B (แบบที่ 2 สำหรับ A/B) |
+| ตอน | ปก A | ปก B | แก้จากรอบ 1 |
 |---|---|---|---|
-| ทะเลทรายหนาวตอนกลางคืน | `split` อูฐคร่อมรอยต่อ ฟ้าดาว (หนาว) / ทรายแดดจ้า (ร้อน) | `desert-before-after.jpg` | `hero` อูฐใต้ฟ้าดาว |
-| แปรงฟันแล้วบ้วนน้ำ | `zoom` คนแปรงฟัน + วงซูมยาสีฟัน + ลูกศรวาดมือชี้ปาก | `brush-before-after.jpg` | `hero` |
-| ขนลุก | `hero` แมวพองขนหลังโก่ง บนผิวขนลุก | `goosebumps-before-after.jpg` | `versus` ขนคน / ขนแมว |
+| ทะเลทราย | `split` อูฐคร่อมรอยต่อ ฟ้าดาว (ตอนดึก) / ทรายแดดจ้า (ตอนบ่าย) | `zoom` ผู้หญิงห่มผ้ากอดตัวหนาวใต้ฟ้าดาว + วงซูมทรายร้อนตอนบ่าย ลูกศรจากวงไปที่คนหนาว | B เดิมอูฐตัวเดิม + ลูกศรชี้ตาอูฐ |
+| แปรงฟัน | `zoom` คนแปรงฟัน + วงยาสีฟัน ลูกศรชี้ปาก/แปรง | `hero` คู่รักแปรงฟันตอนเช้า (คนละคนกับ A) ป้าย "ถุยพอ ไม่ต้องบ้วน" ลูกศรชี้ปาก/แปรง | B เดิมคนเดียวกับ A |
+| ขนลุก | `zoom` แมวหลังโก่งขนพอง + วงซูมผิวคนขนลุก (ขนตั้ง/ตุ่ม) ลูกศรจากวงไปขนแมว | `hero` คนฟังเพลงน้ำตาไหล ใส่หูฟัง ป้าย "ท่อนนี้แหละ!" ลูกศรชี้หูฟัง | A เดิมผิวขยายเป็นผนังส้ม, B เดิม "ขนคน" เป็นขาแมว |
 
-ภาพรวม: `all-before-after.jpg` · ปกเต็ม: `*-after-a.jpg`, `*-after-b.jpg` · ย่อ 200 px: `*-after-*-200.png` · ปกเดิม: `*-before-a.jpg`
-สเปก: `*-look-covers.json` (ใส่ใน look.json ของตอนได้เลย) · เครดิต/ไลเซนส์/ป้าย AI: `*-photos.json`
+ภาพรวม: `all-before-after.jpg` (ปกเดิม / A / B) · ต่อตอน: `*-before-after.jpg` (มีขนาด 200 px) · ปกเต็ม: `*-after-a.jpg`, `*-after-b.jpg` · ปกเดิม: `*-before-a.jpg`
+สเปก: `*-look-covers.json` (ใส่ใน look.json ของตอนได้เลย) · เครดิต/ไลเซนส์/ป้าย AI: `*-photos.json` (`covers/photos/` ไม่อยู่ใน git: `python3 tools/cover_photos.py restore <project>`)
 
-## เครดิตภาพ (Pixabay Content License ทั้งหมด, `isAiGenerated=false` ทุกภาพ)
-- ทะเลทราย: อูฐ Alcantrez https://pixabay.com/photos/camel-desert-sahara-artiodactyla-5778750/ (ตัดพื้นหลัง) · ฟ้าดาว farahjamalalfatly https://pixabay.com/photos/astronomy-galaxy-moon-sky-space-3281138/ · เนินทราย Wolfgang_Hasselmann https://pixabay.com/photos/desert-sahara-sand-landscape-dry-4134918/
-- แปรงฟัน: คนแปรงฟัน PublicDomainPictures https://pixabay.com/photos/brush-oral-care-clean-dental-18729/ (ตัดพื้นหลัง) · ห้องน้ำ 23555986 https://pixabay.com/photos/bathroom-real-estate-interior-house-8385147/ · แปรง+ยาสีฟัน AS_Photography https://pixabay.com/photos/toothpaste-toothbrush-white-1786388/
-- ขนลุก: แมว artellliii72 https://pixabay.com/photos/cat-tabby-pet-feline-animal-fur-6522126/ (ตัดพื้นหลัง) · ผิวขนลุก physicsgirl https://pixabay.com/photos/goosebumps-cold-arm-885563/
-ทุกภาพ: ครอป ปรับสี ตัดต่อรวมภาพ (ภาพประกอบปก ไม่ใช่ภาพถ่ายต่อเนื่องจริง)
+## เครดิตภาพ (Pixabay Content License ทั้งหมด, `isAiGenerated=false` ทุกภาพ; ครอป ปรับสี ตัดต่อรวมภาพ)
+- ทะเลทราย: อูฐ Alcantrez https://pixabay.com/photos/camel-desert-sahara-artiodactyla-5778750/ (ตัดพื้น) · ฟ้าดาว farahjamalalfatly https://pixabay.com/photos/astronomy-galaxy-moon-sky-space-3281138/ · เนินทราย Wolfgang_Hasselmann https://pixabay.com/photos/desert-sahara-sand-landscape-dry-4134918/ · ผู้หญิงห่มผ้า Surprising_Media https://pixabay.com/photos/woman-pretty-portrait-looking-side-7607695/ (ตัดพื้น)
+- แปรงฟัน: คนแปรงฟัน PublicDomainPictures https://pixabay.com/photos/brush-oral-care-clean-dental-18729/ (ตัดพื้น) · ห้องน้ำ 23555986 https://pixabay.com/photos/bathroom-real-estate-interior-house-8385147/ · แปรง+ยาสีฟัน AS_Photography https://pixabay.com/photos/toothpaste-toothbrush-white-1786388/ · คู่รักแปรงฟัน Icons8_team https://pixabay.com/photos/morning-young-couple-woman-man-3436657/ (ตัดพื้น)
+- ขนลุก: แมว artellliii72 https://pixabay.com/photos/cat-tabby-pet-feline-animal-fur-6522126/ (ตัดพื้น) · ผิวขนลุก physicsgirl https://pixabay.com/photos/goosebumps-cold-arm-885563/ · ไฟประดับ Mylene2401 https://pixabay.com/photos/fairy-lights-christmas-template-7664142/ · คนฟังเพลง Alessandra_Ceja19 https://pixabay.com/photos/woman-tears-headphones-cry-music-5725319/ (ตัดพื้น) · แสงฟ้าพื้นหลัง PublicDomainPictures https://pixabay.com/photos/abstract-background-blue-bright-19187/
 
 ## ผล cover_check (--final) และสิ่งที่ต้องรู้ตรงๆ
-- ทั้ง 3 ตอน `cover: OK`; WARN: ขนลุก ปก A ฉากหลังผิวขยาย 2.1 เท่า, ปก B ภาพแมวเต็มขยาย 2.3 เท่า (Pixabay ให้ไม่เกิน 1280 px) เปิดดูเต็มขนาดแล้ว ฉากหลังมีเงา/เกรนกลบ ไม่เห็นแตก
-- ปกเดิม 6 ภาพของ 3 ตอนนี้ **ตกเช็กใหม่ทุกภาพ** ด้วยเกณฑ์ภาพอย่างเดียว (พื้นเรียบ 30-57%, สีจืด 41-47, สว่างเฉลี่ย 0.60-0.81)
-- ปกทะเลทรายแบบที่ผู้ใช้อนุมัติ (handoff) วัดได้ พื้นเรียบ 9% สี 95 → ผ่านเกณฑ์ใหม่ (เกณฑ์ตั้งจากของจริงที่ผู้ใช้ตีตก/อนุมัติ)
-- ตัดพื้นใช้ rembg `birefnet-general-lite` (u2net ตัดแมว/เสื้อขาวเป็นรู) ขอบละเอียดพอที่ขนาดมือถือ แต่ซูมเต็มยังเห็นขอบขนแมว/ขนอูฐนุ่มกว่าจริงเล็กน้อย
-- ปก B ขนลุก (versus) ข้อความ "ฟังเพลงแล้วขนลุก" ไม่ตรงกับภาพแมว: เป็นตัวอย่าง layout เท่านั้น ถ้าใช้จริงควรหาภาพคนใส่หูฟังมาแทนฝั่งซ้าย
+- ทั้ง 6 ภาพ `cover: OK` ไม่มี WARN; ปกเดิม 6 ภาพของ 3 ตอนนี้ตกเกณฑ์ภาพใหม่ทุกภาพ
+- เปิดดูเต็มขนาดทุกภาพแล้ว; ที่ยังรู้สึกว่าอ่อนสุด: ทะเลทราย B (ความหมาย "บ่ายร้อน → คืนหนาว" อยู่ที่วงซูม+ป้าย ต้องอ่านป้ายถึงเข้าใจ) และแปรงฟัน B (ห้องน้ำค่อนข้างสว่าง ผ่านเกณฑ์แต่ไม่เข้มเท่าภาพอื่น)
+- วงซูมขนลุก A: ตุ่มขนลุกเห็นชัดที่ขนาดเต็ม ที่ 200 px เห็นเป็นผิวมีขนตั้ง
+- ผู้ใช้ยังไม่ได้ให้คะแนนรอบนี้ (คะแนน ≥8 เป็นเป้าของห้องวางแผน ไม่ใช่ผลวัด)

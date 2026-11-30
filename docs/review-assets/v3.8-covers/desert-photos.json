@@ -56,6 +56,33 @@
    "width": 853,
    "height": 1280,
    "note": ""
+  },
+  {
+   "role": "cold",
+   "file": "photos/cold.jpg",
+   "source": "pixabay",
+   "id": "7607695",
+   "page": "https://pixabay.com/photos/woman-pretty-portrait-looking-side-7607695/",
+   "title": "Thoughtful woman wrapped in a blanket outdoors photo",
+   "author": "Surprising_Media",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 853,
+   "height": 1280,
+   "note": "",
+   "cutout": "photos/cold-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    107,
+    55,
+    826,
+    1280
+   ],
+   "cut_holes": 0.0,
+   "touch": [
+    "bottom"
+   ]
   }
  ]
 }
