@@ -1,7 +1,7 @@
 {
  "lead": 0.08,
  "topic": {
-  "th": "หนาว"
+  "th": "ทะเลทราย"
  },
  "pace": "ตัดถี่ ~2 วิ สลับฟุตเทจจริง (ทะเลทราย ท้องฟ้า ดาว) กับกราฟิกลูกศรความร้อนฉากเดียว morph ต่อเนื่อง จุดดึงใหม่ทุก ~4-5 วิ",
  "shots": [
@@ -71,7 +71,7 @@
    "cue": {
     "th": "แห้งมาก"
    },
-   "beat": "reveal",
+   "beat": "explain",
    "want": "dry cracked desert ground arid"
   },
   {
@@ -79,7 +79,7 @@
    "cue": {
     "th": "แทบไม่มี"
    },
-   "beat": "reveal",
+   "beat": "explain",
    "want": "graphic: ท้องฟ้าว่าง ไอน้ำจุดเล็กๆ หายไป",
    "footage": false
   },
@@ -88,7 +88,7 @@
    "cue": {
     "th": "ฟ้าก็โปร่ง"
    },
-   "beat": "reveal",
+   "beat": "explain",
    "want": "clear night sky stars desert"
   },
   {

@@ -1,0 +1,93 @@
+[
+ {
+  "t": 2.26,
+  "type": "scene_cut",
+  "desc": "cut to night dunes",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -9
+ },
+ {
+  "t": 3.82,
+  "type": "appear",
+  "desc": "blanket drops in",
+  "sfx": "pop/kenney-interface-drop-001.ogg",
+  "gain": -8
+ },
+ {
+  "t": 5.92,
+  "type": "scene_cut",
+  "desc": "cut to clouds",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -10
+ },
+ {
+  "t": 8.4,
+  "type": "appear",
+  "desc": "heat arrows appear",
+  "sfx": "pop/kenney-interface-drop-001.ogg",
+  "gain": -9
+ },
+ {
+  "t": 12.86,
+  "type": "appear",
+  "desc": "cloud holds heat",
+  "sfx": "pop/kenney-interface-drop-001.ogg",
+  "gain": -9
+ },
+ {
+  "t": 15.08,
+  "type": "scene_cut",
+  "desc": "cut to dry ground",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -10
+ },
+ {
+  "t": 19.4,
+  "type": "scene_cut",
+  "desc": "heat escapes",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -9
+ },
+ {
+  "t": 20.88,
+  "type": "scene_cut",
+  "desc": "cut to sand (twist)",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -10
+ },
+ {
+  "t": 23.6,
+  "type": "appear",
+  "desc": "gauges rise",
+  "sfx": "pop/kenney-interface-drop-001.ogg",
+  "gain": -9
+ },
+ {
+  "t": 26.38,
+  "type": "scene_cut",
+  "desc": "Death Valley card",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -9
+ },
+ {
+  "t": 30.96,
+  "type": "appear",
+  "desc": "92 F number lands",
+  "sfx": "ding/kenney-interface-confirmation-001.ogg",
+  "gain": -8
+ },
+ {
+  "t": 33.34,
+  "type": "appear",
+  "desc": "share beat",
+  "sfx": "pop/kenney-interface-drop-001.ogg",
+  "gain": -9
+ },
+ {
+  "t": 36.42,
+  "type": "scene_cut",
+  "desc": "cta camp",
+  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "gain": -10
+ }
+]

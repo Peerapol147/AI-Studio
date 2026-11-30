@@ -3,8 +3,8 @@
  "lead": 0.08,
  "duration": 39.5,
  "inputs": {
-  "shots.json": "5e9704591080c3007831e4e6fcffb839eb9fbb6378e436fe8d70e61cc22fb384",
-  "footage.json": "3bb8428d1f70ff07d6050ec4b9b821a465f9fbcee962ac49bc1d638f2baf01ed",
+  "shots.json": "b80eb4a69cc0ba4cfc4deaeddf9ddcf3091cd30fdccb8cbcc829e41951460f9d",
+  "footage.json": "cbba015a67d8c66ac53eea2ef7a5db2d028037695551f1ed420fa81e9e56b5c2",
   "assets/audio/words.json": "54b18d42766934790ecb28d5e7507a70374dfa997658629dff55b4981ed03c8f"
  },
  "shots": [
@@ -85,7 +85,7 @@
    "cue": "แห้งมาก",
    "word_at": 15.14,
    "start": 15.06,
-   "beat": "reveal",
+   "beat": "explain",
    "end": 16.44,
    "dur": 1.38
   },
@@ -95,17 +95,17 @@
    "cue": "แทบไม่มี",
    "word_at": 16.52,
    "start": 16.44,
-   "beat": "reveal",
+   "beat": "explain",
    "end": 17.76,
    "dur": 1.32
   },
   {
    "id": "clear",
-   "src": "assets/footage/pixabay-407.mp4",
+   "src": "assets/footage/pixabay-1775745.jpg",
    "cue": "ฟ้าก็โปร่ง",
    "word_at": 17.84,
    "start": 17.76,
-   "beat": "reveal",
+   "beat": "explain",
    "end": 19.38,
    "dur": 1.62
   },
@@ -203,7 +203,7 @@
   },
   {
    "id": "camp",
-   "src": "assets/footage/pixabay-320452.mp4",
+   "src": "assets/footage/pixabay-548022.jpg",
    "cue": "ใครเคยนอน",
    "word_at": 36.48,
    "start": 36.4,
