@@ -246,7 +246,7 @@
     "music_file": null
   },
   "fx": {
-    "_doc": "dev v3.8 (ผู้ใช้ 2026-11-30 \"ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก\"): ชุดลูกเล่นต่อตอน look.json \"fx\" = {text, hit, impact, cut, ramp, beat}. tools/look.py pick สุ่มทุกช่องให้ต่างจากตอนก่อน (กัน inauthentic content); ไม่มี \"fx\" ใน look.json = build_index สุ่มจาก hash ของ look. ความหนาแน่นลูกเล่นสูงทั้งคลิปเสมอ (ไม่ใช่ช่องสุ่ม) — ดู templates/brainrot-v3/TEMPLATE.md หัวข้อ motion v3.8",
+    "_doc": "dev v3.8 (ผู้ใช้ 2026-11-30 \"ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก\"): ชุดลูกเล่นต่อตอน look.json \"fx\" = {text, hit, impact, cut, ramp, beat}. tools/look.py pick สุ่มทุกช่องให้ต่างจากตอนก่อน (กัน inauthentic content); ไม่มี \"fx\" ใน look.json = build_index สุ่มจาก hash ของ look. ความหนาแน่นลูกเล่นสูงทั้งคลิปเสมอ (ไม่ใช่ช่องสุ่ม) — ดู templates/brainrot-v3/TEMPLATE.md หัวข้อ motion v3.8 | 2026-11-30 ผู้ใช้ (ดูปก) \"มันซ้ำและไม่หลากหลาย … จะทำเหมือนเดิมเปลี่ยนรูปเฉยๆ มันก็น่าเบื่อ\": pick เลือกค่าที่ไม่ได้ใช้ใน 3 ตอนล่าสุดก่อน; check ERROR ถ้ารูปแบบ (caption/transition/opening/cover/fx.text/hit/impact/sticker/cut) ต่างจากตอนใดใน 3 ตอนล่าสุดไม่ถึง 3 ด้าน (สี/ฟอนต์ไม่นับ)",
     "text": {
       "pop": {
         "label": "คำเด้งขยายทีละคำ (spring)"
@@ -317,6 +317,17 @@
       },
       "edge": {
         "label": "ขอบจอเรืองแสงสี accent ตามจังหวะเพลง"
+      }
+    },
+    "sticker": {
+      "badge": {
+        "label": "เหรียญกลมมันวาว ขอบขาวไดคัท"
+      },
+      "tag": {
+        "label": "การ์ดมุมมนเอียง + ป้ายชื่อแคปซูล"
+      },
+      "burst": {
+        "label": "ดาวระเบิด (starburst) สี accent"
       }
     }
   }

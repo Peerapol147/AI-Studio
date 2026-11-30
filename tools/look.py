@@ -311,6 +311,13 @@ def check(root, project, final=False, use_git=True):
                 errs.append(f'fx.{slot}: {v!r} not in templates/looks/looks.json fx.{slot} ({", ".join(opts)})')
         if rec and rec[0]['look'].get('fx') == fx:
             warns.append(f'fx {fx} = previous episode {rec[0]["id"]}: draw another (tools/look.py pick)')
+        # user 2026-11-30 "มันซ้ำและไม่หลากหลาย … เปลี่ยนรูปเฉยๆ มันก็น่าเบื่อ": the FORM must change, not only colours
+        for r in rec:
+            d = style_diff(r['look'], look)
+            if len(d) < STYLE_MIN:
+                errs.append(f'style differs from {r["id"]} in only {len(d)} of {len(STYLE_DIMS)} ways ({", ".join(d) or "none"}); '
+                            f'need >= {STYLE_MIN} (caption / transition / opening / cover / fx text, hit, impact, sticker, cut) '
+                            '- colour and font do not count')
     if not look.get('music_file'):
         (errs if final else warns).append('music_file not set (voice step writes the chosen track into look.json)')
     if not ct:
@@ -318,10 +325,34 @@ def check(root, project, final=False, use_git=True):
     return errs, warns, rec
 
 
+STYLE_DIMS = ('caption', 'transition', 'opening', 'cover', 'fx.text', 'fx.hit', 'fx.impact', 'fx.sticker', 'fx.cut')
+STYLE_MIN = 3
+
+
+def style_of(look, dim):
+    if not dim.startswith('fx.'):
+        return look.get(dim)
+    v = (look.get('fx') or {}).get(dim[3:])
+    return v[0] if isinstance(v, list) and v else v
+
+
+def style_diff(a, b):
+    """Style dimensions (not colour / font) where look a differs from look b; an older look without fx differs in fx."""
+    return [d for d in STYLE_DIMS if style_of(a, d) is None or style_of(a, d) != style_of(b, d)]
+
+
 def pick_fx(cat, project, rec, pins):
     """One motion set per episode (dev v3.8): every slot drawn from looks.json "fx" by a hash of the project, never the
     previous episode's value when there is another option; cut = 2-3 accents that alternate inside the clip."""
     prev = (rec[0]['look'].get('fx') or {}) if rec else {}
+    used = [(r['look'].get('fx') or {}) for r in rec]          # newest first
+
+    def age(slot, o):        # not used in the last 3 = best, else the one used longest ago (like the visual axes)
+        for k, f in enumerate(used):
+            v = f.get(slot)
+            if o == v or (isinstance(v, list) and v[:1] == [o]):
+                return k
+        return RECENT + 1
     out = {}
     for slot, opts in cat.get('fx', {}).items():
         if slot.startswith('_'):
@@ -331,7 +362,7 @@ def pick_fx(cat, project, rec, pins):
             v = pins[f'fx.{slot}']
             out[slot] = v.split('/') if slot == 'cut' else v
             continue
-        rank = sorted(opts, key=lambda o: hashlib.sha256(f'{project.name}|fx|{slot}|{o}'.encode()).hexdigest())
+        rank = sorted(opts, key=lambda o: (-age(slot, o), hashlib.sha256(f'{project.name}|fx|{slot}|{o}'.encode()).hexdigest()))
         if slot == 'cut':
             n = 2 + int(hashlib.sha256(f'{project.name}|fxn'.encode()).hexdigest(), 16) % 2
             pick_ = [o for o in rank if o not in (prev.get('cut') or [])[:1]][:n]

@@ -48,3 +48,11 @@ contact sheets: `docs/review-assets/dev-v3.8-demo-sheet-0{1,2,3}.jpg`; ภาพ
 - กฎซับ ≥0.4 วิ ชนกับเสียงที่เร็วขึ้นบ่อย (เดโมต้องรวม 5 ก้อน) — ซับทีละคำช่วยให้อ่านทัน แต่ยังไม่ลดเกณฑ์
 - ภาพ footage เพิ่มบางไฟล์ไม่ได้ใช้ (เครดิตยังอยู่ใน `projects/_demo-v3.8/assets/CREDITS.md`)
 - `hyperframes` 0.9.61 (มี 0.10.2) ไม่ได้อัปเกรด; เรนเดอร์ 28 วิ ~7 นาทีในคอนเทนเนอร์นี้
+
+## เพิ่ม (ห้องวางแผน 2026-11-30 หลังผู้ใช้ดูปก: "มันซ้ำและไม่หลากหลาย … เปลี่ยนรูปเฉยๆ มันก็น่าเบื่อ")
+- `look.py check` ERROR ถ้ารูปแบบต่างจาก**แต่ละ**ตอนใน 3 ตอนล่าสุดไม่ถึง 3 ใน 9 ด้าน (caption, transition, opening, cover, fx.text, fx.hit, fx.impact, fx.sticker, fx.cut) — สี/ฟอนต์ไม่นับ; ตอนเก่าไม่มี fx = ต่างด้าน fx
+- `pick` ทุกช่อง fx เลือกค่าที่ไม่ได้ใช้ใน 3 ตอนล่าสุดก่อน (เดิมแค่ไม่ซ้ำตอนก่อน) — เทสต์: pick ต่อกัน 6 ตอน ทุกตอนต่างจาก 3 ตอนก่อน ≥3 ด้าน, ลอกตอนก่อนเปลี่ยนแค่สี/ฟอนต์ = ERROR "in only 0 of 9 ways"
+- ช่อง fx ใหม่ `sticker`: badge (เหรียญ) / tag (การ์ดเอียง + ป้ายแคปซูล) / burst (ดาวระเบิด)
+- เดโม 2 ตอนติดกัน (pick จริงจากประวัติช่อง, เสียงเดโมเดิม ไม่ใช้โควตา ElevenLabs) ต่างกันครบ 9/9 ด้าน: `docs/review-assets/dev-v3.8-variety-AB.jpg`
+  A: ocean-teal / box / pov / card / wipe / typewriter+slam / shake / cut blur,kick / tag
+  B: sunrise-coral / pop / midstory / stack / zoom / pop+scalein / punch / cut whip,glitch,kick / burst
