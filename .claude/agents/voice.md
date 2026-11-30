@@ -27,6 +27,8 @@ tools: Bash, Read, Write, Glob, Skill
   ได้เฉพาะ CC0 / CC BY จาก Jamendo และ Wikimedia พร้อมเครดิตใน `assets/CREDITS.md` อัตโนมัติ
   ดึงมา 3 ตัวเลือก ฟังความยาวและอารมณ์ (ffprobe) แล้วเลือก 1 ตัว ลบที่ไม่ใช้ทิ้ง และรัน `python3 tools/credits.py remove <project> audio/<ไฟล์>` ทีละไฟล์ที่ทิ้ง (ลบไฟล์เฉยๆ เครดิตไม่หาย เพราะ clone ใหม่ก็ไม่มีไฟล์สื่อ) ห้ามแก้ในบล็อก auto-credits ด้วยมือ
   เพลงต้องยาวกว่าคลิป หรือวนได้เนียน (long ใช้ 2 เพลงสลับช่วงได้)
+  **เกณฑ์เพลง (dev v3.8, ผู้ใช้ 2026-11-30 "ใช้เพลงค่อนข้างสนุก"):** ~110-140 BPM, upbeat/energetic, มี drop ที่วางตรง hook ได้; ห้าม lofi/ambient/เปียโนเศร้าในช่อง knowledge shorts
+  ทุกตัวเลือก: `python3 tools/beats.py assets/audio/<ไฟล์> --dur <ความยาวคลิป> --shots assets/audio/shots-th.json` ต้อง `music: OK` (ได้ `assets/audio/beats.json` ที่ editor ใช้ตัด/เต้นตามจังหวะ และ `music_start` สำหรับมิกซ์) ดูรายละเอียด `.claude/skills/sound-effects/MUSIC.md`
   **Openverse 429 / music.sh ล้ม (never-colonized 2026-11-27): ทางสำรองเพลง CC BY = โหลดตรงจาก Jamendo**
   `bash tools/get.sh "https://prod-1.storage.jamendo.com/?trackid=<id>&format=mp31" assets/audio/music-jamendo-<id>.mp3`
   ใช้ได้เฉพาะ track ที่**ยืนยันไลเซนส์แล้ว**จากหน้า track ของ Jamendo (`https://www.jamendo.com/track/<id>`: CC BY / CC BY-SA / CC0, ไม่มี NC/ND)

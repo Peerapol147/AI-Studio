@@ -79,7 +79,7 @@ python3 tools/sound_pass_vo.py --video renders/<slug>-<lang>-silent.mp4 --voice 
   --manifest .claude/skills/sound-effects/sfx/manifest.json --out renders/sound-<lang> \
   --music-source "<เพลง> by <ศิลปิน> <ลิงก์>" --music-license "CC BY 3.0"
 ```
-**ค่ามาตรฐานมิกซ์ (ผู้ใช้ 2026-11-26 "เพลงก็ดังเกิน", feedback palmaris ข้อ 4):** เพลง `--music-db -24`, duck `--duck-db 8` (= ค่าเริ่มต้นของสคริปต์แล้ว ไม่ต้องใส่),
+**ค่ามาตรฐานมิกซ์ (dev v3.8 แทน -24 dB คงที่):** เพลงตั้งตาม**ความดังจริงเทียบเสียงพูด** `--music-lu 19` (ค่าเริ่มต้น: ต่ำกว่าพูด 19 LU ไม่ว่ามาสเตอร์ดังแค่ไหน; ทะเลทราย 2026-11-30 เพลง -22 LUFS ที่ -24 dB = ต่ำกว่าพูด 37 LU ไม่ได้ยิน), duck `--duck-db 8`, `--music-start` จาก `assets/audio/beats.json` (`tools/beats.py`: เพลงเริ่มที่ drop ตรง hook, คัตลงจังหวะ); SOUND.md WARN ถ้าเพลงไม่อยู่ 17-21 LU ใต้พูด
 เสียงพากย์ต้องผ่าน `tools/vo_finish.sh` (-18 LUFS) **ก่อน** words และก่อนมิกซ์ → เพลงต่ำกว่าเสียงพูด ~20 LU; SOUND.md ขึ้น `WARN` ถ้าพากย์ไม่ใกล้ -18 หรือเพลงต่ำกว่าพูดไม่ถึง 12 LU = แก้ก่อนส่ง
 cues: list ของ `{"t": วินาที, "type": "appear|scene_cut|...", "desc": "...", "sfx": "kit/pop.ogg", "gain": -8}` (ไฟล์ sfx อ้างจาก `.claude/skills/sound-effects/sfx/`) ตัวอย่าง: `templates/brainrot-v2/sound/cues-th.json` (สร้างด้วย `sound/make_cues.py`)
 
@@ -93,7 +93,7 @@ cues: list ของ `{"t": วินาที, "type": "appear|scene_cut|...", 
 - **Motion v3.8 (ผู้ใช้ 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก"):** ทุกช็อตต้องมีของขยับนอกจากกล้อง; ภาพนิ่ง = parallax 2.5D อัตโนมัติ + ลูกเล่น (focus/sticker/counter);
   ใช้คลังใน `templates/brainrot-v3/TEMPLATE.md` หัวข้อ "Motion v3.8" (`episode.json` `"fx"`, split screen, `tools/speed_ramp.sh`); build ต้องไม่มี WARN ความหนาแน่น (`fx: ... events/s` ≥0.5)
 - ซับ 1-3 คำ (อังกฤษ 1-4) **ทุกก้อน ≥0.4 วิ**, ขาวขอบดำ, ~60-62% ความสูง, Kanit 700 จาก `assets/fonts/` (v3: ฟอนต์/แบบซับตาม look.json ใน `video/fonts/`), ข้อความต้องตรงเสียงที่อ่านจริง (ดูจาก words.json ไม่ใช่บท)
-- เสียง: -16 LUFS, true peak < -4 dBFS วัดจากไฟล์ MP4 จริง; พากย์ดิบ normalize -18 LUFS ก่อนมิกซ์, เพลง -24 dB duck 8 dB (หัวข้อ "มิกซ์เสียง")
+- เสียง: -16 LUFS, true peak < -4 dBFS วัดจากไฟล์ MP4 จริง; พากย์ดิบ normalize -18 LUFS ก่อนมิกซ์, เพลงต่ำกว่าพูด 19 LU (`--music-lu`) duck 8 dB (หัวข้อ "มิกซ์เสียง")
 
 ## เรียนสไตล์จากคลิปตัวอย่าง
 ห้ามดาวน์โหลดจาก YouTube เอง ขอให้ผู้ใช้ส่งไฟล์ (อัดหน้าจอได้) แล้ว: ffmpeg contact sheet ทุก 1 วิ, `select='gt(scene,0.3)'` นับจุดตัด, ถอดเสียงด้วย ElevenLabs `scribe_v1` (ภาษาไทยได้) วัดความเร็วพูด/ความยาวบท, ดูซับ (ตำแหน่ง ขนาด กี่คำ) → เขียน `channels/<channel>/style.md` เรียนแค่รูปแบบ ไม่ลอกเนื้อหา
