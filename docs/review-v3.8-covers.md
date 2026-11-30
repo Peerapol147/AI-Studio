@@ -131,7 +131,7 @@
 
 ## ฐาน/diff ✅
 - ad78ed1 ยังเป็น ancestor · ไม่แตะ `projects/` · ไฟล์ใหม่ไม่มีไบนารีใหญ่/คีย์/โมเดล
-- pytest: กำลังรัน (จะอัปเดตใน commit ถัดไป)
+- pytest: ✅ 150 passed, 1 skipped in 205.85s (0:03:25) (รันเองบน b952972; dev อ้าง 150 passed 1 skipped)
 
 ## defringe (`tools/cutout_edge.py`) ✅
 - unmix ขอบกึ่งโปร่ง (observed = a·subject + (1-a)·backdrop) โดยประเมินสีพื้นเดิมจากภาพต้นฉบับรอบตัว: ทดสอบเองด้วยวงกลมเข้มบนพื้นขาวขอบนุ่ม `toward_bg` 154.7 → 6.0 ✅
