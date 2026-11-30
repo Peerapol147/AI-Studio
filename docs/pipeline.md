@@ -43,3 +43,8 @@ short กับ long จากหัวข้อเดียวกัน: ทำ
 - `tools/trim_silence.sh in.mp3 out.mp3`: ตัดช่วงเงียบในเสียงพากย์ให้กระชับ **ทำก่อน `tools/words.sh` เสมอ**
 - `assets/vendor/`: rough.js (ลายเส้นวาดมือ), flubber (morph รูปทรง), d3-shape (กราฟ/โดนัท), ไอคอน lucide ~70 อัน ดู `assets/vendor/README.md`
 - ถอดเสียงมีอยู่แล้ว (ElevenLabs scribe ใน `words.sh`) และจังหวะเพลงอยู่ใน skill `sound-effects` จึงไม่เพิ่ม faster-whisper/librosa
+
+## ด่าน v3.8 (2026-11-30 หลังห้องตรวจเข้มตอนทะเลทราย)
+- หลัง research ก่อนเขียนบท: `python3 tools/review_gate.py topic <project>` (ตัวเลขว้าวหน่วยไทย ✅ + เดิมพัน + ภาพจริง ≥3)
+- ก่อนส่งผู้ใช้: `python3 tools/review_gate.py final <project> <mp4>` (reviewer ตรวจไฟล์นี้จริง sha256 ตรง, รอบคนดู Gen Z 6 ข้อ, เทียบ palmaris, ผลตรวจ: ผ่าน, ผู้กำกับไม่ลดระดับเอง)
+- ภาพนิ่ง/แผนภาพ ≤3 วิติดกัน ≤25% ของคลิป (`tools/pacing.py`, `tools/contact_sheet.py`); เพลง 110-140 BPM (`tools/beats.py`) ต่ำกว่าพูด 19 LU
