@@ -842,15 +842,15 @@
   },
   "renders": {
     "latest": {
-      "id": "7c789b9a-72de-45d6-8d83-8bd119b9cd9b",
-      "completedAt": 1796070523012,
+      "id": "f0bff456-b32d-4825-bdf4-57b59cc1a1ba",
+      "completedAt": 1796072876858,
       "output": "/home/user/ai-studio/projects/2026-11-30-knowledge-desert-night-cold/renders/desert-night-cold-th-raw.mp4",
       "status": "completed",
-      "revision": "6f7f6838-6e37-48d1-90d8-7bb148ca6c57"
+      "revision": "eb4582de-9da0-4108-a351-f592de0b177a"
     },
     "retainedRevisions": [
-      "6f7f6838-6e37-48d1-90d8-7bb148ca6c57",
-      "e51cd284-cedb-4397-9924-cadff7d065fa"
+      "eb4582de-9da0-4108-a351-f592de0b177a",
+      "6f7f6838-6e37-48d1-90d8-7bb148ca6c57"
     ]
   },
   "pendingArtifactCleanup": []
