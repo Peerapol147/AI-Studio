@@ -1,5 +1,5 @@
 """tools/sound_pass_vo.py mixes a tiny synthetic clip and writes its report from a checkout at another path."""
-import json, pathlib, shutil, subprocess, sys
+import json, pathlib, re, shutil, subprocess, sys
 
 import pytest
 
@@ -46,7 +46,10 @@ def test_mix_and_report_from_other_checkout(tmp_path):
         assert (out / f).stat().st_size > 0, f
     assert 'FINAL after.mp4' in (out / 'SOUND.md').read_text()
     rep = (out / 'SOUND.md').read_text()
-    assert 'music bed -24 dB, ducked 8 dB' in rep               # palmaris feedback 4 defaults
+    # dev v3.8: the bed sits 19 LU under the voice whatever the master (was a fixed -24 dB), ducked 8 dB
+    assert 'Music normalised to the voice' in rep and '19 LU under the voice' in rep and 'ducked 8 dB' in rep
+    m = re.search(r'= ([\d.]+) LU under the voice\.', rep)
+    assert m and 17 <= float(m.group(1)) <= 21, rep
     assert 'Voice loudness' in rep and 'WARN voice is' in rep    # the synthetic voice is ~-13 LUFS, not -18
 
 
