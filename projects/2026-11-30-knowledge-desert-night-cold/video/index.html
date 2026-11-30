@@ -62,8 +62,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .cap-underline .cap em{display:inline-block;line-height:1.05;padding-bottom:8px;border-bottom:18px solid var(--accent);border-radius:4px}
 /* ---- EPISODE CSS ---- */
 .gl{position:absolute;font-weight:var(--tw);color:var(--text);text-align:center;white-space:nowrap;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;line-height:1.3}
-.chip{position:absolute;left:50%;transform:translateX(-50%);padding:10px 34px 16px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--ink);color:var(--paneltext);font-weight:var(--tw);font-size:64px;white-space:nowrap;line-height:1.3}
-.chip em{font-style:normal;color:var(--ink);background:var(--accent);padding:0 12px;border-radius:12px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);padding:12px 40px 18px;border-radius:999px;background:linear-gradient(135deg,var(--panel),var(--bg2));border:4px solid var(--accent);box-shadow:0 0 40px color-mix(in srgb,var(--accent) 45%,transparent),0 14px 30px rgba(0,0,0,.45);color:var(--paneltext);font-weight:var(--tw);font-size:60px;white-space:nowrap;line-height:1.3}
+.chip em{font-style:normal;color:var(--accent)}
 .big{position:absolute;left:0;width:1080px;text-align:center;font-weight:var(--tw);color:var(--accent);-webkit-text-stroke:22px var(--ink);paint-order:stroke fill;line-height:1.1}
 
 
@@ -228,13 +228,6 @@ const arrows=(k,wavy)=>XS.map((x,i)=>`<g id="${k}-a${i}" transform="translate(${
 const moon=`<circle cx="860" cy="470" r="64" fill="var(--text)" opacity=".92"/><circle cx="888" cy="452" r="58" fill="var(--bg)"/>`;
 const cloud=(cx,cy,o)=>`<g opacity="${o}" fill="var(--panel)" stroke="var(--text)" stroke-width="8"><circle cx="${cx-120}" cy="${cy}" r="70"/><circle cx="${cx-30}" cy="${cy-50}" r="90"/><circle cx="${cx+80}" cy="${cy-10}" r="76"/><circle cx="${cx+160}" cy="${cy+16}" r="56"/><rect x="${cx-180}" y="${cy+10}" width="400" height="66" rx="33" stroke="none"/></g>`;
 const G={
- blanket:()=>`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">${dune('b')}${moon}<defs><clipPath id="qc"><path d="M60 1180 C 120 760 420 700 540 700 C 700 700 960 760 1020 1180 Q 960 1215 900 1180 Q 840 1215 780 1180 Q 720 1215 660 1180 Q 600 1215 540 1180 Q 480 1215 420 1180 Q 360 1215 300 1180 Q 240 1215 180 1180 Q 120 1215 60 1180Z"/></clipPath></defs><g id="bl" style="transform-origin:540px 1180px"><path d="M60 1180 C 120 760 420 700 540 700 C 700 700 960 760 1020 1180 Q 960 1215 900 1180 Q 840 1215 780 1180 Q 720 1215 660 1180 Q 600 1215 540 1180 Q 480 1215 420 1180 Q 360 1215 300 1180 Q 240 1215 180 1180 Q 120 1215 60 1180Z" fill="var(--panel)" stroke="var(--text)" stroke-width="12" stroke-linejoin="round"/><g clip-path="url(#qc)"><path d="M-100 1180 L300 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M900 1180 L500 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M-30 1180 L370 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M830 1180 L430 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M40 1180 L440 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M760 1180 L360 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M110 1180 L510 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M690 1180 L290 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M180 1180 L580 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M620 1180 L220 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M250 1180 L650 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M550 1180 L150 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M320 1180 L720 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M480 1180 L80 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M390 1180 L790 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M410 1180 L10 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M460 1180 L860 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M340 1180 L-60 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M530 1180 L930 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M270 1180 L-130 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M600 1180 L1000 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M200 1180 L-200 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M670 1180 L1070 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M130 1180 L-270 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M740 1180 L1140 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M60 1180 L-340 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M810 1180 L1210 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M-10 1180 L-410 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M880 1180 L1280 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M-80 1180 L-480 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M950 1180 L1350 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M-150 1180 L-550 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M1020 1180 L1420 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M-220 1180 L-620 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M1090 1180 L1490 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M-290 1180 L-690 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M1160 1180 L1560 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M-360 1180 L-760 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/><path d="M1230 1180 L1630 760" stroke="var(--accent2)" stroke-width="6" opacity=".8"/><path d="M-430 1180 L-830 760" stroke="var(--accent)" stroke-width="6" opacity=".8"/></g></g></svg>`,
- ground:()=>`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">${dune('g')}${moon}${arrows('g',0)}</svg><div class="chip" style="top:560px">พื้นปล่อย<em>ความร้อน</em></div>`,
- ir:()=>`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">${dune('i')}${moon}${arrows('i',1)}</svg><div class="chip" style="top:560px"><em>รังสีอินฟราเรด</em></div>`,
- hold:()=>`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">${dune('h')}${cloud(540,740,1)}${arrows('h',0)}${[200,420,640,860].map((x,i)=>`<g id="h-d${i}" transform="translate(${x},850)"><path d="M0 0V120M-30 80L0 130L30 80" stroke="var(--accent2)" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}</svg><div class="chip" style="top:480px">ไอน้ำ + เมฆ = <em>ผ้าห่ม</em></div>`,
- nowater:()=>`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">${dune('n')}${moon}<g id="n-c" style="opacity:1">${cloud(540,820,0.9)}</g>${[300,420,520,640,760,360,700].map((x,i)=>`<circle id="n-p${i}" cx="${x}" cy="${620+(i%3)*90}" r="12" fill="var(--text)"/>`).join('')}</svg><div class="chip" style="top:520px">ไอน้ำ<em>แทบไม่มี</em></div>`,
- escape:()=>`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">${dune('e')}${[[120,480],[330,610],[560,430],[790,580],[960,520],[220,760],[900,820]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--text)" opacity=".85"/>`).join('')}${arrows('e',0)}</svg><div class="chip" style="top:430px">ความร้อน<em>หนีขึ้นฟ้า</em></div>`,
- helper:()=>`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"><line x1="120" y1="960" x2="960" y2="960" stroke="var(--text)" stroke-width="8" stroke-linecap="round"/><rect id="hb1" x="250" y="960" width="220" height="0" rx="18" fill="var(--accent)"/><rect id="hb2" x="610" y="960" width="220" height="0" rx="18" fill="var(--accent2)"/></svg><div class="gl" style="left:120px;width:460px;top:975px;font-size:46px;line-height:1.15">ไอน้ำน้อย<br>+ ฟ้าโปร่ง</div><div class="gl" style="left:500px;width:460px;top:975px;font-size:46px;line-height:1.15;padding-left:120px">ทราย</div><div class="chip" style="top:330px"><em>ตัวหลัก</em> vs <em>ตัวช่วย</em></div>`,
  dv:()=>`<div style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#0B1026 url(assets/dv.jpg) center/100% 100% no-repeat"></div><div id="dv-c" style="position:absolute;left:110px;top:290px;width:860px;padding:50px 20px 60px;border-radius:50px;background:var(--panel);box-shadow:0 0 0 9px var(--ink),0 0 0 18px var(--accent);text-align:center;color:var(--paneltext)"><div style="font-size:110px;font-weight:var(--tw);line-height:1.2">Death Valley</div><div style="font-size:60px;font-weight:var(--cw);opacity:.9;margin-top:10px">สหรัฐอเมริกา</div></div><div class="chip" style="top:1560px;font-size:40px">ภาพ: แผนที่ NASA คืนหนึ่ง ก.ค. 2022</div>`,
  dvyr:()=>`<div style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#0B1026 url(assets/dv.jpg) center/100% 100% no-repeat"></div><div id="dy-c" style="position:absolute;left:110px;top:290px;width:860px;padding:50px 20px 60px;border-radius:50px;background:var(--panel);box-shadow:0 0 0 9px var(--ink),0 0 0 18px var(--accent);text-align:center;color:var(--paneltext)"><div style="font-size:80px;font-weight:var(--tw);line-height:1.2">ฤดูร้อน <span style="color:var(--accent)">2024</span></div><div style="display:flex;gap:26px;justify-content:center;margin-top:36px">${['มิ.ย.','ก.ค.','ส.ค.'].map(m=>`<div style="font-size:60px;font-weight:var(--cw);padding:6px 36px 14px;border-radius:24px;background:var(--accent);color:var(--ink)">${m}</div>`).join('')}</div></div><div class="chip" style="top:1560px;font-size:40px">ภาพ: แผนที่ NASA คืนหนึ่ง ก.ค. 2022</div>`,
  dvnum:()=>`<div style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#0B1026 url(assets/dv.jpg) center/100% 100% no-repeat"></div><div class="big" id="dn-n" style="top:250px;font-size:300px">92°F</div><div class="chip" style="top:640px">ต่ำสุดกลางคืน<em>เฉลี่ย</em>ทั้งฤดู</div><div class="chip" style="top:1560px;font-size:40px">ภาพ: แผนที่ NASA คืนหนึ่ง ก.ค. 2022</div>`
@@ -244,14 +237,68 @@ const loc=id=>SH[id]?t-SH[id].a:-1;
 function arrowsAnim(k,u,fade){XS.forEach((x,i)=>{const el=$(k+'-a'+i); if(!el) return; const p=((u*0.8+i*0.21)%1+1)%1;
   el.setAttribute('transform',`translate(${x},${1330-p*380})`); el.style.opacity=(fade*Math.sin(Math.PI*Math.min(1,p*1.05))).toFixed(3);});}
 let t=0;
-function episode(tt){ t=tt;
+
+// ---- persistent heat diagram (one scene that morphs across shots ground -> ir -> hold -> nowater, and again at escape) ----
+const DIA=document.createElement('div'); DIA.id='dia'; DIA.style.cssText='position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:30;pointer-events:none;opacity:0;overflow:hidden';
+$('stage').appendChild(DIA);
+const NR=14, NX=[...Array(NR)].map((_,i)=>90+i*(900/(NR-1))+((i%2)?14:-14));
+const STARS=[...Array(46)].map((_,i)=>[(i*197+53)%1080,(i*331+97)%760+40,1.6+(i%3)*0.9,i*0.7]);
+DIA.innerHTML=`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">
+<defs>
+<linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg)"/><stop offset=".7" stop-color="var(--bg2)" stop-opacity=".85"/><stop offset="1" stop-color="var(--bg)"/></linearGradient>
+<linearGradient id="dsand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".75"/><stop offset=".5" stop-color="var(--accent2)" stop-opacity=".35"/><stop offset="1" stop-color="var(--bg)" stop-opacity=".9"/></linearGradient>
+<linearGradient id="dray" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".25" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--text)"/></linearGradient>
+<linearGradient id="dblg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--text)" stop-opacity=".55"/><stop offset="1" stop-color="var(--text)" stop-opacity=".08"/></linearGradient>
+<filter id="dglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="dsoft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="url(#dsky)"/>
+<g id="dstars">${STARS.map((s,i)=>`<circle id="ds${i}" cx="${s[0]}" cy="${s[1]}" r="${s[2]}" fill="var(--text)"/>`).join('')}</g>
+<circle cx="900" cy="470" r="70" fill="var(--text)" opacity=".95" filter="url(#dglow)"/><circle cx="930" cy="450" r="64" fill="var(--bg)"/>
+<path d="M0 1290 C 160 1210 300 1190 470 1250 C 640 1310 800 1220 1080 1270 L1080 1920 L0 1920Z" fill="var(--bg2)" opacity=".9"/>
+<g id="dbl" opacity="0"><path id="dblp" d="M-40 860 C 120 760 220 940 380 840 C 540 740 640 940 800 840 C 920 770 1020 880 1120 820 L1120 1010 C 1000 1060 900 960 780 1020 C 620 1100 520 980 380 1030 C 240 1080 120 990 -40 1040Z" fill="url(#dblg)" stroke="var(--text)" stroke-opacity=".7" stroke-width="5" stroke-linejoin="round"/>
+<path d="M0 930 C 140 860 240 1000 400 920 S 700 860 820 930 S 1000 900 1080 880" fill="none" stroke="var(--text)" stroke-opacity=".6" stroke-width="4" stroke-dasharray="22 18" stroke-linecap="round"/>
+<g id="dvap">${[...Array(9)].map((_,i)=>`<circle id="dv${i}" cx="${150+i*100}" cy="${880+(i%3)*50}" r="${10+(i%3)*5}" fill="var(--text)" opacity=".8"/>`).join('')}</g></g>
+<path d="M0 1340 C 180 1290 340 1270 520 1320 C 720 1375 880 1290 1080 1330 L1080 1920 L0 1920Z" fill="url(#dsand)"/>
+<path d="M0 1340 C 180 1290 340 1270 520 1320 C 720 1375 880 1290 1080 1330" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" filter="url(#dglow)"/>
+<g id="drays" filter="url(#dglow)">${NX.map((x,i)=>`<path id="dr${i}" d="M${x} 1330V1330" stroke="url(#dray)" stroke-width="11" fill="none" stroke-linecap="round"/>`).join('')}</g>
+<g id="drefl">${[0,1,2,3,4,5,6].map(i=>`<path id="df${i}" d="M0 0" stroke="var(--accent2)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>
+</svg><div class="chip" id="dchip" style="top:430px;opacity:0"></div>`;
+const WIN=(a,b)=>{const A=SH[a],B=SH[b]; return A&&B?[A.a,B.a]:null;};
+const W1=WIN('blanket','clouds'), W2=WIN('ground','clear'), W3=WIN('escape','notall');
+let lastChip='';
+function chipSet(h){ if(h!==lastChip){ $('dchip').innerHTML=h; lastChip=h; } }
+function dia(tt){
+  const w=[W1,W2,W3].find(x=>x&&tt>=x[0]&&tt<x[1]);
+  if(!w){ DIA.style.opacity='0'; return; }
+  DIA.style.opacity=f2(clamp((tt-w[0])/0.1));
+  STARS.forEach((s,i)=>{$('ds'+i).style.opacity=f2(0.35+0.55*Math.abs(Math.sin(tt*1.3+s[3])));});
+  let T=0, ceil=330, chip='', wave=0, speed=0.55, rays=1, reflO=0, vapO=0;
+  const phase=W1&&w===W1?'blanket':(tt<SH.hold.a?(tt<SH.ir.a?'ground':'ir'):(tt<SH.nowater.a?'hold':'nowater'));
+  if(w===W3){ T=0.1; ceil=280; chip='ความร้อน<em>หนีขึ้นฟ้า</em>'; wave=1; speed=0.9; }
+  else if(phase==='blanket'){ const u=tt-SH.blanket.a; rays=0; T=0.95-0.62*eio((u-1.1)/0.9); $('dbl').style.transform=`translateY(${f2(-520*(1-S(u,15,0.65)))}px)`; vapO=T; }
+  else if(phase==='ground'){ chip='พื้นปล่อย<em>ความร้อน</em>'; ceil=420; }
+  else if(phase==='ir'){ chip='<em>รังสีอินฟราเรด</em>'; ceil=420; wave=eo((tt-SH.ir.a)/0.4); }
+  else if(phase==='hold'){ const u=tt-SH.hold.a; T=0.95*eo(u/0.35); ceil=lerp(420,960,eo(u/0.35)); wave=1; chip='ไอน้ำ + เมฆ = <em>ผ้าห่ม</em>'; reflO=eo(u/0.5); vapO=T; }
+  else { const u=tt-SH.nowater.a; T=lerp(0.95,0.1,eio(u/0.55)); ceil=lerp(960,330,eio(u/0.6)); wave=1; chip='ไอน้ำ<em>แทบไม่มี</em>'; reflO=T/0.95; vapO=T; }
+  if(phase!=='blanket'||w===W3) $('dbl').style.transform='translateY(0px)';
+  $('dbl').style.opacity=f2(w===W3||phase!=='ground'&&phase!=='ir'?clamp(T*1.1):0);
+  $('dblp').style.opacity=f2(0.35+T*0.65);
+  for(let i=0;i<9;i++) $('dv'+i).style.opacity=f2(clamp(vapO)*(0.5+0.4*Math.sin(tt*2+i)));
+  NX.forEach((x,i)=>{
+    const el=$('dr'+i); if(!rays){ el.setAttribute('d','M0 0'); el.style.opacity='0'; return; }
+    const p=((tt*speed+i*0.137)%1+1)%1, head=1330-p*(1330-ceil), len=Math.min(230,1330-head), tail=head+len;
+    let d=`M${x+(wave?9*Math.sin(tail*0.03+tt*4+i):0)} ${tail}`;
+    for(let k=1;k<=6;k++){const y=tail-len*k/6; d+=` L${(x+(wave?9*Math.sin(y*0.03+tt*4+i):0)).toFixed(1)} ${y.toFixed(1)}`;}
+    el.setAttribute('d',d); el.style.opacity=f2(clamp(Math.sin(Math.PI*Math.min(1,p*1.08))*1.2));
+  });
+  for(let i=0;i<7;i++){ const el=$('df'+i); const q=((tt*0.8+i*0.19)%1+1)%1, x=130+i*136, y=ceil+30+q*230;
+    if(reflO<0.02){ el.setAttribute('d','M0 0'); continue; }
+    el.setAttribute('d',`M${x} ${y} V${y+70} M${x-20} ${y+48} L${x} ${y+74} L${x+20} ${y+48}`); el.style.opacity=f2(reflO*Math.sin(Math.PI*q)); }
+  chipSet(chip); $('dchip').style.opacity=chip?f2(clamp((tt-w[0])/0.12)):'0';
+}
+function episode(tt){ t=tt; dia(tt);
   let u;
-  u=loc('blanket'); if(u>=0){const drop=1-S(u,16,0.6), th=eio((u-1.2)/0.9); $('bl').style.transform=`translateY(${f2(-700*drop)}px) scaleY(${f2(1-0.7*th)})`; $('bl').style.opacity=f2(1-0.45*th);}
-  u=loc('ground'); if(u>=0) arrowsAnim('g',u,clamp(u/0.3));
-  u=loc('ir'); if(u>=0){ arrowsAnim('i',u,1); XS.forEach((x,i)=>{const p=document.querySelector('#i-a'+i+' path'); if(p) p.style.strokeDashoffset=(-u*160).toFixed(1);}); }
-  u=loc('hold'); if(u>=0){ arrowsAnim('h',u,1); for(let i=0;i<4;i++){const d=$('h-d'+i); const p=((u*0.9+i*0.2)%1+1)%1; d.setAttribute('transform',`translate(${[200,420,640,860][i]},${850+p*200})`); d.style.opacity=(Math.sin(Math.PI*p)).toFixed(3);} }
-  u=loc('nowater'); if(u>=0){ $('n-c').style.opacity=f2(clamp(1-u/0.9)*0.9); for(let i=0;i<7;i++){const e=$('n-p'+i); e.style.opacity=f2(clamp(1-(u-0.1*i)/0.7)); } }
-  u=loc('escape'); if(u>=0) arrowsAnim('e',u,clamp(u/0.2));
   u=loc('dv'); if(u>=0){ const a=S(u,18,0.6); $('dv-c').style.transform=`scale(${(0.8+0.2*a).toFixed(4)})`; $('dv-c').style.opacity=f2(clamp(u/0.12)); }
   u=loc('dvyr'); if(u>=0){ const a=S(u,18,0.6); $('dy-c').style.transform=`scale(${(0.8+0.2*a).toFixed(4)})`; $('dy-c').style.opacity=f2(clamp(u/0.12)); }
   u=loc('dvnum'); if(u>=0){ const a=S(u,16,0.55); $('dn-n').style.transform=`scale(${(0.5+0.5*a).toFixed(4)})`; $('dn-n').style.opacity=f2(clamp(u/0.1)); }
