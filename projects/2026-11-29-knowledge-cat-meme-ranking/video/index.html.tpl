@@ -98,8 +98,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   text-shadow:0 14px 0 var(--accent2)}
 #yr i{font-style:normal;font-size:84px;vertical-align:46px;margin-right:12px}
 .chip{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
-#kbt{position:absolute;left:0;top:646px;width:1080px;text-align:center;opacity:0;white-space:nowrap}
-#kbt>span{display:inline-block;font-weight:900;font-size:44px;line-height:1.35;padding:6px 26px 12px;border-radius:999px;
+#kbt{position:absolute;left:0;top:728px;width:1080px;text-align:center;opacity:0;white-space:nowrap}
+#kbt>span{display:inline-block;font-weight:900;font-size:40px;line-height:1.35;padding:6px 26px 12px;border-radius:999px;
   background:var(--panel);color:var(--paneltext);box-shadow:0 0 0 6px var(--ink),0 8px 0 color-mix(in srgb,var(--ink) 30%,transparent)}
 #kbt b{display:inline-block;font-weight:900;opacity:0;transform-origin:50% 60%}
 #kbt .st i{font-style:normal;color:var(--accent2)}
