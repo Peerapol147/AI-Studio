@@ -311,6 +311,8 @@ def test_motion_v38_library(tmp_path):
           'fx': [{'at': 'ช่วงอธิบาย', 'do': 'focus', 'x': 0.5, 'y': 0.4, 'r': 200},
                  {'at': '*ค้างภาพ*', 'do': 'counter', 'to': 33, 'suffix': '°C', 'label': 'ร้อนกว่ากรุงเทพ'},
                  {'at': 'หักมุม', 'do': 'sticker', 'icon': 'flame'}, {'at': 6.5, 'do': 'shake'}]}
+    caps = json.loads((FIX / 'episode.json').read_text())['caps']
+    ep['caps'] = [c if c != '*เฉลย*ตรงนี้' else '*เฉลย*ตรงนี้|เฉลยตรงนี้' for c in caps]     # shown|heard keeps its highlight
     proj, video = project(tmp_path / 'a', look, episode=ep)
     r = build(video)
     assert r.returncode == 0, r.stderr
@@ -325,6 +327,7 @@ def test_motion_v38_library(tmp_path):
     assert page.count('class="w') > 11 and 'class="w hit"' in page
     assert 'function capWords' in page and 'url(#rgbx)' in page and "s.k==='iris'" in page
     assert 'fx: 4 events' in r.stdout
+    assert '<em>เฉลย</em>ตรงนี้' in page and '*เฉลย*' not in page.split('id="caps"')[1].split('</div>\n</div>')[0]
     # a bad fx slot / unknown event / missing caption is refused
     for bad_look, bad_ep, msg in ((dict(look, fx={**look['fx'], 'text': 'wobble'}), ep, 'fx.text'),
                                   (look, {**ep, 'fx': [{'at': 'ช่วงอธิบาย', 'do': 'explode'}]}, '"do" must be'),
