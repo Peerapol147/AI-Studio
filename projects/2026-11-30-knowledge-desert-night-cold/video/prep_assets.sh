@@ -25,5 +25,5 @@ vid share2  pixabay-38084.mp4 3 "crop=404:720:377:0"
 img camp    pixabay-8199764.jpg
 
 # Death Valley map plate: NASA ECOSTRESS night map as a full-bleed darkened backdrop under the cards
-ffmpeg -v error -y -i $F/nasa-PIA25482.jpg -vf "scale=1080:-2,pad=1080:1920:0:(1920-ih)/2:color=0x0B1026,eq=brightness=-0.05" -q:v 2 assets/dv.jpg
+ffmpeg -v error -y -i $F/nasa-PIA25482.jpg -filter_complex "[0:v]split[a][b];[a]crop=1920:1180:0:150,scale=1080:-2[fg];[b]scale=-2:1920,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.35[bg];[bg][fg]overlay=0:(H-h)/2" -q:v 2 assets/dv.jpg
 ls assets

@@ -19,7 +19,7 @@
 - Hong Kong Observatory: radiation cooling https://www.hko.gov.hk/en/eservices/files/webdocs_4006_e.pdf
 - NPS Death Valley: ฤดูร้อน 2024 https://www.nps.gov/deva/learn/news/2024-hottest-dv-summer.htm
 
-เครดิตภาพ: Pixabay (Pixabay Content License) — Espace-Aventures, Kanenori, NickyPe, Wolfgang_Hasselmann, andrecosso, iddea_photo, mephala1980, r-q + NASA/JPL-Caltech ECOSTRESS (แผนที่ Death Valley, public domain) (ภาพครอป/ปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md)
+เครดิตภาพ: Pixabay (Pixabay Content License) — Espace-Aventures, Kanenori, NickyPe, Wolfgang_Hasselmann, JonathanPayne, iddea_photo, mephala1980, r-q + NASA/JPL-Caltech ECOSTRESS (แผนที่ Death Valley, public domain) (ภาพครอป/ปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md)
 เพลง: "Finding, curious, taking" by Wobinidan (CC BY 3.0) https://www.jamendo.com/track/209419
 เสียงพากย์สร้างด้วย AI (ElevenLabs)
 
