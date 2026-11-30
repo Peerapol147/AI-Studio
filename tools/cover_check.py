@@ -27,12 +27,14 @@ ERROR (exit 1):
   - v3.8 photo composite (ผู้ใช้ 2026-11-30 "ปกโคตรจะกากเลยปกติอะ ใช้ภาพต่างๆ มาตัดต่อ ทำสี"): no cut-out hero photo on
     the cover (data-cover="hero" from covers/photos.json, rembg cut-out), the hero not a real photo (flat fills = clip-art),
     the hero drawn under HERO_MIN of the cover, a photo not in covers/photos.json / without licence / labelled AI,
-    a photo blown up more than UPSCALE_ERR x (WARN over UPSCALE_WARN x: "แตก" risk from a small original)
+    a photo blown up more than UPSCALE_ERR x (WARN over UPSCALE_WARN x: "แตก" risk from a small original),
+    a hero cut-out that was not defringed (tools/cutout_edge.py: no white/grey ring from the old backdrop); WARN when
+    its soft edge still leans toward the backdrop colour (toward_bg > FRINGE)
   - the whole cover at 200 px: flat (share of 10x10 tiles with almost no detail > MAX_FLAT: "พื้นเรียบไร้จุดเด่น"),
     washed out (colourfulness < MIN_COLORFUL), too bright (mean luma > MAX_MEAN: the channel's covers are dark),
     or low overall contrast (p95-p5 luma < MIN_CONTRAST_ALL)
   - A and B with the same hero photo (same photos.json source:id): A/B must test two pictures
-  - a formal/written word in the cover text (ข้อความต้องผ่านขั้นเกลาภาษาพูด style.md); --final: no "draft" (the
+  - a formal/written word in the cover text (by word with pythainlp: pip install pythainlp; else substrings) (ข้อความต้องผ่านขั้นเกลาภาษาพูด style.md); --final: no "draft" (the
     text before the spoken-Thai pass) in a cover entry
 WARN: images missing (not final), no earlier cover images found to compare, no "draft" (not final), upscale.
 Writes <project>/covers/cover-<id>-200.png (what a phone grid shows) and covers/compare.png (this episode's A/B next to
@@ -57,6 +59,7 @@ MIN_COLORFUL = 55        # Hasler-Suesstrunk colourfulness at 200 px
 MAX_MEAN = 0.58          # mean luma 0..1 at 200 px
 MIN_CONTRAST_ALL = 0.60  # p95 - p5 luma of the whole cover at 200 px
 HERO_MIN = 0.18          # drawn hero (cut-out) area / cover area
+from cutout_edge import FRINGE  # noqa: E402  (edge ring in the old backdrop colour)
 ART_SCORE = 0.47         # art_score above this = clip-art/cartoon, not a photo
 HERO_FLAT = 0.5          # share of flat tiles inside the hero's opaque area = flat fills, not a photo
 UPSCALE_WARN, UPSCALE_ERR = 2.0, 3.0
@@ -276,6 +279,16 @@ def hero_is_photo(png):
     return tot > 0 and flat / tot <= HERO_FLAT and art_score(png) <= ART_SCORE
 
 
+def fringe(cdir, p):
+    """tools/cutout_edge.toward_bg of a photos.json entry's cut-out (0 when the original is not on disk)."""
+    from PIL import Image
+    import cutout_edge
+    orig, cut = cdir / p.get('file', ''), cdir / p['cutout']
+    if not p.get('cut_box') or not orig.is_file() or not cut.is_file():
+        return 0.0
+    return cutout_edge.toward_bg(Image.open(cut), Image.open(orig), p['cut_box'])
+
+
 def photo_errors(geo, vid, cdir, photos):
     """(errors, warnings) for the real-photo parts of one cover."""
     errs, warns = [], []
@@ -315,6 +328,14 @@ def photo_errors(geo, vid, cdir, photos):
                 errs.append(f'cover {vid}: hero {role} is not a cut-out: tools/cover_photos.py cutout <project> {role}')
             elif not hero_is_photo(cdir / p['cutout']):
                 errs.append(f'cover {vid}: hero {role} looks like flat clip-art, not a photo: "ห้ามคลิปอาร์ต"')
+            elif not p.get('defringe'):
+                errs.append(f'cover {vid}: hero {role} cut-out was not defringed (its edge may keep the old backdrop\'s '
+                            f'colour: a white/grey ring): python3 tools/cover_photos.py cutout {cdir.parent} {role}')
+            else:
+                fr = fringe(cdir, p)
+                if fr > FRINGE:
+                    warns.append(f'cover {vid}: hero {role} soft edge leans toward the old backdrop colour ({fr:.0f}): '
+                                 f'look at the edge at full size (backlit fur/hair can score high and be fine)')
             dw = min(W, (i.get('natural_w') or 0) * sc)
             dh = min(H, (i.get('natural_h') or 0) * sc)
             if dw * dh / (W * H) < HERO_MIN:

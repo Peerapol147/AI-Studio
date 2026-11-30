@@ -14,6 +14,8 @@ AI check, and cuts the hero out. Every photo the cover uses must be in <project>
   python3 tools/cover_photos.py cutout <project> <role> [--model birefnet-general-lite]  -> covers/photos/<role>-cut.png (rembg)
         --key: plain one-colour backdrop (studio white/black, flat art): flood-fill key, keeps white parts inside
         the outline that rembg would remove with a white backdrop
+        every cut-out is defringed (tools/cutout_edge.py): edge colour from the subject, not the old backdrop
+  python3 tools/cover_photos.py defringe <project> <role>   defringe a cut-out made before that
   python3 tools/cover_photos.py credits <project>                       -> lines for upload.md / assets/credits
   python3 tools/cover_photos.py restore <project>     re-download + re-cut every photo in photos.json (covers/photos/
         is not in git: a new session/checkout runs this before cover_shot.js / cover_check.py)
@@ -249,12 +251,15 @@ def cutout(project, role, model=MODEL, key=False):
     if not box:
         sys.exit(f'{src}: the model found no subject: pick a photo with one clear subject')
     cut = cut.crop(box)
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import cutout_edge
+    cut = cutout_edge.defringe(cut, im, box)              # no ring in the old backdrop's colour (review round 2)
     out = src.with_name(f'{role}-cut.png')
     cut.save(out)
     holes = hole_share(cut.split()[3])
     touch = edges_touched(a, box)
     cover = sum(1 for v in (lambda b: b.get_flattened_data() if hasattr(b, "get_flattened_data") else b.getdata())(cut.split()[3]) if v > 128) / (cut.width * cut.height)
-    e.update(cutout=f'photos/{role}-cut.png', cut_model=model, cut_box=list(box))
+    e.update(cutout=f'photos/{role}-cut.png', cut_model=model, cut_box=list(box), defringe=True)
     f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     e['cut_holes'] = round(holes, 3)
     e['touch'] = touch
@@ -305,6 +310,27 @@ def Image_new(w, h):
     return Image.new('L', (w, h), 0)
 
 
+def defringe_cmd(project, role):
+    """Defringe an existing cut-out in place (cut-outs made before v3.8 round 2)."""
+    from PIL import Image
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import cutout_edge
+    f, data = _photos(project)
+    e = next((p for p in data['photos'] if p['role'] == role and p.get('cutout')), None)
+    if not e:
+        sys.exit(f'no cut-out for role {role} in {f}')
+    p = project / 'covers' / e['cutout']
+    if e.get('defringe'):
+        print(p, 'already defringed (re-cut with cutout to start from the raw cut)')
+        return 0
+    orig = project / 'covers' / e['file']
+    cutout_edge.defringe(Image.open(p), Image.open(orig) if orig.exists() else None, e.get('cut_box')).save(p)
+    e['defringe'] = True
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    print(p, 'defringed')
+    return 0
+
+
 def restore(project):
     """Rebuild covers/photos/ (not in git) from photos.json: same source:id, same cut-out model."""
     _, data = _photos(project)
@@ -345,6 +371,7 @@ def main(argv=None):
     c.add_argument('--key', action='store_true', help='plain one-colour backdrop: flood-fill key instead of rembg')
     k = sp.add_parser('credits'); k.add_argument('project', type=pathlib.Path)
     r = sp.add_parser('restore'); r.add_argument('project', type=pathlib.Path)
+    df = sp.add_parser('defringe'); df.add_argument('project', type=pathlib.Path); df.add_argument('role')
     a = ap.parse_args(argv)
     if a.cmd == 'search':
         return search(a.source, a.query, a.n, a.orientation)
@@ -352,6 +379,8 @@ def main(argv=None):
         return get(a.project.resolve(), a.role, a.ref, a.note)
     if a.cmd == 'cutout':
         return cutout(a.project.resolve(), a.role, a.model, a.key)
+    if a.cmd == 'defringe':
+        return defringe_cmd(a.project.resolve(), a.role)
     if a.cmd == 'restore':
         return restore(a.project.resolve())
     return credits(a.project.resolve())

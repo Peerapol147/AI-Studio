@@ -8,7 +8,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TOOL = ROOT / 'tools' / 'cover_check.py'
 PIL = pytest.importorskip('PIL')
-from PIL import Image, ImageDraw  # noqa: E402
+from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
 sys.path.insert(0, str(ROOT / 'tools'))
 import cover_check  # noqa: E402
@@ -46,8 +46,8 @@ def photos_json(d, hero_flat=False, ai='ok', extra=()):
     base = {'source': 'pixabay', 'license': 'Pixabay Content License', 'page': 'https://pixabay.com/photos/x-1/',
             'author': 'someone', 'ai': ai, 'ai_check': 'Pixabay API isAiGenerated=False'}
     cut.save(pdir / 'heroB-cut.png')
-    ph = [{**base, 'role': 'hero', 'id': '1', 'file': 'photos/hero.jpg', 'cutout': 'photos/hero-cut.png'},
-          {**base, 'role': 'heroB', 'id': '2', 'file': 'photos/heroB.jpg', 'cutout': 'photos/heroB-cut.png'},
+    ph = [{**base, 'role': 'hero', 'id': '1', 'file': 'photos/hero.jpg', 'cutout': 'photos/hero-cut.png', 'defringe': True},
+          {**base, 'role': 'heroB', 'id': '2', 'file': 'photos/heroB.jpg', 'cutout': 'photos/heroB-cut.png', 'defringe': True},
           {**base, 'role': 'bg', 'file': 'photos/bg.jpg'}, *extra]
     (d / 'covers' / 'photos.json').write_text(json.dumps({'photos': ph}))
 
@@ -251,6 +251,33 @@ def test_art_score_tells_clip_art_from_photo(tmp_path):
     assert not cover_check.hero_is_photo(tmp_path / 'stripes.png')
     assert cover_check.art_score(tmp_path / 'stripes.png') > cover_check.ART_SCORE
     assert cover_check.hero_is_photo(tmp_path / 'photo.png')
+
+
+def test_hero_cut_out_must_be_defringed(tmp_path):
+    """Review round 2: a white/grey ring from the studio backdrop (brush-rinse B) -> every hero cut-out is defringed."""
+    d = good_ep(repo(tmp_path))
+    pj = json.loads((d / 'covers' / 'photos.json').read_text())
+    pj['photos'][0].pop('defringe', None)
+    (d / 'covers' / 'photos.json').write_text(json.dumps(pj))
+    out = run(d, '--no-git').stdout
+    assert 'hero hero cut-out was not defringed' in out and 'cover_photos.py cutout' in out
+
+
+def test_backdrop_ring_on_a_defringed_hero_is_a_warning(tmp_path):
+    d = good_ep(repo(tmp_path))
+    pdir = d / 'covers' / 'photos'
+    orig = Image.new('RGB', (500, 700), (250, 250, 250))
+    m = Image.new('L', (500, 700), 0)
+    ImageDraw.Draw(m).ellipse([20, 20, 480, 690], fill=255)
+    orig.paste(noise(500, 700, 8), (0, 0), m)
+    orig.save(pdir / 'hero.jpg')
+    soft = m.filter(ImageFilter.GaussianBlur(3))                     # a soft edge that kept the white backdrop
+    cut = orig.convert('RGBA'); cut.putalpha(soft); cut.save(pdir / 'hero-cut.png')
+    pj = json.loads((d / 'covers' / 'photos.json').read_text())
+    pj['photos'][0]['cut_box'] = [0, 0, 500, 700]
+    (d / 'covers' / 'photos.json').write_text(json.dumps(pj))
+    res = run(d, '--no-git')
+    assert res.returncode == 0 and 'WARN  cover a: hero hero soft edge leans toward the old backdrop' in res.stdout
 
 
 def test_formal_words_by_word_not_substring():

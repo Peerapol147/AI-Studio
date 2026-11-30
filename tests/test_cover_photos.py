@@ -115,6 +115,7 @@ def test_cutout_with_fake_model_records_touch_and_credits(net, tmp_path, monkeyp
     assert cp.cutout(p, 'hero') == 0
     e = json.loads((p / 'covers' / 'photos.json').read_text())['photos'][0]
     assert e['cutout'] == 'photos/hero-cut.png' and e['cut_model'] == cp.MODEL and e['touch'] == ['bottom']
+    assert e['defringe'] is True                                  # every cut-out is defringed
     cut = Image.open(p / 'covers' / 'photos' / 'hero-cut.png')
     assert cut.mode == 'RGBA' and cut.width < 853                 # trimmed to the subject
     capsys.readouterr()
@@ -161,3 +162,27 @@ def test_restore_rebuilds_photos_from_photos_json(net, tmp_path, monkeypatch):
     e = json.loads((p / 'covers' / 'photos.json').read_text())['photos'][0]
     assert (p / 'covers' / 'photos' / 'hero.jpg').exists() and (p / 'covers' / 'photos' / 'hero-cut.png').exists()
     assert e['cut_model'] == 'key'
+
+
+def fringed_cut():
+    """A dark subject cut from a white studio backdrop with a soft (feathered) edge that kept the backdrop's white."""
+    from PIL import ImageFilter
+    orig = Image.new('RGB', (300, 300), (250, 250, 250))
+    ImageDraw.Draw(orig).ellipse([40, 40, 260, 260], fill=(60, 40, 30))
+    a = Image.new('L', (300, 300), 0)
+    ImageDraw.Draw(a).ellipse([40, 40, 260, 260], fill=255)
+    cut = orig.convert('RGBA')
+    cut.putalpha(a.filter(ImageFilter.GaussianBlur(3)))
+    return orig, cut
+
+
+def test_defringe_removes_the_backdrop_ring():
+    import cutout_edge as ce
+    orig, cut = fringed_cut()
+    before = ce.toward_bg(cut, orig, (0, 0, 300, 300))
+    clean = ce.defringe(cut, orig, (0, 0, 300, 300))
+    after = ce.toward_bg(clean, orig, (0, 0, 300, 300))
+    assert before > ce.FRINGE and after < 10, (before, after)
+    assert clean.split()[3].tobytes() == cut.split()[3].tobytes()          # alpha untouched
+    r, g, b, a = clean.getpixel((150, 38))                                   # a feathered pixel outside the subject
+    assert a > 0 and r < 120 and g < 100                                     # carries the subject colour, not white
