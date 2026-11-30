@@ -1,0 +1,192 @@
+{
+ "lead": 0.08,
+ "topic": {
+  "th": "หนาว"
+ },
+ "pace": "ตัดถี่ ~2 วิ สลับฟุตเทจจริง (ทะเลทราย ท้องฟ้า ดาว) กับกราฟิกลูกศรความร้อนฉากเดียว morph ต่อเนื่อง จุดดึงใหม่ทุก ~4-5 วิ",
+ "shots": [
+  {
+   "id": "hook",
+   "cue": {
+    "th": "ทะเลทรายร้อน"
+   },
+   "beat": "hook",
+   "want": "desert sand dunes daylight",
+   "media_start": 1.0
+  },
+  {
+   "id": "night",
+   "cue": {
+    "th": "ตกกลางคืน"
+   },
+   "beat": "hook",
+   "want": "desert night stars dunes"
+  },
+  {
+   "id": "blanket",
+   "cue": {
+    "th": "เพราะมัน"
+   },
+   "beat": "hook",
+   "want": "graphic: ผ้าห่มลอยเหนือเนินทรายแล้วหายไป",
+   "footage": false
+  },
+  {
+   "id": "clouds",
+   "cue": {
+    "th": "ที่ว่าคือ"
+   },
+   "beat": "setup",
+   "want": "clouds sky timelapse"
+  },
+  {
+   "id": "ground",
+   "cue": {
+    "th": "กลางคืนพื้น"
+   },
+   "beat": "explain",
+   "want": "graphic: ภาพตัดพื้นทรายคายความร้อน ลูกศรสีส้มพุ่งขึ้น",
+   "footage": false
+  },
+  {
+   "id": "ir",
+   "cue": {
+    "th": "อินฟราเรด"
+   },
+   "beat": "explain",
+   "want": "graphic: ลูกศรอินฟราเรดเรืองแสง ป้าย 'รังสีอินฟราเรด'",
+   "footage": false
+  },
+  {
+   "id": "hold",
+   "cue": {
+    "th": "ช่วยกักไว้"
+   },
+   "beat": "explain",
+   "want": "graphic: เมฆ/ไอน้ำชั้นบนเด้งลูกศรกลับลงมา",
+   "footage": false
+  },
+  {
+   "id": "dry",
+   "cue": {
+    "th": "แห้งมาก"
+   },
+   "beat": "reveal",
+   "want": "dry cracked desert ground arid"
+  },
+  {
+   "id": "nowater",
+   "cue": {
+    "th": "แทบไม่มี"
+   },
+   "beat": "reveal",
+   "want": "graphic: ท้องฟ้าว่าง ไอน้ำจุดเล็กๆ หายไป",
+   "footage": false
+  },
+  {
+   "id": "clear",
+   "cue": {
+    "th": "ฟ้าก็โปร่ง"
+   },
+   "beat": "reveal",
+   "want": "clear night sky stars desert"
+  },
+  {
+   "id": "escape",
+   "cue": {
+    "th": "หนีขึ้นฟ้า"
+   },
+   "beat": "reveal",
+   "want": "graphic: ลูกศรความร้อนทะลุขึ้นอวกาศ",
+   "footage": false
+  },
+  {
+   "id": "sand",
+   "cue": {
+    "th": "ส่วนทราย"
+   },
+   "beat": "twist",
+   "want": "sand dune ripples closeup"
+  },
+  {
+   "id": "helper",
+   "cue": {
+    "th": "ตัวช่วยเสริม"
+   },
+   "beat": "twist",
+   "want": "graphic: เกจ 'ตัวช่วยเสริม' เล็กๆ ข้างเกจ 'ไอน้ำ+ฟ้าโปร่ง' ใหญ่",
+   "footage": false
+  },
+  {
+   "id": "notall",
+   "cue": {
+    "th": "ไม่ได้หนาวทุกที่"
+   },
+   "beat": "twist",
+   "want": "hot desert heat haze landscape"
+  },
+  {
+   "id": "dv",
+   "cue": {
+    "th": "Death Valley"
+   },
+   "beat": "twist",
+   "want": "graphic: การ์ดตัวเลข 'เกือบ 92°F' ค่าต่ำสุดกลางคืนเฉลี่ยฤดูร้อน 2024",
+   "footage": false
+  },
+  {
+   "id": "dvyr",
+   "cue": {
+    "th": "ฤดูร้อนปี"
+   },
+   "beat": "twist",
+   "want": "graphic: ปฏิทินฤดูร้อน 2024 + กราฟกลางคืนยังร้อน",
+   "footage": false
+  },
+  {
+   "id": "dvnum",
+   "cue": {
+    "th": "เกือบ"
+   },
+   "beat": "twist",
+   "want": "graphic: ตัวเลข 92°F เด้ง",
+   "footage": false,
+   "hit": {
+    "th": "92"
+   }
+  },
+  {
+   "id": "share",
+   "cue": {
+    "th": "ส่งให้เพื่อน"
+   },
+   "beat": "share",
+   "want": "friends talking phone laughing"
+  },
+  {
+   "id": "share2",
+   "cue": {
+    "th": "ทะเลทรายหนาวทุกที่"
+   },
+   "beat": "share",
+   "want": "คนส่งข้อความหาเพื่อน/ไอคอนแชร์ + ทะเลทรายอยู่เบื้องหลัง"
+  },
+  {
+   "id": "camp",
+   "cue": {
+    "th": "ใครเคยนอน"
+   },
+   "beat": "cta",
+   "want": "tent camping night desert"
+  },
+  {
+   "id": "loop",
+   "cue": {
+    "th": "เมนต์"
+   },
+   "beat": "loop",
+   "want": "(เล่น plate hook)",
+   "footage": false
+  }
+ ]
+}

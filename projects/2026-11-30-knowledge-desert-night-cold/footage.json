@@ -1,0 +1,32 @@
+{
+ "hook": {
+  "src": "assets/footage/pixabay-284568.mp4"
+ },
+ "night": {
+  "src": "assets/footage/pixabay-10398079.jpg"
+ },
+ "clouds": {
+  "src": "assets/footage/pixabay-95188.mp4"
+ },
+ "dry": {
+  "src": "assets/footage/pixabay-21799.jpg"
+ },
+ "clear": {
+  "src": "assets/footage/pixabay-407.mp4"
+ },
+ "sand": {
+  "src": "assets/footage/pixabay-10407209.jpg"
+ },
+ "notall": {
+  "src": "assets/footage/pixabay-92842.mp4"
+ },
+ "share": {
+  "src": "assets/footage/pixabay-241224.mp4"
+ },
+ "share2": {
+  "src": "assets/footage/pixabay-47743.mp4"
+ },
+ "camp": {
+  "src": "assets/footage/pixabay-320452.mp4"
+ }
+}

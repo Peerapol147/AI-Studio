@@ -1,0 +1,225 @@
+{
+ "lang": "th",
+ "lead": 0.08,
+ "duration": 39.5,
+ "inputs": {
+  "shots.json": "5e9704591080c3007831e4e6fcffb839eb9fbb6378e436fe8d70e61cc22fb384",
+  "footage.json": "3bb8428d1f70ff07d6050ec4b9b821a465f9fbcee962ac49bc1d638f2baf01ed",
+  "assets/audio/words.json": "54b18d42766934790ecb28d5e7507a70374dfa997658629dff55b4981ed03c8f"
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "src": "assets/footage/pixabay-284568.mp4",
+   "cue": "ทะเลทรายร้อน",
+   "word_at": 0.06,
+   "start": 0.0,
+   "beat": "hook",
+   "end": 2.24,
+   "dur": 2.24,
+   "media_start": 1.0
+  },
+  {
+   "id": "night",
+   "src": "assets/footage/pixabay-10398079.jpg",
+   "cue": "ตกกลางคืน",
+   "word_at": 2.32,
+   "start": 2.24,
+   "beat": "hook",
+   "end": 3.8,
+   "dur": 1.56
+  },
+  {
+   "id": "blanket",
+   "src": null,
+   "cue": "เพราะมัน",
+   "word_at": 3.88,
+   "start": 3.8,
+   "beat": "hook",
+   "end": 5.9,
+   "dur": 2.1
+  },
+  {
+   "id": "clouds",
+   "src": "assets/footage/pixabay-95188.mp4",
+   "cue": "ที่ว่าคือ",
+   "word_at": 5.98,
+   "start": 5.9,
+   "beat": "setup",
+   "end": 8.38,
+   "dur": 2.48
+  },
+  {
+   "id": "ground",
+   "src": null,
+   "cue": "กลางคืนพื้น",
+   "word_at": 8.46,
+   "start": 8.38,
+   "beat": "explain",
+   "end": 10.6,
+   "dur": 2.22
+  },
+  {
+   "id": "ir",
+   "src": null,
+   "cue": "อินฟราเรด",
+   "word_at": 10.68,
+   "start": 10.6,
+   "beat": "explain",
+   "end": 12.84,
+   "dur": 2.24
+  },
+  {
+   "id": "hold",
+   "src": null,
+   "cue": "ช่วยกักไว้",
+   "word_at": 12.92,
+   "start": 12.84,
+   "beat": "explain",
+   "end": 15.06,
+   "dur": 2.22
+  },
+  {
+   "id": "dry",
+   "src": "assets/footage/pixabay-21799.jpg",
+   "cue": "แห้งมาก",
+   "word_at": 15.14,
+   "start": 15.06,
+   "beat": "reveal",
+   "end": 16.44,
+   "dur": 1.38
+  },
+  {
+   "id": "nowater",
+   "src": null,
+   "cue": "แทบไม่มี",
+   "word_at": 16.52,
+   "start": 16.44,
+   "beat": "reveal",
+   "end": 17.76,
+   "dur": 1.32
+  },
+  {
+   "id": "clear",
+   "src": "assets/footage/pixabay-407.mp4",
+   "cue": "ฟ้าก็โปร่ง",
+   "word_at": 17.84,
+   "start": 17.76,
+   "beat": "reveal",
+   "end": 19.38,
+   "dur": 1.62
+  },
+  {
+   "id": "escape",
+   "src": null,
+   "cue": "หนีขึ้นฟ้า",
+   "word_at": 19.46,
+   "start": 19.38,
+   "beat": "reveal",
+   "end": 20.86,
+   "dur": 1.48
+  },
+  {
+   "id": "sand",
+   "src": "assets/footage/pixabay-10407209.jpg",
+   "cue": "ส่วนทราย",
+   "word_at": 20.94,
+   "start": 20.86,
+   "beat": "twist",
+   "end": 23.58,
+   "dur": 2.72
+  },
+  {
+   "id": "helper",
+   "src": null,
+   "cue": "ตัวช่วยเสริม",
+   "word_at": 23.66,
+   "start": 23.58,
+   "beat": "twist",
+   "end": 24.86,
+   "dur": 1.28
+  },
+  {
+   "id": "notall",
+   "src": "assets/footage/pixabay-92842.mp4",
+   "cue": "ไม่ได้หนาวทุกที่",
+   "word_at": 24.94,
+   "start": 24.86,
+   "beat": "twist",
+   "end": 26.36,
+   "dur": 1.5
+  },
+  {
+   "id": "dv",
+   "src": null,
+   "cue": "Death Valley",
+   "word_at": 26.44,
+   "start": 26.36,
+   "beat": "twist",
+   "end": 28.4,
+   "dur": 2.04
+  },
+  {
+   "id": "dvyr",
+   "src": null,
+   "cue": "ฤดูร้อนปี",
+   "word_at": 28.48,
+   "start": 28.4,
+   "beat": "twist",
+   "end": 30.94,
+   "dur": 2.54
+  },
+  {
+   "id": "dvnum",
+   "src": null,
+   "cue": "เกือบ",
+   "word_at": 31.02,
+   "start": 30.94,
+   "beat": "twist",
+   "hit": "92",
+   "hit_at": 31.46,
+   "end": 33.32,
+   "dur": 2.38
+  },
+  {
+   "id": "share",
+   "src": "assets/footage/pixabay-241224.mp4",
+   "cue": "ส่งให้เพื่อน",
+   "word_at": 33.4,
+   "start": 33.32,
+   "beat": "share",
+   "end": 34.14,
+   "dur": 0.82
+  },
+  {
+   "id": "share2",
+   "src": "assets/footage/pixabay-47743.mp4",
+   "cue": "ทะเลทรายหนาวทุกที่",
+   "word_at": 34.22,
+   "start": 34.14,
+   "beat": "share",
+   "end": 36.4,
+   "dur": 2.26
+  },
+  {
+   "id": "camp",
+   "src": "assets/footage/pixabay-320452.mp4",
+   "cue": "ใครเคยนอน",
+   "word_at": 36.48,
+   "start": 36.4,
+   "beat": "cta",
+   "end": 38.74,
+   "dur": 2.34
+  },
+  {
+   "id": "loop",
+   "src": null,
+   "cue": "เมนต์",
+   "word_at": 38.82,
+   "start": 38.74,
+   "beat": "loop",
+   "end": 39.5,
+   "dur": 0.76
+  }
+ ]
+}
