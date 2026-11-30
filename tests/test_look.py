@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 TOOL = ROOT / 'tools' / 'look.py'
 BASE = {'template': 'brainrot-v3', 'palette': 'sunrise-coral', 'font': 'prompt', 'caption': 'box', 'opening': 'pov',
         'cover': 'card', 'transition': 'slide', 'music_mood': 'lofi', 'voice': 'liam', 'music_file': 'music-a.mp3',
-        'tts_model': 'eleven_v3', 'atempo': 1.1, 'vo_lufs': -18}
+        'tts_model': 'eleven_v3', 'atempo': 1.2, 'pause_max': 0.2, 'pause_db': -35, 'vo_lufs': -18}
 
 
 def repo(tmp_path, git=False):
@@ -126,7 +126,8 @@ def test_voice_comparison_still_works_where_not_locked(tmp_path):
 
 def test_knowledge_voice_locked_to_liam(tmp_path):
     """User 2026-11-26 (palmaris feedback 9): same voice and pace every episode; 2026-11-29 "เสียง Liam ทุกคลิป"
-    (was George) -> Liam TX3LPaxmHKxFdv7VOQHJ, eleven_v3, atempo 1.1, -18 LUFS (the brush-rinse values)."""
+    (was George) -> Liam TX3LPaxmHKxFdv7VOQHJ, eleven_v3, -18 LUFS; 2026-11-30 "พูดเร็วๆ หน่อย" (dev v3.8):
+    pauses capped at 0.2 s (-35 dB) + atempo 1.2 (was 1.1)."""
     r = repo(tmp_path)
     ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': 'night-violet', 'opening': 'question', 'voice': 'liam'})
     ep(r, '2026-11-21-knowledge-b', {**BASE, 'palette': 'mint-paper', 'opening': 'number', 'voice': 'liam',
@@ -134,7 +135,8 @@ def test_knowledge_voice_locked_to_liam(tmp_path):
     new = r / 'projects' / '2026-11-22-knowledge-new'
     assert run('pick', new, '--write', '--no-git').returncode == 0
     look = json.loads((new / 'look.json').read_text())
-    assert look['voice'] == 'liam' and look['tts_model'] == 'eleven_v3' and look['atempo'] == 1.1 and look['vo_lufs'] == -18
+    assert look['voice'] == 'liam' and look['tts_model'] == 'eleven_v3' and look['atempo'] == 1.2 and look['vo_lufs'] == -18
+    assert look['pause_max'] == 0.2 and look['pause_db'] == -35
     cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
     assert cat['voice']['liam']['id'] == 'TX3LPaxmHKxFdv7VOQHJ'
     assert look['palette'] not in ('night-violet', 'mint-paper') and look['opening'] not in ('question', 'number')
@@ -147,8 +149,8 @@ def test_knowledge_voice_locked_to_liam(tmp_path):
     (new / 'look.json').write_text(json.dumps(look))
     assert 'WARN  atempo not set' in run('check', new, '--no-git').stdout
     assert run('check', new, '--final', '--no-git').returncode == 1
-    look['atempo'] = 1.1
-    for bad in ({'voice': 'george'}, {'voice': 'id:JBFqnCBsd6RMkjVDRZzb'}, {'tts_model': 'eleven_v4'}, {'atempo': 1.12}):
+    look['atempo'] = 1.2
+    for bad in ({'voice': 'george'}, {'voice': 'id:JBFqnCBsd6RMkjVDRZzb'}, {'tts_model': 'eleven_v4'}, {'atempo': 1.1}, {'pause_max': 0.5}):
         (new / 'look.json').write_text(json.dumps({**look, **bad}))
         res = run('check', new, '--no-git')
         k = next(iter(bad))

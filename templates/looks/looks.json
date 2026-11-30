@@ -1,5 +1,5 @@
 {
-  "_doc": "ชุดหน้าตาให้เลือกต่อตอน (editing v3) ผู้กำกับเลือก 1 ค่าต่อด้านแล้วจดใน projects/<id>/look.json ด้วย `python3 tools/look.py pick <project> --write` แล้วแก้ได้ เช็กซ้ำ: `python3 tools/look.py check <project>` แม่แบบ templates/brainrot-v3/ อ่านค่าจากไฟล์นี้ look.json ใส่ \"cover_text\" = ข้อความเฟรม 0 (เช็กว่าไม่ซ้ำ/ไม่คล้ายตอนก่อน) และ \"covers\" = ข้อความปกที่อัป A/B (tools/cover_check.py) ช่องที่อยู่ใน channel_lock (knowledge: เสียง George, eleven_v3, atempo 1.1) ไม่สุ่มด้านนั้น",
+  "_doc": "ชุดหน้าตาให้เลือกต่อตอน (editing v3) ผู้กำกับเลือก 1 ค่าต่อด้านแล้วจดใน projects/<id>/look.json ด้วย `python3 tools/look.py pick <project> --write` แล้วแก้ได้ เช็กซ้ำ: `python3 tools/look.py check <project>` แม่แบบ templates/brainrot-v3/ อ่านค่าจากไฟล์นี้ look.json ใส่ \"cover_text\" = ข้อความเฟรม 0 (เช็กว่าไม่ซ้ำ/ไม่คล้ายตอนก่อน) และ \"covers\" = ข้อความปกที่อัป A/B (tools/cover_check.py) ช่องที่อยู่ใน channel_lock (knowledge: เสียง Liam, eleven_v3, atempo 1.2 + ตัดช่วงหยุด 0.2 วิ) ไม่สุ่มด้านนั้น",
   "axes": [
     "palette",
     "font",
@@ -19,11 +19,13 @@
     "transition"
   ],
   "channel_lock": {
-    "_doc": "ด้านที่ล็อกต่อช่อง ไม่สุ่ม: look.py pick ใส่ค่านี้เสมอ, check = ERROR ถ้าต่าง และไม่นับว่าซ้ำตอนก่อน. ผู้ใช้ 2026-11-26 (feedback palmaris ข้อ 9): \"อยากให้ใช้จังหวะเดิม เสียงเดิมไปตลอด\" เลือก George; ผู้ใช้ 2026-11-29 เปลี่ยนเป็น Liam ทุกคลิป (\"เสียง Liam ทุกคลิป\": คลิปปังสุด \"อะไหล่สำรอง\" ใช้ Liam; ค่าตามตอน brush-rinse = eleven_v3, atempo 1.1, -18 LUFS). กฎหน้าตาไม่ซ้ำ (สี ฟอนต์ ซับ โครงเปิด ปก ทรานซิชัน เพลง) ยังคุมเหมือนเดิม",
+    "_doc": "ด้านที่ล็อกต่อช่อง ไม่สุ่ม: look.py pick ใส่ค่านี้เสมอ, check = ERROR ถ้าต่าง และไม่นับว่าซ้ำตอนก่อน. ผู้ใช้ 2026-11-26 (feedback palmaris ข้อ 9): \"อยากให้ใช้จังหวะเดิม เสียงเดิมไปตลอด\" เลือก George; ผู้ใช้ 2026-11-29 เปลี่ยนเป็น Liam ทุกคลิป (\"เสียง Liam ทุกคลิป\": คลิปปังสุด \"อะไหล่สำรอง\" ใช้ Liam; ค่าตามตอน brush-rinse = eleven_v3, atempo 1.1, -18 LUFS). กฎหน้าตาไม่ซ้ำ (สี ฟอนต์ ซับ โครงเปิด ปก ทรานซิชัน เพลง) ยังคุมเหมือนเดิม ผู้ใช้ 2026-11-30 \"จังหวะพูดเร็วๆ หน่อย\" (dev v3.8): ตัดช่วงหยุดเหลือ <=0.2 วิ ที่ -35 dB + atempo 1.2 (เดิม 1.1 ไม่ตัด) = บทขนลุก 32.8 -> 28.0 วิ, ถอดเสียงตรงบท 99.8%; ตัวอย่าง 3 ระดับ projects/_demo-v3.8/voice-samples/ ให้ผู้ใช้เลือก แก้ตัวเลขที่นี่ที่เดียว",
     "knowledge": {
       "voice": "liam",
       "tts_model": "eleven_v3",
-      "atempo": 1.1,
+      "atempo": 1.2,
+      "pause_max": 0.2,
+      "pause_db": -35,
       "vo_lufs": -18
     }
   },
