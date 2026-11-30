@@ -118,7 +118,7 @@
 ## ประเด็นน่าสนใจสำหรับ hook
 1. คำที่ไม่มีความหมายในเยอรมัน ("Stardenburdenhardenbart") กลับทำให้แมวเดินมาได้ในคลิป (⚠️ KYM แหล่งเดียว)
 2. Nyan Cat: แมวป๊อปทาร์ตที่ชื่อ "Nyan" มาจากคนอัปโหลด YouTube ไม่ใช่คนวาด ; ปี 2011 ติดอันดับ 5 วิดีโอยอดชมสูงสุดบน YouTube
-3. Keyboard Cat: คลิปถ่ายราวปี 1984 แต่เพิ่งดังหลังอัปโหลดปี 2007 (แมวเล่นเองไม่ได้ เจ้าของขยับอุ้งเท้า)
+3. Keyboard Cat: คลิปถ่ายราวปี 1984 อัปโหลด YouTube มิ.ย. 2007 แต่ดังจริงปี 2009 (คลิป 'Play Him Off, Keyboard Cat' ของ Brad O'Farrell ก.พ. 2009 — Wikipedia, KYM, NBC News, Vice) (แมวเล่นเองไม่ได้ เจ้าของขยับอุ้งเท้า)
 4. Maxwell/แมวหมุน กับ Oiia cat คนละตัวกัน คนสับสนกันเยอะ
 5. Grumpy Cat หน้าบึ้งเพราะภาวะแคระ ไม่ใช่อารมณ์ (⚠️ ตามเว็บเจ้าของ)
 
@@ -149,3 +149,7 @@
 | Chipi Chipi Chapa Chapa | ธ.ค. 2023 ⚠️ | เพลง Dubidubidu 2003 + วิดีโอแมวเต้น | ไม่พบ | ไม่มี (เพลงมีลิขสิทธิ์) |
 | Thumbs Up Crying Cat | 17 มิ.ย. 2019 ⚠️ | ภาพตัดต่อบน r/sadcats | ไม่พบ | ต่ำ |
 | LOLcats / Happy Cat | 2007 ⚠️ | Eric Nakagawa ใส่ข้อความบนภาพแมว | ไม่พบ | ไม่มี |
+
+
+## แก้ไข 2026-11-30 (reviewer)
+Keyboard Cat: ปี 2007 = ปีที่อัป, **ดังจริงปี 2009** (แหล่ง: https://en.wikipedia.org/wiki/Keyboard_Cat , https://knowyourmeme.com/memes/keyboard-cat , https://www.nbcnews.com/id/wbna30887161) ✅ บทแก้แล้ว

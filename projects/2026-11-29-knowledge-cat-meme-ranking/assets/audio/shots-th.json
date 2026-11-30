@@ -1,212 +1,222 @@
 {
  "lang": "th",
  "lead": 0.08,
- "duration": 56.334,
+ "duration": 56.759,
  "inputs": {
-  "shots.json": "a3861082187638a202b0fccb8b1216a9745907b649411f3e55beeffbdd9ba940",
+  "shots.json": "507c5096d0ef9d2a4f9a9c4e24f4855564ad1a19ca571eb622fb1524a68a688f",
   "footage.json": null,
-  "assets/audio/words.json": "9e66dd2a85800255518691c1b074644ba10cae41b2152c35ec3366995bea04bc"
+  "assets/audio/words.json": "7ecc4e4881eda9c35ce6d832cedb3d729ee9239dbad95bceb08c2410a6b4f06c"
  },
  "shots": [
   {
    "id": "hook",
    "src": null,
    "cue": "แมวดัง",
-   "word_at": 0.1,
+   "word_at": 0.04,
    "start": 0.0,
    "beat": "hook",
-   "end": 1.9,
-   "dur": 1.9
+   "end": 2.08,
+   "dur": 2.08
   },
   {
    "id": "hook2",
    "src": null,
    "cue": "บางตัว",
-   "word_at": 1.98,
-   "start": 1.9,
+   "word_at": 2.16,
+   "start": 2.08,
    "beat": "hook",
-   "end": 4.06,
-   "dur": 2.16
+   "end": 4.22,
+   "dur": 2.14
   },
   {
    "id": "intro",
    "src": null,
    "cue": "จัดอันดับ",
-   "word_at": 4.14,
-   "start": 4.06,
+   "word_at": 4.3,
+   "start": 4.22,
    "beat": "setup",
-   "end": 6.68,
-   "dur": 2.62
+   "end": 5.6,
+   "dur": 1.38
   },
   {
    "id": "intro2",
    "src": null,
    "cue": "ตามความ",
-   "word_at": 6.76,
-   "start": 6.68,
+   "word_at": 5.68,
+   "start": 5.6,
    "beat": "setup",
-   "end": 8.64,
-   "dur": 1.96
+   "end": 7.38,
+   "dur": 1.78
   },
   {
    "id": "r5",
    "src": null,
    "cue": "อันดับห้า",
-   "word_at": 8.72,
-   "start": 8.64,
+   "word_at": 7.46,
+   "start": 7.38,
    "beat": "explain",
-   "end": 12.5,
-   "dur": 3.86
+   "end": 11.16,
+   "dur": 3.78
   },
   {
    "id": "r5b",
    "src": null,
    "cue": "แต่มีคนทำเว็บ",
-   "word_at": 12.58,
-   "start": 12.5,
+   "word_at": 11.24,
+   "start": 11.16,
    "beat": "explain",
-   "end": 16.7,
-   "dur": 4.2
+   "end": 15.42,
+   "dur": 4.26
   },
   {
    "id": "r4",
    "src": null,
    "cue": "อันดับสี่",
-   "word_at": 16.78,
-   "start": 16.7,
+   "word_at": 15.5,
+   "start": 15.42,
    "beat": "explain",
-   "end": 19.38,
-   "dur": 2.68
+   "end": 18.04,
+   "dur": 2.62
   },
   {
    "id": "r4a",
    "src": null,
    "cue": "ต้นเรื่อง",
-   "word_at": 19.46,
-   "start": 19.38,
+   "word_at": 18.12,
+   "start": 18.04,
    "beat": "explain",
-   "end": 22.06,
-   "dur": 2.68
+   "end": 21.08,
+   "dur": 3.04
   },
   {
    "id": "r4b",
    "src": null,
    "cue": "พอมีคนทำโมเดล",
-   "word_at": 22.14,
-   "start": 22.06,
+   "word_at": 21.16,
+   "start": 21.08,
    "beat": "explain",
-   "end": 26.56,
+   "end": 25.58,
    "dur": 4.5
   },
   {
    "id": "r3",
    "src": null,
    "cue": "อันดับสาม",
-   "word_at": 26.64,
-   "start": 26.56,
+   "word_at": 25.66,
+   "start": 25.58,
    "beat": "explain",
-   "end": 28.66,
-   "dur": 2.1
+   "end": 27.92,
+   "dur": 2.34
   },
   {
    "id": "r3a",
    "src": null,
    "cue": "ถ่ายราว",
-   "word_at": 28.74,
-   "start": 28.66,
+   "word_at": 28.0,
+   "start": 27.92,
    "beat": "explain",
-   "end": 33.14,
-   "dur": 4.48
+   "end": 31.84,
+   "dur": 3.92
   },
   {
    "id": "r3b",
    "src": null,
-   "cue": "ที่จริงเจ้าของ",
-   "word_at": 33.22,
-   "start": 33.14,
+   "cue": "แต่มาดัง",
+   "word_at": 31.92,
+   "start": 31.84,
+   "beat": "twist",
+   "end": 33.9,
+   "dur": 2.06
+  },
+  {
+   "id": "r3c",
+   "src": null,
+   "cue": "เจ้าของ",
+   "word_at": 33.98,
+   "start": 33.9,
    "beat": "share",
-   "end": 36.84,
-   "dur": 3.7
+   "end": 37.42,
+   "dur": 3.52
   },
   {
    "id": "r2",
    "src": null,
    "cue": "อันดับสอง",
-   "word_at": 36.92,
-   "start": 36.84,
+   "word_at": 37.5,
+   "start": 37.42,
    "beat": "explain",
-   "end": 40.54,
-   "dur": 3.7
+   "end": 41.28,
+   "dur": 3.86
   },
   {
    "id": "r2b",
    "src": null,
    "cue": "ตะโกน",
-   "word_at": 40.62,
-   "start": 40.54,
+   "word_at": 41.36,
+   "start": 41.28,
    "beat": "twist",
-   "end": 44.12,
-   "dur": 3.58
+   "end": 44.74,
+   "dur": 3.46
   },
   {
    "id": "r2c",
    "src": null,
    "cue": "แมวก็เดิน",
-   "word_at": 44.2,
-   "start": 44.12,
+   "word_at": 44.82,
+   "start": 44.74,
    "beat": "explain",
-   "end": 45.82,
-   "dur": 1.7
+   "end": 46.4,
+   "dur": 1.66
   },
   {
    "id": "r1",
    "src": null,
    "cue": "อันดับหนึ่ง",
-   "word_at": 45.9,
-   "start": 45.82,
+   "word_at": 46.48,
+   "start": 46.4,
    "beat": "reveal",
-   "end": 48.84,
-   "dur": 3.02
+   "end": 49.22,
+   "dur": 2.82
   },
   {
    "id": "r1a",
    "src": null,
    "cue": "สายรุ้ง",
-   "word_at": 48.92,
-   "start": 48.84,
+   "word_at": 49.3,
+   "start": 49.22,
    "beat": "explain",
-   "end": 51.14,
-   "dur": 2.3
+   "end": 51.62,
+   "dur": 2.4
   },
   {
    "id": "r1b",
    "src": null,
    "cue": "แต่คำว่า",
-   "word_at": 51.22,
-   "start": 51.14,
+   "word_at": 51.7,
+   "start": 51.62,
    "beat": "twist",
-   "end": 54.3,
-   "dur": 3.16
+   "end": 54.76,
+   "dur": 3.14
   },
   {
    "id": "cta",
    "src": null,
    "cue": "ตัวไหนควร",
-   "word_at": 54.38,
-   "start": 54.3,
+   "word_at": 54.84,
+   "start": 54.76,
    "beat": "cta",
-   "end": 55.48,
-   "dur": 1.18
+   "end": 55.92,
+   "dur": 1.16
   },
   {
    "id": "loop",
    "src": null,
    "cue": "เมนต์",
-   "word_at": 55.56,
-   "start": 55.48,
+   "word_at": 56.0,
+   "start": 55.92,
    "beat": "loop",
-   "end": 56.334,
-   "dur": 0.854
+   "end": 56.759,
+   "dur": 0.839
   }
  ]
 }

@@ -10,8 +10,13 @@
 5 Pop Cat · 4 Maxwell (แมวหมุน) · 3 Keyboard Cat · 2 German Cat · 1 Nyan Cat
 ตัวไหนควรได้ที่ 1 เมนต์บอกหน่อย
 
-ที่มาข้อมูล: Wikipedia, Know Your Meme (บางข้อเป็นแหล่งเดียว เช่น German Cat), Daily Dot, Kotaku
-ภาพมีม: คลิปมีมของเจ้าของเดิม ใช้ช่วงสั้นเพื่อวิจารณ์/อธิบาย ที่มา: ดูเครดิตด้านล่าง [เติมจาก assets/CREDITS.md ตาราง SOURCES.tsv เมื่อห้อง Footage ส่งมา]
+ที่มาข้อมูล: Wikipedia, Know Your Meme (German Cat เป็นแหล่งเดียว), Daily Dot, Kotaku, NBC News
+ภาพมีม: คลิปมีมของเจ้าของเดิม ใช้ช่วงสั้นเพื่อวิจารณ์/อธิบาย ภาพมีมจาก (ช่วงสั้นๆ):
+- Pop Cat: "The Popcat original video" ช่อง SirRyan https://www.youtube.com/watch?v=6ccVZMaZkuI
+- Maxwell: "Maxwell the Cat green screen (spin+dance)" ช่อง Venison https://www.youtube.com/watch?v=rXh8Hvo7gfs
+- Keyboard Cat: "Keyboard Cat! - THE ORIGINAL!" ช่อง Keyboard Cat! https://www.youtube.com/watch?v=J---aiyznGQ
+- German Cat: "german cat meme" ช่อง Denrose Villa https://www.youtube.com/watch?v=yaqyPh2jQgw
+- Nyan Cat: "Nyan Cat! [Official]" ช่อง NyanCat https://www.youtube.com/watch?v=2yJgwwDcgV8
 เพลง: "Secret Garden" by Eugenio Mininni (Mixkit Stock Music Free License)
 เสียงพากย์: AI (ElevenLabs)
 
