@@ -54,8 +54,10 @@ def clean_filters(src):
     else:   # field_order missing/unknown: ask idet (counts interlaced frames) so a badly tagged file is caught too
         r = subprocess.run(['ffmpeg', '-v', 'info', '-hide_banner', '-i', str(src), '-t', '5', '-vf', 'idet', '-an', '-f', 'null', '-'],
                            capture_output=True, text=True, encoding='utf-8', errors='replace')
-        m = re.search(r'Multi frame detection: TFF:\s*(\d+)\s*BFF:\s*(\d+)\s*Progressive:\s*(\d+)', r.stderr)
-        if m and int(m.group(1)) + int(m.group(2)) > 2 * int(m.group(3)):
+        # ffmpeg 8 prints this line twice (an auto-inserted instance first, all zeros): use the last one
+        ms = re.findall(r'Multi frame detection: TFF:\s*(\d+)\s*BFF:\s*(\d+)\s*Progressive:\s*(\d+)', r.stderr)
+        m = ms[-1] if ms else None
+        if m and int(m[0]) + int(m[1]) > 2 * int(m[2]):
             pre.append('yadif=mode=0:parity=auto:deint=all')
     W0, H0 = int(st['width']), int(st['height'])
     r = subprocess.run(['ffmpeg', '-v', 'info', '-hide_banner', '-i', str(src), '-vf', ','.join(pre + ['cropdetect=limit=24:round=2:reset=0']),
