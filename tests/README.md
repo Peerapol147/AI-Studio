@@ -1,6 +1,7 @@
 # smoke tests (python only, no API keys, no clip render)
 
-    pip install pytest numpy soundfile scipy matplotlib librosa   # + ffmpeg
+    pip install pytest numpy soundfile scipy matplotlib librosa pythainlp   # + ffmpeg (pythainlp: cover_check formal words by word)
+    pip install rembg   # tools/cover_photos.py cutout (downloads the cut-out model once, ~200 MB); tests use a fake
     python3 -m pytest -q tests
 
 - `test_build_index.py`: `templates/brainrot-v2/build_index.py` builds index.html from a fresh checkout (fixture in `fixtures/brainrot/`)
