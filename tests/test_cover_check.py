@@ -1,6 +1,7 @@
 """tools/cover_check.py: cover A/B separate from frame 0 (palmaris feedback 7-8): <= 2 lines, no repeated word,
-no overlap / edge, readable at 200 px, not like an earlier cover; tools/cover_shot.js measures templates/brainrot-v3/cover.html."""
-import json, pathlib, shutil, subprocess, sys
+no overlap / edge, readable at 200 px, not like an earlier cover; tools/cover_shot.js measures templates/brainrot-v3/cover.html.
+v3.8 (2026-11-30): the cover is a photo composite: a cut-out hero photo from covers/photos.json, graded, not flat/bright."""
+import json, pathlib, random, shutil, subprocess, sys
 
 import pytest
 
@@ -12,7 +13,53 @@ from PIL import Image, ImageDraw  # noqa: E402
 sys.path.insert(0, str(ROOT / 'tools'))
 import cover_check  # noqa: E402
 
-GOOD = [{'id': 'a', 'lines': ['ร่างกายเรา', 'มี*อะไหล่*!?']}, {'id': 'b', 'lines': ['หมอ*ตัด*เส้นนี้', 'ไปใช้ได้!?']}]
+GOOD = [{'id': 'a', 'lines': ['ร่างกายเรา', 'มี*อะไหล่*!?'], 'layout': 'hero', 'photos': {'hero': 'hero', 'bg': 'bg'},
+         'draft': ['ร่างกายของเรา', 'มีอะไหล่สำรอง']},
+        {'id': 'b', 'lines': ['หมอ*ตัด*เส้นนี้', 'ไปใช้ได้!?'], 'layout': 'zoom', 'photos': {'hero': 'hero', 'bg': 'bg'},
+         'draft': ['แพทย์ตัดเส้นเอ็นนี้', 'ไปใช้งานได้']}]
+
+
+def noise(w, h, seed=1, dark=True, flat=False):
+    """A photo-like picture (colour detail everywhere, survives the 200 px shrink) or one flat fill (clip-art)."""
+    if flat:
+        return Image.new('RGB', (w, h), (230, 120, 40))
+    rnd = random.Random(seed)
+    sw, sh = max(2, w // 10), max(2, h // 10)
+    small = Image.new('RGB', (sw, sh))
+    def px():                    # mostly shadows, some highlights: a graded photo's spread of light and colour
+        lo, hi = (150, 256) if (not dark or rnd.random() < .2) else (0, 90)
+        return tuple(rnd.randrange(lo, hi) if rnd.random() < .7 else rnd.randrange(0, 60) for _ in range(3))
+    small.putdata([px() for _ in range(sw * sh)])
+    return small.resize((w, h), Image.BICUBIC)
+
+
+def photos_json(d, hero_flat=False, ai='ok', extra=()):
+    """covers/photos.json + photos/hero-cut.png (a round cut-out) + photos/bg.jpg."""
+    pdir = d / 'covers' / 'photos'
+    pdir.mkdir(parents=True, exist_ok=True)
+    cut = noise(500, 700, 3, dark=False, flat=hero_flat).convert('RGBA')
+    a = Image.new('L', cut.size, 0)
+    ImageDraw.Draw(a).ellipse([20, 20, 480, 690], fill=255)
+    cut.putalpha(a)
+    cut.save(pdir / 'hero-cut.png')
+    noise(600, 900, 4).save(pdir / 'bg.jpg')
+    base = {'source': 'pixabay', 'license': 'Pixabay Content License', 'page': 'https://pixabay.com/photos/x-1/',
+            'author': 'someone', 'ai': ai, 'ai_check': 'Pixabay API isAiGenerated=False'}
+    ph = [{**base, 'role': 'hero', 'file': 'photos/hero.jpg', 'cutout': 'photos/hero-cut.png'},
+          {**base, 'role': 'bg', 'file': 'photos/bg.jpg'}, *extra]
+    (d / 'covers' / 'photos.json').write_text(json.dumps({'photos': ph}))
+
+
+def HERO(d, scale=1.6, src=None):
+    return {'kind': 'hero', 'text': '', 'role': 'hero', 'x': 100, 'y': 700, 'w': 900, 'h': 1150, 'font_px': 16,
+            'overflow': False, 'src': src or f'file://{d}/covers/photos/hero-cut.png', 'natural_w': 500,
+            'natural_h': 700, 'scale': scale, 'loaded': True}
+
+
+def BG(d, scale=1.4, role='bg'):
+    return {'kind': 'photo', 'text': '', 'role': role, 'x': 0, 'y': 0, 'w': 1080, 'h': 1920, 'font_px': 16,
+            'overflow': False, 'src': f'file://{d}/covers/photos/{role}.jpg', 'natural_w': 600, 'natural_h': 900,
+            'scale': scale, 'loaded': True}
 
 
 def repo(tmp_path):
@@ -30,13 +77,16 @@ def ep(r, pid, look):
     return d
 
 
-def shot(d, vid, items, light=True):
-    """A fake cover-<id>.jpg + .json: dark text boxes on a light field (or grey on grey when light=False)."""
+def shot(d, vid, items, light=True, photo=False):
+    """A fake cover-<id>.jpg + .json: dark text boxes on a light field (or grey on grey when light=False);
+    photo=True: on a dark, colourful, detailed photo-like field (what a v3.8 composite measures like)."""
     (d / 'covers').mkdir(exist_ok=True)
-    im = Image.new('RGB', (1080, 1920), (240, 240, 240) if light else (120, 120, 120))
+    im = noise(1080, 1920, 7) if photo else Image.new('RGB', (1080, 1920), (240, 240, 240) if light else (120, 120, 120))
     dr = ImageDraw.Draw(im)
     for i in items:
         if i['kind'] == 'text':
+            if photo:
+                dr.rectangle([i['x'], i['y'], i['x'] + i['w'], i['y'] + i['h']], fill=(255, 210, 31))
             for k in range(0, int(i['w']), 40):                # stripes = letters
                 dr.rectangle([i['x'] + k, i['y'], i['x'] + k + 18, i['y'] + i['h']], fill=(10, 10, 10) if light else (128, 128, 128))
     im.save(d / 'covers' / f'cover-{vid}.jpg')
@@ -59,11 +109,18 @@ def test_repeated_word():
         assert cover_check.repeated(ok) is None, ok
 
 
+def good_ep(r, pid='2026-11-27-knowledge-x', covers=GOOD, **kw):
+    d = ep(r, pid, {'cover_text': 'ร่างกายมีอะไหล่สำรอง', 'covers': covers})
+    photos_json(d, **{k: v for k, v in kw.items() if k in ('hero_flat', 'ai', 'extra')})
+    for c in covers:
+        shot(d, c['id'], [T(c['lines'][0].replace('*', ''), 190, 290), T(c['lines'][1].replace('*', ''), 190, 510),
+                          HERO(d, kw.get('hero_scale', 1.6)), BG(d, kw.get('bg_scale', 1.4))], photo=True)
+    return d
+
+
 def test_good_ab_passes_and_writes_200px_and_compare(tmp_path):
     r = repo(tmp_path)
-    d = ep(r, '2026-11-27-knowledge-x', {'cover_text': 'ร่างกายมีอะไหล่สำรอง', 'covers': GOOD})
-    for c in GOOD:
-        shot(d, c['id'], [T(c['lines'][0].replace('*', ''), 190, 290), T(c['lines'][1].replace('*', ''), 190, 510)])
+    d = good_ep(r)
     res = run(d, '--final', '--no-git')
     assert res.returncode == 0, res.stdout
     assert (d / 'covers' / 'cover-a-200.png').exists() and (d / 'covers' / 'compare.png').exists()
@@ -107,6 +164,71 @@ def test_layout_overlap_edge_small_and_low_contrast(tmp_path):
     assert "cover b: text 'l2' has low contrast" in out
 
 
+def test_flat_bright_washed_out_cover_without_a_photo_fails(tmp_path):
+    """The covers the user called "กาก": text on a plain field, no real photo (2026-11-30)."""
+    r = repo(tmp_path)
+    d = ep(r, '2026-11-27-knowledge-x', {'covers': GOOD})
+    for c in GOOD:
+        shot(d, c['id'], [T(c['lines'][0].replace('*', ''), 190, 290), T(c['lines'][1].replace('*', ''), 190, 510)])
+    out = run(d, '--no-git').stdout
+    assert 'cover a: no hero photo' in out
+    assert 'is flat at 200 px' in out and 'พื้นเรียบ' in out
+    assert 'colourfulness' in out
+    assert 'too bright (mean luma' in out
+
+
+def test_image_stats_tell_flat_from_photo():
+    flat = Image.new('RGB', (200, 356), (40, 20, 60))
+    c, mean, col, fl = cover_check.image_stats(flat)
+    assert fl == 1.0 and col < cover_check.MIN_COLORFUL and c == 0
+    c, mean, col, fl = cover_check.image_stats(noise(200, 356, 2))
+    assert fl < cover_check.MAX_FLAT and col > cover_check.MIN_COLORFUL and mean < cover_check.MAX_MEAN
+
+
+def test_hero_must_be_a_real_cut_out_photo(tmp_path):
+    r = repo(tmp_path)
+    d = good_ep(r, hero_flat=True)                           # a flat orange shape = clip-art
+    assert 'looks like flat clip-art' in run(d, '--no-git').stdout
+    d2 = good_ep(repo(tmp_path / 'b'))
+    geo = json.loads((d2 / 'covers' / 'cover-a.json').read_text())
+    geo['items'][2]['src'] = f'file://{d2}/covers/photos/hero.jpg'         # the uncut photo
+    (d2 / 'covers' / 'cover-a.json').write_text(json.dumps(geo))
+    assert 'hero hero is not a cut-out' in run(d2, '--no-git').stdout
+
+
+def test_hero_too_small_and_upscale(tmp_path):
+    out = run(good_ep(repo(tmp_path), hero_scale=0.4), '--no-git').stdout
+    assert 'hero hero covers' in out and 'make the subject big' in out
+    res = run(good_ep(repo(tmp_path / 'b'), bg_scale=2.4), '--no-git')
+    assert res.returncode == 0 and 'WARN  cover a: bg is blown up 2.4x' in res.stdout
+    out = run(good_ep(repo(tmp_path / 'c'), bg_scale=3.5), '--no-git').stdout
+    assert 'bg is blown up 3.5x' in out and 'แตก' in out
+
+
+def test_photo_licence_and_ai_label(tmp_path):
+    out = run(good_ep(repo(tmp_path), ai='ai'), '--no-git').stdout
+    assert 'labelled AI generated' in out
+    d = good_ep(repo(tmp_path / 'b'))
+    (d / 'covers' / 'photos.json').unlink()
+    out = run(d, '--no-git').stdout
+    assert 'photo bg is not in covers/photos.json' in out and 'photo hero is not in covers/photos.json' in out
+
+
+def test_ab_same_layout_and_hero_fails(tmp_path):
+    same = [dict(GOOD[0]), dict(GOOD[1], layout='hero')]
+    out = run(good_ep(repo(tmp_path), covers=same), '--no-git').stdout
+    assert 'A and B use the same layout and the same hero photo' in out
+
+
+def test_spoken_thai_pass(tmp_path):
+    formal = [dict(GOOD[0], lines=['ร่างกายเรา', 'มีอะไหล่หรือไม่']), {k: v for k, v in GOOD[1].items() if k != 'draft'}]
+    d = good_ep(repo(tmp_path), covers=formal)
+    out = run(d, '--no-git').stdout
+    assert "written word หรือไม่" in out
+    assert 'WARN  cover b: no "draft"' in out
+    assert 'ERROR cover b: no "draft"' in run(d, '--final', '--no-git').stdout
+
+
 def test_ctr_log(tmp_path):
     r = repo(tmp_path)
     d = ep(r, '2026-11-27-knowledge-x', {'covers': GOOD})
@@ -121,26 +243,75 @@ def _node_ok():
     return subprocess.run(['node', '-e', "require('playwright')"], capture_output=True).returncode == 0
 
 
-@pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
-def test_template_cover_shot_measures_and_passes(tmp_path):
+LAYOUTS = {'a': ('split', {'hero': 'hero', 'bg': 'bg', 'bg2': 'bg2'}), 'b': ('hero', {'hero': 'hero', 'bg': 'bg'}),
+           'c': ('zoom', {'hero': 'hero', 'bg': 'bg', 'zoom': 'bg2'}), 'd': ('versus', {'hero': 'hero', 'bg': 'bg', 'bg2': 'bg2'})}
+
+
+def _template_ep(tmp_path, covers):
     r = repo(tmp_path)
-    d = ep(r, '2026-11-27-knowledge-x', {'palette': 'mint-paper', 'font': 'sarabun', 'covers': GOOD})
+    d = ep(r, '2026-11-27-knowledge-x', {'palette': 'night-violet', 'font': 'noto', 'covers': covers})
+    photos_json(d, extra=[{'role': 'bg2', 'file': 'photos/bg2.jpg', 'source': 'smithsonian', 'license': 'CC0',
+                           'page': 'https://si.edu/x', 'author': 'x', 'ai': 'ok', 'ai_check': 'title checked'}])
+    noise(700, 1000, 9).save(d / 'covers' / 'photos' / 'bg2.jpg')
     shutil.copytree(ROOT / 'templates' / 'brainrot-v3', d / 'video', ignore=shutil.ignore_patterns('vendor', 'node_modules'))
-    res = subprocess.run(['node', str(ROOT / 'tools' / 'cover_shot.js'), str(d / 'video' / 'cover.html'), str(d / 'covers'), 'a,b'],
-                         capture_output=True, text=True, timeout=120)
+    return d
+
+
+def _shoot(d, ids):
+    return subprocess.run(['node', str(ROOT / 'tools' / 'cover_shot.js'), str(d / 'video' / 'cover.html'), str(d / 'covers'), ids],
+                          capture_output=True, text=True, timeout=180)
+
+
+@pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
+def test_template_four_layouts_photo_composite(tmp_path):
+    lines = {'a': ['ความร้อน', 'หนีไปไหน?'], 'b': ['ขนลุกซู่', 'เป็น*สัญญาณ*อะไร?'], 'c': ['แปรงฟันเสร็จ', '*อย่าเพิ่ง*บ้วนน้ำ'],
+             'd': ['ก่อนกับหลัง', 'ต่างกันตรงไหน?']}
+    covers = [{'id': k, 'layout': lay, 'photos': ph, 'lines': lines[k], 'badge': 'รู้ไหม?', 'draft': lines[k],
+               'tags': [{'text': 'ตอนดึก', 'tone': 'cold'}, {'text': 'ตอนบ่าย', 'tone': 'hot'}]} for k, (lay, ph) in LAYOUTS.items()]
+    d = _template_ep(tmp_path, covers)
+    res = _shoot(d, 'a,b,c,d')
+    assert res.returncode == 0, res.stderr
+    for k, (lay, ph) in LAYOUTS.items():
+        geo = json.loads((d / 'covers' / f'cover-{k}.json').read_text())
+        kinds = [i['kind'] for i in geo['items']]
+        assert [i['text'] for i in geo['items'] if i['kind'] == 'text'] == [l.replace('*', '') for l in lines[k]]
+        assert kinds.count('hero') == 1 and 'badge' in kinds, (k, kinds)
+        hero = next(i for i in geo['items'] if i['kind'] == 'hero')
+        assert hero['loaded'] and hero['src'].endswith('photos/hero-cut.png') and hero['natural_w'] == 500
+        assert {i['role'] for i in geo['items'] if i['kind'] == 'photo'} == {r for s, r in ph.items() if s != 'hero'}, k
+        assert kinds.count('tag') >= 1
+        im = Image.open(d / 'covers' / f'cover-{k}.jpg')
+        assert im.size == (1080, 1920)
+    res = run(d, '--final', '--no-git')
+    assert 'no hero photo' not in res.stdout and 'not in covers/photos.json' not in res.stdout, res.stdout
+    assert 'did not load' not in res.stdout
+    assert 'page error' not in res.stdout
+    # a subject cut by the photo's left frame is pinned to the cover's left edge (no straight line inside the picture)
+    pj = json.loads((d / 'covers' / 'photos.json').read_text())
+    pj['photos'][0].update(touch=['left'], cut_box=[0, 0, 500, 700])
+    (d / 'covers' / 'photos.json').write_text(json.dumps(pj))
+    assert _shoot(d, 'b').returncode == 0
+    hero = next(i for i in json.loads((d / 'covers' / 'cover-b.json').read_text())['items'] if i['kind'] == 'hero')
+    assert abs(hero['x']) < 1 and hero['w'] < 1080
+    pj['photos'][0]['touch'] = ['left', 'right', 'bottom']             # both sides: feathered, bottom on the edge
+    (d / 'covers' / 'photos.json').write_text(json.dumps(pj))
+    assert _shoot(d, 'b').returncode == 0
+    hero = next(i for i in json.loads((d / 'covers' / 'cover-b.json').read_text())['items'] if i['kind'] == 'hero')
+    assert abs(hero['y'] + hero['h'] - 1920) < 1
+
+
+@pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
+def test_template_text_from_look_json_and_restale(tmp_path):
+    d = _template_ep(tmp_path, GOOD)
+    res = _shoot(d, 'a,b')
     assert res.returncode == 0, res.stderr
     geo = json.loads((d / 'covers' / 'cover-a.json').read_text())
     lines = [i for i in geo['items'] if i['kind'] == 'text']
     assert [i['text'] for i in lines] == ['ร่างกายเรา', 'มีอะไหล่!?']
     assert lines[0]['y'] + lines[0]['h'] <= lines[1]['y'] + 5           # ink boxes, not the tall Thai line boxes
-    res = run(d, '--final', '--no-git')
-    assert res.returncode == 0, res.stdout
-    assert geo['look']['palette'] == 'mint-paper'
-    b = json.loads((d / 'covers' / 'cover-b.json').read_text())
-    assert [i['text'] for i in b['items'] if i['kind'] == 'text'] == ['หมอตัดเส้นนี้', 'ไปใช้ได้!?']
-    # palette from look.json reaches the image: mint-paper variant a is a light field (sunrise-coral default is dark)
-    px = Image.open(d / 'covers' / 'cover-a.jpg').convert('L').getpixel((540, 1500))
-    assert px > 150, px
+    assert geo['look']['palette'] == 'night-violet'
+    out = run(d, '--final', '--no-git').stdout
+    assert 'overlaps' not in out and 'touches/leaves the edge' not in out, out
     # look.json text changed but the image not re-shot -> ERROR (review 2026-11-26)
     lk = json.loads((d / 'look.json').read_text())
     lk['covers'][1]['lines'] = ['เส้นเอ็นสำรอง', 'ในข้อมือ!?']
@@ -160,9 +331,18 @@ def test_template_cover_shot_measures_and_passes(tmp_path):
 
 
 @pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
+def test_missing_photo_role_fails_the_shot(tmp_path):
+    bad = [dict(GOOD[0], photos={'hero': 'nope'}), GOOD[1]]
+    d = _template_ep(tmp_path, bad)
+    res = _shoot(d, 'a')
+    assert res.returncode != 0 and 'photo role nope' in res.stderr
+
+
+@pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
 def test_template_default_is_a_placeholder_not_an_old_cover(tmp_path):
     html = (ROOT / 'templates' / 'brainrot-v3' / 'cover.html').read_text()
     assert 'อะไหล่' not in html and 'ตัดเส้นนี้' not in html            # no palmaris cover baked into the template
+    assert 'ความร้อน' not in html.split('<script>')[1]                    # nor the desert one
     r = repo(tmp_path)
     d = ep(r, '2026-11-27-knowledge-x', {'palette': 'mint-paper'})        # no "covers" in look.json
     shutil.copytree(ROOT / 'templates' / 'brainrot-v3', d / 'video', ignore=shutil.ignore_patterns('vendor', 'node_modules'))
