@@ -5,6 +5,8 @@ description: "Script the spoken opening that decides retention: the first 30 sec
 
 # YouTube Hook Scripter
 
+> ช่อง knowledge ภาษาไทย (AI-Studio): อ่าน `.claude/skills/make-clip/hooks.md` ก่อนเสมอ (ชนะข้อแนะนำทั่วไปในไฟล์นี้เมื่อขัดกัน: ห้ามเฉลยใน hook, ห้ามคำเปรียบที่ยังไม่อธิบาย, ภาษาพูดไทย)
+
 The packaging earns the click; the first 30 seconds (or 3 on a Short) earns the
 watch-time. This skill scripts that opening so the retention graph starts as a
 slope, not a cliff. It writes the words you say on camera, not the metadata.

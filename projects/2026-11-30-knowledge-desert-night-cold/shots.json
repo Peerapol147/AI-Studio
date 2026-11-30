@@ -17,7 +17,7 @@
   {
    "id": "night",
    "cue": {
-    "th": "แต่คืน"
+    "th": "พอมืด"
    },
    "beat": "hook",
    "want": "desert night stars dunes"
@@ -25,11 +25,12 @@
   {
    "id": "blanket",
    "cue": {
-    "th": "เพราะผ้าห่ม"
+    "th": "เพราะอากาศ"
    },
    "beat": "hook",
-   "want": "graphic: ผ้าห่มผ้านวมหล่นลงมา แล้วบางลง (ไอน้ำ/เมฆน้อย = ผ้าห่มบางลง)",
-   "footage": false
+   "want": "graphic: ชั้นผ้าห่ม (ไอน้ำ/เมฆ) ลงมาเหนือเนินทราย แล้วบางลง",
+   "footage": false,
+   "long_ok": "แผนภาพผ้าห่มค้างให้อ่านทัน (กราฟิกขยับตลอด)"
   },
   {
    "id": "clouds",
@@ -98,8 +99,7 @@
     "th": "ไม่ได้หนาวทุกที่"
    },
    "beat": "twist",
-   "want": "hot desert heat haze landscape",
-   "long_ok": "คำพูดยาว"
+   "want": "hot desert heat haze landscape"
   },
   {
    "id": "dv",

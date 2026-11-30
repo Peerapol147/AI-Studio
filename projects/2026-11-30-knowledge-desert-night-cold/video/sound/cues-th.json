@@ -1,83 +1,83 @@
 [
  {
-  "t": 1.2,
+  "t": 2.44,
   "type": "scene_cut",
   "desc": "cut to night",
   "sfx": "transition/kenney-interface-scroll-001.ogg",
   "gain": -9
  },
  {
-  "t": 1.98,
+  "t": 3.76,
   "type": "appear",
   "desc": "quilt drops in",
   "sfx": "pop/kenney-interface-drop-001.ogg",
   "gain": -9
  },
  {
-  "t": 3.58,
+  "t": 6.82,
   "type": "scene_cut",
   "desc": "cut to clouds",
   "sfx": "transition/kenney-interface-scroll-002.ogg",
   "gain": -10
  },
  {
-  "t": 5.42,
+  "t": 8.92,
   "type": "appear",
   "desc": "heat arrows appear",
   "sfx": "pop/kenney-interface-drop-001.ogg",
   "gain": -10
  },
  {
-  "t": 9.66,
+  "t": 13.56,
   "type": "appear",
   "desc": "cloud holds heat",
   "sfx": "pop/kenney-interface-drop-001.ogg",
   "gain": -10
  },
  {
-  "t": 12.78,
+  "t": 17.0,
   "type": "scene_cut",
   "desc": "cut to clear sky",
   "sfx": "transition/kenney-interface-scroll-001.ogg",
   "gain": -10
  },
  {
-  "t": 14.34,
+  "t": 18.48,
   "type": "appear",
   "desc": "heat escapes (reveal)",
   "sfx": "impact/kenney-impact-impactsoft-heavy-000.ogg",
   "gain": -10
  },
  {
-  "t": 15.7,
+  "t": 19.96,
   "type": "scene_cut",
   "desc": "twist cut",
   "sfx": "transition/kenney-interface-scroll-002.ogg",
   "gain": -10
  },
  {
-  "t": 16.96,
+  "t": 21.54,
   "type": "appear",
   "desc": "Death Valley card",
   "sfx": "pop/kenney-interface-drop-001.ogg",
   "gain": -10
  },
  {
-  "t": 21.12,
+  "t": 25.38,
   "type": "appear",
   "desc": "92 F lands",
   "sfx": "ding/kenney-interface-confirmation-001.ogg",
   "gain": -9
  },
  {
-  "t": 23.36,
+  "t": 27.74,
   "type": "click",
   "desc": "share beat",
   "sfx": "click/kenney-interface-select-001.ogg",
   "gain": -10
  },
  {
-  "t": 25.7,
+  "t": 30.62,
   "type": "scene_cut",
   "desc": "cta camp",
   "sfx": "transition/kenney-interface-scroll-001.ogg",
