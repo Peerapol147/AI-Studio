@@ -93,7 +93,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   display:flex;align-items:center;justify-content:center;opacity:0;z-index:2}
 #rk span{font-weight:900;font-size:120px;line-height:1;display:block;margin-top:22px;-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill}
 #rk small{position:absolute;top:16px;left:0;width:190px;text-align:center;font-weight:700;font-size:28px;color:var(--bg2)}
-#yr{position:absolute;left:64px;top:1350px;text-align:left;opacity:0;white-space:nowrap;transform-origin:20% 60%}
+#yr{position:absolute;left:88px;top:1350px;text-align:left;opacity:0;white-space:nowrap;transform-origin:20% 60%}
 #yr span{display:inline-block;font-weight:900;font-size:160px;line-height:1.1;color:var(--text);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;
   text-shadow:0 14px 0 var(--accent2)}
 #yr i{font-style:normal;font-size:84px;vertical-align:46px;margin-right:12px}

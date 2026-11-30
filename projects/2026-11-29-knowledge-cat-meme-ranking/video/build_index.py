@@ -52,17 +52,17 @@ ap.add_argument('--footage', choices=('auto', 'real', 'placeholder'), default=os
 A = ap.parse_args()
 AUD = A.audio.resolve()
 ROOT = repo_root()
-CAT = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
+CAT = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text(encoding='utf-8'))
 
 if not A.look.exists():
     raise SystemExit(f'{A.look} missing: run python3 tools/look.py pick <project> --write (then tools/look.py check)')
-LOOK = json.loads(A.look.read_text())
+LOOK = json.loads(A.look.read_text(encoding='utf-8'))
 LOOK.setdefault('cover', 'stack')          # look.json written before the cover axis existed
 for axis in ('palette', 'font', 'caption', 'opening', 'cover', 'transition'):
     if LOOK.get(axis) not in CAT[axis] or str(LOOK.get(axis)).startswith('_'):
         raise SystemExit(f'look.json {axis}={LOOK.get(axis)!r} not in templates/looks/looks.json')
 PAL, FONT = CAT['palette'][LOOK['palette']], CAT['font'][LOOK['font']]
-EP = json.loads(A.episode.read_text())
+EP = json.loads(A.episode.read_text(encoding='utf-8'))
 
 
 def _plain(s):
@@ -84,7 +84,7 @@ def norm(s):
 
 
 def finder():
-    words = [w for w in json.loads((AUD / 'words.json').read_text())['words'] if w.get('type', 'word') == 'word']
+    words = [w for w in json.loads((AUD / 'words.json').read_text(encoding='utf-8'))['words'] if w.get('type', 'word') == 'word']
     ch = [(c, w['start']) for w in words for c in norm(w['text'])]
     flat = ''.join(c for c, _ in ch)
     pos = 0
@@ -104,11 +104,12 @@ def load_shots():
     f = AUD / 'shots-th.json'
     if not f.exists():
         raise SystemExit(f'{f} missing: run python3 tools/shot_times.py <project> th (it deletes the file when it fails)')
-    s = json.loads(f.read_text())
+    s = json.loads(f.read_text(encoding='utf-8'))
     proj = AUD.parents[1]
     for name, want in (s.get('inputs') or {}).items():
         p = proj / name
-        if (hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None) != want:
+        # git autocrlf on Windows turns the json into CRLF: hash the LF form (= what shot_times.py hashed)
+        if (hashlib.sha256(p.read_bytes().replace(b'\r\n', b'\n')).hexdigest() if p.exists() else None) != want:
             raise SystemExit(f'{f} is stale: {name} changed after shot_times ran. Rerun python3 tools/shot_times.py {proj} th')
     return s
 
@@ -159,7 +160,7 @@ def footage(fid):
     return ph
 
 
-SHOTS_SRC = {x['id']: x for x in json.loads((AUD.parents[1] / 'shots.json').read_text())['shots']}
+SHOTS_SRC = {x['id']: x for x in json.loads((AUD.parents[1] / 'shots.json').read_text(encoding='utf-8'))['shots']}
 
 
 def media_start(s):
@@ -181,7 +182,7 @@ MIN_RATE, TAIL = 0.75, 0.05
 _DURS = {}
 _dj = HERE / 'assets' / 'durations.json'
 if _dj.exists():
-    _DURS = json.loads(_dj.read_text())
+    _DURS = json.loads(_dj.read_text(encoding='utf-8'))
 
 
 def clip_len(src):
@@ -247,7 +248,7 @@ def slot_html(sid, a, end, i):
     f = HERE / 'gfx' / f'{sid}.html'
     if not f.exists():
         return ''
-    body = f.read_text()
+    body = f.read_text(encoding='utf-8')
     loop = sid == SHOTS[-1]['id']
     # {{V:M01:ms}} = a meme clip inside a graphic (collage); ms = in-point at the hook. The loop copy ends on the hook in-point
     def v(m):
@@ -405,7 +406,7 @@ def icons():
         f = luc / f'{n}.svg'
         if not f.exists():
             raise SystemExit(f'missing icon {f}')
-        inner = re.sub(r'\s+', ' ', re.search(r'>\s*(.*)</svg>', f.read_text(), re.S).group(1).strip())
+        inner = re.sub(r'\s+', ' ', re.search(r'>\s*(.*)</svg>', f.read_text(encoding='utf-8'), re.S).group(1).strip())
         out.append(f'<symbol id="ic-{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
                    f'stroke-linecap="round" stroke-linejoin="round">{inner}</symbol>')
     return '\n'.join(out)
@@ -435,13 +436,13 @@ rep = {'%%DUR%%': str(DUR), '%%VARS%%': ';'.join(f'{k}:{v}' for k, v in VARS.ite
 # [[key, "phrase|or shown|heard"], ...] in speech order -> const W in the page
 _wf = finder()
 rep['%%WORDS%%'] = json.dumps({k: _wf(ph.partition('|')[2] or ph) for k, ph in EP.get('word_times', [])})
-page = (HERE / 'index.html.tpl').read_text()
+page = (HERE / 'index.html.tpl').read_text(encoding='utf-8')
 for k, v in rep.items():
     page = page.replace(k, v)
 left = re.findall(r'%%\w+%%', page)
 if left:
     raise SystemExit(f'unfilled placeholders {left}')
-A.out.write_text(page)
+A.out.write_text(page, encoding='utf-8')
 if __name__ == '__main__':
     if USED_PH:
         print(f'WARN PLACEHOLDER footage for {", ".join(USED_PH)} (assets/_placeholder/): NOT for upload. Put the real '

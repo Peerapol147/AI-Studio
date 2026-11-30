@@ -37,20 +37,31 @@ def dt(name, s, x, y, size, color, a, b, box=False):
             f":enable='between(t,{a},{b})'")
 inputs, chains, last, k = [], [], '[bg]', 0
 warn = []
-for sid, s in SC.items():
-    plate = EP['plates'][sid]
-    if not plate.startswith('footage:'):
+# every card video segment from index.html (build_index fit_media: in-point, slow-down rate, restart segments) so the
+# fallback shows the same footage moments as the HyperFrames render; -stream_loop -1 = never a held last frame
+VID = re.findall(r'<video id="v-(r\w+?)(?:-\d+)?" class="clip mv" data-start="([\d.]+)" data-duration="([\d.]+)" '
+                 r'data-media-start="([\d.]+)"(?: data-playback-rate="([\d.]+)")?[^>]*src="([^"]+)"', page)
+for sid, a, d, ms, rate, src in VID:
+    if sid not in SC:
         continue
-    fid = plate.split(':')[1]
-    src = H / 'assets' / f'{fid}.mp4'
-    if not src.exists():
-        src = H / 'assets' / '_placeholder' / f'{fid}.mp4'; warn += [fid] if fid not in warn else []
-    dur = round(s['b'] - s['a'], 3)
-    inputs += ['-stream_loop', '-1', '-t', str(dur), '-i', str(src)]
+    a, d, ms, rate = float(a), float(d), float(ms), float(rate or 1)
+    src = H / src
+    if '_placeholder' in str(src):
+        fid = src.stem; warn += [fid] if fid not in warn else []
+    b = min(a + d, SC[sid]['b'])
+    inputs += ['-stream_loop', '-1', '-ss', str(ms), '-t', str(round(d * rate + 0.5, 3)), '-i', str(src)]
     k += 1
-    chains.append(f"[{k}:v]fps=30,scale=960:880:force_original_aspect_ratio=increase,crop=960:880,setpts=PTS-STARTPTS+{s['a']}/TB[v{k}]")
-    chains.append(f"{last}[v{k}]overlay=60:612:eof_action=pass:enable='between(t,{s['a']},{s['b']})'[o{k}]")
+    chains.append(f"[{k}:v]setpts=(PTS-STARTPTS)/{rate},fps=30,scale=960:880:force_original_aspect_ratio=increase,crop=960:880,"
+                  f"setpts=PTS+{a}/TB[v{k}]")
+    chains.append(f"{last}[v{k}]overlay=60:612:eof_action=pass:enable='between(t,{a},{b})'[o{k}]")
     last = f'[o{k}]'
+if not VID:
+    sys.exit('no card <video> tags in index.html: run python build_index.py first')
+mpath = H / 'assets' / LOOK['music_file']
+if not mpath.exists():
+    sys.exit(f'STOP: music {mpath} missing (not in the repo, Mixkit licence). Download it (RENDER-ON-USER-PC.md step 0):\n'
+             f'  Invoke-WebRequest https://assets.mixkit.co/music/595/595.mp3 -OutFile {H.parent / "assets" / "audio" / LOOK["music_file"]}\n'
+             'then python prep_assets.py')
 R = [('5', 'Pop Cat', 'r5'), ('4', 'แมวหมุน Maxwell', 'r4'), ('3', 'Keyboard Cat', 'r3'), ('2', 'แมวเยอรมัน', 'r2'), ('1', 'Nyan Cat', 'r1')]
 on_a, on_b = SC['intro']['a'], SC['loop']['a']
 draw = [f"drawbox=x=0:y=0:w=1080:h=204:color={INK}:t=fill:enable='between(t,{on_a},{on_b})'",
@@ -58,20 +69,25 @@ draw = [f"drawbox=x=0:y=0:w=1080:h=204:color={INK}:t=fill:enable='between(t,{on_
 nxt = [W['r4'], W['r3'], W['r2'], W['r1'], SC['cta']['a']]
 for (n, name, key), end in zip(R, nxt):
     draw.append(dt('r' + n, f'อันดับ {n}  {name}', '(w-text_w)/2', 330, 86, 'white' if n != '1' else 'yellow', W[key], end, box=True))
-YR = [('y2020', SC['r4']['a']), ('y2017', SC['r4b']['a']), ('y2022', SC['r3']['a']), ('y1984', W['y2007']), ('y2007', SC['r3b']['a']), ('y2011', SC['r1b']['a'])]
-for y, end in YR:
-    draw.append(dt(y, 'ปี ' + y[1:], 80, 1360, 150, 'white', W[y], end))   # bottom-left corner of the card (Y 612-1492)
+# same badges as index.html YR: Keyboard Cat 1984 on "ถ่ายราว", 2007 on "อัปยูทูบ", 2009 on "แต่มาดังจริง"
+YR = [('2020', W['y2020'], SC['r4']['a']), ('2017', W['y2017'], SC['r4b']['a']), ('2022', W['y2022'], SC['r3']['a']),
+      ('1984', W['shoot'], W['up']), ('2007', W['up'], W['famous']), ('2009', W['famous'], SC['r3c']['a']),
+      ('2011', W['y2011'], SC['r1b']['a'])]
+for y, a, end in YR:
+    draw.append(dt('y' + y, 'ปี ' + y, 104, 1360, 150, 'white', a, end))   # bottom-left of the card (Y 612-1492), 44 px in
+draw.append(dt('kbt', '1984 ถ่าย → 2007 อัปยูทูบ → 2009 ดังจริง', '(w-text_w)/2', 650, 46, 'white', W['famous'], SC['r2']['a'], box=True))
+draw.append(dt('own', 'เจ้าของขยับให้', '(w-text_w)/2', 1384, 56, 'white', W['owner'], SC['r2']['a'], box=True))
 draw.append(dt('hook', 'แมวดัง 5 ตัว\nบางตัวไม่ใช่แมวจริง', '(w-text_w)/2', 300, 96, 'white', 0, SC['intro']['a']))
 draw.append(dt('loop', 'แมวดัง 5 ตัว\nบางตัวไม่ใช่แมวจริง', '(w-text_w)/2', 300, 96, 'white', on_b, DUR))
 draw.append(dt('cta', 'ตัวไหนควรได้ที่ 1?', '(w-text_w)/2', 1000, 96, 'white', SC['cta']['a'], on_b, box=True))
-vo, mu = len(inputs) // 6 + 1, len(inputs) // 6 + 2
+vo, mu = k + 1, k + 2
 fc = ';'.join([f"color=c={BG}:s=1080x1920:r=30:d={DUR}[bg]"] + chains + [f"{last}{','.join(draw)},format=yuv420p[vout]",
       f"[{vo}:a]aresample=48000,aformat=channel_layouts=stereo,asplit[va][vk]",
       f"[{mu}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-24dB[m]",
       "[m][vk]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=300:makeup=1[md]",
       f"[va][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-4:LRA=11[aout]"])
 cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'] + inputs + \
-      ['-i', str(H / 'assets' / 'vo-th.mp3'), '-i', str(H / 'assets' / LOOK['music_file']),
+      ['-i', str(H / 'assets' / 'vo-th.mp3'), '-i', str(mpath),
        '-filter_complex', fc, '-map', '[vout]', '-map', '[aout]', '-t', str(DUR),
        '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', A.out]
 # input 0 is a dummy (anullsrc) so footage inputs start at 1 like the chains above

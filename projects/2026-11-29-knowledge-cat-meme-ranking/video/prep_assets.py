@@ -10,8 +10,9 @@
    wrap / gentle slow-down / restart with another crop, never a held frame).
  - music: ../assets/audio/music-mixkit-595.mp3 is NOT in the repo (Mixkit licence: no redistribution); download it
    first (RENDER-ON-USER-PC.md step 0), or this script stops.
+   interlaced sources get yadif, black bars inside the frame are cropped (cropdetect): see clean_filters().
    python prep_assets.py            (then: python build_index.py [--footage real])"""
-import os, pathlib, shutil, subprocess, sys
+import json, os, pathlib, re, shutil, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent
 os.chdir(H)
 (H / 'assets' / '_placeholder').mkdir(parents=True, exist_ok=True)
@@ -35,15 +36,46 @@ PH_LEN = {'M01': 7, 'M02': 5, 'M03': 7, 'M04': 7, 'M05': 7}
 
 def probe(p):
     r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'format=duration',
-                        '-of', 'csv=p=0', str(p)], capture_output=True, text=True, check=True)
+                        '-of', 'csv=p=0', str(p)], capture_output=True, text=True, encoding='utf-8', check=True)
     return round(float(r.stdout.strip()), 3)
+
+
+def clean_filters(src):
+    """Footage room round 1 (real render on Windows): M03 is interlaced (scan lines) -> yadif, only when ffprobe says so;
+    M05 / M01 have black side bars inside the frame (960x720 pillarbox) -> cropdetect over the clip, crop when it removes
+    >= 2 % of a side (rounded to even px). Returns the filter prefix ('' when the clip is clean)."""
+    pre = []
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=field_order,width,height',
+                        '-of', 'json', str(src)], capture_output=True, text=True, encoding='utf-8', check=True)
+    st = json.loads(r.stdout)['streams'][0]
+    fo = (st.get('field_order') or 'unknown').lower()
+    if fo not in ('progressive', 'unknown'):
+        pre.append('yadif=mode=0:parity=auto:deint=all')
+    else:   # field_order missing/unknown: ask idet (counts interlaced frames) so a badly tagged file is caught too
+        r = subprocess.run(['ffmpeg', '-v', 'info', '-hide_banner', '-i', str(src), '-t', '5', '-vf', 'idet', '-an', '-f', 'null', '-'],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        m = re.search(r'Multi frame detection: TFF:\s*(\d+)\s*BFF:\s*(\d+)\s*Progressive:\s*(\d+)', r.stderr)
+        if m and int(m.group(1)) + int(m.group(2)) > 2 * int(m.group(3)):
+            pre.append('yadif=mode=0:parity=auto:deint=all')
+    W0, H0 = int(st['width']), int(st['height'])
+    r = subprocess.run(['ffmpeg', '-v', 'info', '-hide_banner', '-i', str(src), '-vf', ','.join(pre + ['cropdetect=limit=24:round=2:reset=0']),
+                        '-an', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    crops = re.findall(r'crop=(\d+):(\d+):(\d+):(\d+)', r.stderr)
+    if crops:
+        w, h, x, y = map(int, crops[-1])            # reset=0: the last line = the union of picture over the whole clip
+        if w >= W0 * 0.4 and h >= H0 * 0.4 and (W0 - w >= W0 * 0.04 or H0 - h >= H0 * 0.04):
+            pre.append(f'crop={w}:{h}:{x}:{y}')
+    if pre:
+        print('  clean', src.name, ', '.join(pre))
+    return ''.join(f + ',' for f in pre)
 
 
 DURS = {}
 for i, fid in enumerate(['M01', 'M02', 'M03', 'M04', 'M05']):
     src = F / f'{fid}.mp4'
     if src.exists():
-        vf = f"fps=30,scale='if(gt(iw,ih),min(1280,iw),-2)':'if(gt(iw,ih),-2,min(1280,ih))':flags=lanczos,{GR}"
+        pre = clean_filters(src)
+        vf = f"{pre}fps=30,scale='if(gt(iw,ih),min(1280,iw),-2)':'if(gt(iw,ih),-2,min(1280,ih))':flags=lanczos,{GR}"
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-vf', vf, *ENC, f'assets/{fid}.mp4'], check=True)
         DURS[f'assets/{fid}.mp4'] = probe(f'assets/{fid}.mp4')
         print('real       ', fid, '<-', src, DURS[f'assets/{fid}.mp4'], 's')
@@ -57,6 +89,5 @@ for i, fid in enumerate(['M01', 'M02', 'M03', 'M04', 'M05']):
     ph = H / 'assets' / '_placeholder' / f'{fid}.mp4'
     if ph.exists():
         DURS[f'assets/_placeholder/{fid}.mp4'] = probe(ph)
-import json
-(H / 'assets' / 'durations.json').write_text(json.dumps(DURS, indent=1))
+(H / 'assets' / 'durations.json').write_text(json.dumps(DURS, indent=1), encoding='utf-8')
 print('durations', DURS)
