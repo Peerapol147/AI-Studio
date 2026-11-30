@@ -17,7 +17,8 @@
      Layouts: split   = 2 backgrounds top/bottom joined by a feathered glowing seam, hero across the seam (compare 2 states)
               hero    = one big cut-out subject with rim light over a graded, darkened background + question
               zoom    = hero + magnifier ring on the key detail (zoom photo) + hand-drawn arrow
-              versus  = before/after or A vs B: diagonal split of bg | bg2, glowing seam, a tag per side
+              versus  = before/after or A vs B: diagonal split of bg | bg2, glowing seam, a tag per side;
+                        photos.hero2 = a second cut-out subject for the right side (hero goes left)
      Opened by hand (no cover_shot.js) it shows a placeholder so a forgotten cover cannot pass as a real one.
      Marks for cover_shot.js: data-cover="text" (one per line), "badge", "tag", "hero" (cut-out), "photo" (bg/bg2/zoom). -->
 <html lang="th"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
@@ -111,11 +112,11 @@ function arrow(d, head) {       // hand-drawn: thick round stroke with a dark ou
     <path d="${d}" stroke="var(--box1)" stroke-width="16"/><path d="${head}" stroke="var(--box1)" stroke-width="16"/></g></svg>`;
 }
 function grade() { return '<div class="L tone"></div><div class="L leak"></div><div class="L shade"></div>'; }
-function heroImg(box) {
+function heroImg(box, slot = 'hero') {
   // The hero is drawn at its exact size inside `box` (contain, bottom-aligned). Sides where the photo frame cut the
   // subject (photos.json "touch" from cover_photos.py cutout) must not show a straight line inside the picture:
-  // one side -> pinned to that cover edge; left AND right -> feathered into the background (bottom: the .foot shade).
-  const b = { ...box, ...(pos.hero || {}) }, H = P.hero || {}, t = H.touch || [];
+  // one side -> pinned to that cover edge; left AND right, or top -> feathered into the background (bottom: .foot).
+  const b = { ...box, ...(pos[slot] || {}) }, H = P[slot] || {}, t = H.touch || [];
   let st;
   if (H.w && H.h) {
     const s = Math.min(b.width / H.w, b.height / H.h), dw = H.w * s, dh = H.h * s;
@@ -123,13 +124,21 @@ function heroImg(box) {
     if (t.includes('left') && !t.includes('right')) x = 0;
     else if (t.includes('right') && !t.includes('left')) x = 1080 - dw;
     const y = t.includes('bottom') ? 1920 - dh : b.top + b.height - dh;
-    const fx = t.includes('left') && t.includes('right') ? 140 : 0;
-    const mask = fx ? `;-webkit-mask-image:linear-gradient(90deg,transparent,#000 ${fx}px,#000 calc(100% - ${fx}px),transparent);mask-image:linear-gradient(90deg,transparent,#000 ${fx}px,#000 calc(100% - ${fx}px),transparent)` : '';
+    // left AND right cut -> feather both sides; top cut (can never be pinned: the title is there) -> feather the top
+    const g = [];
+    if (t.includes('left') && t.includes('right')) g.push('linear-gradient(90deg,transparent,#000 140px,#000 calc(100% - 140px),transparent)');
+    if (t.includes('top')) g.push(`linear-gradient(transparent,#000 ${Math.round(dh * .12)}px)`);
+    const mg = g.join(',');
+    const mask = mg ? `;-webkit-mask-image:${mg};mask-image:${mg};-webkit-mask-composite:source-in;mask-composite:intersect` : '';
     Object.assign(b, { left: x, top: y, width: dw, height: dh });
     st = css(b) + mask;
+    // versus with 2 subjects: each one's rim light takes its side's tone (cold side = icy rim, hot side = warm rim)
+    const RIM = { cold: 'rgba(120,225,255,.95)', hot: 'rgba(255,175,70,.95)' };
+    const tone = C.layout === 'versus' && P.hero2 ? ((C.tags || [])[slot === 'hero2' ? 1 : 0] || {}).tone : '';
+    if (RIM[tone]) st += `;--rim:${RIM[tone]}`;
   } else st = css(b);
   return `<div class="halo" style="left:${b.left + b.width * .12}px;top:${b.top + b.height * .18}px;width:${b.width * .76}px;height:${b.height * .7}px"></div>`
-    + img('hero', 'hero', st, 'hero');
+    + img(slot, 'hero', st, 'hero');
 }
 function curve(from, to, bend = .35) {   // hand-drawn arrow from -> to (bend = how far the curve swings out)
   const [x1, y1] = from, [x2, y2] = to, dx = x2 - x1, dy = y2 - y1;
@@ -177,7 +186,10 @@ function versus() {            // before | after (or A vs B): diagonal split, gl
   return `<div class="L" style="clip-path:${clipL}">${img('bg', 'ph bg', `left:-200px;top:0;width:1080px;height:1920px;object-position:${pos.bg || '50% 50%'};filter:saturate(1.1) contrast(1.2) brightness(.8) hue-rotate(-12deg)`)}<div class="L" style="background:linear-gradient(${tl}99,${tl}33)"></div></div>`
     + `<div class="L" style="clip-path:${clipR}">${img('bg2', 'ph bg', `left:200px;top:0;width:1080px;height:1920px;object-position:${pos.bg2 || '50% 50%'};filter:saturate(1.3) contrast(1.2) brightness(.95)`)}<div class="L" style="background:linear-gradient(${tr}44,${tr}77)"></div></div>`
     + `<svg class="arrow" style="z-index:0" viewBox="0 0 1080 1920"><line x1="670" y1="0" x2="410" y2="1920" stroke="#fff" stroke-width="16" style="filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 40px var(--box1))"/></svg>`
-    + '<div class="L shade"></div>' + (P.hero ? heroImg({ left: 140, top: 820, width: 800, height: 1100 }) : '')
+    + '<div class="L shade"></div>'
+    // one hero across the seam, or (photos.hero2) one subject per side: before | after, A vs B
+    + (P.hero2 ? heroImg({ left: -20, top: 760, width: 600, height: 1160 }) + heroImg({ left: 500, top: 700, width: 600, height: 1220 }, 'hero2')
+      : P.hero ? heroImg({ left: 140, top: 820, width: 800, height: 1100 }) : '')
     + tags([{ left: 50, top: 1690, transform: 'rotate(-3deg)' }, { right: 50, top: 1690, transform: 'rotate(3deg)' }]);
 }
 function fitTitle() {          // biggest size (<= 150 px) that keeps every box inside 960 px
