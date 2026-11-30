@@ -275,9 +275,15 @@ def test_hard_cuts_inside_a_beat_and_zoom_punch_on_key_words(tmp_path):
     data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
     sc = data['sc']
     assert sc[0]['k'] == 'none' and sc[-1]['k'] == 'match'
+    trans = []
     for prev, s in zip(sc, sc[1:-1]):
-        want = 'slide' if (s['beat'] in ('hook', 'twist') or s['beat'] != prev['beat']) else 'cut'
-        assert s['k'] == want, (s['id'], s['k'], want)
+        if s['beat'] in ('hook', 'twist') or s['beat'] != prev['beat']:
+            assert s['k'] not in ('cut', 'none', 'match'), (s['id'], s['k'])
+            trans.append(s['k'])
+        else:
+            assert s['k'] == 'cut', (s['id'], s['k'])
+    # v3.8 (user "รวมโมชั่นหลายๆแบบในคลิปเดียว"): the look's transition + 2 others rotate inside one clip
+    assert 'slide' in trans and len(set(trans)) >= 2, trans
     assert any(s['k'] == 'cut' for s in sc)
     caps = json.loads((FIX / 'episode.json').read_text())['caps']
     assert any('*' in c for c in caps)
@@ -318,9 +324,11 @@ def test_motion_v38_library(tmp_path):
     assert r.returncode == 0, r.stderr
     page = (video / 'index.html').read_text()
     data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
-    assert data['fx'] == look['fx'] and [e['do'] for e in data['events']] == ['focus', 'counter', 'sticker', 'shake']
+    assert data['fx']['text'][0] == 'typewriter' and len(set(data['fx']['text'])) == 3 and data['fx']['impact'] == 'glitch'
+    assert len({tuple(x) for x in data['capStyle']}) >= 2          # word motion changes from shot to shot in one clip
+    assert [e['do'] for e in data['events']] == ['focus', 'counter', 'sticker', 'shake']
     assert all(a['t'] <= b['t'] for a, b in zip(data['events'], data['events'][1:]))
-    assert 'class="stk-tag"' in page
+    assert 'class="stk sty-tag"' in page
     assert 'class="fring"' in page and 'id="cn1"' in page and '#ic-flame' in page and 'id="ic-flame"' in page
     assert 'id="half-share-0"' in page and 'id="half-share-1"' in page and '>หนู<' in page
     assert 'id="pf-explain"' in page and 'mask-image:radial-gradient' in page

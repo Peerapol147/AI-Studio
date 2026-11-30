@@ -75,7 +75,8 @@ for axis in ('palette', 'font', 'caption', 'opening', 'cover', 'transition'):
     if LOOK.get(axis) not in CAT[axis] or str(LOOK.get(axis)).startswith('_'):
         raise SystemExit(f'look.json {axis}={LOOK.get(axis)!r} not in templates/looks/looks.json')
 PAL, FONT = CAT['palette'][LOOK['palette']], CAT['font'][LOOK['font']]
-FX_SLOTS = ('text', 'hit', 'impact', 'cut', 'ramp', 'beat')
+FX_SLOTS = ('text', 'hit', 'impact', 'cut', 'ramp', 'beat', 'sticker', 'camera', 'frame')
+MIX_SLOTS = {'text': 3, 'hit': 2, 'sticker': 3}   # rotated inside ONE clip (per shot / per event); [0] = the look's own
 
 
 def fx_opts(slot):
@@ -99,7 +100,11 @@ def fx_of(look):
         bad = [x for x in vals if x not in opts]
         if bad or not vals:
             raise SystemExit(f'look.json fx.{slot}={v!r} not in templates/looks/looks.json fx.{slot} ({", ".join(opts)})')
-        out[slot] = list(dict.fromkeys(vals)) if slot == 'cut' else v
+        if slot in MIX_SLOTS:       # user 2026-11-30 "รวมโมชั่นหลายๆแบบในคลิปเดียว": the look's value first, then the others
+            vals = list(dict.fromkeys(vals + [o for o in sorted(opts, key=lambda o: hashlib.sha256(f'{h}{slot}{o}'.encode()).hexdigest())]))
+            out[slot] = vals[:MIX_SLOTS[slot]]
+        else:
+            out[slot] = list(dict.fromkeys(vals)) if slot == 'cut' else v
     return out
 
 
@@ -214,7 +219,25 @@ def camera(d, beat, i):
     k0 = 1.06 if fast else 1.04
     rot = (0.8 if fast else 0.6) * (1 if i % 2 else -1)
     return {'k0': k0, 'k1': round(min(1.22, k0 + push), 4), 'r0': rot, 'r1': -rot, 'dr': 14 if fast else 10,
-            'pan': 24 if i % 2 else -24}
+            'pan': 24 if i % 2 else -24, 'mode': cam_mode(i, beat) if 'FX' in globals() else 'push'}
+
+
+CAM_CYCLE = {'push': ('push', 'push', 'pull', 'push'), 'pan': ('panL', 'push', 'panR', 'rise'),
+             'mixed': ('push', 'panR', 'pull', 'rise', 'panL')}
+
+
+def cam_mode(i, beat):
+    """Camera move of shot i (dev v3.8 variety: not every shot is the same push). hook / loop always push (frame-0 seam)."""
+    if beat in ('hook', 'loop'):
+        return 'push'
+    cyc = CAM_CYCLE[FX['camera']]
+    return cyc[i % len(cyc)]
+
+
+def framed(i, s, kind):
+    """Every 3rd hard-cut shot of the body sits in a frame (card / polaroid / tv) over the look's backdrop."""
+    return (FX['frame'] != 'full' and s['beat'] not in ('hook', 'loop', 'cta') and kind in ('video', 'still')
+            and i % 3 == 1)
 
 
 def cut_kind(i, s, prev):
@@ -224,8 +247,13 @@ def cut_kind(i, s, prev):
     if s['beat'] == 'loop':
         return 'match'
     if s['beat'] in FAST or s['beat'] != prev['beat']:
-        return LOOK['transition']
+        return TRANS_CYCLE[i % len(TRANS_CYCLE)]
     return 'cut'
+
+
+# v3.8: the look's transition + 2 others, rotated over the clip's beat changes (one clip = several transitions)
+_tr = [k for k in CAT['transition'] if not k.startswith('_') and k not in (LOOK['transition'], 'match')]
+TRANS_CYCLE = [LOOK['transition']] + sorted(_tr, key=lambda k: hashlib.sha256(f"{LOOK.get('cover_text')}|{k}".encode()).hexdigest())[:2]
 
 
 PUNCH_GAP = 1.2    # dev v3.8: impacts (punch / shake / glitch, mixed) on strong words, denser than v3.7 (1.5 s, 8)
@@ -431,10 +459,13 @@ def scenes():
                          f'{round(y * 100, 1)}%"/></div>')
             else:
                 inner = f'<img class="vid" src="{html.escape(plate)}" alt=""/>'
-        out.append(f'  <div class="sc" id="sh-{sid}"><div class="kb" id="kb-{sid}">{inner}</div><div class="vig"></div></div>')
+        fr = framed(i, s, kind)
+        if fr:
+            inner = f'<div class="frm frm-{FX["frame"]}">{inner}</div>'
+        out.append(f'  <div class="sc{" framed" if fr else ""}" id="sh-{sid}"><div class="kb" id="kb-{sid}">{inner}</div><div class="vig"></div></div>')
         sc.append({'id': sid, 'a': a, 'b': b, 'beat': s['beat'], 'still': loop or i == 0, 'cam': camera(b - a, s['beat'], i),
                    'k': cut_kind(i, s, SHOTS[i - 1] if i else None), 'kind': kind,
-                   'plx': bool(kind == 'still' and pl['parallax']), 'split': kind == 'split'})
+                   'plx': bool(kind == 'still' and pl['parallax']), 'split': kind == 'split', 'framed': fr})
     return '\n'.join(out), sc
 
 
@@ -570,7 +601,18 @@ music = LOOK.get('music_file')
 MUSIC = (f'<audio id="music" class="clip" data-start="0" data-duration="{DUR}" data-track-index="31" data-volume="0.1" '
          + (f'data-media-start="{round(BEATS["start"], 3)}" ' if BEATS else '') +
          f'src="assets/{html.escape(pathlib.Path(music).name)}"></audio>') if music else '<!-- no music_file in look.json yet -->'
-DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END,
+
+
+def cap_styles():
+    """Word motion per caption chunk: rotates with the shot it sits in (fx.text[0..2], fx.hit[0..1])."""
+    out = []
+    for t in capt:
+        k = max([j for j, s in enumerate(SC) if s['a'] <= t + 1e-6] or [0])
+        out.append([FX['text'][k % len(FX['text'])], FX['hit'][k % len(FX['hit'])]])
+    return out
+
+
+DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END, 'capStyle': cap_styles(),
         'punch': sorted([i['t'] for i in IMPACTS if i['kind'] == 'punch'] + [e['t'] for e in EVENTS if e['do'] == 'punch']),
         'impacts': IMPACTS, 'punchFeel': punch_feel(), 'fx': FX, 'events': EVENTS, 'cutfx': CUTFX,
         'beats': BEATS, 'look': {k: LOOK[k] for k in ('palette', 'font', 'caption', 'opening', 'cover', 'transition')}}
@@ -580,6 +622,7 @@ def fx_html():
     """Overlay layer above the picture, below title/captions: focus dim + ring, counters, stickers, glitch bars."""
     out = ['<div id="fxl" data-layout-allow-overflow data-layout-allow-overlap>',
            '<div id="gbars"><i></i><i></i><i></i></div>', '<div id="edge"></div>']
+    n_stk = 0
     for i, e in enumerate(EVENTS):
         if e['do'] == 'focus':
             x, y, r = float(e.get('x', 0.5)) * 1080, float(e.get('y', 0.4)) * 1920, float(e.get('r', 170))
@@ -599,7 +642,9 @@ def fx_html():
             else:
                 body = f'<div class="stk-photo"><img src="{html.escape(e["src"])}" alt=""/></div>'
             lab = f'<div class="stk-lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
-            out.append(f'<div class="stk" id="fx{i}" style="left:{x:.0f}px;top:{y:.0f}px">{body}{lab}</div>')
+            sty = e.get('style') or FX['sticker'][n_stk % len(FX['sticker'])]     # shapes rotate inside the clip
+            n_stk += 1
+            out.append(f'<div class="stk sty-{sty}" id="fx{i}" style="left:{x:.0f}px;top:{y:.0f}px">{body}{lab}</div>')
     out.append('</div>')
     return '\n'.join(out)
 
@@ -629,4 +674,4 @@ if __name__ == '__main__':
     print('dur', DUR, 'shots', len(SHOTS), 'captions', len(CAPS), 'look', rep['%%LOOKNAME%%'])
     print(f"fx: {len(EVENTS)} events + {len(IMPACTS)} impacts + {len(CUTFX)} cut accents / {DUR} s "
           f"({DENS_RATE:.2f} events/s); text={FX['text']} hit={FX['hit']} impact={FX['impact']} cut={'/'.join(FX['cut'])} "
-          f"ramp={FX['ramp']} beat={FX['beat']}" + (f" beats={len(BEATS['beats'])} @ {BEATS['bpm']} BPM" if BEATS else ' (no beats.json)'))
+          f"ramp={FX['ramp']} beat={FX['beat']} sticker={FX['sticker']} camera={FX['camera']} frame={FX['frame']}" + (f" beats={len(BEATS['beats'])} @ {BEATS['bpm']} BPM" if BEATS else ' (no beats.json)'))
