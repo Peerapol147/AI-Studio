@@ -59,32 +59,32 @@
    "note": ""
   },
   {
-   "role": "shiver",
-   "file": "photos/shiver.jpg",
+   "role": "beanie",
+   "file": "photos/beanie.jpg",
    "source": "pixabay",
-   "id": "6753058",
-   "page": "https://pixabay.com/photos/chills-smiling-man-city-outdoors-6753058/",
-   "title": "Man hugging himself outdoors photo",
-   "author": "Hayatech",
+   "id": "15715",
+   "page": "https://pixabay.com/photos/girl-cold-freeze-woman-hat-winter-15715/",
+   "title": "Young woman in winter hat, portrait photo",
+   "author": "PublicDomainPictures",
    "license": "Pixabay Content License",
    "ai": "ok",
    "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
-   "width": 853,
-   "height": 1280,
+   "width": 1280,
+   "height": 853,
    "note": "",
-   "cutout": "photos/shiver-cut.png",
+   "cutout": "photos/beanie-cut.png",
    "cut_model": "birefnet-general-lite",
    "cut_box": [
-    154,
-    285,
-    676,
-    1280
+    248,
+    25,
+    1034,
+    853
    ],
+   "defringe": true,
    "cut_holes": 0.0,
    "touch": [
     "bottom"
-   ],
-   "defringe": true
+   ]
   }
  ]
 }

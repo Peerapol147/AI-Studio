@@ -22,41 +22,43 @@
    },
    "pos": {
     "zoom": "62% 40%",
+    "zoomScale": 1.0,
     "ring": {
-     "left": 600,
-     "top": 640,
-     "width": 420,
-     "height": 420
+     "left": 60,
+     "top": 620,
+     "width": 400,
+     "height": 400
     },
     "hero": {
-     "left": 0,
-     "top": 700,
-     "width": 1080,
-     "height": 1220
+     "left": -130,
+     "top": 560,
+     "width": 1343,
+     "height": 1360
     },
     "tags": [
      {
       "right": 64,
-      "top": 1520,
+      "top": 1700,
       "transform": "rotate(3deg)"
      }
     ],
     "arrow": {
      "from": [
-      690,
-      1045
+      420,
+      960
      ],
      "to": [
-      660,
-      1235
+      650,
+      1110
      ],
-     "bend": -0.25
+     "bend": -0.3
     }
    },
    "draft": [
     "หลังแปรงฟันเสร็จ",
     "ไม่ควรบ้วนน้ำทันที"
-   ]
+   ],
+   "edge_checked": true
   },
   {
    "id": "b",
@@ -74,40 +76,41 @@
     }
    ],
    "photos": {
-    "hero": "kid",
+    "hero": "robe",
     "bg": "bg"
    },
    "pos": {
     "blur": 4,
     "hero": {
-     "left": 0,
-     "top": 589,
-     "width": 1600,
-     "height": 1331
+     "left": -120,
+     "top": 690,
+     "width": 1200,
+     "height": 1320
     },
     "tags": [
      {
       "right": 64,
-      "top": 1720,
+      "top": 1640,
       "transform": "rotate(-3deg)"
      }
     ],
     "arrow": {
      "from": [
       800,
-      1705
+      1625
      ],
      "to": [
-      600,
-      1520
+      640,
+      1200
      ],
-     "bend": 0.3
+     "bend": -0.25
     }
    },
    "draft": [
     "คุณบ้วนน้ำตามทุกครั้งหรือไม่",
     "อาจทำผิดอยู่"
-   ]
+   ],
+   "edge_checked": true
   }
  ]
 }

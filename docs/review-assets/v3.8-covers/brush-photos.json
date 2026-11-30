@@ -59,32 +59,33 @@
    "defringe": true
   },
   {
-   "role": "kid",
-   "file": "photos/kid.jpg",
+   "role": "robe",
+   "file": "photos/robe.jpg",
    "source": "pixabay",
-   "id": "694654",
-   "page": "https://pixabay.com/photos/best-dentist-bangalore-health-694654/",
-   "title": "Girl brushing teeth in bathroom photo",
-   "author": "confidentdentalcare",
+   "id": "4808503",
+   "page": "https://pixabay.com/photos/brushing-teeth-tooth-brush-woman-4808503/",
+   "title": "Woman brushing teeth in a pink bathrobe photo",
+   "author": "Tumisu",
    "license": "Pixabay Content License",
    "ai": "ok",
    "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
    "width": 1280,
-   "height": 851,
+   "height": 927,
    "note": "",
-   "cutout": "photos/kid-cut.png",
+   "cutout": "photos/robe-cut.png",
    "cut_model": "birefnet-general-lite",
    "cut_box": [
+    178,
     63,
-    19,
-    1052,
-    851
+    1021,
+    927
    ],
    "defringe": true,
-   "cut_holes": 0.0,
+   "cut_holes": 0.01,
    "touch": [
     "bottom"
-   ]
+   ],
+   "shrink": 3
   }
  ]
 }
