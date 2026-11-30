@@ -24,10 +24,22 @@ ERROR (exit 1):
     MARGIN px to the image edge or overflowing its box, a text line whose letters are under MIN_PX tall when the
     cover is shrunk to 200 px wide, or a text area with too little light/dark contrast at 200 px (p95-p5 luma < MIN_CONTRAST)
   - --final: images/layout missing
-WARN: images missing (not final), no earlier cover images found to compare.
+  - v3.8 photo composite (ผู้ใช้ 2026-11-30 "ปกโคตรจะกากเลยปกติอะ ใช้ภาพต่างๆ มาตัดต่อ ทำสี"): no cut-out hero photo on
+    the cover (data-cover="hero" from covers/photos.json, rembg cut-out), the hero not a real photo (flat fills = clip-art),
+    the hero drawn under HERO_MIN of the cover, a photo not in covers/photos.json / without licence / labelled AI,
+    a photo blown up more than UPSCALE_ERR x (WARN over UPSCALE_WARN x: "แตก" risk from a small original)
+  - the whole cover at 200 px: flat (share of 10x10 tiles with almost no detail > MAX_FLAT: "พื้นเรียบไร้จุดเด่น"),
+    washed out (colourfulness < MIN_COLORFUL), too bright (mean luma > MAX_MEAN: the channel's covers are dark),
+    or low overall contrast (p95-p5 luma < MIN_CONTRAST_ALL)
+  - A and B with the same layout AND the same hero photo (A/B must look different, not only read different)
+  - a formal/written word in the cover text (ข้อความต้องผ่านขั้นเกลาภาษาพูด style.md); --final: no "draft" (the
+    text before the spoken-Thai pass) in a cover entry
+WARN: images missing (not final), no earlier cover images found to compare, no "draft" (not final), upscale.
 Writes <project>/covers/cover-<id>-200.png (what a phone grid shows) and covers/compare.png (this episode's A/B next to
 up to 6 earlier covers of the channel): the director looks at compare.png before sending.
-Thresholds are tool settings from the feedback (2 lines, 200 px), not research numbers.
+Thresholds are tool settings from the feedback (2 lines, 200 px), not research numbers. The v3.8 image thresholds were
+set on 2026-11-30 from the covers the user rejected (flat 0.19-0.63, colourfulness 41-56, mean luma up to 0.81) and the
+approved desert cover / v3.8 samples (flat 0.09-0.18, colourfulness 63-95, mean 0.26-0.51).
 """
 import argparse, datetime, io, json, pathlib, re, subprocess, sys
 
@@ -39,6 +51,17 @@ MARGIN = 40          # px from the 1080x1920 edge
 MIN_PX = 9           # text font size after shrinking to 200 px wide (170 px font -> 31 px; 60 px font -> 11 px)
 MIN_CONTRAST = 0.30  # p95 - p5 luma (0..1) inside a text line box at 200 px
 THAI_RUN = 3
+MAX_FLAT = 0.25          # share of 10x10 tiles at 200 px whose RGB std is < FLAT_STD
+FLAT_STD = 4
+MIN_COLORFUL = 55        # Hasler-Suesstrunk colourfulness at 200 px
+MAX_MEAN = 0.58          # mean luma 0..1 at 200 px
+MIN_CONTRAST_ALL = 0.60  # p95 - p5 luma of the whole cover at 200 px
+HERO_MIN = 0.18          # drawn hero (cut-out) area / cover area
+HERO_FLAT = 0.5          # share of flat tiles inside the hero's opaque area = flat fills, not a photo
+UPSCALE_WARN, UPSCALE_ERR = 2.0, 3.0
+SOURCES = ('pixabay', 'smithsonian', 'wikimedia')
+# written/formal words that the spoken-Thai pass (style.md "ขั้นเกลาภาษาพูด") removes
+FORMAL = ('ซึ่ง', 'ดังนั้น', 'อย่างไร', 'เพราะเหตุใด', 'หรือไม่', 'ท่าน', 'จึง', 'มิได้', 'ทั้งนี้', 'อนึ่ง', 'บ่งบอก')
 SMALL = 200
 
 
@@ -76,7 +99,7 @@ def _overlap(a, b):
 def layout_errors(geo, vid):
     errs = []
     W, H = geo.get('w') or 1080, geo.get('h') or 1920
-    items = [i for i in geo.get('items', []) if i['kind'] in ('text', 'badge')]
+    items = [i for i in geo.get('items', []) if i['kind'] in ('text', 'badge', 'tag')]
     texts = [i for i in items if i['kind'] == 'text']
     if len(texts) > 2:
         errs.append(f'cover {vid}: {len(texts)} text lines on the image (max 2)')
@@ -171,6 +194,122 @@ def compare_sheet(mine, olds, out):
     sheet.save(out)
 
 
+def _px(im):
+    return list(im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata())
+
+
+def image_stats(sm):
+    """(contrast, mean luma, colourfulness, flat share) of a 200 px wide RGB image."""
+    from PIL import ImageStat
+    g = sorted(_px(sm.convert('L')))
+    n = len(g)
+    contrast = (g[int(n * .95) - 1] - g[int(n * .05)]) / 255
+    mean = sum(g) / n / 255
+    r, gg, b = (_px(c) for c in sm.split())
+    rg = [x - y for x, y in zip(r, gg)]
+    yb = [(x + y) / 2 - z for x, y, z in zip(r, gg, b)]
+    def ms(v):
+        m = sum(v) / len(v)
+        return m, (sum((q - m) ** 2 for q in v) / len(v)) ** .5
+    (mrg, srg), (myb, syb) = ms(rg), ms(yb)
+    colorful = (srg ** 2 + syb ** 2) ** .5 + .3 * (mrg ** 2 + myb ** 2) ** .5
+    W, H = sm.size
+    tiles = [(x, y) for y in range(0, H - 9, 10) for x in range(0, W - 9, 10)]
+    flat = sum(1 for x, y in tiles if max(ImageStat.Stat(sm.crop((x, y, x + 10, y + 10))).stddev) < FLAT_STD)
+    return contrast, mean, colorful, flat / max(1, len(tiles))
+
+
+def look_errors(sm, vid):
+    c, mean, col, flat = image_stats(sm)
+    errs = []
+    if flat > MAX_FLAT:
+        errs.append(f'cover {vid}: {flat:.0%} of the cover is flat at {SMALL} px (max {MAX_FLAT:.0%}): '
+                    f'"พื้นเรียบไร้จุดเด่น": fill it with the photo composite (bg photo + hero), not a colour field')
+    if col < MIN_COLORFUL:
+        errs.append(f'cover {vid}: colourfulness {col:.0f} < {MIN_COLORFUL} at {SMALL} px: grade the photos '
+                    f'(split tone, saturation, rim light; templates/brainrot-v3/cover.html "grade")')
+    if mean > MAX_MEAN:
+        errs.append(f'cover {vid}: too bright (mean luma {mean:.2f} > {MAX_MEAN}): "ภาพสว่างจืด": darken the background/edges')
+    if c < MIN_CONTRAST_ALL:
+        errs.append(f'cover {vid}: overall contrast {c:.2f} < {MIN_CONTRAST_ALL} at {SMALL} px')
+    return errs
+
+
+def hero_is_photo(png):
+    """True if the opaque part of the cut-out has photo detail (clip-art / SVG = flat fills)."""
+    from PIL import Image, ImageStat
+    im = Image.open(png).convert('RGBA')
+    im = im.resize((200, max(1, round(im.height * 200 / im.width))))
+    a = im.split()[3]
+    rgb = im.convert('RGB')
+    flat = tot = 0
+    for y in range(0, im.height - 9, 10):
+        for x in range(0, im.width - 9, 10):
+            box = (x, y, x + 10, y + 10)
+            if ImageStat.Stat(a.crop(box)).mean[0] < 250:
+                continue                                      # edge or background tile
+            tot += 1
+            if max(ImageStat.Stat(rgb.crop(box)).stddev) < FLAT_STD:
+                flat += 1
+    return tot > 0 and flat / tot <= HERO_FLAT
+
+
+def photo_errors(geo, vid, cdir, photos):
+    """(errors, warnings) for the real-photo parts of one cover."""
+    errs, warns = [], []
+    W, H = geo.get('w') or 1080, geo.get('h') or 1920
+    imgs = [i for i in geo.get('items', []) if i['kind'] in ('hero', 'photo')]
+    by_role = {p.get('role'): p for p in photos}
+    heroes = [i for i in imgs if i['kind'] == 'hero']
+    if not heroes:
+        errs.append(f'cover {vid}: no hero photo (a real person/animal/object cut out with tools/cover_photos.py cutout, '
+                    f'look.json covers[].photos.hero): "ปก = ภาพจริงตัดต่อ"')
+    for i in imgs:
+        role = i.get('role') or '?'
+        if not i.get('loaded', True):
+            errs.append(f'cover {vid}: {i["kind"]} {role} did not load ({i.get("src")})')
+            continue
+        p = by_role.get(role)
+        if not p:
+            errs.append(f'cover {vid}: photo {role} is not in covers/photos.json (licence/credit unknown): '
+                        f'tools/cover_photos.py get')
+            continue
+        if p.get('source') not in SOURCES or not p.get('license') or not p.get('page'):
+            errs.append(f'cover {vid}: photo {role} has no source/licence/page in photos.json')
+        if p.get('ai') != 'ok':
+            errs.append(f'cover {vid}: photo {role} is labelled AI generated ({p.get("ai_check")}): use a real photo')
+        sc = i.get('scale') or 0
+        if sc > UPSCALE_ERR:
+            errs.append(f'cover {vid}: {role} is blown up {sc:.1f}x ({i.get("natural_w")} px source): it breaks up '
+                        f'("แตก"): pick a bigger original or draw it smaller')
+        elif sc > UPSCALE_WARN:
+            warns.append(f'cover {vid}: {role} is blown up {sc:.1f}x: look at it at full size for blur/blocks')
+        if i['kind'] == 'hero':
+            if not p.get('cutout') or not str(i.get('src', '')).endswith(p['cutout']):
+                errs.append(f'cover {vid}: hero {role} is not a cut-out: tools/cover_photos.py cutout <project> {role}')
+            elif not hero_is_photo(cdir / p['cutout']):
+                errs.append(f'cover {vid}: hero {role} looks like flat clip-art, not a photo: "ห้ามคลิปอาร์ต"')
+            dw = min(W, (i.get('natural_w') or 0) * sc)
+            dh = min(H, (i.get('natural_h') or 0) * sc)
+            if dw * dh / (W * H) < HERO_MIN:
+                errs.append(f'cover {vid}: hero {role} covers {dw * dh / (W * H):.0%} of the cover '
+                            f'(min {HERO_MIN:.0%}): make the subject big')
+    return errs, warns
+
+
+def text_rules(c, final):
+    """(errors, warnings): formal words, the spoken-Thai pass recorded as "draft"."""
+    vid, text = c.get('id', '?'), ' '.join(c.get('lines') or [])
+    errs, warns = [], []
+    bad = [w for w in FORMAL if w in text]
+    if bad:
+        errs.append(f'cover {vid}: written word {"/".join(bad)} in {text!r}: run the spoken-Thai pass (style.md)')
+    if not c.get('draft'):
+        (errs if final else warns).append(f'cover {vid}: no "draft" (the text before the spoken-Thai pass, style.md '
+                                          f'"ขั้นเกลาภาษาพูด"): record it so the pass is visible')
+    return errs, warns
+
+
 def earlier_texts(root, project, use_git):
     """[(episode id, text)] of frame-0 cover_text and covers[].lines of every earlier episode of the channel."""
     m = look.ID_RE.match(project.name)
@@ -207,7 +346,14 @@ def check(root, project, final=False, use_git=True):
         if r:
             errs.append(f'cover {vid}: {r!r} appears twice in {" / ".join(lines)!r}: drop one')
         texts[vid] = ' '.join(lines)
+        e1, w1 = text_rules(c, final)
+        errs += e1
+        warns += w1
     ids = list(texts)
+    looks = {c.get('id'): (c.get('layout'), (c.get('photos') or {}).get('hero')) for c in covers}
+    if len(looks) >= 2 and len(set(looks.values())) < len(looks) and all(v[1] for v in looks.values()):
+        errs.append('covers: A and B use the same layout and the same hero photo: change one of them '
+                    '(A/B must differ in more than the words)')
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             if look.similarity(texts[a], texts[b]) >= 0.8:
@@ -218,6 +364,8 @@ def check(root, project, final=False, use_git=True):
             if sim >= look.SIMILAR:
                 errs.append(f'cover {vid} {t!r} too close to {pid} {old!r} (similarity {sim:.2f})')
     cdir = project / 'covers'
+    pf = cdir / 'photos.json'
+    photos = json.loads(pf.read_text()).get('photos', []) if pf.exists() else []
     mine = []
     for vid in ids:
         img, lay = cdir / f'cover-{vid}.jpg', cdir / f'cover-{vid}.json'
@@ -232,8 +380,11 @@ def check(root, project, final=False, use_git=True):
             errs.append(f'cover {vid}: the image says {" / ".join(shown)!r} but look.json covers says '
                         f'{" / ".join(want)!r}: re-run node tools/cover_shot.js (it takes the text from look.json)')
         errs += layout_errors(geo, vid)
+        e3, w3 = photo_errors(geo, vid, cdir, photos)
+        errs += e3
+        warns += w3
         sm, e2 = small_and_contrast(img, geo, vid, cdir / f'cover-{vid}-{SMALL}.png')
-        errs += e2
+        errs += e2 + look_errors(sm, vid)
         mine.append((vid, sm))
     if mine:
         m = look.ID_RE.match(project.name)
@@ -274,9 +425,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('project', type=pathlib.Path); ap.add_argument('--final', action='store_true')
     ap.add_argument('--no-git', action='store_true')
+    ap.add_argument('--root', type=pathlib.Path, help='repo to compare old covers/texts with (default: the project\'s)')
     a = ap.parse_args(argv)
     p = a.project.resolve()
-    root = p.parents[1] if p.parent.name == 'projects' else ROOT
+    root = a.root.resolve() if a.root else (p.parents[1] if p.parent.name == 'projects' else ROOT)
     errs, warns = check(root, p, a.final, not a.no_git)
     for w in warns:
         print('WARN ', w)
