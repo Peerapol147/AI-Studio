@@ -36,6 +36,9 @@ check, exit 1 (ERROR) when:
     and look.json differs from it (user 2026-11-26: "same voice, same pace from now on")
 A locked axis is never counted as a repeat (same voice every episode is the point); the repeat rules above still
 cover palette, font, caption, opening, cover, transition and music, so the channel does not become one template.
+fx (dev v3.8, user 2026-11-30 "Motion หลากหลาย ลูกเล่นเยอะๆ"): look.json "fx" = {text, hit, impact, cut, ramp, beat}
+(catalog looks.json "fx"); pick draws every slot at random (hash of the project) avoiding the previous episode's value;
+check = ERROR when a slot is not in the catalog, WARN when the whole fx set equals the previous episode's.
 WARN (exit 0): any other axis equal to the previous episode; music_file used in one of the last 3 episodes;
 music_file / cover_text not set yet; no ep branches.
 These thresholds are tool settings (dev brief: "differs from the last 3"; planning room 2026-11-23: cover text
@@ -298,11 +301,44 @@ def check(root, project, final=False, use_git=True):
         if ct and similarity(ct, old) >= SIMILAR:
             errs.append(f'cover_text {ct!r} too close to {pid} cover {old!r} '
                         f'(similarity {similarity(ct, old):.2f} >= {SIMILAR}): write a new frame-0/cover line')
+    fx = look.get('fx')
+    if fx is None:
+        warns.append('fx not set (motion v3.8): python3 tools/look.py pick draws one; build_index falls back to a hash of the look')
+    else:
+        for slot, v in fx.items():
+            opts = [k for k in cat.get('fx', {}).get(slot, {}) if not k.startswith('_')]
+            if not opts or any(x not in opts for x in (v if isinstance(v, list) else [v])):
+                errs.append(f'fx.{slot}: {v!r} not in templates/looks/looks.json fx.{slot} ({", ".join(opts)})')
+        if rec and rec[0]['look'].get('fx') == fx:
+            warns.append(f'fx {fx} = previous episode {rec[0]["id"]}: draw another (tools/look.py pick)')
     if not look.get('music_file'):
         (errs if final else warns).append('music_file not set (voice step writes the chosen track into look.json)')
     if not ct:
         (errs if final else warns).append('cover_text not set (the frame-0 text, = episode.json title; the uploaded cover is look.json "covers")')
     return errs, warns, rec
+
+
+def pick_fx(cat, project, rec, pins):
+    """One motion set per episode (dev v3.8): every slot drawn from looks.json "fx" by a hash of the project, never the
+    previous episode's value when there is another option; cut = 2-3 accents that alternate inside the clip."""
+    prev = (rec[0]['look'].get('fx') or {}) if rec else {}
+    out = {}
+    for slot, opts in cat.get('fx', {}).items():
+        if slot.startswith('_'):
+            continue
+        opts = [k for k in opts if not k.startswith('_')]
+        if f'fx.{slot}' in pins:
+            v = pins[f'fx.{slot}']
+            out[slot] = v.split('/') if slot == 'cut' else v
+            continue
+        rank = sorted(opts, key=lambda o: hashlib.sha256(f'{project.name}|fx|{slot}|{o}'.encode()).hexdigest())
+        if slot == 'cut':
+            n = 2 + int(hashlib.sha256(f'{project.name}|fxn'.encode()).hexdigest(), 16) % 2
+            pick_ = [o for o in rank if o not in (prev.get('cut') or [])[:1]][:n]
+            out[slot] = pick_ if len(pick_) == n else rank[:n]
+        else:
+            out[slot] = next((o for o in rank if o != prev.get(slot)), rank[0])
+    return out
 
 
 def pick(root, project, pins, use_git=True):
@@ -337,6 +373,7 @@ def pick(root, project, pins, use_git=True):
         dark = [o for o in options(cat, 'palette') if is_dark(cat, o) and (not used or o != used[0])]
         h = lambda o: hashlib.sha256(f'{project.name}|cover_palette|{o}'.encode()).hexdigest()
         look['cover_palette'] = sorted(dark, key=lambda o: (-(used.index(o) if o in used else RECENT + 1), h(o)))[0]
+    look['fx'] = pick_fx(cat, project, rec, pins)
     look['music_file'] = None
     look['cover_text'] = None
     look['why'] = 'เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง' + (

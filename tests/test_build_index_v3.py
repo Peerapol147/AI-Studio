@@ -98,7 +98,7 @@ def test_every_palette_keeps_text_readable():
                 bad.append(f'{name}: {what} {fg} on {bg} = {contrast(fg, bg):.2f}')
     assert not bad, bad
     tpl = (V3 / 'index.html.tpl').read_text()
-    assert 'color:var(--paneltext)' in tpl and 'color:var(--text)}' not in tpl.split('.cap-box .cap span{')[1].split('\n')[0]
+    assert 'color:var(--paneltext)' in tpl and 'color:var(--text)}' not in tpl.split('.cap-box .cap>span{')[1].split('\n')[0]
 
 
 def test_cover_layout_class(tmp_path):
@@ -281,19 +281,64 @@ def test_hard_cuts_inside_a_beat_and_zoom_punch_on_key_words(tmp_path):
     assert any(s['k'] == 'cut' for s in sc)
     caps = json.loads((FIX / 'episode.json').read_text())['caps']
     assert any('*' in c for c in caps)
-    p = data['punch']
-    assert p and all(b - a >= 1.5 for a, b in zip(p, p[1:])) and all(t >= data['hookEnd'] for t in p)
+    p = [i['t'] for i in data['impacts']]          # dev v3.8: punch / shake / glitch mixed, >= 1.2 s apart
+    assert p and all(b - a >= 1.2 for a, b in zip(p, p[1:])) and all(t >= data['hookEnd'] for t in p)
     assert not any(0 <= t - s['a'] < 0.3 for t in p for s in sc[1:])    # review Y5: never on top of a cut/transition
     sys_src = (V3 / 'build_index.py').read_text()
     ns = {'EP': {}, 'hashlib': __import__('hashlib')}
     exec(re.search(r'(PUNCH_GAP = .*?\n)(?=\n\ndef is_video)', sys_src, re.S).group(1), ns)
     assert ns['punches'](['*a*', '*b*', '*c*'], [2.0, 4.1, 6.0], 10.0, 1.0, cuts=[4.0, 8.0]) == [2.0, 6.0]
     many = ns['punches']([f'*w{i}*' for i in range(20)], [2.0 + 1.6 * i for i in range(20)], 60.0, 1.0)
-    assert len(many) == 8 and many[0] == 2.0 and many[-1] == 2.0 + 1.6 * 19       # <= 8 a clip, spread over it
+    assert len(many) == 12 and many[0] == 2.0 and many[-1] == 2.0 + 1.6 * 19      # <= 12 a clip (v3.8), spread over it
     pf = data['punchFeel']
     assert 0.06 <= pf['amp'] <= 0.1 and 6 <= pf['decay'] <= 9 and 'D.punchFeel.amp' in (V3 / 'index.html.tpl').read_text()
     tpl = (V3 / 'index.html.tpl').read_text()
     assert "nx.k==='cut'" in tpl and 'const kind=' not in tpl and '(1+Math.cos(u*13))/2' in tpl
     proj, video = project(tmp_path / 'b', LOOK_A, episode={'punch': 'off'})
     assert build(video).returncode == 0
-    assert '"punch": []' in (video / 'index.html').read_text()
+    page = (video / 'index.html').read_text()
+    assert '"punch": []' in page and '"impacts": []' in page
+
+
+def test_motion_v38_library(tmp_path):
+    """dev v3.8 (user 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ"): word-by-word captions, fx events from
+    episode.json (focus / counter / sticker / shake), split screen, 2.5D parallax on every still, fx set from look.json."""
+    look = {**LOOK_A, 'transition': 'iris',
+            'fx': {'text': 'typewriter', 'hit': 'slam', 'impact': 'glitch', 'cut': ['kick', 'whip'], 'ramp': 'on', 'beat': 'edge'}}
+    ep = {'plates': {**json.loads((FIX / 'episode.json').read_text())['plates'],
+                     'share': {'split': ['assets/b-v.mp4', 'assets/still.jpg'], 'labels': ['หนู', 'คน']},
+                     'explain': {'src': 'assets/still.jpg', 'parallax': [0.5, 0.4, 0.3]}},
+          'fx': [{'at': 'ช่วงอธิบาย', 'do': 'focus', 'x': 0.5, 'y': 0.4, 'r': 200},
+                 {'at': '*ค้างภาพ*', 'do': 'counter', 'to': 33, 'suffix': '°C', 'label': 'ร้อนกว่ากรุงเทพ'},
+                 {'at': 'หักมุม', 'do': 'sticker', 'icon': 'flame'}, {'at': 6.5, 'do': 'shake'}]}
+    proj, video = project(tmp_path / 'a', look, episode=ep)
+    r = build(video)
+    assert r.returncode == 0, r.stderr
+    page = (video / 'index.html').read_text()
+    data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
+    assert data['fx'] == look['fx'] and [e['do'] for e in data['events']] == ['focus', 'counter', 'sticker', 'shake']
+    assert all(a['t'] <= b['t'] for a, b in zip(data['events'], data['events'][1:]))
+    assert 'class="fring"' in page and 'id="cn1"' in page and '#ic-flame' in page and 'id="ic-flame"' in page
+    assert 'id="half-share-0"' in page and 'id="half-share-1"' in page and '>หนู<' in page
+    assert 'id="pf-explain"' in page and 'mask-image:radial-gradient' in page
+    # every caption word is its own box with its spoken time; highlighted words are "hit"
+    assert page.count('class="w') > 11 and 'class="w hit"' in page
+    assert 'function capWords' in page and 'url(#rgbx)' in page and "s.k==='iris'" in page
+    assert 'fx: 4 events' in r.stdout
+    # a bad fx slot / unknown event / missing caption is refused
+    for bad_look, bad_ep, msg in ((dict(look, fx={**look['fx'], 'text': 'wobble'}), ep, 'fx.text'),
+                                  (look, {**ep, 'fx': [{'at': 'ช่วงอธิบาย', 'do': 'explode'}]}, '"do" must be'),
+                                  (look, {**ep, 'fx': [{'at': 'ไม่มีคำนี้', 'do': 'focus'}]}, 'no caption'),
+                                  (look, {**ep, 'fx': [{'at': 'หักมุม', 'do': 'counter'}]}, 'needs a number')):
+        proj, video = project(tmp_path / f'b{len(msg)}{msg[:3]}', bad_look, episode=bad_ep)
+        r = build(video)
+        assert r.returncode != 0 and msg in r.stderr, r.stderr
+
+
+def test_density_warns_on_empty_long_shot(tmp_path):
+    """A long shot / a still with nothing but the camera = WARN (desert 2026-11-30: one diagram held 7.5 s)."""
+    ep = {'punch': 'off', 'fx': []}
+    proj, video = project(tmp_path / 'a', LOOK_A, episode=ep)
+    r = build(video)
+    assert r.returncode == 0
+    assert 'is a still with no fx event' in r.stderr and 'fx events in' in r.stderr

@@ -293,3 +293,41 @@ def test_pick_never_repeats_previous_cover_palette_and_passes_check(tmp_path):
             assert look['cover_palette'] != prev_cover, (pal, prev_cover, look['cover_palette'])
             res = run('check', new, '--no-git')
             assert 'cover palette' not in ''.join(l for l in res.stdout.splitlines() if l.startswith('ERROR')), res.stdout
+
+
+def test_fx_set_rotates_per_episode(tmp_path):
+    """dev v3.8 (user 2026-11-30 "Motion หลากหลาย ลูกเล่นเยอะๆ"): pick draws a motion set (text/hit/impact/cut/ramp/beat)
+    from looks.json "fx", never the previous episode's value in a slot; check refuses unknown values and warns on a
+    repeat of the whole set."""
+    cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
+    slots = [k for k in cat['fx'] if not k.startswith('_')]
+    assert set(slots) == {'text', 'hit', 'impact', 'cut', 'ramp', 'beat'}
+    assert {'pop', 'bounce', 'typewriter', 'slam', 'scalein'} <= set(cat['fx']['text'])
+    assert {'wipe', 'iris'} <= set(cat['transition'])
+    r = repo(tmp_path)
+    prev_fx = {'text': 'pop', 'hit': 'slam', 'impact': 'shake', 'cut': ['kick', 'blur'], 'ramp': 'on', 'beat': 'pulse'}
+    ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': 'night-violet', 'opening': 'question', 'fx': prev_fx})
+    seen = set()
+    for i in range(6):
+        new = r / 'projects' / f'2026-11-2{1 + i % 8}-knowledge-new{i}'
+        assert run('pick', new, '--write', '--no-git').returncode == 0
+        fx = json.loads((new / 'look.json').read_text())['fx']
+        assert set(fx) == set(slots)
+        for slot, v in fx.items():
+            vals = v if isinstance(v, list) else [v]
+            assert all(x in cat['fx'][slot] for x in vals), (slot, v)
+            if slot != 'cut':
+                assert v != prev_fx[slot], (slot, v)            # differs from the previous episode in every slot
+        assert 2 <= len(fx['cut']) <= 3 and fx['cut'][0] != 'kick'
+        seen.add(json.dumps(fx, sort_keys=True))
+        shutil.rmtree(new)
+    assert len(seen) >= 3                                       # projects get different sets
+    new = r / 'projects' / '2026-11-22-knowledge-x'
+    new.mkdir(parents=True)
+    look = {**BASE, 'palette': 'ocean-teal', 'opening': 'number', 'music_file': 'n.mp3', 'cover_text': 'ใหม่เอี่ยม', 'fx': prev_fx}
+    (new / 'look.json').write_text(json.dumps(look))
+    res = run('check', new, '--no-git')
+    assert res.returncode == 0 and 'WARN  fx' in res.stdout and '= previous episode' in res.stdout, res.stdout
+    (new / 'look.json').write_text(json.dumps({**look, 'fx': {**prev_fx, 'text': 'wobble'}}))
+    res = run('check', new, '--no-git')
+    assert res.returncode == 1 and 'ERROR fx.text' in res.stdout, res.stdout

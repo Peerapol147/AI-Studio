@@ -50,30 +50,43 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 /* ---- captions: centred X 510, Y ~1130-1250 (safe X 120-900 / Y 1100-1300) ---- */
 #caps{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:60;pointer-events:none}
 .cap{position:absolute;left:10px;width:1000px;top:1190px;height:0;text-align:center}
-.cap span{position:absolute;left:0;width:1000px;bottom:-52px;display:block;font-weight:var(--cw);line-height:1.18;white-space:nowrap;transform-origin:50% 80%;color:#fff}
+.cap>span{position:absolute;left:0;width:1000px;bottom:-52px;display:block;font-weight:var(--cw);line-height:1.18;white-space:nowrap;transform-origin:50% 80%;color:#fff}
 .cap em{font-style:normal}
-.cap-stroke .cap span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
+.cap-stroke .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
 .cap-stroke .cap em{color:var(--accent)}
-.cap-box .cap span{left:50%;width:auto;transform-origin:50% 80%;padding:6px 30px 12px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--ink);color:var(--paneltext)}
+.cap-box .cap>span{left:50%;width:auto;transform-origin:50% 80%;padding:6px 30px 12px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--ink);color:var(--paneltext)}
 .cap-box .cap em{color:var(--ink);background:var(--accent);padding:0 12px;border-radius:12px}
-.cap-pop .cap span{-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.cap-pop .cap>span{-webkit-text-stroke:10px #000;paint-order:stroke fill}
 .cap-pop .cap em{display:inline-block;color:var(--ink);-webkit-text-stroke:0;background:var(--accent);padding:0 18px;border-radius:16px;transform:rotate(-2deg)}
-.cap-underline .cap span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
+.cap-underline .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
 .cap-underline .cap em{display:inline-block;line-height:1.05;padding-bottom:8px;border-bottom:18px solid var(--accent);border-radius:4px}
+/* ---- motion v3.8 (fx.css, inlined by build_index.py) ---- */
+%%FXCSS%%
 /* ---- EPISODE CSS (editor adds the episode's own graphics styles here) ---- */
 </style></head><body>
 <div id="root" class="%%CAPSTYLE%% %%OPENING%%" data-composition-id="main" data-start="0" data-duration="%%DUR%%" data-width="1080" data-height="1920"
  data-motion-blur="on" data-motion-blur-events="on">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 %%ICONS%%
+<!-- v3.8 RGB split (glitch): red and green/blue channels pushed apart, dx set per frame by fx.js -->
+<filter id="rgbx" x="-4%" y="0" width="108%" height="100%" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+<feOffset id="rgbR" in="r" dx="0" dy="0" result="r2"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="gb"/>
+<feOffset id="rgbG" in="gb" dx="0" dy="0" result="gb2"/>
+<feBlend in="r2" in2="gb2" mode="screen"/>
+</filter>
 </defs></svg>
 <div id="stage" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="cam" data-layout-allow-overflow data-layout-allow-overlap>
 <div id="scenes" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;isolation:isolate">
 %%SCENES%%
 </div>
 <!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
 <div id="flash"></div>
 </div>
+</div>
+%%FXHTML%%
 <div id="tshade"></div>
 <div id="title">
 %%TITLE%%
@@ -97,19 +110,22 @@ const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
   return 1-Math.exp(-z*w*tau)*(Math.cos(wd*tau)+z*w/wd*Math.sin(wd*tau));} return 1-Math.exp(-w*tau)*(1+w*tau);};
 const $=id=>document.getElementById(id), f2=v=>v.toFixed(2);
 const FASTB={hook:1,twist:1};
-const XF=0.12;
+const XF=0.12, MASK=0.24;
 // entry of shot s = s.k from build_index.py cut_kind(): the look's transition inside hook/twist and wherever the beat
 // changes, a HARD cut inside one beat (v3.7, brainrot-v2 feel; was a 0.1 s crossfade), a 0.1 s match into the loop seam
 SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1);});
 function sceneState(s,t){
   if(t<s.a) return null;
-  const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1;
+  const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1,clip='';
   if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
   else if(s.k==='zoom'){o=eio(u/0.1); sc=1+0.3*(1-S(u,18,0.9));} else if(s.k==='match') o=eio(u/0.1);
+  // v3.8 mask reveals: diagonal wipe / iris circle from the middle (the outgoing shot stays under it until covered)
+  else if(s.k==='wipe'&&u<MASK){const x=f2(-500+2080*eo(u/MASK)); clip=`polygon(0px 0px,${x}px 0px,${f2(+x-500)}px 1920px,0px 1920px)`;}
+  else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
   if(nx){ if(nx.k==='flash'||nx.k==='cut'){ if(t>=end) return null; }
-    else { if(t>=end+(nx.k==='slide'?0.16:XF)) return null;
+    else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:XF)) return null;
       if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16); } }
-  return {o,tx,ty,sc};
+  return {o,tx,ty,sc,clip};
 }
 function scenes(t){
   let fl=0;
@@ -117,16 +133,19 @@ function scenes(t){
     if(s.k==='flash'&&t>=s.a&&t<s.a+0.067) fl=1-(t-s.a)/0.067;
     if(!r){s.el.style.opacity='0';return;}
     s.el.style.opacity=r.o.toFixed(4); s.el.style.transform=`translate(${f2(r.tx)}px,${f2(r.ty)}px) scale(${r.sc.toFixed(4)})`;
+    s.el.style.clipPath=r.clip;
     const uu=clamp((t-s.a)/Math.max(0.3,s.b-s.a));
-    if(s.beat==='hook'&&s.still){ s.kb.style.transform=`scale(${lerp(1.0,1.06,uu).toFixed(5)})`; return; }
-    if(s.beat==='loop'){ s.kb.style.transform=`scale(${lerp(1.06,1.0,uu).toFixed(5)})`; return; } // ends on the frame-0 scale
+    if(s.beat==='hook'&&s.still){ s.kb.style.transform=`scale(${lerp(1.0,1.06,uu).toFixed(5)})`; shotFx(s,t,uu); return; }
+    if(s.beat==='loop'){ s.kb.style.transform=`scale(${lerp(1.06,1.0,uu).toFixed(5)})`; shotFx(s,t,1-uu); return; } // ends on the frame-0 scale
     // push fast off the cut (2.2x mean), ease out but keep >= 40 % speed to the next cut; drift (sin/cos) never stops
-    const c=s.cam, k=lerp(c.k0,c.k1,0.4*uu+0.6*eo(uu)), rr=lerp(c.r0,c.r1,uu), dx=c.dr*Math.sin(t*1.7+s.a), dy=0.8*c.dr*Math.cos(t*1.3+s.a)-c.pan*(uu-0.5);
+    const c=s.cam, k=lerp(c.k0,c.k1,D.fx.ramp==='on'?rampU(uu):0.4*uu+0.6*eo(uu)), rr=lerp(c.r0,c.r1,uu), dx=c.dr*Math.sin(t*1.7+s.a), dy=0.8*c.dr*Math.cos(t*1.3+s.a)-c.pan*(uu-0.5);
     s.kb.style.transform=`translate(${f2(dx)}px,${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`;
+    shotFx(s,t,uu);
   });
   $('flash').style.opacity=f2(clamp(fl));
   // zoom punch on key words (brainrot v2): damped scale kick of the picture layer only (title/captions stay put)
   let p=0; D.punch.forEach(a=>{const u=t-a; if(u>=0&&u<0.8) p+=D.punchFeel.amp*Math.exp(-u*D.punchFeel.decay)*(1+Math.cos(u*13))/2;});  // >= 0: never shrinks below the frame
+  p+=beatPulse(t);
   $('stage').style.transform=`scale(${(1+p).toFixed(4)})`;
 }
 // hook title: full from frame 0 (no fade-in), breathes, leaves at the end of the hook, springs back for the loop seam
@@ -146,10 +165,13 @@ function captions(t){
   capEls[i].style.opacity=f2(fade);
   const tr=`translateY(${f2(22*(1-a))}px) scale(${(0.78+0.22*a).toFixed(4)})`;
   capEls[i].style.transform=BOX?`translateX(-50%) ${tr}`:tr;
+  capWords(i,t);
 }
 // EPISODE MOTION: editor adds functions of t for the episode graphics and calls them in render()
 function episode(t){}
-function render(t){ scenes(t); title(t); captions(t); episode(t); }
+// MOTION v3.8 (fx.js, inlined by build_index.py): kinetic words, impacts, cut accents, focus/counter/sticker, parallax
+%%FXJS%%
+function render(t){ scenes(t); title(t); captions(t); fxRender(t); episode(t); }
 const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
 const tl=gsap.timeline({paused:true});
 tl.to(proxy,{t:%%DUR%%,duration:%%DUR%%,ease:'none'},0);
