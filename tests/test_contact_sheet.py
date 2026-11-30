@@ -68,3 +68,25 @@ def test_main_picture_held_warns_even_if_small_things_move(tmp_path):
     (tmp_path / 'p' / 'review.md').write_text('## ตรวจภาพทุกเฟรม\n- sheet-01.jpg: เกจค้าง 7 วิ ตีกลับ\n')
     r = run('verify', tmp_path / 'p')
     assert 'WARN main picture held 0.00-' in r.stdout and r.returncode == 0          # WARN only, reviewer decides
+
+
+@pytest.mark.skipif(not shutil.which('ffmpeg'), reason='ffmpeg not installed')
+def test_flat_diagram_dominance_warns(tmp_path):
+    """dev v3.8 (desert 2026-11-30: a thin line on a flat purple background ~49 % of the clip): flat background > 3 s
+    in a row or > 25 % of the clip = WARN, also in verify."""
+    v = tmp_path / 'clip.mp4'
+    # 10 s: 0-3 s real-ish moving pattern, 3-8 s flat purple with a small moving yellow box (a "diagram"), 8-10 s pattern
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=108x192:r=30:d=3',
+                    '-f', 'lavfi', '-i', 'color=c=0x3A2477:s=108x192:r=30:d=5', '-f', 'lavfi', '-i', 'testsrc2=s=108x192:r=30:d=2',
+                    '-filter_complex', "[1]drawbox=x='20+10*sin(t*3)':y=60:w=30:h=6:color=yellow:t=fill[d];[0][d][2]concat=n=3:v=1",
+                    '-pix_fmt', 'yuv420p', str(v)], check=True)
+    proj = tmp_path / 'projects' / '2026-11-30-knowledge-x'
+    out = proj / 'renders' / 'frames-th'
+    r = run('make', v, out)
+    assert r.returncode == 0, r.stderr
+    fj = json.loads((out / 'frames.json').read_text())
+    assert len(fj['flat_spans']) == 1 and 2.75 <= fj['flat_spans'][0][0] <= 3.25 and fj['flat_spans'][0][1] >= 7.75
+    assert 0.45 <= fj['flat_share'] <= 0.55
+    assert 'WARN' in r.stdout and 'พื้นเรียบ/แผนภาพรวม' in r.stdout
+    r = run('verify', proj)
+    assert 'WARN flat background / diagram covers' in r.stdout

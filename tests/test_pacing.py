@@ -153,3 +153,25 @@ def test_topic_exception_turns_late_topic_into_info(tmp_path):
     assert r.returncode == 1 and 'not found in the voice' in r.stdout
     r = run(tmp_path, topic='w0xw1xw2x')
     assert r.returncode == 1 and '"topic_exception"' in r.stdout          # the FAIL names the way out
+
+
+def test_diagram_and_one_picture_dominance_warn(tmp_path):
+    """dev v3.8 (desert 2026-11-30: one diagram ~49 % of the clip): v3 projects warn on a diagram/picture > 3 s in a row,
+    graphics > 25 %, one source > 25 %, a still with parallax off."""
+    r = run(tmp_path)
+    (tmp_path / 'video').mkdir()
+    plates = {f's{i}': f'{i}.mp4' for i, _ in GOOD}
+    plates.update({'s4': 'graphic', 's6': 'graphic', 's8': 'graphic'})          # 6 s of diagrams in a row (30 %)
+    plates['s12'] = {'src': 'x.jpg', 'parallax': 'off'}
+    (tmp_path / 'video' / 'episode.json').write_text(json.dumps({'plates': plates}))
+    r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'pacing.py'), str(tmp_path)], capture_output=True, text=True)
+    out = r.stdout
+    assert 'diagrams ("graphic") fill 30%' in out, out
+    assert 'parallax": "off"' in out
+    # back-to-back diagram shots = one diagram section of 6 s
+    assert 'diagram (graphic) s4+s6+s8 on screen 6.0 s in a row' in out, out
+    plates.update({'s4': 'same.mp4', 's6': 'same.mp4', 's8': 'graphic', 's12': 'x.jpg'})
+    (tmp_path / 'video' / 'episode.json').write_text(json.dumps({'plates': plates}))
+    out = subprocess.run([sys.executable, str(ROOT / 'tools' / 'pacing.py'), str(tmp_path)], capture_output=True, text=True).stdout
+    assert 'picture same.mp4 s4+s6 on screen 4.0 s in a row' in out, out
+    assert 'parallax' not in out and 'pacing: OK' in out                       # WARN only
