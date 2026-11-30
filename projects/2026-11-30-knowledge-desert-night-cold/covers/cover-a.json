@@ -24,10 +24,10 @@
   },
   {
    "kind": "text",
-   "text": "เพราะไม่มีผ้าห่ม",
-   "x": 108.296875,
+   "text": "เพราะผ้าห่มบาง",
+   "x": 108.046875,
    "y": 429.796875,
-   "w": 863.390625,
+   "w": 863.890625,
    "h": 138,
    "font_px": 126,
    "overflow": false
@@ -48,7 +48,7 @@
   "file": "/home/user/ai-studio/projects/2026-11-30-knowledge-desert-night-cold/look.json",
   "lines": [
    "ทะเลทราย*หนาว*",
-   "เพราะ*ไม่มีผ้าห่ม*"
+   "เพราะ*ผ้าห่มบาง*"
   ],
   "palette": "night-violet",
   "font": "noto"

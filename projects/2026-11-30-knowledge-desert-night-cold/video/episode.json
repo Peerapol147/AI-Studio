@@ -2,7 +2,7 @@
  "title": [
   "ทะเลทรายร้อนระอุ",
   "แต่กลางคืน*หนาว*",
-  "เพราะ*ไม่มีผ้าห่ม*"
+  "เพราะ*ผ้าห่มบางมาก*"
  ],
  "kicker": null,
  "caps": [
@@ -11,16 +11,15 @@
   "ตอนกลางวัน",
   "แต่ตกกลางคืน",
   "กลับ*หนาว*",
-  "เพราะมัน*ไม่มี*",
-  "ผ้าห่มนะ",
+  "เพราะผ้าห่ม",
+  "ของมัน*บางมาก*นะ",
   "ผ้าห่มที่ว่า",
   "คือ*ไอน้ำ*",
   "กับ*เมฆ*นี่แหละ",
   "กลางคืนพื้น",
   "จะปล่อย*ความร้อน*",
   "ออกมาเป็น",
-  "*รังสี*",
-  "*อินฟราเรด*",
+  "*รังสี**อินฟราเรด*",
   "ปกติ*ไอน้ำ*",
   "กับเมฆจะช่วย",
   "*กักไว้*",
@@ -43,8 +42,7 @@
   "ในอเมริกา",
   "*ฤดูร้อน*",
   "ปี *2024*",
-  "กลางคืน",
-  "ยังเฉลี่ย",
+  "กลางคืนยังเฉลี่ย",
   "เกือบ *92*",
   "องศาฟาเรนไฮต์",
   "ส่งให้เพื่อน",
@@ -58,7 +56,7 @@
   "เมนต์เล่าหน่อย"
  ],
  "plates": {
-  "hook": "assets/hook.mp4",
+  "hook": "assets/hook.jpg",
   "night": "assets/night.jpg",
   "blanket": "graphic",
   "clouds": "assets/clouds.mp4",
@@ -71,14 +69,14 @@
   "escape": "graphic",
   "sand": "assets/sand.jpg",
   "helper": "graphic",
-  "notall": "assets/notall.mp4",
+  "notall": "assets/notall.jpg",
   "dv": "graphic",
   "dvyr": "graphic",
   "dvnum": "graphic",
   "share": "assets/share.mp4",
   "share2": "assets/share2.mp4",
   "camp": "assets/camp.jpg",
-  "loop": "assets/hook.mp4"
+  "loop": "assets/hook.jpg"
  },
  "vo": "assets/vo-th.mp3",
  "icons": [

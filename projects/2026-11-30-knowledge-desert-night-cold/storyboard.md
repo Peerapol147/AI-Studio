@@ -1,11 +1,11 @@
-# Storyboard: ทำไมทะเลทรายหนาวตอนกลางคืน (short 9:16, 39.5 วิ, look: night-violet / noto / underline / question / card / slide, เพลง Mixkit "Valley Sunset")
+# Storyboard: ทำไมทะเลทรายหนาวตอนกลางคืน (short 9:16, 41.6 วิ, look: night-violet / noto / underline / question / card / slide, เพลง Mixkit "Valley Sunset")
 เวลา/คำตัดเข้า/ภาพ จริงอยู่ใน `assets/audio/shots-th.json` (สร้างจาก words.json) ที่นี่สรุปแผน
 
 | ช็อต | beat | คำที่ตัดเข้า | ภาพ |
 |---|---|---|---|
-| hook | hook | ทะเลทรายร้อน | ฟุตเทจโดรนทะเลทรายนามิเบีย (Pixabay) + ข้อความ hook เต็มจอ |
+| hook | hook | ทะเลทรายร้อน | ภาพถ่ายเนินทรายซาฮารา โทนอุ่น (Pixabay) Ken Burns + ข้อความ hook เต็มจอ |
 | night | hook | ตกกลางคืน | ภาพถ่ายทางช้างเผือกเหนือเนินทราย (การ์ดบนพื้นเบลอ) |
-| blanket | hook | เพราะมัน | กราฟิก: ผ้าห่มหล่นลงมาแล้วลอยหายไป (= ไม่มีผ้าห่ม) |
+| blanket | hook | เพราะผ้าห่ม | กราฟิก: ผ้านวมหล่นลงมาแล้วบางลง (= ผ้าห่มบางลง) |
 | clouds | setup | ที่ว่าคือ | ฟุตเทจเมฆลอย |
 | ground | explain | กลางคืนพื้น | กราฟิก: พื้นทรายปล่อยลูกศรความร้อนขึ้น |
 | ir | explain | อินฟราเรด | กราฟิก: ลูกศรคลื่น + ป้าย "รังสีอินฟราเรด" |

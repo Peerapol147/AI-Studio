@@ -5,13 +5,13 @@
 ## footage
 - pixabay-10398079.jpg: r-q via Pixabay https://pixabay.com/photos/stars-milky-way-night-sky-10398079/
 - pixabay-10407209.jpg: Wolfgang_Hasselmann via Pixabay https://pixabay.com/photos/desert-sand-dunes-sand-patterns-10407209/
-- pixabay-1775745.jpg: kasabubu via Pixabay https://pixabay.com/photos/starry-sky-stars-night-sky-astro-1775745/
 - pixabay-21799.jpg: PublicDomainPictures via Pixabay https://pixabay.com/photos/arid-cracked-erosion-cracks-desert-21799/
 - pixabay-241224.mp4: iddea_photo via Pixabay https://pixabay.com/videos/id-241224/
-- pixabay-284568.mp4: antonlukin via Pixabay https://pixabay.com/videos/id-284568/
+- pixabay-4134918.jpg: Wolfgang_Hasselmann via Pixabay https://pixabay.com/photos/desert-sahara-sand-landscape-dry-4134918/
+- pixabay-4134934.jpg: Wolfgang_Hasselmann via Pixabay https://pixabay.com/photos/camels-sand-dunes-desert-sahara-4134934/
 - pixabay-47743.mp4: crew_jak via Pixabay https://pixabay.com/videos/id-47743/
+- pixabay-5742416.jpg: andrecosso via Pixabay https://pixabay.com/photos/night-sky-mountains-stars-galaxy-5742416/
 - pixabay-8199764.jpg: Kanenori via Pixabay https://pixabay.com/photos/starry-sky-milky-way-mountains-camp-8199764/
-- pixabay-92842.mp4: 23974438 via Pixabay https://pixabay.com/videos/id-92842/
 - pixabay-95188.mp4: NickyPe via Pixabay https://pixabay.com/videos/id-95188/
 
 ## music

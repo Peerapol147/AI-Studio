@@ -1,225 +1,224 @@
 {
  "lang": "th",
  "lead": 0.08,
- "duration": 39.5,
+ "duration": 41.664,
  "inputs": {
-  "shots.json": "b80eb4a69cc0ba4cfc4deaeddf9ddcf3091cd30fdccb8cbcc829e41951460f9d",
-  "footage.json": "adf7e7444276e5d2590dd7cccc35812010fb79853cf7dfb3374a631b6d57d997",
-  "assets/audio/words.json": "54b18d42766934790ecb28d5e7507a70374dfa997658629dff55b4981ed03c8f"
+  "shots.json": "a97e055e7bd989a230792f0fe6022d7ff40d3aaff3ab548652d7cc1b3e151148",
+  "footage.json": "15b6e758f856bdb030be1b9bd76be7519743c8f2c125d9979ae94d6eb2a77e79",
+  "assets/audio/words.json": "8a94fbd8b38af78a024aa38b79a3d8e6e86930f05a99ecf3496d2053af433b3c"
  },
  "shots": [
   {
    "id": "hook",
-   "src": "assets/footage/pixabay-284568.mp4",
+   "src": "assets/footage/pixabay-4134918.jpg",
    "cue": "ทะเลทรายร้อน",
    "word_at": 0.06,
    "start": 0.0,
    "beat": "hook",
-   "end": 2.24,
-   "dur": 2.24,
-   "media_start": 1.0
+   "end": 2.26,
+   "dur": 2.26
   },
   {
    "id": "night",
    "src": "assets/footage/pixabay-10398079.jpg",
    "cue": "ตกกลางคืน",
-   "word_at": 2.32,
-   "start": 2.24,
+   "word_at": 2.34,
+   "start": 2.26,
    "beat": "hook",
-   "end": 3.8,
-   "dur": 1.56
+   "end": 3.7,
+   "dur": 1.44
   },
   {
    "id": "blanket",
    "src": null,
-   "cue": "เพราะมัน",
-   "word_at": 3.88,
-   "start": 3.8,
+   "cue": "เพราะผ้าห่ม",
+   "word_at": 3.78,
+   "start": 3.7,
    "beat": "hook",
-   "end": 5.9,
-   "dur": 2.1
+   "end": 6.14,
+   "dur": 2.44
   },
   {
    "id": "clouds",
    "src": "assets/footage/pixabay-95188.mp4",
    "cue": "ที่ว่าคือ",
-   "word_at": 5.98,
-   "start": 5.9,
+   "word_at": 6.22,
+   "start": 6.14,
    "beat": "setup",
-   "end": 8.38,
-   "dur": 2.48
+   "end": 8.82,
+   "dur": 2.68
   },
   {
    "id": "ground",
    "src": null,
    "cue": "กลางคืนพื้น",
-   "word_at": 8.46,
-   "start": 8.38,
+   "word_at": 8.9,
+   "start": 8.82,
    "beat": "explain",
-   "end": 10.6,
-   "dur": 2.22
+   "end": 11.0,
+   "dur": 2.18
   },
   {
    "id": "ir",
    "src": null,
    "cue": "อินฟราเรด",
-   "word_at": 10.68,
-   "start": 10.6,
+   "word_at": 11.08,
+   "start": 11.0,
    "beat": "explain",
-   "end": 12.84,
-   "dur": 2.24
+   "end": 13.6,
+   "dur": 2.6
   },
   {
    "id": "hold",
    "src": null,
    "cue": "ช่วยกักไว้",
-   "word_at": 12.92,
-   "start": 12.84,
+   "word_at": 13.68,
+   "start": 13.6,
    "beat": "explain",
-   "end": 15.06,
-   "dur": 2.22
+   "end": 15.9,
+   "dur": 2.3
   },
   {
    "id": "dry",
    "src": "assets/footage/pixabay-21799.jpg",
    "cue": "แห้งมาก",
-   "word_at": 15.14,
-   "start": 15.06,
+   "word_at": 15.98,
+   "start": 15.9,
    "beat": "explain",
-   "end": 16.44,
-   "dur": 1.38
+   "end": 17.36,
+   "dur": 1.46
   },
   {
    "id": "nowater",
    "src": null,
    "cue": "แทบไม่มี",
-   "word_at": 16.52,
-   "start": 16.44,
+   "word_at": 17.44,
+   "start": 17.36,
    "beat": "explain",
-   "end": 17.76,
-   "dur": 1.32
+   "end": 18.78,
+   "dur": 1.42
   },
   {
    "id": "clear",
-   "src": "assets/footage/pixabay-1775745.jpg",
+   "src": "assets/footage/pixabay-5742416.jpg",
    "cue": "ฟ้าก็โปร่ง",
-   "word_at": 17.84,
-   "start": 17.76,
+   "word_at": 18.86,
+   "start": 18.78,
    "beat": "explain",
-   "end": 19.38,
-   "dur": 1.62
+   "end": 20.44,
+   "dur": 1.66
   },
   {
    "id": "escape",
    "src": null,
    "cue": "หนีขึ้นฟ้า",
-   "word_at": 19.46,
-   "start": 19.38,
+   "word_at": 20.52,
+   "start": 20.44,
    "beat": "reveal",
-   "end": 20.86,
-   "dur": 1.48
+   "end": 22.04,
+   "dur": 1.6
   },
   {
    "id": "sand",
    "src": "assets/footage/pixabay-10407209.jpg",
    "cue": "ส่วนทราย",
-   "word_at": 20.94,
-   "start": 20.86,
+   "word_at": 22.12,
+   "start": 22.04,
    "beat": "twist",
-   "end": 23.58,
+   "end": 24.76,
    "dur": 2.72
   },
   {
    "id": "helper",
    "src": null,
    "cue": "ตัวช่วยเสริม",
-   "word_at": 23.66,
-   "start": 23.58,
+   "word_at": 24.84,
+   "start": 24.76,
    "beat": "twist",
-   "end": 24.86,
-   "dur": 1.28
+   "end": 26.26,
+   "dur": 1.5
   },
   {
    "id": "notall",
-   "src": "assets/footage/pixabay-92842.mp4",
+   "src": "assets/footage/pixabay-4134934.jpg",
    "cue": "ไม่ได้หนาวทุกที่",
-   "word_at": 24.94,
-   "start": 24.86,
+   "word_at": 26.34,
+   "start": 26.26,
    "beat": "twist",
-   "end": 26.36,
-   "dur": 1.5
+   "end": 28.0,
+   "dur": 1.74
   },
   {
    "id": "dv",
    "src": null,
    "cue": "Death Valley",
-   "word_at": 26.44,
-   "start": 26.36,
+   "word_at": 28.08,
+   "start": 28.0,
    "beat": "twist",
-   "end": 28.4,
-   "dur": 2.04
+   "end": 30.06,
+   "dur": 2.06
   },
   {
    "id": "dvyr",
    "src": null,
    "cue": "ฤดูร้อนปี",
-   "word_at": 28.48,
-   "start": 28.4,
+   "word_at": 30.14,
+   "start": 30.06,
    "beat": "twist",
-   "end": 30.94,
-   "dur": 2.54
+   "end": 33.04,
+   "dur": 2.98
   },
   {
    "id": "dvnum",
    "src": null,
    "cue": "เกือบ",
-   "word_at": 31.02,
-   "start": 30.94,
+   "word_at": 33.12,
+   "start": 33.04,
    "beat": "twist",
    "hit": "92",
-   "hit_at": 31.46,
-   "end": 33.32,
-   "dur": 2.38
+   "hit_at": 33.48,
+   "end": 35.46,
+   "dur": 2.42
   },
   {
    "id": "share",
    "src": "assets/footage/pixabay-241224.mp4",
    "cue": "ส่งให้เพื่อน",
-   "word_at": 33.4,
-   "start": 33.32,
+   "word_at": 35.54,
+   "start": 35.46,
    "beat": "share",
-   "end": 34.14,
-   "dur": 0.82
+   "end": 36.26,
+   "dur": 0.8
   },
   {
    "id": "share2",
    "src": "assets/footage/pixabay-47743.mp4",
    "cue": "ทะเลทรายหนาวทุกที่",
-   "word_at": 34.22,
-   "start": 34.14,
+   "word_at": 36.34,
+   "start": 36.26,
    "beat": "share",
-   "end": 36.4,
-   "dur": 2.26
+   "end": 38.64,
+   "dur": 2.38
   },
   {
    "id": "camp",
    "src": "assets/footage/pixabay-8199764.jpg",
    "cue": "ใครเคยนอน",
-   "word_at": 36.48,
-   "start": 36.4,
+   "word_at": 38.72,
+   "start": 38.64,
    "beat": "cta",
-   "end": 38.74,
-   "dur": 2.34
+   "end": 40.78,
+   "dur": 2.14
   },
   {
    "id": "loop",
    "src": null,
    "cue": "เมนต์",
-   "word_at": 38.82,
-   "start": 38.74,
+   "word_at": 40.86,
+   "start": 40.78,
    "beat": "loop",
-   "end": 39.5,
-   "dur": 0.76
+   "end": 41.664,
+   "dur": 0.884
   }
  ]
 }

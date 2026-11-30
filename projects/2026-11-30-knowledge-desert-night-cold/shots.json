@@ -11,8 +11,7 @@
     "th": "ทะเลทรายร้อน"
    },
    "beat": "hook",
-   "want": "desert sand dunes daylight",
-   "media_start": 1.0
+   "want": "desert sand dunes daylight"
   },
   {
    "id": "night",
@@ -25,10 +24,10 @@
   {
    "id": "blanket",
    "cue": {
-    "th": "เพราะมัน"
+    "th": "เพราะผ้าห่ม"
    },
    "beat": "hook",
-   "want": "graphic: ผ้าห่มลอยเหนือเนินทรายแล้วหายไป",
+   "want": "graphic: ผ้าห่มผ้านวมหล่นลงมา แล้วบางลง (ไอน้ำ/เมฆน้อย = ผ้าห่มบางลง)",
    "footage": false
   },
   {
@@ -106,7 +105,8 @@
     "th": "ส่วนทราย"
    },
    "beat": "twist",
-   "want": "sand dune ripples closeup"
+   "want": "sand dune ripples closeup",
+   "long_ok": "ฉาก/การ์ดตัวเลขต้องค้างให้อ่านทัน"
   },
   {
    "id": "helper",
@@ -141,7 +141,8 @@
    },
    "beat": "twist",
    "want": "graphic: ปฏิทินฤดูร้อน 2024 + กราฟกลางคืนยังร้อน",
-   "footage": false
+   "footage": false,
+   "long_ok": "ฉาก/การ์ดตัวเลขต้องค้างให้อ่านทัน"
   },
   {
    "id": "dvnum",
@@ -188,5 +189,6 @@
    "want": "(เล่น plate hook)",
    "footage": false
   }
- ]
+ ],
+ "long_reason": "บทมีหักมุม 2 ชั้น (ทรายเป็นแค่ตัวช่วย + Death Valley คืนยังร้อน) และต้องคงคำกำกับความแน่นอน (ปี 2024, เฉลี่ย, ฤดูร้อน) ไม่ตัดคำ; เสียงจริงยาว 41.7 วิ"
 }
