@@ -31,7 +31,7 @@ ERROR (exit 1):
   - the whole cover at 200 px: flat (share of 10x10 tiles with almost no detail > MAX_FLAT: "พื้นเรียบไร้จุดเด่น"),
     washed out (colourfulness < MIN_COLORFUL), too bright (mean luma > MAX_MEAN: the channel's covers are dark),
     or low overall contrast (p95-p5 luma < MIN_CONTRAST_ALL)
-  - A and B with the same layout AND the same hero photo (A/B must look different, not only read different)
+  - A and B with the same hero photo (same photos.json source:id): A/B must test two pictures
   - a formal/written word in the cover text (ข้อความต้องผ่านขั้นเกลาภาษาพูด style.md); --final: no "draft" (the
     text before the spoken-Thai pass) in a cover entry
 WARN: images missing (not final), no earlier cover images found to compare, no "draft" (not final), upscale.
@@ -57,6 +57,7 @@ MIN_COLORFUL = 55        # Hasler-Suesstrunk colourfulness at 200 px
 MAX_MEAN = 0.58          # mean luma 0..1 at 200 px
 MIN_CONTRAST_ALL = 0.60  # p95 - p5 luma of the whole cover at 200 px
 HERO_MIN = 0.18          # drawn hero (cut-out) area / cover area
+ART_SCORE = 0.47         # art_score above this = clip-art/cartoon, not a photo
 HERO_FLAT = 0.5          # share of flat tiles inside the hero's opaque area = flat fills, not a photo
 UPSCALE_WARN, UPSCALE_ERR = 2.0, 3.0
 SOURCES = ('pixabay', 'smithsonian', 'wikimedia')
@@ -235,8 +236,29 @@ def look_errors(sm, vid):
     return errs
 
 
+def art_score(png):
+    """Clip-art score of a cut-out's inside: share of it covered by its 32 commonest colours minus its share of
+    mid-strength texture. Photos (fur, skin, sand, crystal, even a smooth studio portrait) -0.2..0.37; flat,
+    gradient, striped or cartoon art 0.57..1.0 (v3.8 review 2026-11-30: gradient/pattern clip-art passed the old
+    flat-tile test, so did user-supplied cartoon art)."""
+    from collections import Counter
+    from PIL import Image, ImageChops, ImageFilter
+    im = Image.open(png).convert('RGBA')
+    im = im.resize((400, max(1, round(im.height * 400 / im.width))), Image.LANCZOS)
+    a = _px(im.split()[3].filter(ImageFilter.MinFilter(9)))          # inside only, away from the cut edge
+    g = im.convert('L')
+    hp = _px(ImageChops.difference(g, g.filter(ImageFilter.GaussianBlur(1.5))))
+    rgb = _px(im)
+    ins = [i for i, x in enumerate(a) if x > 250]
+    if not ins:
+        return 1.0
+    mid = sum(1 for i in ins if 2 <= hp[i] <= 10) / len(ins)
+    c = Counter((rgb[i][0] >> 3, rgb[i][1] >> 3, rgb[i][2] >> 3) for i in ins)
+    return sum(n for _, n in c.most_common(32)) / len(ins) - mid
+
+
 def hero_is_photo(png):
-    """True if the opaque part of the cut-out has photo detail (clip-art / SVG = flat fills)."""
+    """True if the opaque part of the cut-out has photo detail (clip-art / SVG = flat fills, gradients, patterns)."""
     from PIL import Image, ImageStat
     im = Image.open(png).convert('RGBA')
     im = im.resize((200, max(1, round(im.height * 200 / im.width))))
@@ -251,7 +273,7 @@ def hero_is_photo(png):
             tot += 1
             if max(ImageStat.Stat(rgb.crop(box)).stddev) < FLAT_STD:
                 flat += 1
-    return tot > 0 and flat / tot <= HERO_FLAT
+    return tot > 0 and flat / tot <= HERO_FLAT and art_score(png) <= ART_SCORE
 
 
 def photo_errors(geo, vid, cdir, photos):
@@ -285,6 +307,10 @@ def photo_errors(geo, vid, cdir, photos):
         elif sc > UPSCALE_WARN:
             warns.append(f'cover {vid}: {role} is blown up {sc:.1f}x: look at it at full size for blur/blocks')
         if i['kind'] == 'hero':
+            if p.get('cutout') and not (cdir / p['cutout']).exists():
+                errs.append(f'cover {vid}: {p["cutout"]} is not on disk (covers/photos/ is not in git): '
+                            f'python3 tools/cover_photos.py restore {cdir.parent}')
+                continue
             if not p.get('cutout') or not str(i.get('src', '')).endswith(p['cutout']):
                 errs.append(f'cover {vid}: hero {role} is not a cut-out: tools/cover_photos.py cutout <project> {role}')
             elif not hero_is_photo(cdir / p['cutout']):
@@ -297,11 +323,35 @@ def photo_errors(geo, vid, cdir, photos):
     return errs, warns
 
 
+# Thai has no spaces: a formal word inside a longer everyday word is not formal ("ท่านอน" = ท่า+นอน, not ท่าน)
+NOT_FORMAL = {'ท่าน': ('ท่านอน', 'ท่านั่ง', 'ท่าน้ำ', 'ท่านี้', 'ท่านั้น', 'ท่าไหน'), 'จึง': (), 'ซึ่ง': (),
+              'บ่งบอก': (), 'หรือไม่': ('หรือไม่ก็',)}
+
+
+def formal_words(text):
+    """Formal/written words in a cover line, by word (pythainlp when installed, else substrings minus the known
+    everyday compounds in NOT_FORMAL)."""
+    try:
+        from pythainlp.tokenize import word_tokenize
+        toks = word_tokenize(text, engine='newmm')
+        return [w for w in FORMAL if w in toks or (' ' not in w and any(w == t for t in toks))]
+    except ImportError:
+        out = []
+        for w in FORMAL:
+            k = 0
+            while (k := text.find(w, k)) >= 0:
+                if not any(text.startswith(x, k) for x in NOT_FORMAL.get(w, ())):
+                    out.append(w)
+                    break
+                k += 1
+        return out
+
+
 def text_rules(c, final):
     """(errors, warnings): formal words, the spoken-Thai pass recorded as "draft"."""
     vid, text = c.get('id', '?'), ' '.join(c.get('lines') or [])
     errs, warns = [], []
-    bad = [w for w in FORMAL if w in text]
+    bad = formal_words(text)
     if bad:
         errs.append(f'cover {vid}: written word {"/".join(bad)} in {text!r}: run the spoken-Thai pass (style.md)')
     if not c.get('draft'):
@@ -350,10 +400,17 @@ def check(root, project, final=False, use_git=True):
         errs += e1
         warns += w1
     ids = list(texts)
-    looks = {c.get('id'): (c.get('layout'), (c.get('photos') or {}).get('hero')) for c in covers}
-    if len(looks) >= 2 and len(set(looks.values())) < len(looks) and all(v[1] for v in looks.values()):
-        errs.append('covers: A and B use the same layout and the same hero photo: change one of them '
-                    '(A/B must differ in more than the words)')
+    # A/B must test two different pictures, not two captions on one (v3.8 review: brush-rinse B reused A's person)
+    pf0 = project / 'covers' / 'photos.json'
+    db = {p.get('role'): p for p in (json.loads(pf0.read_text()).get('photos', []) if pf0.exists() else [])}
+    def hero_key(c):
+        r = (c.get('photos') or {}).get('hero')
+        e = db.get(r) or {}
+        return (e.get('source'), e.get('id')) if e.get('id') else r
+    heroes = {c.get('id'): hero_key(c) for c in covers if (c.get('photos') or {}).get('hero')}
+    if len(heroes) >= 2 and len(set(heroes.values())) < len(heroes):
+        errs.append('covers: A and B use the same hero photo: give B its own subject '
+                    '(A/B must differ in the picture, not only in the words or layout)')
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             if look.similarity(texts[a], texts[b]) >= 0.8:

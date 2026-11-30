@@ -15,7 +15,7 @@ import cover_check  # noqa: E402
 
 GOOD = [{'id': 'a', 'lines': ['ร่างกายเรา', 'มี*อะไหล่*!?'], 'layout': 'hero', 'photos': {'hero': 'hero', 'bg': 'bg'},
          'draft': ['ร่างกายของเรา', 'มีอะไหล่สำรอง']},
-        {'id': 'b', 'lines': ['หมอ*ตัด*เส้นนี้', 'ไปใช้ได้!?'], 'layout': 'zoom', 'photos': {'hero': 'hero', 'bg': 'bg'},
+        {'id': 'b', 'lines': ['หมอ*ตัด*เส้นนี้', 'ไปใช้ได้!?'], 'layout': 'zoom', 'photos': {'hero': 'heroB', 'bg': 'bg'},
          'draft': ['แพทย์ตัดเส้นเอ็นนี้', 'ไปใช้งานได้']}]
 
 
@@ -45,14 +45,16 @@ def photos_json(d, hero_flat=False, ai='ok', extra=()):
     noise(600, 900, 4).save(pdir / 'bg.jpg')
     base = {'source': 'pixabay', 'license': 'Pixabay Content License', 'page': 'https://pixabay.com/photos/x-1/',
             'author': 'someone', 'ai': ai, 'ai_check': 'Pixabay API isAiGenerated=False'}
-    ph = [{**base, 'role': 'hero', 'file': 'photos/hero.jpg', 'cutout': 'photos/hero-cut.png'},
+    cut.save(pdir / 'heroB-cut.png')
+    ph = [{**base, 'role': 'hero', 'id': '1', 'file': 'photos/hero.jpg', 'cutout': 'photos/hero-cut.png'},
+          {**base, 'role': 'heroB', 'id': '2', 'file': 'photos/heroB.jpg', 'cutout': 'photos/heroB-cut.png'},
           {**base, 'role': 'bg', 'file': 'photos/bg.jpg'}, *extra]
     (d / 'covers' / 'photos.json').write_text(json.dumps({'photos': ph}))
 
 
-def HERO(d, scale=1.6, src=None):
-    return {'kind': 'hero', 'text': '', 'role': 'hero', 'x': 100, 'y': 700, 'w': 900, 'h': 1150, 'font_px': 16,
-            'overflow': False, 'src': src or f'file://{d}/covers/photos/hero-cut.png', 'natural_w': 500,
+def HERO(d, scale=1.6, src=None, role='hero'):
+    return {'kind': 'hero', 'text': '', 'role': role, 'x': 100, 'y': 700, 'w': 900, 'h': 1150, 'font_px': 16,
+            'overflow': False, 'src': src or f'file://{d}/covers/photos/{role}-cut.png', 'natural_w': 500,
             'natural_h': 700, 'scale': scale, 'loaded': True}
 
 
@@ -114,7 +116,8 @@ def good_ep(r, pid='2026-11-27-knowledge-x', covers=GOOD, **kw):
     photos_json(d, **{k: v for k, v in kw.items() if k in ('hero_flat', 'ai', 'extra')})
     for c in covers:
         shot(d, c['id'], [T(c['lines'][0].replace('*', ''), 190, 290), T(c['lines'][1].replace('*', ''), 190, 510),
-                          HERO(d, kw.get('hero_scale', 1.6)), BG(d, kw.get('bg_scale', 1.4))], photo=True)
+                          HERO(d, kw.get('hero_scale', 1.6), role=c['photos']['hero']), BG(d, kw.get('bg_scale', 1.4))],
+             photo=True)
     return d
 
 
@@ -214,10 +217,10 @@ def test_photo_licence_and_ai_label(tmp_path):
     assert 'photo bg is not in covers/photos.json' in out and 'photo hero is not in covers/photos.json' in out
 
 
-def test_ab_same_layout_and_hero_fails(tmp_path):
-    same = [dict(GOOD[0]), dict(GOOD[1], layout='hero')]
+def test_ab_same_hero_fails_even_with_another_layout(tmp_path):
+    same = [dict(GOOD[0]), dict(GOOD[1], photos={'hero': 'hero', 'bg': 'bg'})]   # zoom vs hero, one person
     out = run(good_ep(repo(tmp_path), covers=same), '--no-git').stdout
-    assert 'A and B use the same layout and the same hero photo' in out
+    assert 'A and B use the same hero photo' in out
 
 
 def test_spoken_thai_pass(tmp_path):
@@ -227,6 +230,42 @@ def test_spoken_thai_pass(tmp_path):
     assert "written word หรือไม่" in out
     assert 'WARN  cover b: no "draft"' in out
     assert 'ERROR cover b: no "draft"' in run(d, '--final', '--no-git').stdout
+
+
+def test_art_score_tells_clip_art_from_photo(tmp_path):
+    """v3.8 review: gradient/striped clip-art passed the flat-tile test; cartoon art must not count as a photo."""
+    m = Image.new('L', (600, 800), 0)
+    ImageDraw.Draw(m).ellipse([20, 20, 580, 780], fill=255)
+    grad = Image.new('RGBA', (600, 800))
+    d = ImageDraw.Draw(grad)
+    for y in range(800):
+        d.line([(0, y), (600, y)], fill=(255, int(200 * y / 800), 40, 255))
+    grad.putalpha(m); grad.save(tmp_path / 'grad.png')
+    stripes = Image.new('RGBA', (600, 800), (240, 220, 40, 255))
+    d = ImageDraw.Draw(stripes)
+    for x in range(0, 600, 30):
+        d.rectangle([x, 0, x + 14, 800], fill=(30, 160, 60, 255))
+    stripes.putalpha(m); stripes.save(tmp_path / 'stripes.png')
+    photo = noise(600, 800, 5, dark=False).convert('RGBA'); photo.putalpha(m); photo.save(tmp_path / 'photo.png')
+    assert not cover_check.hero_is_photo(tmp_path / 'grad.png')
+    assert not cover_check.hero_is_photo(tmp_path / 'stripes.png')
+    assert cover_check.art_score(tmp_path / 'stripes.png') > cover_check.ART_SCORE
+    assert cover_check.hero_is_photo(tmp_path / 'photo.png')
+
+
+def test_formal_words_by_word_not_substring():
+    assert cover_check.formal_words('ท่านอนแบบนี้ปวดหลัง?') == []          # ท่า+นอน, not ท่าน
+    assert cover_check.formal_words('ท่านคิดว่าไง') == ['ท่าน']
+    assert cover_check.formal_words('ร่างกายมีอะไหล่หรือไม่') == ['หรือไม่']
+
+
+def test_missing_cut_out_on_disk_is_an_error_not_a_crash(tmp_path):
+    """covers/photos/ is not in git: a fresh checkout must get a clear message, not a traceback (v3.8 review)."""
+    d = good_ep(repo(tmp_path))
+    (d / 'covers' / 'photos' / 'hero-cut.png').unlink()
+    res = run(d, '--no-git')
+    assert res.returncode == 1 and 'Traceback' not in res.stderr
+    assert 'is not on disk' in res.stdout and 'cover_photos.py restore' in res.stdout
 
 
 def test_ctr_log(tmp_path):
@@ -339,9 +378,10 @@ def test_template_text_from_look_json_and_restale(tmp_path):
     res = subprocess.run(['node', str(ROOT / 'tools' / 'cover_shot.js'), str(d / 'video' / 'cover.html'), str(d / 'covers'), 'a'],
                          capture_output=True, text=True, timeout=120)
     assert res.returncode == 0, res.stderr
-    assert json.loads((d / 'covers' / 'cover-a.json').read_text())['look']['palette'] == 'night-violet'
-    px = Image.open(d / 'covers' / 'cover-a.jpg').convert('L').getpixel((540, 1500))
-    assert px < 100, px
+    lk_a = json.loads((d / 'covers' / 'cover-a.json').read_text())['look']
+    assert lk_a['palette'] == 'night-violet'
+    cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())['palette']['night-violet']
+    assert lk_a['vars']['--bg2'] == cat['bg2'] and lk_a['vars']['--bg'] == cat['bg']   # mixed into the grade (v3.8)
 
 
 @pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
