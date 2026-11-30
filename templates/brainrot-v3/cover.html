@@ -16,7 +16,8 @@
      3. python3 tools/cover_check.py <project> --final   then LOOK at covers/compare.png (200 px vs old covers)
      Layouts: split   = 2 backgrounds top/bottom joined by a feathered glowing seam, hero across the seam (compare 2 states)
               hero    = one big cut-out subject with rim light over a graded, darkened background + question
-              zoom    = hero + magnifier ring on the key detail (zoom photo) + hand-drawn arrow
+              zoom    = hero + magnifier ring on the key detail (zoom photo; pos.zoom = the point, pos.zoomScale = how
+                        much to magnify it) + hand-drawn arrow (pos.arrow {from, to}: point it AT what the words name)
               versus  = before/after or A vs B: diagonal split of bg | bg2, glowing seam, a tag per side;
                         photos.hero2 = a second cut-out subject for the right side (hero goes left)
      Opened by hand (no cover_shot.js) it shows a placeholder so a forgotten cover cannot pass as a real one.
@@ -34,12 +35,16 @@ img.ph{position:absolute;display:block;object-fit:cover}
 /* colour grade: photo filter + split tone (soft-light) + darken edges (multiply) + light leak (screen) */
 .ph.bg{filter:saturate(1.15) contrast(1.18) brightness(.92)}
 .tone{mix-blend-mode:soft-light;opacity:.9;background:linear-gradient(var(--tone-top) 0%,transparent 48%,transparent 55%,var(--tone-bot) 100%)}
-.shade{background:radial-gradient(ellipse 80% 62% at 50% 52%,transparent 40%,rgba(0,0,0,.78) 100%),
+.shade{background:radial-gradient(ellipse 80% 62% at 50% 52%,transparent 40%,color-mix(in srgb,var(--edge,#000) 78%,transparent) 100%),
   linear-gradient(rgba(0,0,0,.55),transparent 26%,transparent 74%,rgba(0,0,0,.6))}
 .leak{mix-blend-mode:screen;background:radial-gradient(circle at var(--lx,88%) var(--ly,52%),rgba(255,240,190,.75) 0,rgba(255,170,60,.35) 15%,rgba(255,100,10,.12) 36%,transparent 60%)}
-.halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--rim) 0%,transparent 100%);opacity:.55;filter:blur(20px)}
-img.hero{position:absolute;display:block;object-fit:contain;object-position:50% 100%;
-  filter:saturate(1.22) contrast(1.12) drop-shadow(0 0 3px var(--rim)) drop-shadow(0 0 26px var(--rim)) drop-shadow(0 46px 40px rgba(0,0,0,.7))}
+.halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--rim) 0%,transparent 100%);opacity:.22;filter:blur(40px)}
+/* the subject sits IN the scene (review v3.8: a black aura + thick rim looked pasted on): scene light wraps in from
+   the edge (SVG filter #wrap-<slot>), the scene's grade tints the subject (same filter: soft-light tone inside its alpha; a CSS mask-image url is
+   blocked for file:// pages and would tint the whole box), a thin rim,
+   a soft contact shadow under it instead of a dark glow all round */
+img.hero{position:absolute;display:block;object-fit:contain;object-position:50% 100%}
+.contact{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px)}
 .foot{position:absolute;left:0;right:0;bottom:0;height:520px;z-index:5;pointer-events:none;
   background:linear-gradient(transparent,rgba(0,0,0,.35) 45%,rgba(0,0,0,.72))}   /* no flat bright block at the bottom */
 .seam{position:absolute;left:0;width:1080px;height:12px;background:var(--hot);filter:blur(10px);opacity:.9;mix-blend-mode:screen}
@@ -87,10 +92,16 @@ const GRADES = {             // [tone top, tone bottom, rim light, light-leak x/
   'night': ['#140a40', '#3a1a7a', 'rgba(170,150,255,.95)', '80%', '20%'],
 };
 const g = GRADES[C.grade] || GRADES[{ split: 'cold-hot', versus: 'cold-hot' }[C.layout] || 'teal-orange'];
-root.style.setProperty('--tone-top', g[0]); root.style.setProperty('--tone-bot', g[1]);
+// the cover palette (look.json cover_palette, else palette; always dark) is mixed into the grade, so the same layout
+// looks different per episode: tone top <- bg2, tone bottom <- accent2, edge darkening <- bg
+const V = C.vars || {};
+const mix = (a, b, p) => b ? `color-mix(in srgb, ${a} ${p}%, ${b})` : a;
+root.style.setProperty('--tone-top', mix(g[0], V['--bg2'], 65)); root.style.setProperty('--tone-bot', mix(g[1], V['--accent2'], 75));
+root.style.setProperty('--edge', V['--bg'] ? mix('#000', V['--bg'], 70) : '#000');
 root.style.setProperty('--rim', g[2]); root.style.setProperty('--lx', g[3]); root.style.setProperty('--ly', g[4]);
 const img = (role, cls, st, kind = 'photo') => P[role]
   ? `<img class="${cls}" data-cover="${kind}" data-role="${esc(P[role].role || role)}" src="${esc(P[role].src)}" style="${st}">` : '';
+const MG = {}, RIMC = {};          // per hero slot: feather masks, rim colour (filled by heroImg)
 const L = { split: split, hero: hero, zoom: zoom, versus: versus }[C.layout] || hero;
 let h = L() + '<div class="foot"></div>';
 h += `<div id="title">${(C.lines || []).map(l =>
@@ -123,22 +134,37 @@ function heroImg(box, slot = 'hero') {
     let x = b.left + (b.width - dw) / 2;
     if (t.includes('left') && !t.includes('right')) x = 0;
     else if (t.includes('right') && !t.includes('left')) x = 1080 - dw;
-    const y = t.includes('bottom') ? 1920 - dh : b.top + b.height - dh;
+    // a bottom cut must not end above the cover bottom, but may run past it (waist-up framing of a full-body photo)
+    const y = t.includes('bottom') ? Math.max(1920 - dh, b.top + b.height - dh) : b.top + b.height - dh;
     // left AND right cut -> feather both sides; top cut (can never be pinned: the title is there) -> feather the top
     const g = [];
     if (t.includes('left') && t.includes('right')) g.push('linear-gradient(90deg,transparent,#000 140px,#000 calc(100% - 140px),transparent)');
     if (t.includes('top')) g.push(`linear-gradient(transparent,#000 ${Math.round(dh * .12)}px)`);
-    const mg = g.join(',');
+    const mg = g.join(','); MG[slot] = mg;
     const mask = mg ? `;-webkit-mask-image:${mg};mask-image:${mg};-webkit-mask-composite:source-in;mask-composite:intersect` : '';
     Object.assign(b, { left: x, top: y, width: dw, height: dh });
     st = css(b) + mask;
     // versus with 2 subjects: each one's rim light takes its side's tone (cold side = icy rim, hot side = warm rim)
     const RIM = { cold: 'rgba(120,225,255,.95)', hot: 'rgba(255,175,70,.95)' };
     const tone = C.layout === 'versus' && P.hero2 ? ((C.tags || [])[slot === 'hero2' ? 1 : 0] || {}).tone : '';
-    if (RIM[tone]) st += `;--rim:${RIM[tone]}`;
+    if (RIM[tone]) RIMC[slot] = RIM[tone];
   } else st = css(b);
-  return `<div class="halo" style="left:${b.left + b.width * .12}px;top:${b.top + b.height * .18}px;width:${b.width * .76}px;height:${b.height * .7}px"></div>`
-    + img(slot, 'hero', st, 'hero');
+  const rim = (H.w && H.h && RIMC[slot]) || g[2];
+  const r = Math.max(3, Math.round(b.width * .012));                // wrap depth scales with the drawn size
+  const fid = `wrap-${slot}`;
+  const filt = `<svg width="0" height="0" style="position:absolute"><filter id="${fid}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="erode" radius="${r}" result="er"/>
+    <feComposite in="SourceAlpha" in2="er" operator="out" result="band"/>
+    <feGaussianBlur in="band" stdDeviation="${r * 1.3}" result="soft"/>
+    <feComposite in="soft" in2="SourceAlpha" operator="in" result="inband"/>
+    <feFlood flood-color="${rim}" flood-opacity=".6"/><feComposite in2="inband" operator="in" result="wrap"/>
+    <feFlood style="flood-color:var(--tone-top)" flood-opacity=".5"/><feComposite in2="SourceAlpha" operator="in" result="tone"/>
+    <feBlend in="tone" in2="SourceGraphic" mode="soft-light" result="graded"/>
+    <feBlend in="wrap" in2="graded" mode="screen"/></filter></svg>`;
+  const look = `;filter:url(#${fid}) saturate(1.12) contrast(1.08)`;
+  const ground = !(t.includes('bottom')) ? `<div class="contact" style="left:${b.left + b.width * .1}px;top:${b.top + b.height - 40}px;width:${b.width * .8}px;height:80px"></div>` : '';
+  return filt + `<div class="halo" style="left:${b.left + b.width * .12}px;top:${b.top + b.height * .18}px;width:${b.width * .76}px;height:${b.height * .7}px"></div>`
+    + ground + img(slot, 'hero', st + look, 'hero');
 }
 function curve(from, to, bend = .35) {   // hand-drawn arrow from -> to (bend = how far the curve swings out)
   const [x1, y1] = from, [x2, y2] = to, dx = x2 - x1, dy = y2 - y1;
@@ -174,7 +200,7 @@ function zoom() {              // subject + magnifier ring on the detail that ma
   const r = { left: 560, top: 700, width: 470, height: 470, ...(pos.ring || {}) };
   return img('bg', 'ph bg', `left:-40px;top:-40px;width:1160px;height:2000px;object-position:${pos.bg || '50% 50%'};filter:saturate(1.15) contrast(1.2) brightness(.62) blur(${pos.blur ?? 4}px)`)
     + grade() + heroImg({ left: -60, top: 700, width: 860, height: 1220 })
-    + (P.zoom ? `<div class="ring" style="${css(r)}">${img('zoom', '', `object-position:${pos.zoom || '50% 50%'}`)}</div>` : '')
+    + (P.zoom ? `<div class="ring" style="${css(r)}">${img('zoom', '', `object-position:${pos.zoom || '50% 50%'};transform:scale(${pos.zoomScale || 1});transform-origin:${pos.zoom || '50% 50%'}`)}</div>` : '')
     + tags([{ right: 50, top: r.top + r.height + 50, transform: 'rotate(3deg)' }, { left: 50, top: 1700, transform: 'rotate(-3deg)' }])
     + arrowAt({ from: [r.left + 40, r.top + r.height * .8], to: [r.left - 150, r.top + r.height + 150], bend: .3 });
 }

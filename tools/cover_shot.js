@@ -106,7 +106,7 @@ const fs = require('fs');
     geo.errors = errs;
     const el = await p.$('#root');
     await (el || p).screenshot({ path: path.join(out, `cover-${v}.jpg`), type: 'jpeg', quality: 88 });
-    geo.look = { file: lf, lines: cv.lines, palette: palName || null, font: look.font || null };
+    geo.look = { file: lf, lines: cv.lines, palette: palName || null, font: look.font || null, vars };
     fs.writeFileSync(path.join(out, `cover-${v}.json`), JSON.stringify(geo, null, 1));
     if (!geo.items.some(i => i.kind === 'text')) { console.error(`cover-${v}: no data-cover="text" element`); bad = 1; }
     if (errs.length) { console.error(`cover-${v}: page errors: ${errs.join(' | ')}`); bad = 1; }
