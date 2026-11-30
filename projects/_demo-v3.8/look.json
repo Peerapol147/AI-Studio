@@ -1,0 +1,32 @@
+{
+  "template": "brainrot-v3",
+  "palette": "sunrise-coral",
+  "font": "prompt",
+  "caption": "box",
+  "opening": "pov",
+  "cover": "card",
+  "transition": "wipe",
+  "music_mood": "upbeat",
+  "voice": "liam",
+  "tts_model": "eleven_v3",
+  "atempo": 1.2,
+  "pause_max": 0.2,
+  "pause_db": -35,
+  "vo_lufs": -18,
+  "cover_palette": "sunrise-coral",
+  "fx": {
+    "text": "bounce",
+    "hit": "slam",
+    "impact": "shake",
+    "cut": [
+      "whip",
+      "glitch",
+      "kick"
+    ],
+    "ramp": "on",
+    "beat": "pulse"
+  },
+  "music_file": "music-jamendo-1670486.mp3",
+  "cover_text": "ขนลุกทีไร ร่างกายพยายามพองขน",
+  "why": "demo v3.8 (ไม่ใช่ตอนจริง): look.py pick บนชื่อ 2026-11-30-knowledge-demo-v38 + music_mood upbeat (เกณฑ์เพลงใหม่ 110-140 BPM: Upbeat Corporate 117.5 BPM music: OK); แก้: opening pov (number ต้องมีตัวเลข ✅ แต่ research ขนลุกมีแค่ปี), font prompt (หนา 900), fx.hit slam ต่างจาก text, ramp on; palette sunrise-coral (ภาพจริงสีอุ่น ไม่เกรดขาวดำ)"
+}
