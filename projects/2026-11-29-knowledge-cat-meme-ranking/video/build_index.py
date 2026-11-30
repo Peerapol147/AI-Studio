@@ -143,6 +143,7 @@ XF = 0.12
 
 
 USED_PH = []
+FIT = []
 
 
 def footage(fid):
@@ -162,15 +163,84 @@ SHOTS_SRC = {x['id']: x for x in json.loads((AUD.parents[1] / 'shots.json').read
 
 
 def media_start(s):
-    # shots-th.json media_start (shot_times from footage.json) wins; until footage.json exists use the director's hint
+    # shots-th.json media_start (shot_times from footage.json) wins; until footage.json exists use the director's hint;
+    # None = carry on from where the previous shot of the same clip stopped (fit_media)
     if s.get('media_start') is not None:
         return s['media_start']
-    return SHOTS_SRC.get(s['id'], {}).get('media_start_hint') or 0
+    return SHOTS_SRC.get(s['id'], {}).get('media_start_hint')
 
 
-def vtag(vid, src, a, end, ms, cls, track):
+# ---- short clips (episode edit, review round 3): real meme clips are 5-7 s but one meme can hold the card for ~12 s
+# (Keyboard Cat r3+r3a+r3b+r3c). Every footage shot is fitted to the clip's real length (assets/durations.json from
+# prep_assets.py ffprobe, else ffprobe here) so the picture never runs past the file end (= a frozen last frame):
+#   fits             -> play as is (shots of one clip continue where the previous one stopped)
+#   short by <= 25 % -> gentle slow-down (data-playback-rate 0.75-1)
+#   shorter          -> play to the end, then restart from 0 as a new segment (hard cut inside the card) with ANOTHER
+#                       crop (alt) so the repeat reads as a new angle; repeats of earlier-used footage also get an alt crop
+MIN_RATE, TAIL = 0.75, 0.05
+_DURS = {}
+_dj = HERE / 'assets' / 'durations.json'
+if _dj.exists():
+    _DURS = json.loads(_dj.read_text())
+
+
+def clip_len(src):
+    if src not in _DURS:
+        import subprocess
+        try:
+            r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                str(HERE / src)], capture_output=True, text=True, check=True)
+            _DURS[src] = round(float(r.stdout.strip()), 3)
+        except Exception as e:
+            raise SystemExit(f'cannot read the length of {src} ({e}): run python prep_assets.py (writes assets/durations.json)')
+    return _DURS[src]
+
+
+CURSOR, USED = {}, {}
+
+
+def fit_media(fid, src, a, end, ms):
+    """-> [(t0, t1, media_start, rate, alt)] covering [a, end) without running past the clip end."""
+    L, D = end - a, clip_len(src) - TAIL
+    if D < 1.0:
+        raise SystemExit(f'{src} is only {D + TAIL:.2f} s: too short for a shot')
+    if ms is None:
+        ms = CURSOR.get(fid, 0.0)
+        if ms + min(L, D) * 0.7 > D:      # not enough left: wrap to the start
+            ms = 0.0
+    ms = min(ms, max(0.0, D - 0.5))
+    avail = D - ms
+    if L <= avail:
+        segs = [[a, end, ms, 1.0]]
+    elif avail >= MIN_RATE * L:
+        segs = [[a, end, ms, round(avail / L, 3)]]
+    else:
+        segs, t, m = [], a, ms
+        while t < end - 1e-6:
+            piece = min(end - t, D - m)
+            segs.append([t, t + piece, m, 1.0])
+            t, m = t + piece, 0.0
+        if len(segs) > 1 and segs[-1][1] - segs[-1][0] < 0.5:   # tiny tail: slow the previous piece instead
+            tail = segs.pop()
+            prev = segs[-1]
+            prev[3] = round((D - prev[2]) / (prev[1] - prev[0] + tail[1] - tail[0]), 3)
+            prev[1] = tail[1]
+            if prev[3] < 0.6:
+                raise SystemExit(f'{fid}: cannot fit {L:.2f} s into {D:.2f} s without a held frame')
+    out = []
+    for t0, t1, m0, r in segs:
+        m1 = m0 + (t1 - t0) * r
+        rep = sum(1 for u0, u1 in USED.get(fid, []) if m0 < u1 - 0.3 and m1 > u0 + 0.3)
+        USED.setdefault(fid, []).append((m0, m1))
+        out.append((round(t0, 3), round(t1, 3), round(m0, 3), r, 1 + (rep - 1) % 2 if rep else (1 if out else 0)))
+        CURSOR[fid] = m1
+    return out
+
+
+def vtag(vid, src, a, end, ms, cls, track, rate=1.0):
+    pr = f' data-playback-rate="{rate}"' if rate != 1.0 else ''
     return (f'<video id="{vid}" class="clip {cls}" data-start="{a}" data-duration="{round(end - a, 3)}" '
-            f'data-media-start="{ms}" data-track-index="{track}" muted playsinline src="{html.escape(src)}"></video>')
+            f'data-media-start="{ms}"{pr} data-track-index="{track}" muted playsinline src="{html.escape(src)}"></video>')
 
 
 def slot_html(sid, a, end, i):
@@ -203,14 +273,23 @@ def scenes():
         loop = s['beat'] == 'loop'
         inner = ''
         card = plate.startswith('footage:')
+        seg = []
         if card:
-            plate = footage(plate.split(':', 1)[1])
+            fid = plate.split(':', 1)[1]
+            plate = footage(fid)
         if plate == 'graphic':
             inner = f'<div class="gslot" id="g-{sid}">{slot_html(sid, a, min(DUR, b + XF), i)}</div>'
         elif card:
             end = min(DUR, b + XF)
-            inner = (f'<div class="mcard" id="cd-{sid}"><div class="mz" id="mz-{sid}">'
-                     f'{vtag("v-" + sid, plate, a, end, media_start(s), "mv", 1 + i % 2)}</div></div>')
+            parts = fit_media(fid, plate, a, end, media_start(s))
+            vids = ''.join(vtag('v-' + sid + (f'-{k + 1}' if k else ''), plate, t0, min(DUR, t1 + (XF if k < len(parts) - 1 else 0)),
+                                m0, 'mv', 1 + i % 2 + 2 * (k % 2), r)
+                           for k, (t0, t1, m0, r, _) in enumerate(parts))
+            seg = [[t0, alt] for t0, _, _, _, alt in parts]
+            FIT.append(f'{sid}:{fid} ' + ' + '.join(f'{m0:.2f}-{m0 + (t1 - t0) * r:.2f}s' + (f' x{r}' if r != 1 else '') +
+                                                   (f' alt{alt}' if alt else '') for t0, t1, m0, r, alt in parts))
+            inner = f'<div class="mcard" id="cd-{sid}"><div class="mz" id="mz-{sid}">{vids}</div></div>'
+
         elif is_video(plate):
             ms = round(hook_ms - (DUR - a), 3) if loop else (s.get('media_start') or 0)
             if ms < 0:
@@ -222,7 +301,7 @@ def scenes():
         else:
             inner = f'<img class="vid" src="{html.escape(plate)}" alt=""/>'
         out.append(f'  <div class="sc" id="sh-{sid}"><div class="kb" id="kb-{sid}">{inner}</div><div class="vig"></div></div>')
-        sc.append({'id': sid, 'a': a, 'b': b, 'beat': s['beat'], 'still': loop or i == 0,
+        sc.append({'id': sid, 'a': a, 'b': b, 'beat': s['beat'], 'still': loop or i == 0, 'seg': seg,
                    'card': card or (plate == 'graphic' and i > 1 and not loop)})
     return '\n'.join(out), sc
 
@@ -337,6 +416,11 @@ VARS = {'--bg': PAL['bg'], '--bg2': PAL['bg2'], '--ink': PAL['ink'], '--text': P
         '--accent2': PAL['accent2'], '--panel': PAL['panel'], '--paneltext': PAL['panel_text'], '--font': f"'{FONT['family']}'",
         '--tw': str(FONT['title_weight']), '--cw': str(FONT['cap_weight'])}
 music = LOOK.get('music_file')
+if music and not (HERE / 'assets' / pathlib.Path(music).name).exists():
+    _src = HERE.parent / 'assets' / 'audio' / pathlib.Path(music).name
+    raise SystemExit(f'STOP: music {music} missing (not in the repo: Mixkit licence forbids redistribution). Download it:\n'
+                     f'  PowerShell: Invoke-WebRequest https://assets.mixkit.co/music/595/595.mp3 -OutFile {_src}\n'
+                     f'then run python prep_assets.py again')
 MUSIC = (f'<audio id="music" class="clip" data-start="0" data-duration="{DUR}" data-track-index="31" data-volume="0.1" '
          f'src="assets/{html.escape(pathlib.Path(music).name)}"></audio>') if music else '<!-- no music_file in look.json yet -->'
 DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END, 'look': {k: LOOK[k] for k in
@@ -363,4 +447,5 @@ if __name__ == '__main__':
         print(f'WARN PLACEHOLDER footage for {", ".join(USED_PH)} (assets/_placeholder/): NOT for upload. Put the real '
               'clips at ../assets/footage/<id>.mp4, run python prep_assets.py, then python3 build_index.py --footage real',
               file=sys.stderr)
+    print('footage fit:', '; '.join(FIT))
     print('dur', DUR, 'shots', len(SHOTS), 'captions', len(CAPS), 'look', rep['%%LOOKNAME%%'])

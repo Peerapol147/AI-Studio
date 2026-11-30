@@ -98,6 +98,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   text-shadow:0 14px 0 var(--accent2)}
 #yr i{font-style:normal;font-size:84px;vertical-align:46px;margin-right:12px}
 .chip{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+#kbt{position:absolute;left:0;top:646px;width:1080px;text-align:center;opacity:0;white-space:nowrap}
+#kbt>span{display:inline-block;font-weight:900;font-size:44px;line-height:1.35;padding:6px 26px 12px;border-radius:999px;
+  background:var(--panel);color:var(--paneltext);box-shadow:0 0 0 6px var(--ink),0 8px 0 color-mix(in srgb,var(--ink) 30%,transparent)}
+#kbt b{display:inline-block;font-weight:900;opacity:0;transform-origin:50% 60%}
+#kbt .st i{font-style:normal;color:var(--accent2)}
+#kbt .st.hot{background:var(--accent2);color:var(--text);border-radius:999px;padding:0 16px 4px;margin:0 -6px}
+#kbt .st.hot i{color:var(--text)}
+#kbt .ar{margin:0 12px;color:var(--accent)}
 #tapc{position:absolute;right:84px;top:1390px;opacity:0;transform-origin:100% 50%}
 #tapc span{display:inline-block;font-weight:900;font-size:64px;line-height:1.3;padding:2px 28px 8px;border-radius:24px;background:var(--accent2);color:var(--text);box-shadow:0 0 0 6px var(--ink)}
 /* graphic slots: a panel card in the card region (Y 612-1492) */
@@ -187,7 +195,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .bub{left:680px;top:620px;width:200px;height:200px}
 
 </style></head><body>
-<div id="root" class="cap-stroke op-midstory cv-tilt" data-composition-id="main" data-start="0" data-duration="56.333" data-width="1080" data-height="1920"
+<div id="root" class="cap-stroke op-midstory cv-tilt" data-composition-id="main" data-start="0" data-duration="56.733" data-width="1080" data-height="1920"
  data-motion-blur="on" data-motion-blur-events="on">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
@@ -195,15 +203,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="stage" data-layout-allow-overflow data-layout-allow-overlap>
 <div id="scenes" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;isolation:isolate">
   <div class="sc" id="sh-hook"><div class="kb" id="kb-hook"><div class="gslot" id="g-hook"><div class="gfill paper"></div>
-<div class="cc" id="hk-c0" style="left:40px;top:728px;width:480px;height:400px"><video id="v-hook-M05" class="clip mv" data-start="0.0" data-duration="2.02" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M05.mp4"></video></div>
-<div class="cc" id="hk-c1" style="left:560px;top:712px;width:480px;height:400px"><video id="v-hook-M04" class="clip mv" data-start="0.0" data-duration="2.02" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M04.mp4"></video></div>
-<div class="cc" id="hk-c2" style="left:36px;top:1116px;width:490px;height:400px"><video id="v-hook-M03" class="clip mv" data-start="0.0" data-duration="2.02" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M03.mp4"></video></div>
-<div class="cc" id="hk-c3" style="left:560px;top:1126px;width:480px;height:390px"><video id="v-hook-M02" class="clip mv" data-start="0.0" data-duration="2.02" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M02.mp4"></video></div>
-<div class="cc" id="hk-c4" style="left:260px;top:900px;width:560px;height:430px"><video id="v-hook-M01" class="clip mv" data-start="0.0" data-duration="2.02" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M01.mp4"></video></div>
+<div class="cc" id="hk-c0" style="left:40px;top:728px;width:480px;height:400px"><video id="v-hook-M05" class="clip mv" data-start="0.0" data-duration="2.2" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M05.mp4"></video></div>
+<div class="cc" id="hk-c1" style="left:560px;top:712px;width:480px;height:400px"><video id="v-hook-M04" class="clip mv" data-start="0.0" data-duration="2.2" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M04.mp4"></video></div>
+<div class="cc" id="hk-c2" style="left:36px;top:1116px;width:490px;height:400px"><video id="v-hook-M03" class="clip mv" data-start="0.0" data-duration="2.2" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M03.mp4"></video></div>
+<div class="cc" id="hk-c3" style="left:560px;top:1126px;width:480px;height:390px"><video id="v-hook-M02" class="clip mv" data-start="0.0" data-duration="2.2" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M02.mp4"></video></div>
+<div class="cc" id="hk-c4" style="left:260px;top:900px;width:560px;height:430px"><video id="v-hook-M01" class="clip mv" data-start="0.0" data-duration="2.2" data-media-start="1.0" data-track-index="3" muted playsinline src="assets/_placeholder/M01.mp4"></video></div>
 </div></div><div class="vig"></div></div>
   <div class="sc" id="sh-hook2"><div class="kb" id="kb-hook2"><div class="gslot" id="g-hook2"><div class="gfill paper"></div>
-<div class="cc big" id="h2-c0" style="left:40px;top:720px;width:490px;height:740px"><video id="v-hook2-M01" class="clip mv" data-start="1.9" data-duration="2.28" data-media-start="2.9" data-track-index="4" muted playsinline src="assets/_placeholder/M01.mp4"></video><div class="tag" id="h2-t0"><span>ภาพ<b>วาด</b></span></div></div>
-<div class="cc big" id="h2-c1" style="left:550px;top:720px;width:490px;height:740px"><video id="v-hook2-M04" class="clip mv" data-start="1.9" data-duration="2.28" data-media-start="2.9" data-track-index="4" muted playsinline src="assets/_placeholder/M04.mp4"></video><div class="tag" id="h2-t1"><span>โมเดล <b>3 มิติ</b></span></div></div>
+<div class="cc big" id="h2-c0" style="left:40px;top:720px;width:490px;height:740px"><video id="v-hook2-M01" class="clip mv" data-start="2.08" data-duration="2.26" data-media-start="2.9" data-track-index="4" muted playsinline src="assets/_placeholder/M01.mp4"></video><div class="tag" id="h2-t0"><span>ภาพ<b>วาด</b></span></div></div>
+<div class="cc big" id="h2-c1" style="left:550px;top:720px;width:490px;height:740px"><video id="v-hook2-M04" class="clip mv" data-start="2.08" data-duration="2.26" data-media-start="2.9" data-track-index="4" muted playsinline src="assets/_placeholder/M04.mp4"></video><div class="tag" id="h2-t1"><span>โมเดล <b>3 มิติ</b></span></div></div>
 </div></div><div class="vig"></div></div>
   <div class="sc" id="sh-intro"><div class="kb" id="kb-intro"><div class="gslot" id="g-intro"><div class="gfill paper"></div>
 <div class="pcard" id="in-card">
@@ -218,9 +226,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <div class="stampx" id="i2-st"><span>ความเห็นเรา</span></div>
 </div>
 </div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r5"><div class="kb" id="kb-r5"><div class="mcard" id="cd-r5"><div class="mz" id="mz-r5"><video id="v-r5" class="clip mv" data-start="8.64" data-duration="3.98" data-media-start="0" data-track-index="1" muted playsinline src="assets/_placeholder/M05.mp4"></video></div></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r5b"><div class="kb" id="kb-r5b"><div class="mcard" id="cd-r5b"><div class="mz" id="mz-r5b"><video id="v-r5b" class="clip mv" data-start="12.5" data-duration="4.32" data-media-start="0" data-track-index="2" muted playsinline src="assets/_placeholder/M05.mp4"></video></div></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r4"><div class="kb" id="kb-r4"><div class="mcard" id="cd-r4"><div class="mz" id="mz-r4"><video id="v-r4" class="clip mv" data-start="16.7" data-duration="2.8" data-media-start="0" data-track-index="1" muted playsinline src="assets/_placeholder/M04.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r5"><div class="kb" id="kb-r5"><div class="mcard" id="cd-r5"><div class="mz" id="mz-r5"><video id="v-r5" class="clip mv" data-start="7.38" data-duration="3.9" data-media-start="0.0" data-track-index="1" muted playsinline src="assets/_placeholder/M05.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r5b"><div class="kb" id="kb-r5b"><div class="mcard" id="cd-r5b"><div class="mz" id="mz-r5b"><video id="v-r5b" class="clip mv" data-start="11.16" data-duration="4.38" data-media-start="0.0" data-track-index="2" muted playsinline src="assets/_placeholder/M05.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r4"><div class="kb" id="kb-r4"><div class="mcard" id="cd-r4"><div class="mz" id="mz-r4"><video id="v-r4" class="clip mv" data-start="15.42" data-duration="2.74" data-media-start="0.0" data-track-index="1" muted playsinline src="assets/_placeholder/M04.mp4"></video></div></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-r4a"><div class="kb" id="kb-r4a"><div class="gslot" id="g-r4a"><div class="gfill paper"></div>
 <div class="pcard" id="r4a-card">
   <div class="pola" id="r4a-pola"><div class="pimg"><svg class="cat" viewBox="0 0 200 180"><use href="#catA"/></svg></div><div class="pcap" id="r4a-cap">เจสส์</div></div>
@@ -237,19 +245,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <div class="lbl3" id="r4b-lbl"><span>โมเดล <b>3 มิติ</b></span></div>
 </div>
 </div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r3"><div class="kb" id="kb-r3"><div class="mcard" id="cd-r3"><div class="mz" id="mz-r3"><video id="v-r3" class="clip mv" data-start="26.56" data-duration="2.22" data-media-start="0" data-track-index="2" muted playsinline src="assets/_placeholder/M03.mp4"></video></div></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r3a"><div class="kb" id="kb-r3a"><div class="mcard" id="cd-r3a"><div class="mz" id="mz-r3a"><video id="v-r3a" class="clip mv" data-start="28.66" data-duration="4.6" data-media-start="3" data-track-index="1" muted playsinline src="assets/_placeholder/M03.mp4"></video></div></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r3b"><div class="kb" id="kb-r3b"><div class="mcard" id="cd-r3b"><div class="mz" id="mz-r3b"><video id="v-r3b" class="clip mv" data-start="33.14" data-duration="3.82" data-media-start="0" data-track-index="2" muted playsinline src="assets/_placeholder/M03.mp4"></video></div></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r2"><div class="kb" id="kb-r2"><div class="mcard" id="cd-r2"><div class="mz" id="mz-r2"><video id="v-r2" class="clip mv" data-start="36.84" data-duration="3.82" data-media-start="0" data-track-index="1" muted playsinline src="assets/_placeholder/M02.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r3"><div class="kb" id="kb-r3"><div class="mcard" id="cd-r3"><div class="mz" id="mz-r3"><video id="v-r3" class="clip mv" data-start="25.58" data-duration="2.46" data-media-start="0.0" data-track-index="2" muted playsinline src="assets/_placeholder/M03.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r3a"><div class="kb" id="kb-r3a"><div class="mcard" id="cd-r3a"><div class="mz" id="mz-r3a"><video id="v-r3a" class="clip mv" data-start="27.92" data-duration="4.04" data-media-start="3" data-playback-rate="0.978" data-track-index="1" muted playsinline src="assets/_placeholder/M03.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r3b"><div class="kb" id="kb-r3b"><div class="mcard" id="cd-r3b"><div class="mz" id="mz-r3b"><video id="v-r3b" class="clip mv" data-start="31.84" data-duration="2.18" data-media-start="0.0" data-track-index="2" muted playsinline src="assets/_placeholder/M03.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r3c"><div class="kb" id="kb-r3c"><div class="mcard" id="cd-r3c"><div class="mz" id="mz-r3c"><video id="v-r3c" class="clip mv" data-start="33.9" data-duration="3.64" data-media-start="2.18" data-track-index="1" muted playsinline src="assets/_placeholder/M03.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r2"><div class="kb" id="kb-r2"><div class="mcard" id="cd-r2"><div class="mz" id="mz-r2"><video id="v-r2" class="clip mv" data-start="37.42" data-duration="3.98" data-media-start="0.0" data-track-index="2" muted playsinline src="assets/_placeholder/M02.mp4"></video></div></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-r2b"><div class="kb" id="kb-r2b"><div class="gslot" id="g-r2b"><div class="gfill paper"></div>
 <div class="pcard dark" id="r2b-card">
   <div class="stampx top" id="r2b-st"><span>คำ<b>แต่งเอง</b></span></div>
   <div class="wgrid"><span class="wp" id="r2b-w0">Starden</span><span class="wp" id="r2b-w1">burden</span><span class="wp" id="r2b-w2">harden</span><span class="wp" id="r2b-w3">bart!</span></div>
 </div>
 </div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r2c"><div class="kb" id="kb-r2c"><div class="mcard" id="cd-r2c"><div class="mz" id="mz-r2c"><video id="v-r2c" class="clip mv" data-start="44.12" data-duration="1.82" data-media-start="0" data-track-index="1" muted playsinline src="assets/_placeholder/M02.mp4"></video></div></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r1"><div class="kb" id="kb-r1"><div class="mcard" id="cd-r1"><div class="mz" id="mz-r1"><video id="v-r1" class="clip mv" data-start="45.82" data-duration="3.14" data-media-start="0" data-track-index="2" muted playsinline src="assets/_placeholder/M01.mp4"></video></div></div></div><div class="vig"></div></div>
-  <div class="sc" id="sh-r1a"><div class="kb" id="kb-r1a"><div class="mcard" id="cd-r1a"><div class="mz" id="mz-r1a"><video id="v-r1a" class="clip mv" data-start="48.84" data-duration="2.42" data-media-start="0" data-track-index="1" muted playsinline src="assets/_placeholder/M01.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r2c"><div class="kb" id="kb-r2c"><div class="mcard" id="cd-r2c"><div class="mz" id="mz-r2c"><video id="v-r2c" class="clip mv" data-start="44.74" data-duration="1.78" data-media-start="0.0" data-track-index="2" muted playsinline src="assets/_placeholder/M02.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r1"><div class="kb" id="kb-r1"><div class="mcard" id="cd-r1"><div class="mz" id="mz-r1"><video id="v-r1" class="clip mv" data-start="46.4" data-duration="2.94" data-media-start="0.0" data-track-index="1" muted playsinline src="assets/_placeholder/M01.mp4"></video></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r1a"><div class="kb" id="kb-r1a"><div class="mcard" id="cd-r1a"><div class="mz" id="mz-r1a"><video id="v-r1a" class="clip mv" data-start="49.22" data-duration="2.52" data-media-start="2.94" data-track-index="2" muted playsinline src="assets/_placeholder/M01.mp4"></video></div></div></div><div class="vig"></div></div>
   <div class="sc" id="sh-r1b"><div class="kb" id="kb-r1b"><div class="gslot" id="g-r1b"><div class="gfill paper"></div>
 <div class="who" id="r1b-l" style="left:50px"><svg class="ico" viewBox="0 0 24 24"><path d="M17 3l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg><div class="w1">คนวาด</div><div class="w2">วาดภาพ <b>2011</b></div></div>
 <div class="neq" id="r1b-ne">≠</div>
@@ -262,11 +271,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 </div>
 </div></div><div class="vig"></div></div>
   <div class="sc" id="sh-loop"><div class="kb" id="kb-loop"><div class="gslot" id="g-loop"><div class="gfill paper"></div>
-<div class="cc" id="lp-c0" style="left:40px;top:728px;width:480px;height:400px"><video id="v-loop-M05" class="clip mv" data-start="55.48" data-duration="0.853" data-media-start="0.147" data-track-index="4" muted playsinline src="assets/_placeholder/M05.mp4"></video></div>
-<div class="cc" id="lp-c1" style="left:560px;top:712px;width:480px;height:400px"><video id="v-loop-M04" class="clip mv" data-start="55.48" data-duration="0.853" data-media-start="0.147" data-track-index="4" muted playsinline src="assets/_placeholder/M04.mp4"></video></div>
-<div class="cc" id="lp-c2" style="left:36px;top:1116px;width:490px;height:400px"><video id="v-loop-M03" class="clip mv" data-start="55.48" data-duration="0.853" data-media-start="0.147" data-track-index="4" muted playsinline src="assets/_placeholder/M03.mp4"></video></div>
-<div class="cc" id="lp-c3" style="left:560px;top:1126px;width:480px;height:390px"><video id="v-loop-M02" class="clip mv" data-start="55.48" data-duration="0.853" data-media-start="0.147" data-track-index="4" muted playsinline src="assets/_placeholder/M02.mp4"></video></div>
-<div class="cc" id="lp-c4" style="left:260px;top:900px;width:560px;height:430px"><video id="v-loop-M01" class="clip mv" data-start="55.48" data-duration="0.853" data-media-start="0.147" data-track-index="4" muted playsinline src="assets/_placeholder/M01.mp4"></video></div>
+<div class="cc" id="lp-c0" style="left:40px;top:728px;width:480px;height:400px"><video id="v-loop-M05" class="clip mv" data-start="55.92" data-duration="0.813" data-media-start="0.187" data-track-index="3" muted playsinline src="assets/_placeholder/M05.mp4"></video></div>
+<div class="cc" id="lp-c1" style="left:560px;top:712px;width:480px;height:400px"><video id="v-loop-M04" class="clip mv" data-start="55.92" data-duration="0.813" data-media-start="0.187" data-track-index="3" muted playsinline src="assets/_placeholder/M04.mp4"></video></div>
+<div class="cc" id="lp-c2" style="left:36px;top:1116px;width:490px;height:400px"><video id="v-loop-M03" class="clip mv" data-start="55.92" data-duration="0.813" data-media-start="0.187" data-track-index="3" muted playsinline src="assets/_placeholder/M03.mp4"></video></div>
+<div class="cc" id="lp-c3" style="left:560px;top:1126px;width:480px;height:390px"><video id="v-loop-M02" class="clip mv" data-start="55.92" data-duration="0.813" data-media-start="0.187" data-track-index="3" muted playsinline src="assets/_placeholder/M02.mp4"></video></div>
+<div class="cc" id="lp-c4" style="left:260px;top:900px;width:560px;height:430px"><video id="v-loop-M01" class="clip mv" data-start="55.92" data-duration="0.813" data-media-start="0.187" data-track-index="3" muted playsinline src="assets/_placeholder/M01.mp4"></video></div>
 </div></div><div class="vig"></div></div>
 </div>
 <!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
@@ -294,6 +303,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  <div id="tapc"><span id="tapc-t">กด!</span></div>
  <div class="chip" id="chA"><span id="chA-t"></span></div>
  <div class="chip" id="chB"><span id="chB-t"></span></div>
+ <div id="kbt"><span><b class="st" id="kbt0"><i>1984</i> ถ่าย</b><b class="ar" id="kba1">→</b><b class="st" id="kbt1"><i>2007</i> อัปยูทูบ</b><b class="ar" id="kba2">→</b><b class="st" id="kbt2"><i>2009</i> ดังจริง</b></span></div>
  <div id="yr"><span><i>ปี</i><b id="yr-t" style="font-weight:900">2020</b></span></div>
 </div>
 
@@ -305,66 +315,65 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div class="tl" style="font-size:86px">บางตัว<em>ไม่ใช่แมวจริง</em></div>
 </div>
 <div id="caps">
-  <div id="c0" class="clip cap" data-start="0.1" data-duration="0.84" data-track-index="20"><span style="font-size:80px">แมวดังระดับโลก</span></div>
-  <div id="c1" class="clip cap" data-start="0.94" data-duration="1.04" data-track-index="20"><span style="font-size:96px"><em>ห้าตัว</em>นี้</span></div>
-  <div id="c2" class="clip cap" data-start="1.98" data-duration="0.56" data-track-index="20"><span style="font-size:96px">บางตัวไม่ใช่</span></div>
-  <div id="c3" class="clip cap" data-start="2.54" data-duration="1.6" data-track-index="20"><span style="font-size:88px"><em>แมวจริง</em>ด้วยซ้ำ</span></div>
-  <div id="c4" class="clip cap" data-start="4.14" data-duration="0.56" data-track-index="20"><span style="font-size:96px">จัดอันดับ</span></div>
-  <div id="c5" class="clip cap" data-start="4.7" data-duration="0.88" data-track-index="20"><span style="font-size:96px"><em>มีมแมว</em></span></div>
-  <div id="c6" class="clip cap" data-start="5.58" data-duration="1.18" data-track-index="20"><span style="font-size:88px">จากห้าไปหนึ่ง</span></div>
-  <div id="c7" class="clip cap" data-start="6.76" data-duration="0.68" data-track-index="20"><span style="font-size:96px">ตามความฮา</span></div>
-  <div id="c8" class="clip cap" data-start="7.44" data-duration="1.28" data-track-index="20"><span style="font-size:96px">ของเราเอง</span></div>
-  <div id="c9" class="clip cap" data-start="8.72" data-duration="1.0" data-track-index="20"><span style="font-size:96px">อันดับห้า</span></div>
-  <div id="c10" class="clip cap" data-start="9.72" data-duration="1.16" data-track-index="20"><span style="font-size:96px"><em>ป๊อปแคท</em></span></div>
-  <div id="c11" class="clip cap" data-start="10.88" data-duration="0.76" data-track-index="20"><span style="font-size:88px">ภาพแค่อ้าปาก</span></div>
-  <div id="c12" class="clip cap" data-start="11.64" data-duration="0.94" data-track-index="20"><span style="font-size:96px">กับหุบปาก</span></div>
-  <div id="c13" class="clip cap" data-start="12.58" data-duration="0.42" data-track-index="20"><span style="font-size:96px">แต่มีคน</span></div>
-  <div id="c14" class="clip cap" data-start="13.0" data-duration="0.46" data-track-index="20"><span style="font-size:96px">ทำเว็บให้</span></div>
-  <div id="c15" class="clip cap" data-start="13.46" data-duration="1.86" data-track-index="20"><span style="font-size:96px"><em>กดรัวๆ</em></span></div>
-  <div id="c16" class="clip cap" data-start="15.32" data-duration="1.46" data-track-index="20"><span style="font-size:96px">ก็ดังทั่วโลก</span></div>
-  <div id="c17" class="clip cap" data-start="16.78" data-duration="0.92" data-track-index="20"><span style="font-size:96px">อันดับสี่</span></div>
-  <div id="c18" class="clip cap" data-start="17.7" data-duration="0.52" data-track-index="20"><span style="font-size:96px">แมวหมุน</span></div>
-  <div id="c19" class="clip cap" data-start="18.22" data-duration="1.24" data-track-index="20"><span style="font-size:96px"><em>แม็กซ์เวลล์</em></span></div>
-  <div id="c20" class="clip cap" data-start="19.46" data-duration="0.5" data-track-index="20"><span style="font-size:96px">ต้นเรื่องเป็น</span></div>
-  <div id="c21" class="clip cap" data-start="19.96" data-duration="2.18" data-track-index="20"><span style="font-size:88px">รูปแมวชื่อ<em>เจสส์</em></span></div>
-  <div id="c22" class="clip cap" data-start="22.14" data-duration="0.4" data-track-index="20"><span style="font-size:96px">พอมีคน</span></div>
-  <div id="c23" class="clip cap" data-start="22.54" data-duration="0.48" data-track-index="20"><span style="font-size:96px">ทำ<em>โมเดล</em></span></div>
-  <div id="c24" class="clip cap" data-start="23.02" data-duration="2.06" data-track-index="20"><span style="font-size:96px">สามมิติ</span></div>
-  <div id="c25" class="clip cap" data-start="25.08" data-duration="0.5" data-track-index="20"><span style="font-size:96px">ก็หมุนไป</span></div>
-  <div id="c26" class="clip cap" data-start="25.58" data-duration="1.06" data-track-index="20"><span style="font-size:96px">ทั่วโลก</span></div>
-  <div id="c27" class="clip cap" data-start="26.64" data-duration="0.84" data-track-index="20"><span style="font-size:96px">อันดับสาม</span></div>
-  <div id="c28" class="clip cap" data-start="27.48" data-duration="1.26" data-track-index="20"><span style="font-size:96px"><em>คีย์บอร์ดแคท</em></span></div>
-  <div id="c29" class="clip cap" data-start="28.74" data-duration="2.34" data-track-index="20"><span style="font-size:96px">ถ่ายราว</span></div>
-  <div id="c30" class="clip cap" data-start="31.08" data-duration="0.5" data-track-index="20"><span style="font-size:96px">มาดังตอน</span></div>
-  <div id="c31" class="clip cap" data-start="31.58" data-duration="1.64" data-track-index="20"><span style="font-size:96px">อัปยูทูบ</span></div>
-  <div id="c32" class="clip cap" data-start="33.22" data-duration="0.68" data-track-index="20"><span style="font-size:88px">ที่จริง<em>เจ้าของ</em></span></div>
-  <div id="c33" class="clip cap" data-start="33.9" data-duration="1.3" data-track-index="20"><span style="font-size:88px">ขยับอุ้งเท้าให้</span></div>
-  <div id="c34" class="clip cap" data-start="35.2" data-duration="0.46" data-track-index="20"><span style="font-size:96px">แมวไม่ได้</span></div>
-  <div id="c35" class="clip cap" data-start="35.66" data-duration="1.26" data-track-index="20"><span style="font-size:96px"><em>เล่นเอง</em>นะ</span></div>
-  <div id="c36" class="clip cap" data-start="36.92" data-duration="0.84" data-track-index="20"><span style="font-size:96px">อันดับสอง</span></div>
-  <div id="c37" class="clip cap" data-start="37.76" data-duration="1.32" data-track-index="20"><span style="font-size:96px"><em>แมวเยอรมัน</em></span></div>
-  <div id="c38" class="clip cap" data-start="39.08" data-duration="0.94" data-track-index="20"><span style="font-size:80px"><em>Know Your Meme</em></span></div>
-  <div id="c39" class="clip cap" data-start="40.02" data-duration="0.6" data-track-index="20"><span style="font-size:96px">บอก</span></div>
-  <div id="c40" class="clip cap" data-start="40.62" data-duration="0.5" data-track-index="20"><span style="font-size:96px">ตะโกนคำ</span></div>
-  <div id="c41" class="clip cap" data-start="41.12" data-duration="1.14" data-track-index="20"><span style="font-size:96px"><em>แต่งเอง</em>ว่า</span></div>
-  <div id="c42" class="clip cap" data-start="42.26" data-duration="0.82" data-track-index="20"><span style="font-size:80px">สตาร์เดนเบอร์เดน</span></div>
-  <div id="c43" class="clip cap" data-start="43.08" data-duration="1.12" data-track-index="20"><span style="font-size:88px">ฮาร์เดนบาร์ท</span></div>
-  <div id="c44" class="clip cap" data-start="44.2" data-duration="1.7" data-track-index="20"><span style="font-size:96px">แมวก็เดินมา</span></div>
-  <div id="c45" class="clip cap" data-start="45.9" data-duration="0.92" data-track-index="20"><span style="font-size:96px">อันดับหนึ่ง</span></div>
-  <div id="c46" class="clip cap" data-start="46.82" data-duration="1.28" data-track-index="20"><span style="font-size:96px"><em>นยานแคท</em></span></div>
-  <div id="c47" class="clip cap" data-start="48.1" data-duration="0.82" data-track-index="20"><span style="font-size:88px">แมวป๊อปทาร์ต</span></div>
-  <div id="c48" class="clip cap" data-start="48.92" data-duration="0.9" data-track-index="20"><span style="font-size:96px">สายรุ้ง</span></div>
-  <div id="c49" class="clip cap" data-start="49.82" data-duration="1.4" data-track-index="20"><span style="font-size:96px">วาด</span></div>
-  <div id="c50" class="clip cap" data-start="51.22" data-duration="0.44" data-track-index="20"><span style="font-size:96px">แต่คำว่า</span></div>
-  <div id="c51" class="clip cap" data-start="51.66" data-duration="0.86" data-track-index="20"><span style="font-size:96px"><em>นยาน</em></span></div>
-  <div id="c52" class="clip cap" data-start="52.52" data-duration="0.46" data-track-index="20"><span style="font-size:96px">คนอัปโหลด</span></div>
-  <div id="c53" class="clip cap" data-start="52.98" data-duration="1.4" data-track-index="20"><span style="font-size:96px">เป็นคน<em>ตั้ง</em>นะ</span></div>
-  <div id="c54" class="clip cap" data-start="54.38" data-duration="0.58" data-track-index="20"><span style="font-size:88px">ตัวไหนควรได้</span></div>
-  <div id="c55" class="clip cap" data-start="54.96" data-duration="0.6" data-track-index="20"><span style="font-size:96px"><em>ที่หนึ่ง</em></span></div>
-  <div id="c56" class="clip cap" data-start="55.56" data-duration="0.773" data-track-index="20"><span style="font-size:88px"><em>เมนต์</em>บอกหน่อย</span></div>
+  <div id="c0" class="clip cap" data-start="0.04" data-duration="0.9" data-track-index="20"><span style="font-size:80px">แมวดังระดับโลก</span></div>
+  <div id="c1" class="clip cap" data-start="0.94" data-duration="1.22" data-track-index="20"><span style="font-size:96px"><em>ห้าตัว</em>นี้</span></div>
+  <div id="c2" class="clip cap" data-start="2.16" data-duration="0.58" data-track-index="20"><span style="font-size:96px">บางตัวไม่ใช่</span></div>
+  <div id="c3" class="clip cap" data-start="2.74" data-duration="1.56" data-track-index="20"><span style="font-size:88px"><em>แมวจริง</em>ด้วยซ้ำ</span></div>
+  <div id="c4" class="clip cap" data-start="4.3" data-duration="0.52" data-track-index="20"><span style="font-size:96px">จัดอันดับ</span></div>
+  <div id="c5" class="clip cap" data-start="4.82" data-duration="0.86" data-track-index="20"><span style="font-size:96px"><em>มีมแมว</em></span></div>
+  <div id="c6" class="clip cap" data-start="5.68" data-duration="0.62" data-track-index="20"><span style="font-size:96px">ตามความฮา</span></div>
+  <div id="c7" class="clip cap" data-start="6.3" data-duration="1.16" data-track-index="20"><span style="font-size:96px">ของเรานะ</span></div>
+  <div id="c8" class="clip cap" data-start="7.46" data-duration="0.82" data-track-index="20"><span style="font-size:96px">อันดับห้า</span></div>
+  <div id="c9" class="clip cap" data-start="8.28" data-duration="1.18" data-track-index="20"><span style="font-size:96px"><em>ป๊อปแคท</em></span></div>
+  <div id="c10" class="clip cap" data-start="9.46" data-duration="0.8" data-track-index="20"><span style="font-size:88px">ภาพแค่อ้าปาก</span></div>
+  <div id="c11" class="clip cap" data-start="10.26" data-duration="0.98" data-track-index="20"><span style="font-size:96px">กับหุบปาก</span></div>
+  <div id="c12" class="clip cap" data-start="11.24" data-duration="0.44" data-track-index="20"><span style="font-size:96px">แต่มีคน</span></div>
+  <div id="c13" class="clip cap" data-start="11.68" data-duration="0.44" data-track-index="20"><span style="font-size:96px">ทำเว็บให้</span></div>
+  <div id="c14" class="clip cap" data-start="12.12" data-duration="1.94" data-track-index="20"><span style="font-size:96px"><em>กดรัวๆ</em></span></div>
+  <div id="c15" class="clip cap" data-start="14.06" data-duration="1.44" data-track-index="20"><span style="font-size:96px">ก็ดังทั่วโลก</span></div>
+  <div id="c16" class="clip cap" data-start="15.5" data-duration="0.879" data-track-index="20"><span style="font-size:96px">อันดับสี่</span></div>
+  <div id="c17" class="clip cap" data-start="16.379" data-duration="0.521" data-track-index="20"><span style="font-size:96px">แมวหมุน</span></div>
+  <div id="c18" class="clip cap" data-start="16.9" data-duration="1.22" data-track-index="20"><span style="font-size:96px"><em>แม็กซ์เวลล์</em></span></div>
+  <div id="c19" class="clip cap" data-start="18.12" data-duration="0.52" data-track-index="20"><span style="font-size:96px">ต้นเรื่องเป็น</span></div>
+  <div id="c20" class="clip cap" data-start="18.64" data-duration="2.52" data-track-index="20"><span style="font-size:88px">รูปแมวชื่อ<em>เจสส์</em></span></div>
+  <div id="c21" class="clip cap" data-start="21.16" data-duration="0.42" data-track-index="20"><span style="font-size:96px">พอมีคน</span></div>
+  <div id="c22" class="clip cap" data-start="21.58" data-duration="0.44" data-track-index="20"><span style="font-size:96px">ทำ<em>โมเดล</em></span></div>
+  <div id="c23" class="clip cap" data-start="22.02" data-duration="2.02" data-track-index="20"><span style="font-size:96px">สามมิติ</span></div>
+  <div id="c24" class="clip cap" data-start="24.04" data-duration="0.48" data-track-index="20"><span style="font-size:96px">ก็หมุนไป</span></div>
+  <div id="c25" class="clip cap" data-start="24.52" data-duration="1.14" data-track-index="20"><span style="font-size:96px">ทั่วโลก</span></div>
+  <div id="c26" class="clip cap" data-start="25.66" data-duration="0.98" data-track-index="20"><span style="font-size:96px">อันดับสาม</span></div>
+  <div id="c27" class="clip cap" data-start="26.64" data-duration="1.36" data-track-index="20"><span style="font-size:96px"><em>คีย์บอร์ดแคท</em></span></div>
+  <div id="c28" class="clip cap" data-start="28.0" data-duration="2.26" data-track-index="20"><span style="font-size:96px">ถ่ายราว</span></div>
+  <div id="c29" class="clip cap" data-start="30.26" data-duration="1.66" data-track-index="20"><span style="font-size:96px">อัปยูทูบ</span></div>
+  <div id="c30" class="clip cap" data-start="31.92" data-duration="2.06" data-track-index="20"><span style="font-size:96px">แต่มา<em>ดังจริง</em></span></div>
+  <div id="c31" class="clip cap" data-start="33.98" data-duration="0.64" data-track-index="20"><span style="font-size:96px"><em>เจ้าของ</em>ขยับ</span></div>
+  <div id="c32" class="clip cap" data-start="34.62" data-duration="1.16" data-track-index="20"><span style="font-size:96px">อุ้งเท้าให้</span></div>
+  <div id="c33" class="clip cap" data-start="35.78" data-duration="0.44" data-track-index="20"><span style="font-size:96px">แมวไม่ได้</span></div>
+  <div id="c34" class="clip cap" data-start="36.22" data-duration="1.28" data-track-index="20"><span style="font-size:96px"><em>เล่นเอง</em>นะ</span></div>
+  <div id="c35" class="clip cap" data-start="37.5" data-duration="0.84" data-track-index="20"><span style="font-size:96px">อันดับสอง</span></div>
+  <div id="c36" class="clip cap" data-start="38.34" data-duration="1.34" data-track-index="20"><span style="font-size:96px"><em>แมวเยอรมัน</em></span></div>
+  <div id="c37" class="clip cap" data-start="39.68" data-duration="0.96" data-track-index="20"><span style="font-size:80px"><em>Know Your Meme</em></span></div>
+  <div id="c38" class="clip cap" data-start="40.64" data-duration="0.72" data-track-index="20"><span style="font-size:96px">บอก</span></div>
+  <div id="c39" class="clip cap" data-start="41.36" data-duration="0.42" data-track-index="20"><span style="font-size:96px">ตะโกนคำ</span></div>
+  <div id="c40" class="clip cap" data-start="41.78" data-duration="1.1" data-track-index="20"><span style="font-size:96px"><em>แต่งเอง</em>ว่า</span></div>
+  <div id="c41" class="clip cap" data-start="42.88" data-duration="0.84" data-track-index="20"><span style="font-size:80px">สตาร์เดนเบอร์เดน</span></div>
+  <div id="c42" class="clip cap" data-start="43.72" data-duration="1.1" data-track-index="20"><span style="font-size:88px">ฮาร์เดนบาร์ท</span></div>
+  <div id="c43" class="clip cap" data-start="44.82" data-duration="1.66" data-track-index="20"><span style="font-size:96px">แมวก็เดินมา</span></div>
+  <div id="c44" class="clip cap" data-start="46.48" data-duration="0.78" data-track-index="20"><span style="font-size:96px">อันดับหนึ่ง</span></div>
+  <div id="c45" class="clip cap" data-start="47.26" data-duration="1.3" data-track-index="20"><span style="font-size:96px"><em>นยานแคท</em></span></div>
+  <div id="c46" class="clip cap" data-start="48.56" data-duration="0.74" data-track-index="20"><span style="font-size:88px">แมวป๊อปทาร์ต</span></div>
+  <div id="c47" class="clip cap" data-start="49.3" data-duration="1.02" data-track-index="20"><span style="font-size:96px">สายรุ้ง</span></div>
+  <div id="c48" class="clip cap" data-start="50.32" data-duration="1.38" data-track-index="20"><span style="font-size:96px">วาด</span></div>
+  <div id="c49" class="clip cap" data-start="51.7" data-duration="0.42" data-track-index="20"><span style="font-size:96px">แต่คำว่า</span></div>
+  <div id="c50" class="clip cap" data-start="52.12" data-duration="0.86" data-track-index="20"><span style="font-size:96px"><em>นยาน</em></span></div>
+  <div id="c51" class="clip cap" data-start="52.98" data-duration="0.42" data-track-index="20"><span style="font-size:96px">คนอัปโหลด</span></div>
+  <div id="c52" class="clip cap" data-start="53.4" data-duration="1.44" data-track-index="20"><span style="font-size:96px">เป็นคน<em>ตั้ง</em>นะ</span></div>
+  <div id="c53" class="clip cap" data-start="54.84" data-duration="0.54" data-track-index="20"><span style="font-size:88px">ตัวไหนควรได้</span></div>
+  <div id="c54" class="clip cap" data-start="55.38" data-duration="0.62" data-track-index="20"><span style="font-size:96px"><em>ที่หนึ่ง</em></span></div>
+  <div id="c55" class="clip cap" data-start="56.0" data-duration="0.733" data-track-index="20"><span style="font-size:88px"><em>เมนต์</em>บอกหน่อย</span></div>
 </div>
-<audio id="vo" class="clip" data-start="0" data-duration="56.333" data-track-index="30" data-volume="1" src="assets/vo-th.mp3"></audio>
-<audio id="music" class="clip" data-start="0" data-duration="56.333" data-track-index="31" data-volume="0.1" src="assets/music-mixkit-595.mp3"></audio>
+<audio id="vo" class="clip" data-start="0" data-duration="56.733" data-track-index="30" data-volume="1" src="assets/vo-th.mp3"></audio>
+<audio id="music" class="clip" data-start="0" data-duration="56.733" data-track-index="31" data-volume="0.1" src="assets/music-mixkit-595.mp3"></audio>
 </div>
 
 <script>
@@ -372,7 +381,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
    transition) comes from look.json via CSS variables + classes. Pacing: hook/twist shots = fast camera (punchier
    push + drift + the look's transition); setup/explain/reveal/share/cta = hold the picture (slow push only). */
 (function(){
-const D={"dur": 56.333, "capt": [0.1, 0.94, 1.98, 2.54, 4.14, 4.7, 5.58, 6.76, 7.44, 8.72, 9.72, 10.88, 11.64, 12.58, 13.0, 13.46, 15.32, 16.78, 17.7, 18.22, 19.46, 19.96, 22.14, 22.54, 23.02, 25.08, 25.58, 26.64, 27.48, 28.74, 31.08, 31.58, 33.22, 33.9, 35.2, 35.66, 36.92, 37.76, 39.08, 40.02, 40.62, 41.12, 42.26, 43.08, 44.2, 45.9, 46.82, 48.1, 48.92, 49.82, 51.22, 51.66, 52.52, 52.98, 54.38, 54.96, 55.56], "sc": [{"id": "hook", "a": 0.0, "b": 1.9, "beat": "hook", "still": true, "card": false}, {"id": "hook2", "a": 1.9, "b": 4.06, "beat": "hook", "still": false, "card": false}, {"id": "intro", "a": 4.06, "b": 6.68, "beat": "setup", "still": false, "card": true}, {"id": "intro2", "a": 6.68, "b": 8.64, "beat": "setup", "still": false, "card": true}, {"id": "r5", "a": 8.64, "b": 12.5, "beat": "explain", "still": false, "card": true}, {"id": "r5b", "a": 12.5, "b": 16.7, "beat": "explain", "still": false, "card": true}, {"id": "r4", "a": 16.7, "b": 19.38, "beat": "explain", "still": false, "card": true}, {"id": "r4a", "a": 19.38, "b": 22.06, "beat": "explain", "still": false, "card": true}, {"id": "r4b", "a": 22.06, "b": 26.56, "beat": "explain", "still": false, "card": true}, {"id": "r3", "a": 26.56, "b": 28.66, "beat": "explain", "still": false, "card": true}, {"id": "r3a", "a": 28.66, "b": 33.14, "beat": "explain", "still": false, "card": true}, {"id": "r3b", "a": 33.14, "b": 36.84, "beat": "share", "still": false, "card": true}, {"id": "r2", "a": 36.84, "b": 40.54, "beat": "explain", "still": false, "card": true}, {"id": "r2b", "a": 40.54, "b": 44.12, "beat": "twist", "still": false, "card": true}, {"id": "r2c", "a": 44.12, "b": 45.82, "beat": "explain", "still": false, "card": true}, {"id": "r1", "a": 45.82, "b": 48.84, "beat": "reveal", "still": false, "card": true}, {"id": "r1a", "a": 48.84, "b": 51.14, "beat": "explain", "still": false, "card": true}, {"id": "r1b", "a": 51.14, "b": 54.3, "beat": "twist", "still": false, "card": true}, {"id": "cta", "a": 54.3, "b": 55.48, "beat": "cta", "still": false, "card": true}, {"id": "loop", "a": 55.48, "b": 56.333, "beat": "loop", "still": true, "card": false}], "hookEnd": 4.06, "look": {"palette": "mint-paper", "font": "kanit", "caption": "stroke", "opening": "midstory", "cover": "tilt", "transition": "match"}}, DUR=D.dur, CAPT=D.capt, SC=D.sc, TR=D.look.transition;
+const D={"dur": 56.733, "capt": [0.04, 0.94, 2.16, 2.74, 4.3, 4.82, 5.68, 6.3, 7.46, 8.28, 9.46, 10.26, 11.24, 11.68, 12.12, 14.06, 15.5, 16.379, 16.9, 18.12, 18.64, 21.16, 21.58, 22.02, 24.04, 24.52, 25.66, 26.64, 28.0, 30.26, 31.92, 33.98, 34.62, 35.78, 36.22, 37.5, 38.34, 39.68, 40.64, 41.36, 41.78, 42.88, 43.72, 44.82, 46.48, 47.26, 48.56, 49.3, 50.32, 51.7, 52.12, 52.98, 53.4, 54.84, 55.38, 56.0], "sc": [{"id": "hook", "a": 0.0, "b": 2.08, "beat": "hook", "still": true, "seg": [], "card": false}, {"id": "hook2", "a": 2.08, "b": 4.22, "beat": "hook", "still": false, "seg": [], "card": false}, {"id": "intro", "a": 4.22, "b": 5.6, "beat": "setup", "still": false, "seg": [], "card": true}, {"id": "intro2", "a": 5.6, "b": 7.38, "beat": "setup", "still": false, "seg": [], "card": true}, {"id": "r5", "a": 7.38, "b": 11.16, "beat": "explain", "still": false, "seg": [[7.38, 0]], "card": true}, {"id": "r5b", "a": 11.16, "b": 15.42, "beat": "explain", "still": false, "seg": [[11.16, 1]], "card": true}, {"id": "r4", "a": 15.42, "b": 18.04, "beat": "explain", "still": false, "seg": [[15.42, 0]], "card": true}, {"id": "r4a", "a": 18.04, "b": 21.08, "beat": "explain", "still": false, "seg": [], "card": true}, {"id": "r4b", "a": 21.08, "b": 25.58, "beat": "explain", "still": false, "seg": [], "card": true}, {"id": "r3", "a": 25.58, "b": 27.92, "beat": "explain", "still": false, "seg": [[25.58, 0]], "card": true}, {"id": "r3a", "a": 27.92, "b": 31.84, "beat": "explain", "still": false, "seg": [[27.92, 0]], "card": true}, {"id": "r3b", "a": 31.84, "b": 33.9, "beat": "twist", "still": false, "seg": [[31.84, 1]], "card": true}, {"id": "r3c", "a": 33.9, "b": 37.42, "beat": "share", "still": false, "seg": [[33.9, 1]], "card": true}, {"id": "r2", "a": 37.42, "b": 41.28, "beat": "explain", "still": false, "seg": [[37.42, 0]], "card": true}, {"id": "r2b", "a": 41.28, "b": 44.74, "beat": "twist", "still": false, "seg": [], "card": true}, {"id": "r2c", "a": 44.74, "b": 46.4, "beat": "explain", "still": false, "seg": [[44.74, 1]], "card": true}, {"id": "r1", "a": 46.4, "b": 49.22, "beat": "reveal", "still": false, "seg": [[46.4, 0]], "card": true}, {"id": "r1a", "a": 49.22, "b": 51.62, "beat": "explain", "still": false, "seg": [[49.22, 0]], "card": true}, {"id": "r1b", "a": 51.62, "b": 54.76, "beat": "twist", "still": false, "seg": [], "card": true}, {"id": "cta", "a": 54.76, "b": 55.92, "beat": "cta", "still": false, "seg": [], "card": true}, {"id": "loop", "a": 55.92, "b": 56.733, "beat": "loop", "still": true, "seg": [], "card": false}], "hookEnd": 4.22, "look": {"palette": "mint-paper", "font": "kanit", "caption": "stroke", "opening": "midstory", "cover": "tilt", "transition": "match"}}, DUR=D.dur, CAPT=D.capt, SC=D.sc, TR=D.look.transition;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
 const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)}, eio=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
 const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
@@ -431,7 +440,7 @@ function captions(t){
 }
 // EPISODE MOTION: editor adds functions of t for the episode graphics and calls them in render()
 // ---- EPISODE MOTION (cat-meme-ranking). Shot times = shots-th.json (SC), word times W = words.json; every change lands on a word ----
-const W={"notreal": 2.3, "realcat": 2.54, "rank": 4.14, "from5": 5.58, "to1": 6.12, "opin": 6.76, "ha": 7.24, "r5": 8.72, "n5": 9.72, "mouth": 11.24, "web": 13.0, "tap": 13.46, "y2020": 14.76, "world5": 15.72, "r4": 16.78, "n4": 18.22, "photo": 19.96, "jess": 20.52, "y2017": 21.36, "model": 22.64, "y2022": 23.9, "spin": 25.22, "r3": 26.64, "n3": 27.48, "y1984": 29.42, "yt": 31.76, "y2007": 32.38, "owner": 33.48, "paw": 34.16, "notplay": 35.46, "r2": 36.92, "n2": 37.76, "kym": 39.42, "made": 41.12, "w1": 42.26, "w2": 42.7, "w3": 43.08, "w4": 43.44, "walk": 44.66, "r1": 45.9, "n1": 46.82, "rainbow": 48.92, "y2011": 50.34, "nyan2": 51.66, "upl": 52.52, "named": 53.28, "cta": 54.38, "first": 54.96, "ment": 55.56};
+const W={"notreal": 2.48, "realcat": 2.74, "rank": 4.3, "meme": 4.82, "opin": 5.68, "ha": 6.14, "r5": 7.46, "n5": 8.28, "mouth": 9.86, "web": 11.68, "tap": 12.12, "y2020": 13.44, "world5": 14.42, "r4": 15.5, "n4": 16.9, "photo": 18.64, "jess": 19.22, "y2017": 19.98, "model": 21.68, "y2022": 22.84, "spin": 24.16, "r3": 25.66, "n3": 26.64, "shoot": 28.0, "y1984": 28.5, "up": 30.26, "y2007": 31.06, "famous": 31.92, "y2009": 32.84, "owner": 33.98, "paw": 34.62, "notplay": 36.0, "r2": 37.5, "n2": 38.34, "kym": 40.0, "made": 41.78, "w1": 42.88, "w2": 43.32, "w3": 43.72, "w4": 44.08, "walk": 45.2, "r1": 46.48, "n1": 47.26, "rainbow": 49.3, "y2011": 50.76, "nyan2": 52.12, "upl": 52.98, "named": 53.76, "cta": 54.84, "first": 55.38, "ment": 56.0};
 const win=(t,a,b,fi=0.12,fo=0.12)=>clamp(Math.min((t-a)/fi,(b-t)/fo));
 const show=(el,o,tr)=>{el.style.opacity=f2(clamp(o)); if(tr!==undefined) el.style.transform=tr;};
 const pop=(t,a,w=20,z=0.55)=>t<a?0:S(t-a,w,z);
@@ -441,15 +450,19 @@ const shotAt=id=>SC.find(s=>s.id===id);
 const SH=id=>shotAt(id), ON_A=SH('intro').a, ON_B=SH('loop').a, CTA=SH('cta').a;
 // ---- meme cards: each footage shot zooms/pans inside its rounded card; punch-in on the shot's key words ----
 const CF={r5:{z:[1.05,1.14],p:18,k:[W.n5,W.mouth]},r5b:{z:[1.12,1.24],p:26,k:[W.y2020],tap:1},r4:{z:[1.05,1.15],p:18,k:[W.n4]},
-  r3:{z:[1.05,1.14],p:18,k:[W.n3]},r3a:{z:[1.1,1.2],p:24,k:[W.y1984,W.y2007]},r3b:{z:[1.12,1.6],p:10,k:[W.owner],o:'50% 82%'},
+  r3:{z:[1.05,1.14],p:18,k:[W.n3]},r3a:{z:[1.1,1.2],p:24,k:[W.y1984,W.y2007]},r3b:{z:[1.14,1.3],p:22,f:2,k:[W.famous,W.y2009]},
+  r3c:{z:[1.12,1.6],p:10,k:[W.owner,W.paw],o:'50% 82%'},
   r2:{z:[1.05,1.15],p:18,k:[W.n2]},r2c:{z:[1.12,1.42],p:16,k:[W.walk]},r1:{z:[1.05,1.16],p:20,k:[W.n1]},r1a:{z:[1.22,1.3],p:70,f:3,k:[W.rainbow,W.y2011]}};
 const FIRST={r5:1,r4:1,r3:1,r2:1,r1:1};
+const ALT=[null,{o:'28% 38%',z:0.22},{o:'72% 64%',z:0.22}];
 function memeCards(t){
   SC.forEach(s=>{ const c=CF[s.id]; if(!c||t<s.a-0.05||t>s.b+0.2) return;
     const u=clamp((t-s.a)/(s.b-s.a)), tt=t-s.a, f=c.f||1;
     let z=lerp(c.z[0],c.z[1],eio(u)); c.k.forEach(k=>{z+=0.07*bump(t,k);});
     if(c.tap&&t>=W.tap&&t<W.tap+1.1) z+=0.03*Math.abs(Math.sin((t-W.tap)*Math.PI/0.12));
-    const m=$('mz-'+s.id); if(c.o) m.style.transformOrigin=c.o;
+    // short clip played again (build_index fit_media: wrap / repeat) -> another crop of the same footage, hard cut on the segment
+    let alt=0; (s.seg||[]).forEach(g=>{if(t>=g[0]) alt=g[1];});
+    const m=$('mz-'+s.id); m.style.transformOrigin=alt?ALT[alt].o:(c.o||'50% 50%'); if(alt) z+=ALT[alt].z;
     m.style.transform=`translate(${f2(c.p*Math.sin(tt*1.3*f))}px,${f2(c.p*0.5*Math.cos(tt*1.1*f))}px) scale(${z.toFixed(4)})`;
     const e=FIRST[s.id]?0.9+0.1*S(tt,16,0.6):1;
     $('cd-'+s.id).style.transform=`translateY(${f2(5*Math.sin(t*1.7))}px) rotate(${f2(0.5*Math.sin(t*1.2))}deg) scale(${e.toFixed(4)})`; });
@@ -494,12 +507,12 @@ function board(t){
   show(rk,1,`rotate(${f2(-90*(1-clamp(p,0,1))+4*Math.sin((t-r.hit)*2.4))}deg) scale(${((0.3+0.7*clamp(p,0,1.2))*(1+0.025*Math.sin((t-r.hit)*5))).toFixed(4)})`);
 }
 // ---- year badge (big, centre bottom, ink outline) on the spoken year; 1984 flips to 2007 ----
-const YR=[[W.y2020,SH('r4').a,'2020'],[W.y2017,SH('r4b').a,'2017'],[W.y2022,SH('r3').a,'2022'],[W.y1984,W.y2007,'1984'],
-  [W.y2007,SH('r3b').a,'2007'],[W.y2011,SH('r1b').a,'2011']];
+const YR=[[W.y2020,SH('r4').a,'2020'],[W.y2017,SH('r4b').a,'2017'],[W.y2022,SH('r3').a,'2022'],[W.shoot,W.up,'1984'],
+  [W.up,W.famous,'2007'],[W.famous,SH('r3c').a,'2009'],[W.y2011,SH('r1b').a,'2011']];
 function year(t){
   let c=null; YR.forEach(y=>{if(t>=y[0]-0.01&&t<y[1]) c=y;});
   if(!c){ show($('yr'),0); return; }
-  const flip=c[2]==='2007'&&t<c[0]+0.2;   // continuing badge: squash-flip instead of a new pop
+  const flip=(c[2]==='2007'||c[2]==='2009')&&t<c[0]+0.2;   // continuing badge 1984 -> 2007 -> 2009: squash-flip instead of a new pop
   $('yr-t').textContent=c[2]; const a=pop(t,c[0],18,0.45);
   const sc=flip?1:(0.4+0.6*clamp(a,0,1.2)), sy=flip?0.3+0.7*eo((t-c[0])/0.2):1;
   show($('yr'),win(t,c[0],c[1],0.05,0.12),`translateY(${f2(-6*Math.sin((t-c[0])*2.6))}px) rotate(${f2(-2+1.5*Math.sin((t-c[0])*1.8))}deg) scale(${sc.toFixed(4)},${(sc*sy).toFixed(4)})`);
@@ -507,12 +520,22 @@ function year(t){
 // ---- chips (card bottom A / card top B) + tap counter ----
 const CA=[[W.mouth,SH('r5b').a,'แค่<b>อ้าปาก</b>-หุบปาก',1384],[W.owner,SH('r2').a,'<b>เจ้าของ</b>ขยับให้',1384],
   [W.kym,SH('r2b').a,'ที่มา: <b>Know Your Meme</b>',1384],[W.rainbow,SH('r1b').a,'แมว + <b>ป๊อปทาร์ต</b> + สายรุ้ง',650]];
-const CB=[[SH('r3b').a+0.05,SH('r2').a,'ถ่าย <b>1984</b> → ดัง <b>2007</b>',650]];
+const CB=[];   // Keyboard Cat timeline is its own 3-step chip (kbt)
 function chip(id,L,t){
   const el=$(id); let c=null; L.forEach(x=>{if(t>=x[0]-0.01&&t<x[1]+0.1) c=x;});
   if(!c){ show(el,0); return; }
   setH($(id+'-t'),c[2]); el.style.top=c[3]+'px';
   const a=pop(t,c[0]); show(el,win(t,c[0],c[1]+0.1,0.06,0.12),`translateY(${f2(-4*Math.sin((t-c[0])*2.5))}px) rotate(${f2(-1.5)}deg) scale(${(0.5+0.5*clamp(a,0,1.15)).toFixed(4)})`);
+}
+// ---- Keyboard Cat timeline chip (card top): each step pops on its word: 1984 ถ่าย / 2007 อัปยูทูบ / 2009 ดังจริง ----
+const KBT=[W.shoot,W.up,W.famous];
+function kbt(t){
+  const el=$('kbt'), e=SH('r2').a; if(t<W.shoot-0.01||t>=e+0.1){ show(el,0); return; }
+  show(el,win(t,W.shoot,e+0.1,0.06,0.12),`translateY(${f2(-4*Math.sin((t-W.shoot)*2.5))}px) rotate(${f2(-1.5)}deg)`);
+  KBT.forEach((ta,i)=>{ const p=pop(t,ta,18,0.5), st=$('kbt'+i);
+    show(st,clamp((t-ta)/0.05),`scale(${(0.4+0.6*clamp(p,0,1.2)).toFixed(4)})`);
+    st.className='st'+(i===2&&t>=ta?' hot':'');
+    if(i) show($('kba'+i),clamp((t-ta)/0.05)); });
 }
 function tap(t){
   const e=SH('r4').a, on=win(t,W.tap,e,0.05,0.12); if(on<=0){ show($('tapc'),0); return; }
@@ -527,9 +550,9 @@ function introGfx(t){
   const A=SH('intro'), B=SH('intro2');
   if(t>=A.a-0.05&&t<A.b+0.2){ cardIn('in-card',t,A.a);
     $('in-cat').style.transform=`translateY(${f2(-18*Math.abs(Math.sin((t-A.a)*4)))}px) rotate(${f2(6*Math.sin((t-A.a)*4))}deg)`;
-    [['in-5',W.from5],['in-1',W.to1]].forEach(([id,ta])=>{const p=pop(t,ta,18,0.45);
+    [['in-5',W.rank],['in-1',W.meme]].forEach(([id,ta])=>{const p=pop(t,ta,18,0.45);
       show($(id),clamp((t-ta)/0.05),`translateY(${f2(-5*Math.sin((t-ta)*3))}px) scale(${(0.3+0.7*clamp(p,0,1.25)).toFixed(4)})`);});
-    draw($('in-arr'),t,W.from5+0.12); }
+    draw($('in-arr'),t,W.rank+0.12); }
   if(t>=B.a-0.05&&t<B.b+0.2){ cardIn('i2-card',t,B.a-1);
     const sh=t>=W.ha?10*Math.exp(-(t-W.ha)*2.2)*Math.sin((t-W.ha)*28):0;
     $('i2-cat').style.transform=`translateY(${f2(-10*Math.abs(Math.sin((t-B.a)*5)))}px) rotate(${f2(sh+3*Math.sin((t-B.a)*3))}deg)`;
@@ -573,12 +596,12 @@ function ctaGfx(t){
   const b=pop(t,W.ment,18,0.4); show($('cta-b'),clamp((t-W.ment)/0.04),`rotate(${f2(12*Math.sin((t-W.ment)*6))}deg) scale(${(0.2+0.8*clamp(b,0,1.3)).toFixed(4)})`);
   if(t<W.ment) show($('cta-b'),0);
 }
-function episode(t){ memeCards(t); hookGfx(t); board(t); year(t); chip('chA',CA,t); chip('chB',CB,t); tap(t); introGfx(t); maxGfx(t); germanGfx(t); nyanGfx(t); ctaGfx(t); }
+function episode(t){ memeCards(t); hookGfx(t); board(t); year(t); chip('chA',CA,t); chip('chB',CB,t); kbt(t); tap(t); introGfx(t); maxGfx(t); germanGfx(t); nyanGfx(t); ctaGfx(t); }
 
 function render(t){ scenes(t); title(t); captions(t); episode(t); }
 const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
 const tl=gsap.timeline({paused:true});
-tl.to(proxy,{t:56.333,duration:56.333,ease:'none'},0);
+tl.to(proxy,{t:56.733,duration:56.733,ease:'none'},0);
 render(0);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render(proxy._t));
 window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;

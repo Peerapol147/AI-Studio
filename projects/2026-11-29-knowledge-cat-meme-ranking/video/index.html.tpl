@@ -98,6 +98,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   text-shadow:0 14px 0 var(--accent2)}
 #yr i{font-style:normal;font-size:84px;vertical-align:46px;margin-right:12px}
 .chip{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+#kbt{position:absolute;left:0;top:646px;width:1080px;text-align:center;opacity:0;white-space:nowrap}
+#kbt>span{display:inline-block;font-weight:900;font-size:44px;line-height:1.35;padding:6px 26px 12px;border-radius:999px;
+  background:var(--panel);color:var(--paneltext);box-shadow:0 0 0 6px var(--ink),0 8px 0 color-mix(in srgb,var(--ink) 30%,transparent)}
+#kbt b{display:inline-block;font-weight:900;opacity:0;transform-origin:50% 60%}
+#kbt .st i{font-style:normal;color:var(--accent2)}
+#kbt .st.hot{background:var(--accent2);color:var(--text);border-radius:999px;padding:0 16px 4px;margin:0 -6px}
+#kbt .st.hot i{color:var(--text)}
+#kbt .ar{margin:0 12px;color:var(--accent)}
 #tapc{position:absolute;right:84px;top:1390px;opacity:0;transform-origin:100% 50%}
 #tapc span{display:inline-block;font-weight:900;font-size:64px;line-height:1.3;padding:2px 28px 8px;border-radius:24px;background:var(--accent2);color:var(--text);box-shadow:0 0 0 6px var(--ink)}
 /* graphic slots: a panel card in the card region (Y 612-1492) */
@@ -221,6 +229,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  <div id="tapc"><span id="tapc-t">กด!</span></div>
  <div class="chip" id="chA"><span id="chA-t"></span></div>
  <div class="chip" id="chB"><span id="chB-t"></span></div>
+ <div id="kbt"><span><b class="st" id="kbt0"><i>1984</i> ถ่าย</b><b class="ar" id="kba1">→</b><b class="st" id="kbt1"><i>2007</i> อัปยูทูบ</b><b class="ar" id="kba2">→</b><b class="st" id="kbt2"><i>2009</i> ดังจริง</b></span></div>
  <div id="yr"><span><i>ปี</i><b id="yr-t" style="font-weight:900">2020</b></span></div>
 </div>
 
@@ -311,15 +320,19 @@ const shotAt=id=>SC.find(s=>s.id===id);
 const SH=id=>shotAt(id), ON_A=SH('intro').a, ON_B=SH('loop').a, CTA=SH('cta').a;
 // ---- meme cards: each footage shot zooms/pans inside its rounded card; punch-in on the shot's key words ----
 const CF={r5:{z:[1.05,1.14],p:18,k:[W.n5,W.mouth]},r5b:{z:[1.12,1.24],p:26,k:[W.y2020],tap:1},r4:{z:[1.05,1.15],p:18,k:[W.n4]},
-  r3:{z:[1.05,1.14],p:18,k:[W.n3]},r3a:{z:[1.1,1.2],p:24,k:[W.y1984,W.y2007]},r3b:{z:[1.12,1.6],p:10,k:[W.owner],o:'50% 82%'},
+  r3:{z:[1.05,1.14],p:18,k:[W.n3]},r3a:{z:[1.1,1.2],p:24,k:[W.y1984,W.y2007]},r3b:{z:[1.14,1.3],p:22,f:2,k:[W.famous,W.y2009]},
+  r3c:{z:[1.12,1.6],p:10,k:[W.owner,W.paw],o:'50% 82%'},
   r2:{z:[1.05,1.15],p:18,k:[W.n2]},r2c:{z:[1.12,1.42],p:16,k:[W.walk]},r1:{z:[1.05,1.16],p:20,k:[W.n1]},r1a:{z:[1.22,1.3],p:70,f:3,k:[W.rainbow,W.y2011]}};
 const FIRST={r5:1,r4:1,r3:1,r2:1,r1:1};
+const ALT=[null,{o:'28% 38%',z:0.22},{o:'72% 64%',z:0.22}];
 function memeCards(t){
   SC.forEach(s=>{ const c=CF[s.id]; if(!c||t<s.a-0.05||t>s.b+0.2) return;
     const u=clamp((t-s.a)/(s.b-s.a)), tt=t-s.a, f=c.f||1;
     let z=lerp(c.z[0],c.z[1],eio(u)); c.k.forEach(k=>{z+=0.07*bump(t,k);});
     if(c.tap&&t>=W.tap&&t<W.tap+1.1) z+=0.03*Math.abs(Math.sin((t-W.tap)*Math.PI/0.12));
-    const m=$('mz-'+s.id); if(c.o) m.style.transformOrigin=c.o;
+    // short clip played again (build_index fit_media: wrap / repeat) -> another crop of the same footage, hard cut on the segment
+    let alt=0; (s.seg||[]).forEach(g=>{if(t>=g[0]) alt=g[1];});
+    const m=$('mz-'+s.id); m.style.transformOrigin=alt?ALT[alt].o:(c.o||'50% 50%'); if(alt) z+=ALT[alt].z;
     m.style.transform=`translate(${f2(c.p*Math.sin(tt*1.3*f))}px,${f2(c.p*0.5*Math.cos(tt*1.1*f))}px) scale(${z.toFixed(4)})`;
     const e=FIRST[s.id]?0.9+0.1*S(tt,16,0.6):1;
     $('cd-'+s.id).style.transform=`translateY(${f2(5*Math.sin(t*1.7))}px) rotate(${f2(0.5*Math.sin(t*1.2))}deg) scale(${e.toFixed(4)})`; });
@@ -364,12 +377,12 @@ function board(t){
   show(rk,1,`rotate(${f2(-90*(1-clamp(p,0,1))+4*Math.sin((t-r.hit)*2.4))}deg) scale(${((0.3+0.7*clamp(p,0,1.2))*(1+0.025*Math.sin((t-r.hit)*5))).toFixed(4)})`);
 }
 // ---- year badge (big, centre bottom, ink outline) on the spoken year; 1984 flips to 2007 ----
-const YR=[[W.y2020,SH('r4').a,'2020'],[W.y2017,SH('r4b').a,'2017'],[W.y2022,SH('r3').a,'2022'],[W.y1984,W.y2007,'1984'],
-  [W.y2007,SH('r3b').a,'2007'],[W.y2011,SH('r1b').a,'2011']];
+const YR=[[W.y2020,SH('r4').a,'2020'],[W.y2017,SH('r4b').a,'2017'],[W.y2022,SH('r3').a,'2022'],[W.shoot,W.up,'1984'],
+  [W.up,W.famous,'2007'],[W.famous,SH('r3c').a,'2009'],[W.y2011,SH('r1b').a,'2011']];
 function year(t){
   let c=null; YR.forEach(y=>{if(t>=y[0]-0.01&&t<y[1]) c=y;});
   if(!c){ show($('yr'),0); return; }
-  const flip=c[2]==='2007'&&t<c[0]+0.2;   // continuing badge: squash-flip instead of a new pop
+  const flip=(c[2]==='2007'||c[2]==='2009')&&t<c[0]+0.2;   // continuing badge 1984 -> 2007 -> 2009: squash-flip instead of a new pop
   $('yr-t').textContent=c[2]; const a=pop(t,c[0],18,0.45);
   const sc=flip?1:(0.4+0.6*clamp(a,0,1.2)), sy=flip?0.3+0.7*eo((t-c[0])/0.2):1;
   show($('yr'),win(t,c[0],c[1],0.05,0.12),`translateY(${f2(-6*Math.sin((t-c[0])*2.6))}px) rotate(${f2(-2+1.5*Math.sin((t-c[0])*1.8))}deg) scale(${sc.toFixed(4)},${(sc*sy).toFixed(4)})`);
@@ -377,12 +390,22 @@ function year(t){
 // ---- chips (card bottom A / card top B) + tap counter ----
 const CA=[[W.mouth,SH('r5b').a,'แค่<b>อ้าปาก</b>-หุบปาก',1384],[W.owner,SH('r2').a,'<b>เจ้าของ</b>ขยับให้',1384],
   [W.kym,SH('r2b').a,'ที่มา: <b>Know Your Meme</b>',1384],[W.rainbow,SH('r1b').a,'แมว + <b>ป๊อปทาร์ต</b> + สายรุ้ง',650]];
-const CB=[[SH('r3b').a+0.05,SH('r2').a,'ถ่าย <b>1984</b> → ดัง <b>2007</b>',650]];
+const CB=[];   // Keyboard Cat timeline is its own 3-step chip (kbt)
 function chip(id,L,t){
   const el=$(id); let c=null; L.forEach(x=>{if(t>=x[0]-0.01&&t<x[1]+0.1) c=x;});
   if(!c){ show(el,0); return; }
   setH($(id+'-t'),c[2]); el.style.top=c[3]+'px';
   const a=pop(t,c[0]); show(el,win(t,c[0],c[1]+0.1,0.06,0.12),`translateY(${f2(-4*Math.sin((t-c[0])*2.5))}px) rotate(${f2(-1.5)}deg) scale(${(0.5+0.5*clamp(a,0,1.15)).toFixed(4)})`);
+}
+// ---- Keyboard Cat timeline chip (card top): each step pops on its word: 1984 ถ่าย / 2007 อัปยูทูบ / 2009 ดังจริง ----
+const KBT=[W.shoot,W.up,W.famous];
+function kbt(t){
+  const el=$('kbt'), e=SH('r2').a; if(t<W.shoot-0.01||t>=e+0.1){ show(el,0); return; }
+  show(el,win(t,W.shoot,e+0.1,0.06,0.12),`translateY(${f2(-4*Math.sin((t-W.shoot)*2.5))}px) rotate(${f2(-1.5)}deg)`);
+  KBT.forEach((ta,i)=>{ const p=pop(t,ta,18,0.5), st=$('kbt'+i);
+    show(st,clamp((t-ta)/0.05),`scale(${(0.4+0.6*clamp(p,0,1.2)).toFixed(4)})`);
+    st.className='st'+(i===2&&t>=ta?' hot':'');
+    if(i) show($('kba'+i),clamp((t-ta)/0.05)); });
 }
 function tap(t){
   const e=SH('r4').a, on=win(t,W.tap,e,0.05,0.12); if(on<=0){ show($('tapc'),0); return; }
@@ -397,9 +420,9 @@ function introGfx(t){
   const A=SH('intro'), B=SH('intro2');
   if(t>=A.a-0.05&&t<A.b+0.2){ cardIn('in-card',t,A.a);
     $('in-cat').style.transform=`translateY(${f2(-18*Math.abs(Math.sin((t-A.a)*4)))}px) rotate(${f2(6*Math.sin((t-A.a)*4))}deg)`;
-    [['in-5',W.from5],['in-1',W.to1]].forEach(([id,ta])=>{const p=pop(t,ta,18,0.45);
+    [['in-5',W.rank],['in-1',W.meme]].forEach(([id,ta])=>{const p=pop(t,ta,18,0.45);
       show($(id),clamp((t-ta)/0.05),`translateY(${f2(-5*Math.sin((t-ta)*3))}px) scale(${(0.3+0.7*clamp(p,0,1.25)).toFixed(4)})`);});
-    draw($('in-arr'),t,W.from5+0.12); }
+    draw($('in-arr'),t,W.rank+0.12); }
   if(t>=B.a-0.05&&t<B.b+0.2){ cardIn('i2-card',t,B.a-1);
     const sh=t>=W.ha?10*Math.exp(-(t-W.ha)*2.2)*Math.sin((t-W.ha)*28):0;
     $('i2-cat').style.transform=`translateY(${f2(-10*Math.abs(Math.sin((t-B.a)*5)))}px) rotate(${f2(sh+3*Math.sin((t-B.a)*3))}deg)`;
@@ -443,7 +466,7 @@ function ctaGfx(t){
   const b=pop(t,W.ment,18,0.4); show($('cta-b'),clamp((t-W.ment)/0.04),`rotate(${f2(12*Math.sin((t-W.ment)*6))}deg) scale(${(0.2+0.8*clamp(b,0,1.3)).toFixed(4)})`);
   if(t<W.ment) show($('cta-b'),0);
 }
-function episode(t){ memeCards(t); hookGfx(t); board(t); year(t); chip('chA',CA,t); chip('chB',CB,t); tap(t); introGfx(t); maxGfx(t); germanGfx(t); nyanGfx(t); ctaGfx(t); }
+function episode(t){ memeCards(t); hookGfx(t); board(t); year(t); chip('chA',CA,t); chip('chB',CB,t); kbt(t); tap(t); introGfx(t); maxGfx(t); germanGfx(t); nyanGfx(t); ctaGfx(t); }
 
 function render(t){ scenes(t); title(t); captions(t); episode(t); }
 const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
