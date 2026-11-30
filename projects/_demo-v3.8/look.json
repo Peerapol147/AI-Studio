@@ -25,7 +25,9 @@
     ],
     "ramp": "on",
     "beat": "pulse",
-    "sticker": "badge"
+    "sticker": "badge",
+    "camera": "mixed",
+    "frame": "polaroid"
   },
   "music_file": "music-jamendo-1670486.mp3",
   "cover_text": "ขนลุกทีไร ร่างกายพยายามพองขน",

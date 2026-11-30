@@ -56,3 +56,15 @@ contact sheets: `docs/review-assets/dev-v3.8-demo-sheet-0{1,2,3}.jpg`; ภาพ
 - เดโม 2 ตอนติดกัน (pick จริงจากประวัติช่อง, เสียงเดโมเดิม ไม่ใช้โควตา ElevenLabs) ต่างกันครบ 9/9 ด้าน: `docs/review-assets/dev-v3.8-variety-AB.jpg`
   A: ocean-teal / box / pov / card / wipe / typewriter+slam / shake / cut blur,kick / tag
   B: sunrise-coral / pop / midstory / stack / zoom / pop+scalein / punch / cut whip,glitch,kick / burst
+
+## เพิ่ม 2: รวมโมชั่นหลายแบบในคลิปเดียว (ผู้ใช้ 2026-11-30 "หมายถึงรวมโมชั่นหลายๆแบบในคลิปเดียวไม่ใช่เปลี่ยนแค่สี")
+ในคลิปเดียวตอนนี้หมุนเวียนเอง (ไม่ใช่ท่าเดียวทั้งคลิป):
+- **ทรานซิชัน:** ของ look + อีก 2 แบบ สลับกันทุกจุดเปลี่ยนช่วงเรื่อง (เดโม: slide / iris / wipe + คัตแข็งในช่วงเดียวกัน)
+- **กล้อง** (`fx.camera` push / pan / mixed): ดันเข้า / ดึงออก / แพนซ้าย / แพนขวา / ยกขึ้น สลับทุกช็อต (hook/loop ดันเข้าเพื่อรอยต่อลูป)
+- **กรอบภาพ** (`fx.frame` full / card / polaroid / tv): ทุกช็อตที่ 3 ของเนื้อเรื่องอยู่ในกรอบ (การ์ด / โพลารอยด์เอียง / จอขอบเรืองแสง) บนพื้นสี look = เปลี่ยนเลย์เอาต์ ไม่ใช่แค่เปลี่ยนภาพ
+- **ซับ:** ท่าขึ้นคำ 3 ท่า + คำสำคัญ 2 ท่า เปลี่ยนตามช็อต (`capStyle` ใน DATA)
+- **สติกเกอร์:** 3 ทรงสลับกันในคลิป (เหรียญ / การ์ดเอียง / ดาวระเบิด)
+- impact (สั่น/ซูม/glitch) และ accent คัต สลับอยู่แล้ว
+ความต่างระหว่างตอน: STYLE_DIMS เพิ่ม `fx.camera`, `fx.frame` (11 ด้าน, ต้องต่าง ≥3 จากทุกตอนใน 3 ตอนล่าสุด)
+เดโม: `projects/_demo-v3.8/renders/demo-v3.8-mix-th-final.mp4` (ส่งผู้ใช้แล้ว) contact sheets `docs/review-assets/dev-v3.8-mix-sheet-0{1,2,3}.jpg`
+บั๊กที่เจอจากเรนเดอร์: คลาสทรงสติกเกอร์ชนชื่อ `.stk-badge` (มีวงกลมซ้อน) → เปลี่ยนเป็น `sty-<ทรง>`

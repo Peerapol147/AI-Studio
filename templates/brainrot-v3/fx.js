@@ -89,7 +89,7 @@ function capWords(i,t){
     // a word not spoken yet takes no room (box captions grew an empty tail: demo v3.8); the line grows word by word
     if(u<0){ w.el.style.display='none'; return; }
     w.el.style.display='';
-    const m=wordMotion(w.hit?FXD.hit:FXD.text,u);
+    const cs=(D.capStyle||[])[i]||[FXD.text,FXD.hit], m=wordMotion(w.hit?cs[1]:cs[0],u);   // style rotates per shot
     const wig=w.hit?` rotate(${f2(5*Math.exp(-u*5)*Math.sin(u*22))}deg)`:'';
     w.el.style.opacity=f2(m.o); w.el.style.transform=(m.tf||'')+wig;
     w.el.style.clipPath=m.clip||''; w.el.style.filter=m.blur>0.3?`blur(${f2(m.blur)}px)`:'';

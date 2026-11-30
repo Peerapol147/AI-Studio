@@ -316,7 +316,7 @@ def check(root, project, final=False, use_git=True):
             d = style_diff(r['look'], look)
             if len(d) < STYLE_MIN:
                 errs.append(f'style differs from {r["id"]} in only {len(d)} of {len(STYLE_DIMS)} ways ({", ".join(d) or "none"}); '
-                            f'need >= {STYLE_MIN} (caption / transition / opening / cover / fx text, hit, impact, sticker, cut) '
+                            f'need >= {STYLE_MIN} (caption / transition / opening / cover / fx text, hit, impact, sticker, cut, camera, frame) '
                             '- colour and font do not count')
     if not look.get('music_file'):
         (errs if final else warns).append('music_file not set (voice step writes the chosen track into look.json)')
@@ -325,7 +325,8 @@ def check(root, project, final=False, use_git=True):
     return errs, warns, rec
 
 
-STYLE_DIMS = ('caption', 'transition', 'opening', 'cover', 'fx.text', 'fx.hit', 'fx.impact', 'fx.sticker', 'fx.cut')
+STYLE_DIMS = ('caption', 'transition', 'opening', 'cover', 'fx.text', 'fx.hit', 'fx.impact', 'fx.sticker', 'fx.cut',
+              'fx.camera', 'fx.frame')
 STYLE_MIN = 3
 
 

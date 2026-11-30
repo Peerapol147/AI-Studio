@@ -301,11 +301,11 @@ def test_fx_set_rotates_per_episode(tmp_path):
     repeat of the whole set."""
     cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
     slots = [k for k in cat['fx'] if not k.startswith('_')]
-    assert set(slots) == {'text', 'hit', 'impact', 'cut', 'ramp', 'beat', 'sticker'}
+    assert set(slots) == {'text', 'hit', 'impact', 'cut', 'ramp', 'beat', 'sticker', 'camera', 'frame'}
     assert {'pop', 'bounce', 'typewriter', 'slam', 'scalein'} <= set(cat['fx']['text'])
     assert {'wipe', 'iris'} <= set(cat['transition'])
     r = repo(tmp_path)
-    prev_fx = {'text': 'pop', 'hit': 'slam', 'impact': 'shake', 'cut': ['kick', 'blur'], 'ramp': 'on', 'beat': 'pulse', 'sticker': 'badge'}
+    prev_fx = {'text': 'pop', 'hit': 'slam', 'impact': 'shake', 'cut': ['kick', 'blur'], 'ramp': 'on', 'beat': 'pulse', 'sticker': 'badge', 'camera': 'push', 'frame': 'card'}
     ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': 'night-violet', 'opening': 'question', 'fx': prev_fx})
     seen = set()
     for i in range(6):
@@ -361,4 +361,4 @@ def test_style_differs_from_last_three_in_3_ways(tmp_path):
             'font': 'kanit' if looks[-1]['font'] != 'kanit' else 'noto', 'music_file': 'z.mp3', 'cover_text': 'ใหม่หมดเลยจ้า'}
     (last / 'look.json').write_text(json.dumps(copy))
     res = run('check', last, '--no-git')
-    assert res.returncode == 1 and 'in only 0 of 9 ways' in res.stdout and 'colour and font do not count' in res.stdout, res.stdout
+    assert res.returncode == 1 and 'in only 0 of 11 ways' in res.stdout and 'colour and font do not count' in res.stdout, res.stdout
