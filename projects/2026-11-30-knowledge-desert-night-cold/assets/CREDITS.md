@@ -10,7 +10,7 @@
 - pixabay-241224.mp4: iddea_photo via Pixabay https://pixabay.com/videos/id-241224/
 - pixabay-284568.mp4: antonlukin via Pixabay https://pixabay.com/videos/id-284568/
 - pixabay-47743.mp4: crew_jak via Pixabay https://pixabay.com/videos/id-47743/
-- pixabay-548022.jpg: bhossfeld via Pixabay https://pixabay.com/photos/tent-camp-night-camping-stars-548022/
+- pixabay-8199764.jpg: Kanenori via Pixabay https://pixabay.com/photos/starry-sky-milky-way-mountains-camp-8199764/
 - pixabay-92842.mp4: 23974438 via Pixabay https://pixabay.com/videos/id-92842/
 - pixabay-95188.mp4: NickyPe via Pixabay https://pixabay.com/videos/id-95188/
 
