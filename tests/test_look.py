@@ -4,7 +4,7 @@ import json, pathlib, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TOOL = ROOT / 'tools' / 'look.py'
 BASE = {'template': 'brainrot-v3', 'palette': 'sunrise-coral', 'font': 'prompt', 'caption': 'box', 'opening': 'pov',
-        'cover': 'card', 'transition': 'slide', 'music_mood': 'lofi', 'voice': 'george', 'music_file': 'music-a.mp3',
+        'cover': 'card', 'transition': 'slide', 'music_mood': 'lofi', 'voice': 'liam', 'music_file': 'music-a.mp3',
         'tts_model': 'eleven_v3', 'atempo': 1.1, 'vo_lufs': -18}
 
 
@@ -107,12 +107,12 @@ def test_episode_only_on_a_git_branch_is_compared(tmp_path):
 
 def test_unknown_value_fails_voice_id_matches_catalog_name(tmp_path):
     r = repo(tmp_path)
-    ep(r, '2026-11-21-knowledge-b', {**BASE, 'voice': 'george'})
-    new = ep(r, '2026-11-22-knowledge-new', {**BASE, 'palette': 'neon', 'opening': 'number', 'voice': 'id:JBFqnCBsd6RMkjVDRZzb',
+    ep(r, '2026-11-21-knowledge-b', {**BASE, 'voice': 'liam'})
+    new = ep(r, '2026-11-22-knowledge-new', {**BASE, 'palette': 'neon', 'opening': 'number', 'voice': 'id:TX3LPaxmHKxFdv7VOQHJ',
                                               'music_file': 'q.mp3'})
     res = run('check', new, '--no-git')
     assert res.returncode == 1 and "palette: 'neon' not in" in res.stdout
-    assert 'voice' not in res.stdout.split('compared with')[0] and 'ERROR voice' not in res.stdout  # id:JBFq... = George = the lock
+    assert 'voice' not in res.stdout.split('compared with')[0] and 'ERROR voice' not in res.stdout  # id:TX3L... = Liam = the lock
 
 
 def test_voice_comparison_still_works_where_not_locked(tmp_path):
@@ -124,16 +124,19 @@ def test_voice_comparison_still_works_where_not_locked(tmp_path):
     assert res.returncode == 0 and 'WARN  voice' in res.stdout   # football has no lock: same voice twice = WARN
 
 
-def test_knowledge_voice_locked_to_george(tmp_path):
-    """User 2026-11-26 (palmaris feedback 9): same voice and pace every episode -> George, eleven_v3, atempo 1.1."""
+def test_knowledge_voice_locked_to_liam(tmp_path):
+    """User 2026-11-26 (palmaris feedback 9): same voice and pace every episode; 2026-11-29 "เสียง Liam ทุกคลิป"
+    (was George) -> Liam TX3LPaxmHKxFdv7VOQHJ, eleven_v3, atempo 1.1, -18 LUFS (the brush-rinse values)."""
     r = repo(tmp_path)
-    ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': 'night-violet', 'opening': 'question', 'voice': 'george'})
-    ep(r, '2026-11-21-knowledge-b', {**BASE, 'palette': 'mint-paper', 'opening': 'number', 'voice': 'george',
+    ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': 'night-violet', 'opening': 'question', 'voice': 'liam'})
+    ep(r, '2026-11-21-knowledge-b', {**BASE, 'palette': 'mint-paper', 'opening': 'number', 'voice': 'liam',
                                      'music_file': 'b.mp3'})
     new = r / 'projects' / '2026-11-22-knowledge-new'
     assert run('pick', new, '--write', '--no-git').returncode == 0
     look = json.loads((new / 'look.json').read_text())
-    assert look['voice'] == 'george' and look['tts_model'] == 'eleven_v3' and look['atempo'] == 1.1
+    assert look['voice'] == 'liam' and look['tts_model'] == 'eleven_v3' and look['atempo'] == 1.1 and look['vo_lufs'] == -18
+    cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
+    assert cat['voice']['liam']['id'] == 'TX3LPaxmHKxFdv7VOQHJ'
     assert look['palette'] not in ('night-violet', 'mint-paper') and look['opening'] not in ('question', 'number')
     look.update(music_file='n.mp3', cover_text='ร่างกายมีอะไหล่สำรอง')
     (new / 'look.json').write_text(json.dumps(look))
@@ -145,7 +148,7 @@ def test_knowledge_voice_locked_to_george(tmp_path):
     assert 'WARN  atempo not set' in run('check', new, '--no-git').stdout
     assert run('check', new, '--final', '--no-git').returncode == 1
     look['atempo'] = 1.1
-    for bad in ({'voice': 'liam'}, {'tts_model': 'eleven_v4'}, {'atempo': 1.12}):
+    for bad in ({'voice': 'george'}, {'voice': 'id:JBFqnCBsd6RMkjVDRZzb'}, {'tts_model': 'eleven_v4'}, {'atempo': 1.12}):
         (new / 'look.json').write_text(json.dumps({**look, **bad}))
         res = run('check', new, '--no-git')
         k = next(iter(bad))
@@ -237,3 +240,54 @@ def test_music_reused_within_last_three_warns(tmp_path):
                                              'music_file': 'same.mp3', 'cover_text': 'ใหม่หมด'})
     res = run('check', new, '--no-git')
     assert 'WARN  music_file same.mp3 also used in 2026-11-20-knowledge-a' in res.stdout
+
+
+def test_cover_palette_dark_even_when_the_look_is_light(tmp_path):
+    """caffeine-ranking 2026-11-27: the user liked the glowing map on a dark cover, pick had drawn mint-paper.
+    pick on a light palette writes a dark cover_palette (not the previous episode's); --final refuses a light cover
+    palette; the same cover palette as the previous episode is refused."""
+    r = repo(tmp_path)
+    ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': 'night-violet', 'opening': 'question', 'cover_palette': 'ocean-teal'})
+    new = r / 'projects' / '2026-11-22-knowledge-new'
+    assert run('pick', new, '--write', '--no-git', '--set', 'palette=mint-paper').returncode == 0
+    look = json.loads((new / 'look.json').read_text())
+    cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
+    assert look['palette'] == 'mint-paper' and look['cover_palette'] not in ('mint-paper', 'retro-cream', 'ocean-teal')
+    look.update(music_file='music-new.mp3', cover_text='กาแฟแก้วไหนแรงสุด?')
+    (new / 'look.json').write_text(json.dumps(look))
+    assert run('check', new, '--final', '--no-git').returncode == 0
+    del look['cover_palette']                                       # cover would be mint-paper = light
+    (new / 'look.json').write_text(json.dumps(look))
+    res = run('check', new, '--no-git')
+    assert res.returncode == 0 and 'is light' in res.stdout
+    res = run('check', new, '--final', '--no-git')
+    assert res.returncode == 1 and 'cover palette \'mint-paper\' is light' in res.stdout and 'night-violet' in res.stdout
+    look['cover_palette'] = 'ocean-teal'                            # = previous episode's cover palette
+    (new / 'look.json').write_text(json.dumps(look))
+    res = run('check', new, '--no-git')
+    assert res.returncode == 1 and 'cover palette \'ocean-teal\' = previous episode' in res.stdout
+    look['cover_palette'] = 'pink'
+    (new / 'look.json').write_text(json.dumps(look))
+    assert 'cover_palette \'pink\' not in' in run('check', new, '--no-git').stdout
+    src = (ROOT / 'tools' / 'cover_shot.js').read_text()
+    assert 'look.cover_palette || look.palette' in src
+
+
+def test_pick_never_repeats_previous_cover_palette_and_passes_check(tmp_path):
+    """review v3.7 Y1: pick on a dark palette copied it to cover_palette without checking the previous episode's cover
+    (5/40 picks then failed check). Every palette x previous cover combination: pick -> check has no cover error."""
+    cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
+    pals = [k for k in cat['palette'] if not k.startswith('_')]
+    i = 0
+    for pal in pals:
+        for prev_cover in ('night-violet', 'ocean-teal', 'mono-yellow', 'sunrise-coral'):
+            i += 1
+            r = repo(tmp_path / f'r{i}')
+            other = next(p for p in pals if p != pal)
+            ep(r, '2026-11-20-knowledge-a', {**BASE, 'palette': other, 'opening': 'question', 'cover_palette': prev_cover})
+            new = r / 'projects' / '2026-11-22-knowledge-new'
+            assert run('pick', new, '--write', '--no-git', '--set', f'palette={pal}').returncode == 0
+            look = json.loads((new / 'look.json').read_text())
+            assert look['cover_palette'] != prev_cover, (pal, prev_cover, look['cover_palette'])
+            res = run('check', new, '--no-git')
+            assert 'cover palette' not in ''.join(l for l in res.stdout.splitlines() if l.startswith('ERROR')), res.stdout

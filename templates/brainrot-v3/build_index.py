@@ -10,9 +10,12 @@ Generates index.html from index.html.tpl + episode.json (this folder) + ../look.
 
 look.json picks palette / font / caption / opening / cover / transition from templates/looks/looks.json (music_mood and
 voice are for the voice step; music_file becomes the music track). Shot times come from shots-th.json only
-(tools/shot_times.py, refused if stale). Every shot needs a "beat" (hook ... loop): hook + twist shots get the
-fast camera, the rest hold the picture (slow 8 % push + 1 deg drift, no cut); the look's transition plays wherever the
-beat changes and inside hook/twist, other cuts inside one beat are a 0.1 s match. See docs/editing-v3.md.
+(tools/shot_times.py, refused if stale). Every shot needs a "beat" (hook ... loop). Camera (dev v3.7): every shot
+moves at a speed set by its REAL length (camera() below: a short shot pushes faster, never a still frame > 0.5 s),
+hook/twist ~1.3x stronger. Cuts (dev v3.7 #18, brainrot-v2 feel): the look's transition (look.py rotates it) plays
+wherever the beat changes and inside hook/twist; every other cut is a HARD cut (was a 0.1 s crossfade); the loop shot
+keeps a 0.1 s match into the hook plate. Zoom punch (v2): the picture punches in on highlighted *caption* words, at
+most one per PUNCH_GAP s (episode.json "punch": "off" | ["caption text", ...] overrides). See docs/editing-v3.md.
 
 episode.json:
 {
@@ -66,11 +69,12 @@ def _plain(s):
     return re.sub(r"[\s*?!.,:;'\"“”‘’=\-–—()…]+", '', (s or '').lower())
 
 
-# frame 0 = the cover: the on-screen title must be the cover_text that tools/look.py checked for repeats
+# frame-0 title = look.json cover_text (the feed's first frame, checked for repeats by tools/look.py). The covers that
+# get UPLOADED are separate since 2026-11-26 (look.json "covers" A/B -> cover.html, tools/cover_check.py)
 _ct = LOOK.get('cover_text')
 _shown = ' '.join(EP.get('title', []))
 if _ct and _plain(_ct) != _plain(_shown):
-    raise SystemExit(f'look.json cover_text {_ct!r} != episode.json title {_shown!r} (frame 0 = cover): '
+    raise SystemExit(f'look.json cover_text {_ct!r} != episode.json title {_shown!r} (cover_text = the frame-0 title): '
                      'make them the same text, then rerun tools/look.py check')
 if not _ct:
     print('WARN look.json cover_text not set: write the frame-0 title there and run tools/look.py check', file=sys.stderr)
@@ -139,6 +143,65 @@ hook_ms = SHOTS[0].get('media_start') or 0.0
 XF = 0.12
 
 
+def camera(d, beat, i):
+    """Ken Burns of one shot from its real length d (s), brainrot-v2 feel (every shot moves: push + tilt + drift).
+    push grows with length but slower than the length, so a short cut moves faster (1 s: 10 %/s, 2 s: 6.5 %/s,
+    4 s+: 17 % = 4.3 %/s and less) and a 24 px pan (up/down, alternating) rides on every shot; it starts at 2.2x its mean speed on the cut (the punch) and keeps >= 40 % of the
+    mean speed to the next cut (the old smootherstep stood still for the first and last ~10 % of every hold shot), and
+    the drift never stops. hook/twist get 1.3x push (scale capped at 1.22) and a wider drift. k0 >= 1.04/1.06 keeps
+    the plate edge out of frame under the tilt + drift."""
+    fast = beat in FAST
+    push = min(0.17, max(0.10, 0.07 + 0.03 * d)) * (1.3 if fast else 1.0)
+    k0 = 1.06 if fast else 1.04
+    rot = (0.8 if fast else 0.6) * (1 if i % 2 else -1)
+    return {'k0': k0, 'k1': round(min(1.22, k0 + push), 4), 'r0': rot, 'r1': -rot, 'dr': 14 if fast else 10,
+            'pan': 24 if i % 2 else -24}
+
+
+def cut_kind(i, s, prev):
+    """How shot i enters: none (first), match (loop seam), the look's transition (beat change / hook / twist), else cut."""
+    if i == 0:
+        return 'none'
+    if s['beat'] == 'loop':
+        return 'match'
+    if s['beat'] in FAST or s['beat'] != prev['beat']:
+        return LOOK['transition']
+    return 'cut'
+
+
+PUNCH_GAP = 1.5
+PUNCH_AFTER_CUT = 0.3
+PUNCH_MAX = 8      # review v3.7 Y5: a punch right on a cut/transition stacks two hits; skip it
+
+
+def punches(caps, times, dur, hook_end, cuts=()):
+    """Zoom-punch times: highlighted captions after the hook, >= PUNCH_GAP s apart, not in the last 0.5 s (loop seam),
+    not within PUNCH_AFTER_CUT s after a shot enters (cut or the look's transition)."""
+    want = EP.get('punch', 'auto')
+    if want == 'off':
+        return []
+    if isinstance(want, list):
+        pick = [t for c, t in zip(caps, times) if c in want or c.replace('*', '') in want]
+    else:
+        pick = [t for c, t in zip(caps, times) if '*' in c and t >= hook_end]
+    out = []
+    for t in pick:
+        if any(0 <= t - c < PUNCH_AFTER_CUT for c in cuts):
+            continue
+        if t < dur - 0.5 and (not out or t - out[-1] >= PUNCH_GAP):
+            out.append(t)
+    if len(out) > PUNCH_MAX and not isinstance(want, list):   # review v3.7: 4-8 punches a clip, spread over it
+        out = [out[round(k * (len(out) - 1) / (PUNCH_MAX - 1))] for k in range(PUNCH_MAX)]
+    return out
+
+
+def punch_feel():
+    """Punch strength (scale kick) and decay per look, so every episode does not punch the same (review v3.7 ⚪)."""
+    h = int(hashlib.sha256('|'.join(str(LOOK[k]) for k in ('palette', 'font', 'caption', 'opening', 'cover', 'transition'))
+                           .encode()).hexdigest(), 16)
+    return {'amp': round(0.06 + 0.04 * (h % 101) / 100, 3), 'decay': round(6 + 3 * (h // 101 % 101) / 100, 2)}
+
+
 def is_video(p):
     return p.lower().endswith(('.mp4', '.webm', '.mov'))
 
@@ -164,7 +227,8 @@ def scenes():
         else:
             inner = f'<img class="vid" src="{html.escape(plate)}" alt=""/>'
         out.append(f'  <div class="sc" id="sh-{sid}"><div class="kb" id="kb-{sid}">{inner}</div><div class="vig"></div></div>')
-        sc.append({'id': sid, 'a': a, 'b': b, 'beat': s['beat'], 'still': loop or i == 0})
+        sc.append({'id': sid, 'a': a, 'b': b, 'beat': s['beat'], 'still': loop or i == 0, 'cam': camera(b - a, s['beat'], i),
+                   'k': cut_kind(i, s, SHOTS[i - 1] if i else None)})
     return '\n'.join(out), sc
 
 
@@ -207,7 +271,7 @@ def line_ems(ln):
 TITLE_BAND = 450                           # title starts at Y 250, must end by ~Y 700 (style.md)
 # pov / number put a kicker above the question: let those titles run lower (captions start at Y 1100);
 # review v3.3: a 270 px number inside the 450 px band shrank the question to 10-59 px
-BAND = {'pov': 500, 'number': 570}
+BAND = {'pov': 540, 'number': 570}
 NUM_SIZE = lambda n: 220 if n <= 1 else 170 if n == 2 else 140   # the big number above the question
 MIN_TITLE = (72, 60)                       # px for <= 2 / 3+ lines; smaller is unreadable on a phone -> refuse, never shrink silently
 
@@ -239,13 +303,16 @@ def title():
         rows.append(f'<div class="kick num" style="font-size:{num}px">{html.escape(kick)}</div>')
     sizes = [min(big, int(title_room(ln) / max(0.5, line_ems(ln)))) for ln in lines]
     # keep the whole title inside the Y 240-700 band (style.md): taller Thai line-height (1.42) needs a height cap
-    per = 1.42 + (0.16 if LOOK['opening'] == 'midstory' else 0)
+    tilt = LOOK['cover'] == 'tilt' and LOOK['opening'] != 'midstory'   # tight 1.26 line (no plates), see index.html.tpl
+    per = (1.26 if tilt else 1.42) + (0.16 if LOOK['opening'] == 'midstory' else 0)
     gap = {'tilt': 30}.get(LOOK['cover'], 14)
     kick_h = {'pov': 104, 'number': NUM_SIZE(len(lines)) + 12}.get(LOOK['opening'], 0)
     fixed = gap * (len(rows) + len(lines) - 1) + kick_h + (74 if LOOK['cover'] == 'card' else 0)
     room = BAND.get(LOOK['opening'], TITLE_BAND) - fixed
     # a line with a highlight plate grows: the plate is an inline-block 1.12 em + .38 em top + .24 em bottom padding
-    pers = [max(per, 1.74 + (0.16 if LOOK['opening'] == 'midstory' else 0)) if '*' in ln else per for ln in lines]
+    # tilt: the highlighted word is an underline (1.12 em + 4 px + 16 px border), ~24 px below the 1.26 line
+    pers = [max(per, 1.74 + (0.16 if LOOK['opening'] == 'midstory' else 0)) if '*' in ln and not tilt else per for ln in lines]
+    room -= 24 * sum('*' in ln for ln in lines) if tilt else 0
     if sum(sz * pp for sz, pp in zip(sizes, pers)) > room:
         k = room / sum(sz * pp for sz, pp in zip(sizes, pers))
         sizes = [int(sz * k) for sz in sizes]
@@ -280,7 +347,7 @@ VARS = {'--bg': PAL['bg'], '--bg2': PAL['bg2'], '--ink': PAL['ink'], '--text': P
 music = LOOK.get('music_file')
 MUSIC = (f'<audio id="music" class="clip" data-start="0" data-duration="{DUR}" data-track-index="31" data-volume="0.1" '
          f'src="assets/{html.escape(pathlib.Path(music).name)}"></audio>') if music else '<!-- no music_file in look.json yet -->'
-DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END, 'look': {k: LOOK[k] for k in
+DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END, 'punch': punches(CAPS, capt, DUR, HOOK_END, [s['a'] for s in SC[1:]]), 'punchFeel': punch_feel(), 'look': {k: LOOK[k] for k in
         ('palette', 'font', 'caption', 'opening', 'cover', 'transition')}}
 rep = {'%%DUR%%': str(DUR), '%%VARS%%': ';'.join(f'{k}:{v}' for k, v in VARS.items()),
        '%%SCENES%%': SCENES, '%%CAPS%%': caps(), '%%TITLE%%': title(), '%%ICONS%%': icons(),

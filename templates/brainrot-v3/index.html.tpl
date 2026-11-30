@@ -30,11 +30,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .op-midstory #title{gap:14px}
 .op-midstory #title .tl{-webkit-text-stroke:0;color:var(--ink);background:var(--accent);padding:.16em 26px 0;border-radius:18px;text-shadow:none}
 .op-midstory #title em{color:var(--text);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
-.op-pov #title{align-items:flex-start}
-.op-pov #title .tl{text-align:left}
+/* pov: kicker + question centred like every other opening (itch 2026-11-27: left-aligned 65 px read as a small corner note) */
 .kick{font-weight:var(--tw);white-space:nowrap;line-height:1}
 .kick.pov{font-size:64px;color:var(--ink);background:var(--accent);padding:10px 28px;border-radius:999px;margin-bottom:10px}
-/* cover layouts (frame 0 = the thumbnail) */
+/* frame-0 title layouts (look.json "cover" axis; the uploaded A/B covers are cover.html, separate) */
 .cv-card #title{background:var(--panel);border-radius:44px;box-shadow:0 0 0 9px var(--ink),0 26px 60px rgba(0,0,0,.5);padding:34px 40px 40px}
 .cv-card #title .tl{-webkit-text-stroke:0;color:var(--paneltext);text-shadow:none}
 .cv-card #title em{color:var(--ink);background:var(--accent);padding:.38em 16px .24em;border-radius:16px}
@@ -42,6 +41,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .op-midstory.cv-card #title .tl{color:var(--ink)}
 .op-midstory.cv-card #title em{-webkit-text-stroke:0;color:var(--accent);background:var(--ink);padding:.38em 16px .24em;border-radius:16px}
 .cv-tilt #title{gap:30px;padding:0 16px}
+/* tilt has no highlight plate (underline only; midstory keeps its line plates + 1.42): a tighter 1.26 line keeps 3-line titles big; title_fit.js checks the marks */
+.cv-tilt:not(.op-midstory) #title .tl{line-height:1.26}
 .cv-tilt #title .tl:nth-of-type(odd){transform:rotate(-3deg)}
 .cv-tilt #title .tl:nth-of-type(even){transform:rotate(2.5deg)}
 .cv-tilt #title .tl em{padding:0 0 4px;background:none;border-bottom:16px solid var(--accent);color:var(--text)}
@@ -86,8 +87,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 
 <script>
 /* Brainrot v3: closed-form motion, everything a function of t (seek-safe). Look (palette/font/caption/opening/
-   transition) comes from look.json via CSS variables + classes. Pacing: hook/twist shots = fast camera (punchier
-   push + drift + the look's transition); setup/explain/reveal/share/cta = hold the picture (slow push only). */
+   transition) comes from look.json via CSS variables + classes. Camera: every shot moves at the speed of its real
+   length (s.cam from build_index.py camera(): short cut = faster push; hook/twist stronger), never a still frame. */
 (function(){
 const D=%%DATA%%, DUR=D.dur, CAPT=D.capt, SC=D.sc, TR=D.look.transition;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
@@ -97,16 +98,15 @@ const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
 const $=id=>document.getElementById(id), f2=v=>v.toFixed(2);
 const FASTB={hook:1,twist:1};
 const XF=0.12;
-// entry of shot s (the look's transition; fast beats always get it, hold beats get a soft 0.1 s match)
-// the look's transition: inside hook/twist and wherever the beat changes; other cuts inside one beat = soft match
-const kind=(s,prev)=>(s.beat==='loop')?'match':(FASTB[s.beat]||s.beat!==prev.beat)?TR:'match';
-SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1); s.k=i?kind(s,SC[i-1]):'none';});
+// entry of shot s = s.k from build_index.py cut_kind(): the look's transition inside hook/twist and wherever the beat
+// changes, a HARD cut inside one beat (v3.7, brainrot-v2 feel; was a 0.1 s crossfade), a 0.1 s match into the loop seam
+SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1);});
 function sceneState(s,t){
   if(t<s.a) return null;
   const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1;
   if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
   else if(s.k==='zoom'){o=eio(u/0.1); sc=1+0.3*(1-S(u,18,0.9));} else if(s.k==='match') o=eio(u/0.1);
-  if(nx){ if(nx.k==='flash'){ if(t>=end) return null; }
+  if(nx){ if(nx.k==='flash'||nx.k==='cut'){ if(t>=end) return null; }
     else { if(t>=end+(nx.k==='slide'?0.16:XF)) return null;
       if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16); } }
   return {o,tx,ty,sc};
@@ -120,12 +120,14 @@ function scenes(t){
     const uu=clamp((t-s.a)/Math.max(0.3,s.b-s.a));
     if(s.beat==='hook'&&s.still){ s.kb.style.transform=`scale(${lerp(1.0,1.06,uu).toFixed(5)})`; return; }
     if(s.beat==='loop'){ s.kb.style.transform=`scale(${lerp(1.06,1.0,uu).toFixed(5)})`; return; } // ends on the frame-0 scale
-    if(FASTB[s.beat]){ const k=lerp(1.04,1.12,eio(uu)), rr=lerp(0.8,-0.8,uu), dx=12*Math.sin(t*1.9+s.a), dy=9*Math.cos(t*1.4+s.a);
-      s.kb.style.transform=`translate(${f2(dx)}px,${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`; }
-    else { const k=lerp(1.0,1.08,eio(uu)), dy=-18*uu, rr=lerp(-0.5,0.5,uu);  // hold: 8 % push + 1 deg drift, no cut
-      s.kb.style.transform=`translateY(${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`; }
+    // push fast off the cut (2.2x mean), ease out but keep >= 40 % speed to the next cut; drift (sin/cos) never stops
+    const c=s.cam, k=lerp(c.k0,c.k1,0.4*uu+0.6*eo(uu)), rr=lerp(c.r0,c.r1,uu), dx=c.dr*Math.sin(t*1.7+s.a), dy=0.8*c.dr*Math.cos(t*1.3+s.a)-c.pan*(uu-0.5);
+    s.kb.style.transform=`translate(${f2(dx)}px,${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`;
   });
   $('flash').style.opacity=f2(clamp(fl));
+  // zoom punch on key words (brainrot v2): damped scale kick of the picture layer only (title/captions stay put)
+  let p=0; D.punch.forEach(a=>{const u=t-a; if(u>=0&&u<0.8) p+=D.punchFeel.amp*Math.exp(-u*D.punchFeel.decay)*(1+Math.cos(u*13))/2;});  // >= 0: never shrinks below the frame
+  $('stage').style.transform=`scale(${(1+p).toFixed(4)})`;
 }
 // hook title: full from frame 0 (no fade-in), breathes, leaves at the end of the hook, springs back for the loop seam
 function title(t){

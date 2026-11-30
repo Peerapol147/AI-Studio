@@ -7,7 +7,7 @@ V3 = ROOT / 'templates' / 'brainrot-v3'
 LOOK_A = {'palette': 'sunrise-coral', 'font': 'prompt', 'caption': 'box', 'opening': 'pov', 'transition': 'slide',
           'music_mood': 'lofi', 'voice': 'liam', 'music_file': 'music-a.mp3'}
 LOOK_B = {'palette': 'ocean-teal', 'font': 'noto', 'caption': 'pop', 'opening': 'number', 'transition': 'flash',
-          'music_mood': 'cinematic', 'voice': 'george', 'music_file': None}
+          'music_mood': 'cinematic', 'voice': 'liam', 'music_file': None}
 
 
 def project(tmp_path, look, shots=None, episode=None):
@@ -204,3 +204,96 @@ def test_caption_alias_malformed_refused(tmp_path):
         proj, video = project(tmp_path / str(abs(hash(bad))), LOOK_A, episode={'caps': caps})
         r = build(video)
         assert r.returncode != 0 and 'exactly "shown|as transcribed"' in r.stderr, (bad, r.stderr)
+
+
+def test_frame0_title_every_opening_cover_itch_regression(tmp_path):
+    """itch 2026-11-27: pov + tilt + sarabun built a 3-line title at 65 px, left-aligned top (editor had to hand-fix 116 px
+    centred). Every opening x cover must build the itch title >= 60 px (3 lines; 72 for 2) and pov/tilt now >= 80 px;
+    no opening may left-align the title. Browser check of the size on screen + centring: tests/test_title_fit_v3.py."""
+    cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
+    opts = lambda ax: [k for k in cat[ax] if not k.startswith('_')]
+    itch = ['เวลาเกาแก้คัน', 'เรากำลังทำให้', 'ตัวเอง*เจ็บ*นะ']
+    got, i = {}, 0
+    for op in opts('opening'):
+        for cv in opts('cover'):
+            i += 1
+            proj, video = project(tmp_path / f'p{i}', {**LOOK_A, 'font': 'sarabun', 'opening': op, 'cover': cv},
+                                  episode={'title': itch, 'kicker': '70%' if op == 'number' else 'POV: โดนยุงกัด'})
+            r = build(video)
+            assert r.returncode == 0, (op, cv, r.stderr)
+            got[op, cv] = [int(x) for x in re.findall(r'class="tl" style="font-size:(\d+)px"', (video / 'index.html').read_text())]
+            assert len(got[op, cv]) == 3 and min(got[op, cv]) >= 60, (op, cv, got[op, cv])
+    assert min(got['pov', 'tilt']) >= 80, got['pov', 'tilt']          # was 65
+    tpl = (V3 / 'index.html.tpl').read_text()
+    assert 'align-items:flex-start' not in tpl and 'text-align:left' not in tpl
+
+
+def test_camera_speed_follows_real_shot_length(tmp_path):
+    """dev v3.7 (user: "motion เมื่อก่อนสวยและเรียงจังหวะดีกว่านี้"): v3 moved only hook/twist; every other shot crept an
+    8 % smootherstep push that stood still at both ends. Now every shot gets camera() from its real length: shorter =
+    faster push, push never below 40 % of its mean speed before the next cut, drift on every shot, hook/twist stronger."""
+    proj, video = project(tmp_path / 'a', LOOK_A)
+    r = build(video)
+    assert r.returncode == 0, r.stderr
+    page = (video / 'index.html').read_text()
+    data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
+    moving = [s for s in data['sc'] if not s['still']]
+    assert moving
+    for s in moving:
+        c, d = s['cam'], s['b'] - s['a']
+        assert c['k0'] >= 1.04 and c['dr'] >= 10 and abs(c['pan']) >= 20 and abs(c['r0']) >= 0.6 and c['r0'] == -c['r1']   # edge-safe, drifts
+        speed = (c['k1'] - c['k0']) / d
+        assert speed >= 0.02, (s['id'], d, speed)                  # >= 2 %/s mean push on a <= 4 s shot
+        assert 0.4 * speed * 1080 / 30 > 0.2                        # slowest moment still moves > 0.2 px/frame at the edge
+    # the rule itself: shorter shot = faster, longer = more push but slower; fast beats stronger
+    src = (V3 / 'build_index.py').read_text()
+    ns = {'FAST': ('hook', 'twist')}
+    exec(re.search(r'(def camera\(.*?\n)(?=\n\ndef )', src, re.S).group(1), ns)
+    cam = ns['camera']
+    sp = lambda d, beat='explain': (cam(d, beat, 1)['k1'] - cam(d, beat, 1)['k0']) / d
+    assert sp(0.8) > sp(1.5) > sp(3.0) > sp(5.0) > 0.02
+    assert cam(5.0, 'explain', 1)['k1'] - cam(5.0, 'explain', 1)['k0'] > cam(1.0, 'explain', 1)['k1'] - cam(1.0, 'explain', 1)['k0']
+    assert sp(1.5, 'twist') > sp(1.5, 'explain') and cam(1, 'hook', 0)['dr'] > cam(1, 'setup', 0)['dr']
+    assert cam(1, 'setup', 0)['r0'] == -cam(1, 'setup', 1)['r0']     # tilt direction alternates shot to shot
+    tpl = (V3 / 'index.html.tpl').read_text()
+    assert 'lerp(1.0,1.08,eio(uu))' not in tpl and 'const c=s.cam' in tpl
+    assert sp(1.0) >= 0.095 and sp(2.0) >= 0.06 and all(cam(d, b, 0)['k1'] <= 1.22 for d in (1, 3, 9) for b in ('hook', 'setup'))
+
+
+def test_hard_cuts_inside_a_beat_and_zoom_punch_on_key_words(tmp_path):
+    """planning room v3.7 #18 (brainrot-v2 feel): inside one beat = hard cut (was a 0.1 s crossfade); beat change and
+    hook/twist = the look's transition (look.py still rotates it); loop seam = match. Zoom punch on highlighted
+    captions after the hook, >= 1.5 s apart; episode.json "punch": "off" turns it off."""
+    shots = json.loads((FIX / 'shots.json').read_text())
+    # two explain shots in a row -> the second one must enter with a hard cut
+    ex = next(i for i, s in enumerate(shots['shots']) if s['beat'] == 'explain')
+    shots['shots'][ex + 1]['beat'] = 'explain'
+    proj, video = project(tmp_path / 'a', LOOK_A, shots=json.dumps(shots, ensure_ascii=False))
+    r = build(video)
+    assert r.returncode == 0, r.stderr
+    page = (video / 'index.html').read_text()
+    data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
+    sc = data['sc']
+    assert sc[0]['k'] == 'none' and sc[-1]['k'] == 'match'
+    for prev, s in zip(sc, sc[1:-1]):
+        want = 'slide' if (s['beat'] in ('hook', 'twist') or s['beat'] != prev['beat']) else 'cut'
+        assert s['k'] == want, (s['id'], s['k'], want)
+    assert any(s['k'] == 'cut' for s in sc)
+    caps = json.loads((FIX / 'episode.json').read_text())['caps']
+    assert any('*' in c for c in caps)
+    p = data['punch']
+    assert p and all(b - a >= 1.5 for a, b in zip(p, p[1:])) and all(t >= data['hookEnd'] for t in p)
+    assert not any(0 <= t - s['a'] < 0.3 for t in p for s in sc[1:])    # review Y5: never on top of a cut/transition
+    sys_src = (V3 / 'build_index.py').read_text()
+    ns = {'EP': {}, 'hashlib': __import__('hashlib')}
+    exec(re.search(r'(PUNCH_GAP = .*?\n)(?=\n\ndef is_video)', sys_src, re.S).group(1), ns)
+    assert ns['punches'](['*a*', '*b*', '*c*'], [2.0, 4.1, 6.0], 10.0, 1.0, cuts=[4.0, 8.0]) == [2.0, 6.0]
+    many = ns['punches']([f'*w{i}*' for i in range(20)], [2.0 + 1.6 * i for i in range(20)], 60.0, 1.0)
+    assert len(many) == 8 and many[0] == 2.0 and many[-1] == 2.0 + 1.6 * 19       # <= 8 a clip, spread over it
+    pf = data['punchFeel']
+    assert 0.06 <= pf['amp'] <= 0.1 and 6 <= pf['decay'] <= 9 and 'D.punchFeel.amp' in (V3 / 'index.html.tpl').read_text()
+    tpl = (V3 / 'index.html.tpl').read_text()
+    assert "nx.k==='cut'" in tpl and 'const kind=' not in tpl and '(1+Math.cos(u*13))/2' in tpl
+    proj, video = project(tmp_path / 'b', LOOK_A, episode={'punch': 'off'})
+    assert build(video).returncode == 0
+    assert '"punch": []' in (video / 'index.html').read_text()
