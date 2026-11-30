@@ -20,11 +20,11 @@
    ใช้สีจากตัวแปร `var(--accent)` ฯลฯ ห้ามฝังสี hex ใหม่ (ไม่งั้นหน้าตาไม่เปลี่ยนตาม look)
 5. `npm run check` → snapshot → render → `python3 tools/contact_sheet.py make renders/<slug>-th.mp4 renders/frames-th` แล้วดูทุกแผ่น → `tools/sound_pass_vo.py` (make-clip "มิกซ์เสียง")
 6. เฟรม 0 ยังต้องเข้าใจใน 1 วิแบบปิดเสียง (ฟีด Shorts) แต่**ปกที่อัปทำแยก 2 แบบ** (style.md 9a, ผู้ใช้ 2026-11-26 "ปกชีพ ไม่น่ากด"):
-   ข้อความ A/B ≤2 บรรทัดอยู่ใน `look.json` `"covers"` เท่านั้น (สี/ฟอนต์ตาม look, สีปกใช้ `cover_palette` (พื้นเข้มเสมอ) ถ้ามี; `cover_shot.js` ใส่ให้ ห้ามพิมพ์ข้อความใน cover.html) + วาดภาพเด่นใน `#art` ของ `cover.html` → `node ../../../tools/cover_shot.js cover.html ../covers a,b` → `python3 tools/cover_check.py <project> --final` → ดู `covers/compare.png`
+   ข้อความ A/B ≤2 บรรทัดอยู่ใน `look.json` `"covers"` เท่านั้น (ฟอนต์ปกล็อก Mitr 700; สีปกจาก `cover_palette` (พื้นเข้มเสมอ) ถ้ามี ไม่งั้น palette ของ look: accent = สีกล่องคำ/ป้าย/วง ถ้าสว่างพอ และ bg/bg2 ผสมเข้าโทนสี grade; `cover_shot.js` ใส่ให้ ห้ามพิมพ์ข้อความใน cover.html) + ภาพจริง: `tools/cover_photos.py` get/cutout → `covers/photos.json`, look.json covers[] `layout`/`photos`/`tags`/`grade` (ไม่ต้องแก้ cover.html, ดู style.md 9a v3.8) → `node ../../../tools/cover_shot.js cover.html ../covers a,b` → `python3 tools/cover_check.py <project> --final` → ดู `covers/compare.png`
 
 ## คอมโพเนนต์
 - `compositions/components/hand-rig/`: มือ SVG ข้อนิ้วหมุนได้ (ซีรีส์ "ลองทำตามเดี๋ยวนี้", ผู้ใช้อนุมัติ 2026-11-25) อ่าน README ในนั้น; `demo.html?pose=test` ดูท่าตัวอย่าง
-- `cover.html`: ปก A/B แยกจากเฟรม 0 (ดูขั้นตอนข้อ 6)
+- `cover.html`: ปก A/B แยกจากเฟรม 0 = ภาพจริงตัดต่อ 4 layout (split/hero/zoom/versus) ฟอนต์ Mitr 700 (`fonts/mitr-*`, OFL) (ดูขั้นตอนข้อ 6)
 
 ## สิ่งที่แม่แบบทำให้เอง
 - กล้อง (dev v3.7): **ทุกช็อตขยับตามความยาวจริงของช็อต** (`camera()` ใน build_index.py: push 10-17% + แพนขึ้น/ลง 24 px ยิ่งช็อตสั้นยิ่งเร็ว 1 วิ ≈ 10%/วิ, 2 วิ ≈ 6.5%/วิ, 4 วิ ≈ 4.3%/วิ; ออกตัวแรง 2.2 เท่าของความเร็วเฉลี่ยตรงจุดตัดแล้วผ่อน แต่ไม่ต่ำกว่า 40%; หมุน ±0.6° สลับทิศทีละช็อต + ส่าย 10 px ไม่หยุด; hook/twist แรงขึ้น ×1.3 + ส่าย 14 px) ความรู้สึกแบบ brainrot v2 ไม่มีเฟรมนิ่ง >0.5 วิ; ทรานซิชันของ look (look.py สุ่มเหมือนเดิม) เล่นทุกครั้งที่เปลี่ยนช่วงเรื่อง และใน hook/หักมุม ช็อตอื่นในช่วงเดียวกัน = **คัตแข็ง** (v3.7 #18 แบบ brainrot v2; เดิมครอสเฟด 0.1 วิ) ช็อต loop = ครอสเฟดเข้าภาพ hook; **zoom punch** (เด้งเข้า ~8% แล้วคืน ภาพเท่านั้น หัวข้อ/ซับไม่ขยับ) ตรงซับที่มี `*คำสำคัญ*` หลังช่วง hook ห่างกัน ≥1.5 วิ ไม่ทับ 0.3 วิแรกของช็อตที่เพิ่งเข้า ไม่เกิน 8 ครั้งต่อคลิป (กระจายทั้งคลิป) แรง 6-10% และความยาวต่างกันตาม look (`episode.json` `"punch": "off"` ปิด หรือ `["ข้อความซับ", ...]` เลือกเอง)
