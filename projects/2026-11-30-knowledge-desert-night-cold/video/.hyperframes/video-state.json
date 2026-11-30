@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "0c17ef56-b206-414a-a42e-1e02b2f2b5a5",
-  "currentRevision": "5c6e0cb9-66bc-4610-acfb-5ad37c964d9b",
+  "currentRevision": "8aaa413d-220a-47db-bbc5-eea67fbfbda0",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -185,12 +185,12 @@
       "content": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/88/881f8bceaa25e70ad1c502027b966b1565d0d58d093203824973582eeade99ff"
     },
     "index.html": {
-      "hash": "5dce193e199bc3a8ba447d4c205f136d390705b30f398b3006af527c0e4b9d92",
-      "content": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/5d/5dce193e199bc3a8ba447d4c205f136d390705b30f398b3006af527c0e4b9d92"
+      "hash": "f12571497680f53ef7d5d07d27866d1ac22b3984ceb3d8419e948c3e3bbdce8f",
+      "content": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/f1/f12571497680f53ef7d5d07d27866d1ac22b3984ceb3d8419e948c3e3bbdce8f"
     },
     "index.html.tpl": {
-      "hash": "bb2635fdff359a9ecd693cf115df52487c3d4f80f1c7a4b5d19b3e810f553b88",
-      "content": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/bb/bb2635fdff359a9ecd693cf115df52487c3d4f80f1c7a4b5d19b3e810f553b88"
+      "hash": "d2d747cd463e881ec8759413d735ba46c0c1762bbcceca4b4abddc5e6b944f53",
+      "content": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/d2/d2d747cd463e881ec8759413d735ba46c0c1762bbcceca4b4abddc5e6b944f53"
     },
     "meta.json": {
       "hash": "dcae9d3f4572bef6a6db1e8f79c5421fc424aa46ccd238ca472210d53cd8c32c",
@@ -579,6 +579,25 @@
           "after": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/92/92a140e58d80517c83829b388d6902c4109f66fed54954386b868fd7349a74d2"
         }
       }
+    },
+    "8aaa413d-220a-47db-bbc5-eea67fbfbda0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796064642852,
+      "endedAt": 1796064642855,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/5d/5dce193e199bc3a8ba447d4c205f136d390705b30f398b3006af527c0e4b9d92",
+          "after": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/f1/f12571497680f53ef7d5d07d27866d1ac22b3984ceb3d8419e948c3e3bbdce8f"
+        },
+        "index.html.tpl": {
+          "before": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/bb/bb2635fdff359a9ecd693cf115df52487c3d4f80f1c7a4b5d19b3e810f553b88",
+          "after": "/root/.cache/hyperframes/history/0c17ef56-b206-414a-a42e-1e02b2f2b5a5/blobs/d2/d2d747cd463e881ec8759413d735ba46c0c1762bbcceca4b4abddc5e6b944f53"
+        }
+      }
     }
   },
   "checks": {
@@ -671,15 +690,15 @@
   },
   "renders": {
     "latest": {
-      "id": "a205308c-2548-4c5e-a76d-8f13937a91ba",
-      "completedAt": 1796064175811,
+      "id": "fbfa7733-6830-4c86-9705-a9d04a3c3395",
+      "completedAt": 1796064598001,
       "output": "/home/user/ai-studio/projects/2026-11-30-knowledge-desert-night-cold/renders/desert-night-cold-th-raw.mp4",
       "status": "completed",
-      "revision": "7147abc1-21ab-48c8-b355-075cc195c46d"
+      "revision": "5c6e0cb9-66bc-4610-acfb-5ad37c964d9b"
     },
     "retainedRevisions": [
-      "7147abc1-21ab-48c8-b355-075cc195c46d",
-      "f69bbd86-a038-4560-b7e5-705775c747e5"
+      "5c6e0cb9-66bc-4610-acfb-5ad37c964d9b",
+      "7147abc1-21ab-48c8-b355-075cc195c46d"
     ]
   },
   "pendingArtifactCleanup": []
