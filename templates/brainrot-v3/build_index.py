@@ -452,8 +452,10 @@ def caps():
             print(f'WARN caption {txt!r} has {n} letters: style wants 1-3 words per beat, split it')
         words = []
         for k, (tk, wt, space) in enumerate(CAP_TOK[i]):
-            hit = tk.startswith('*') and tk.endswith('*') and len(tk) > 2
+            hit = tk.startswith('*') and tk.endswith('*') and len(tk) > 2 and tk.count('*') == 2
             w = html.escape(tk.strip('*') if hit else tk)
+            if not hit and '*' in tk:          # "shown|heard" chunk is one token: keep its highlight (demo v3.8 bug)
+                w = re.sub(r'\*(.+?)\*', r'<em>\1</em>', w)
             sp = ' ' if space else ''
             words.append(f'{sp}<i class="w{" hit" if hit else ""}" data-t="{round(wt, 3)}">{"<em>" + w + "</em>" if hit else w}</i>')
         out.append(f'  <div id="c{i}" class="clip cap" data-start="{s}" data-duration="{d}" data-track-index="20">'

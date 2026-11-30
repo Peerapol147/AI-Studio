@@ -53,7 +53,7 @@ function camFx(t){
 }
 // overlays: focus dim + ring, counters, stickers
 const fmt=(v,e)=>{const dec=Math.max(...[e.to,e.from||0].map(x=>(String(x).split('.')[1]||'').length));
-  return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});};
+  return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:e.group!==false});};
 function overlays(t){
   EV.forEach((e,i)=>{ const el=$('fx'+i); if(!el) return; const u=t-e.t, on=u>=0&&u<e.dur;
     if(e.do==='focus'){ const r=$('fr'+i); if(!on){el.style.opacity='0'; r.style.opacity='0'; return;}
@@ -86,7 +86,9 @@ function wordMotion(mode,u){
 function capWords(i,t){
   capWordEls[i].forEach((w,k)=>{
     const u=t-(k===0?CAPT[i]:w.t)+0.03;
-    if(u<0){ w.el.style.opacity='0'; return; }
+    // a word not spoken yet takes no room (box captions grew an empty tail: demo v3.8); the line grows word by word
+    if(u<0){ w.el.style.display='none'; return; }
+    w.el.style.display='';
     const m=wordMotion(w.hit?FXD.hit:FXD.text,u);
     const wig=w.hit?` rotate(${f2(5*Math.exp(-u*5)*Math.sin(u*22))}deg)`:'';
     w.el.style.opacity=f2(m.o); w.el.style.transform=(m.tf||'')+wig;
