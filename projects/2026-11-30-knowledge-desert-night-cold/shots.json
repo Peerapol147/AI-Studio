@@ -17,7 +17,7 @@
   {
    "id": "night",
    "cue": {
-    "th": "ตกกลางคืน"
+    "th": "แต่คืน"
    },
    "beat": "hook",
    "want": "desert night stars dunes"
@@ -98,12 +98,13 @@
     "th": "ไม่ได้หนาวทุกที่"
    },
    "beat": "twist",
-   "want": "hot desert heat haze landscape"
+   "want": "hot desert heat haze landscape",
+   "long_ok": "คำพูดยาว"
   },
   {
    "id": "dv",
    "cue": {
-    "th": "เดธแวลลีย์"
+    "th": "Death Valley"
    },
    "beat": "twist",
    "want": "graphic: การ์ดตัวเลข 'เกือบ 92°F' ค่าต่ำสุดกลางคืนเฉลี่ยฤดูร้อน 2024"
