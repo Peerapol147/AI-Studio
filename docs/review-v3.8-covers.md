@@ -169,7 +169,7 @@
 
 ## ฐาน/diff ✅
 - ad78ed1 และ b952972 (r2) เป็น ancestor ทั้งคู่ → r3 = r2 + 3 commit, fast-forward จาก stoic-cray ได้ · ไม่แตะ `projects/` · ไฟล์ใหม่คือ edge sheet PNG 6 ไฟล์ (270-700 KB) ไม่มีคีย์/โมเดล
-- pytest: กำลังรัน (อัปเดตใน commit ถัดไป)
+- pytest: ✅ 152 passed, 1 skipped (รันเองบน 6fd2211; ตรงกับที่ dev อ้าง)
 
 ## โค้ด ✅ (ปิด 🟡 รอบ 3)
 - `edge_review`: ครอปขอบตัวเด่นจาก**ปกที่เรนเดอร์จริง** 6 จุด ขยาย 2 เท่า → `covers/edge-<id>.png`; `--final` ERROR ถ้า look.json covers[] ไม่มี `"edge_checked": true` = บังคับให้คนเปิดดูขอบทุกปก (ตอบช่องโหว่ "แถบทึบที่วัดด้วยพิกเซลไม่ได้" ด้วยการบังคับคนดู แทนเกณฑ์ตัวเลขที่ false positive กับ rim light: เหมาะสม) ✅
