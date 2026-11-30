@@ -171,9 +171,12 @@ function zoom() {              // subject + magnifier ring on the detail that ma
 }
 function versus() {            // before | after (or A vs B): diagonal split, glowing seam, a tag per side
   const clipL = 'polygon(0 0,62% 0,38% 100%,0 100%)', clipR = 'polygon(62% 0,100% 0,100% 100%,38% 100%)';
-  return `<div class="L" style="clip-path:${clipL}">${img('bg', 'ph bg', `left:-200px;top:0;width:1080px;height:1920px;object-position:${pos.bg || '50% 50%'};filter:saturate(1.1) contrast(1.2) brightness(.8) hue-rotate(-12deg)`)}<div class="L" style="background:linear-gradient(#0b3a7a99,#0b3a7a33)"></div></div>`
-    + `<div class="L" style="clip-path:${clipR}">${img('bg2', 'ph bg', `left:200px;top:0;width:1080px;height:1920px;object-position:${pos.bg2 || '50% 50%'};filter:saturate(1.3) contrast(1.2) brightness(.95)`)}<div class="L" style="background:linear-gradient(#ff7a1a33,#ff7a1a66)"></div></div>`
-    + `<svg class="arrow" viewBox="0 0 1080 1920"><line x1="670" y1="0" x2="410" y2="1920" stroke="#fff" stroke-width="16" style="filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 40px var(--box1))"/></svg>`
+  // each side is tinted by its tag's tone (default left = cold, right = hot)
+  const TINT = { cold: '#0b3a7a', hot: '#ff7a1a', white: '#ffffff', red: '#d4161c' }, tg = C.tags || [];
+  const tl = TINT[(tg[0] || {}).tone] || TINT.cold, tr = TINT[(tg[1] || {}).tone] || TINT.hot;
+  return `<div class="L" style="clip-path:${clipL}">${img('bg', 'ph bg', `left:-200px;top:0;width:1080px;height:1920px;object-position:${pos.bg || '50% 50%'};filter:saturate(1.1) contrast(1.2) brightness(.8) hue-rotate(-12deg)`)}<div class="L" style="background:linear-gradient(${tl}99,${tl}33)"></div></div>`
+    + `<div class="L" style="clip-path:${clipR}">${img('bg2', 'ph bg', `left:200px;top:0;width:1080px;height:1920px;object-position:${pos.bg2 || '50% 50%'};filter:saturate(1.3) contrast(1.2) brightness(.95)`)}<div class="L" style="background:linear-gradient(${tr}44,${tr}77)"></div></div>`
+    + `<svg class="arrow" style="z-index:0" viewBox="0 0 1080 1920"><line x1="670" y1="0" x2="410" y2="1920" stroke="#fff" stroke-width="16" style="filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 40px var(--box1))"/></svg>`
     + '<div class="L shade"></div>' + (P.hero ? heroImg({ left: 140, top: 820, width: 800, height: 1100 }) : '')
     + tags([{ left: 50, top: 1690, transform: 'rotate(-3deg)' }, { right: 50, top: 1690, transform: 'rotate(3deg)' }]);
 }
