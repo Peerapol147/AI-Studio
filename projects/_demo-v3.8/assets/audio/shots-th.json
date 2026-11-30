@@ -1,0 +1,232 @@
+{
+ "lang": "th",
+ "lead": 0.08,
+ "duration": 27.959,
+ "inputs": {
+  "shots.json": "eb663f30137ba577289cdf0d28135fe3d877f204d6e86b1ac412c6b02fd793c5",
+  "footage.json": null,
+  "assets/audio/words.json": "872df66db371370be5a928e84659aac634065b3bafd95f8ec70dedc01637137e"
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "src": null,
+   "cue": "ทุกครั้งที่ขนลุก",
+   "word_at": 0.04,
+   "start": 0.0,
+   "beat": "hook",
+   "end": 2.16,
+   "dur": 2.16
+  },
+  {
+   "id": "puff",
+   "src": null,
+   "cue": "พองขน",
+   "word_at": 2.24,
+   "start": 2.16,
+   "beat": "hook",
+   "end": 2.92,
+   "dur": 0.76
+  },
+  {
+   "id": "split1",
+   "src": null,
+   "cue": "ให้ตัวดูใหญ่",
+   "word_at": 3.0,
+   "start": 2.92,
+   "beat": "setup",
+   "end": 4.4,
+   "dur": 1.48
+  },
+  {
+   "id": "root",
+   "src": null,
+   "cue": "เพราะที่โคนขน",
+   "word_at": 4.48,
+   "start": 4.4,
+   "beat": "explain",
+   "end": 5.44,
+   "dur": 1.04
+  },
+  {
+   "id": "muscle",
+   "src": null,
+   "cue": "มีกล้ามเนื้อจิ๋ว",
+   "word_at": 5.52,
+   "start": 5.44,
+   "beat": "explain",
+   "end": 6.78,
+   "dur": 1.34
+  },
+  {
+   "id": "cold",
+   "src": null,
+   "cue": "พอเราหนาว",
+   "word_at": 6.86,
+   "start": 6.78,
+   "beat": "explain",
+   "end": 7.88,
+   "dur": 1.1
+  },
+  {
+   "id": "shrink",
+   "src": null,
+   "cue": "มันก็หดตัว",
+   "word_at": 7.96,
+   "start": 7.88,
+   "beat": "explain",
+   "end": 8.76,
+   "dur": 0.88
+  },
+  {
+   "id": "stand",
+   "src": null,
+   "cue": "ดึงขนให้ตั้ง",
+   "word_at": 8.84,
+   "start": 8.76,
+   "beat": "explain",
+   "end": 9.96,
+   "dur": 1.2
+  },
+  {
+   "id": "human",
+   "src": null,
+   "cue": "แต่คนเราขนน้อย",
+   "word_at": 10.04,
+   "start": 9.96,
+   "beat": "reveal",
+   "end": 11.44,
+   "dur": 1.48
+  },
+  {
+   "id": "nope",
+   "src": null,
+   "cue": "มันเลยแทบไม่ได้ผล",
+   "word_at": 11.52,
+   "start": 11.44,
+   "beat": "reveal",
+   "end": 12.66,
+   "dur": 1.22
+  },
+  {
+   "id": "ape",
+   "src": null,
+   "cue": "นักวิทยาศาสตร์",
+   "word_at": 12.74,
+   "start": 12.66,
+   "beat": "reveal",
+   "end": 13.54,
+   "dur": 0.88
+  },
+  {
+   "id": "ancestor",
+   "src": null,
+   "cue": "เป็นร่องรอย",
+   "word_at": 13.62,
+   "start": 13.54,
+   "beat": "reveal",
+   "end": 14.78,
+   "dur": 1.24
+  },
+  {
+   "id": "twist",
+   "src": null,
+   "cue": "แต่มันอาจ",
+   "word_at": 14.86,
+   "start": 14.78,
+   "beat": "twist",
+   "end": 16.64,
+   "dur": 1.86
+  },
+  {
+   "id": "harvard",
+   "src": null,
+   "cue": "ทีมฮาร์วาร์ด",
+   "word_at": 16.72,
+   "start": 16.64,
+   "beat": "twist",
+   "end": 17.6,
+   "dur": 0.96
+  },
+  {
+   "id": "mouse",
+   "src": null,
+   "cue": "ในหนู",
+   "word_at": 17.68,
+   "start": 17.6,
+   "beat": "twist",
+   "end": 18.38,
+   "dur": 0.78
+  },
+  {
+   "id": "regrow",
+   "src": null,
+   "cue": "ระบบนี้ช่วยปลุก",
+   "word_at": 18.46,
+   "start": 18.38,
+   "beat": "twist",
+   "end": 19.64,
+   "dur": 1.26
+  },
+  {
+   "id": "newhair",
+   "src": null,
+   "cue": "ให้งอกขนใหม่",
+   "word_at": 19.72,
+   "start": 19.64,
+   "beat": "twist",
+   "end": 21.3,
+   "dur": 1.66
+  },
+  {
+   "id": "music",
+   "src": null,
+   "cue": "ส่วนขนลุกตอนฟังเพลง",
+   "word_at": 21.38,
+   "start": 21.3,
+   "beat": "share",
+   "end": 23.54,
+   "dur": 2.24
+  },
+  {
+   "id": "brain",
+   "src": null,
+   "cue": "สมองหลั่ง",
+   "word_at": 23.62,
+   "start": 23.54,
+   "beat": "share",
+   "end": 24.78,
+   "dur": 1.24
+  },
+  {
+   "id": "good",
+   "src": null,
+   "cue": "สารที่เกี่ยวกับ",
+   "word_at": 24.86,
+   "start": 24.78,
+   "beat": "share",
+   "end": 26.38,
+   "dur": 1.6
+  },
+  {
+   "id": "cta",
+   "src": null,
+   "cue": "เพลงไหน",
+   "word_at": 26.46,
+   "start": 26.38,
+   "beat": "cta",
+   "end": 27.44,
+   "dur": 1.06
+  },
+  {
+   "id": "loop",
+   "src": null,
+   "cue": "พิมพ์มาหน่อย",
+   "word_at": 27.52,
+   "start": 27.44,
+   "beat": "loop",
+   "end": 27.959,
+   "dur": 0.519
+  }
+ ]
+}

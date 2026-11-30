@@ -1,0 +1,185 @@
+{
+ "lead": 0.08,
+ "topic": {
+  "th": "ทุกครั้งที่ขนลุก"
+ },
+ "pace": "demo v3.8: ตัดถี่ ~1.2 วิ ภาพจริงทุกช็อต ไม่มีแผนภาพ; ลูกเล่น focus/split/sticker/counter/impact กระจายทั้งคลิป",
+ "shots": [
+  {
+   "id": "hook",
+   "beat": "hook",
+   "cue": {
+    "th": "ทุกครั้งที่ขนลุก"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "puff",
+   "beat": "hook",
+   "cue": {
+    "th": "พองขน"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "split1",
+   "beat": "setup",
+   "cue": {
+    "th": "ให้ตัวดูใหญ่"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "root",
+   "beat": "explain",
+   "cue": {
+    "th": "เพราะที่โคนขน"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "muscle",
+   "beat": "explain",
+   "cue": {
+    "th": "มีกล้ามเนื้อจิ๋ว"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "cold",
+   "beat": "explain",
+   "cue": {
+    "th": "พอเราหนาว"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "shrink",
+   "beat": "explain",
+   "cue": {
+    "th": "มันก็หดตัว"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "stand",
+   "beat": "explain",
+   "cue": {
+    "th": "ดึงขนให้ตั้ง"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "human",
+   "beat": "reveal",
+   "cue": {
+    "th": "แต่คนเราขนน้อย"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "nope",
+   "beat": "reveal",
+   "cue": {
+    "th": "มันเลยแทบไม่ได้ผล"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "ape",
+   "beat": "reveal",
+   "cue": {
+    "th": "นักวิทยาศาสตร์"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "ancestor",
+   "beat": "reveal",
+   "cue": {
+    "th": "เป็นร่องรอย"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "twist",
+   "beat": "twist",
+   "cue": {
+    "th": "แต่มันอาจ"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "harvard",
+   "beat": "twist",
+   "cue": {
+    "th": "ทีมฮาร์วาร์ด"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "mouse",
+   "beat": "twist",
+   "cue": {
+    "th": "ในหนู"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "regrow",
+   "beat": "twist",
+   "cue": {
+    "th": "ระบบนี้ช่วยปลุก"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "newhair",
+   "beat": "twist",
+   "cue": {
+    "th": "ให้งอกขนใหม่"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "music",
+   "beat": "share",
+   "cue": {
+    "th": "ส่วนขนลุกตอนฟังเพลง"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "brain",
+   "beat": "share",
+   "cue": {
+    "th": "สมองหลั่ง"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "good",
+   "beat": "share",
+   "cue": {
+    "th": "สารที่เกี่ยวกับ"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "cta",
+   "beat": "cta",
+   "cue": {
+    "th": "เพลงไหน"
+   },
+   "long_ok": true
+  },
+  {
+   "id": "loop",
+   "beat": "loop",
+   "cue": {
+    "th": "พิมพ์มาหน่อย"
+   },
+   "long_ok": true
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+/* Motion v3.8 (user 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก"). Inlined by build_index.py.
+   Colours only from the look's CSS variables (no new hex), so every effect follows look.json. */
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 768px}
+/* 2.5D parallax of a still: blurred background layer + sharp subject layer (soft elliptic mask) moving apart */
+.plx{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.plx-bg{filter:blur(4px) brightness(.82) saturate(1.08)}
+/* split screen: two halves slide in from opposite sides, accent divider, optional labels */
+.half{position:absolute;left:0;width:1080px;height:960px;overflow:hidden}
+.half.h0{top:0}.half.h1{top:960px}
+.half-m{position:absolute;left:0;top:0;width:1080px;height:960px;object-fit:cover}
+.half-div{position:absolute;left:0;top:950px;width:1080px;height:20px;background:var(--accent);box-shadow:0 0 0 7px var(--ink),0 0 40px var(--accent)}
+.half-lab{position:absolute;left:90px;top:190px;font-weight:var(--tw);font-size:70px;line-height:1.3;color:var(--ink);background:var(--accent);
+  padding:0 30px 6px;border-radius:20px;box-shadow:0 0 0 6px var(--ink),0 12px 0 rgba(0,0,0,.35);white-space:nowrap;transform:rotate(-3deg)}
+.h1 .half-lab{left:auto;right:90px;top:auto;bottom:200px;transform:rotate(2.5deg)}
+/* labels sit inside the camera push (<= 1.22x about the centre) and away from the caption band */
+/* overlay layer: above the picture, below the hook title (50) and the captions (60) */
+#fxl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:52;pointer-events:none}
+#gbars{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;mix-blend-mode:difference}
+#gbars i{position:absolute;left:0;width:1080px;height:40px;background:#fff}
+#edge{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;box-shadow:inset 0 0 140px 34px var(--accent)}
+.fdim{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.fring{position:absolute;left:0;top:0;opacity:0;overflow:visible}
+.fring circle{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;
+  filter:drop-shadow(0 0 16px var(--accent)) drop-shadow(0 0 3px var(--ink))}
+.ctr{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;opacity:0;transform-origin:50% 50%}
+.ctr-num{font-weight:900;font-size:220px;line-height:1.05;color:var(--accent);-webkit-text-stroke:26px var(--ink);paint-order:stroke fill;
+  text-shadow:0 16px 0 rgba(0,0,0,.4);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctr-num small{font-size:.48em;margin-left:.06em}
+.ctr-lab{margin-top:4px;font-weight:var(--cw);font-size:60px;line-height:1.35;color:var(--ink);background:var(--accent);padding:0 32px 8px;
+  border-radius:999px;box-shadow:0 0 0 7px var(--ink);white-space:nowrap}
+/* stickers: a glossy icon badge (gradient + highlight + white die-cut ring), or a die-cut photo; never flat clip art */
+.stk{position:absolute;width:0;height:0;opacity:0}
+.stk-badge{position:absolute;left:-112px;top:-112px;width:224px;height:224px;border-radius:50%;color:var(--ink);
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 34%),linear-gradient(150deg,var(--accent) 10%,var(--accent2) 95%);
+  box-shadow:0 0 0 13px #fff,0 0 0 20px var(--ink),0 26px 44px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.stk-badge svg{width:124px;height:124px;stroke-width:2.3;filter:drop-shadow(0 4px 0 rgba(255,255,255,.35))}
+.stk-photo{position:absolute;left:-160px;top:-160px;width:320px;height:320px;border-radius:40px;overflow:hidden;
+  box-shadow:0 0 0 14px #fff,0 0 0 20px var(--ink),0 28px 46px rgba(0,0,0,.55)}
+.stk-photo img{width:100%;height:100%;object-fit:cover}
+.stk-lab{position:absolute;left:-260px;top:138px;width:520px;text-align:center;font-weight:var(--tw);font-size:54px;line-height:1.3;color:#fff;
+  -webkit-text-stroke:13px var(--ink);paint-order:stroke fill;white-space:nowrap}
+.stk-lab{font-size:60px}
+/* kinetic captions: every word is its own box (build_index.py splits at spaces and *highlight* edges) */
+.cap .w{font-style:normal;display:inline-block;transform-origin:50% 80%}
