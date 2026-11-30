@@ -12,6 +12,9 @@ every sheet made here, and nobody may tell the reviewer to skip the visual side.
       2026-11-27: one gauge picture sat ~7 s and passed the 0.5 s still check because small bubbles moved in it).
       Each frame is reduced to a 9x16 colour grid with the caption band (Y 55-73 %) cut out, so captions, small moving
       elements and a camera push (<= ~17 %) do not count as a new picture; a cut / new layout does (grid diff >= 25).
+      dev v3.8 (desert 2026-11-30: a diagram on a flat purple background held ~49 % of the clip): also WARN when the
+      held spans add up to > 25 % of the clip, and "flat background" (a diagram / empty plate: >= 70 % of the 9x16 grid
+      within 28 of the median colour, captions cut out) runs > 3 s in a row or covers > 25 % of the clip.
   python3 tools/contact_sheet.py verify <project> [<out dir>]
       exit 1 unless review.md has a "## ตรวจภาพทุกเฟรม" section that names every sheet file of <out dir>
       (default: the newest renders/frames-*/ of the project) with a note per sheet.
@@ -26,6 +29,8 @@ MAIN_HOLD = 3.0      # s: same main picture longer than this -> WARN (reviewer d
 MAIN_DIFF = 25.0     # mean |diff| of the 9x16 RGB grid vs the frame the picture started on (measured on real photos:
                      # push 1.04 -> 1.21 = 5-24, cut between two photos = 41-54)
 CAP_BAND = (0.55, 0.73)
+SHARE_MAX = 0.25     # dev v3.8: held / flat pictures may cover at most 25 % of the clip
+FLAT_CELLS, FLAT_DIST = 0.70, 28.0   # measured: real photos/video 0.05-0.45, a diagram on a flat background 0.75-1.0
 TILE_W = 216
 HEAD = '## ตรวจภาพทุกเฟรม'
 
@@ -57,6 +62,10 @@ def make(video, out, step=0.25, cols=8, rows=5):
                 still.update(range(run0, i))
             run0 = None
     holds = main_holds(frames, times, step)
+    flat = flat_spans(frames, times, step)
+    total = len(frames) * step
+    held_share = sum(b - a for a, b in holds) / total if total else 0
+    flat_share = sum(b - a for a, b in flat) / total if total else 0
     th = frames[0].height
     per = cols * rows
     sheets = []
@@ -77,6 +86,8 @@ def make(video, out, step=0.25, cols=8, rows=5):
         sheets.append({'file': name, 'from': times[chunk[0]], 'to': times[chunk[-1]]})
     (out / 'frames.json').write_text(json.dumps({'video': str(video), 'step': step, 'times': times,
                                                  'diff': diffs, 'still_spans': spans, 'main_holds': holds,
+                                                 'held_share': round(held_share, 3), 'flat_spans': flat,
+                                                 'flat_share': round(flat_share, 3),
                                                  'sheets': sheets}, indent=1))
     lines = [f'# Contact sheets: {video} (every {step} s, {len(frames)} frames)', '',
              'ผู้กำกับและ reviewer ต้องเปิดดู**ทุกแผ่น**ก่อนส่งผู้ใช้ (feedback palmaris ข้อ 1) แล้วจดใน review.md หัวข้อ',
@@ -86,6 +97,15 @@ def make(video, out, step=0.25, cols=8, rows=5):
     lines += ['', f'## ภาพหลักไม่เปลี่ยนเกิน {MAIN_HOLD:.0f} วิ (WARN: ซับ/ของเล็กขยับหรือกล้อง push ไม่นับเป็นภาพใหม่)'] + (
         [f'- WARN {a:.2f}-{b:.2f}s ({b - a:.1f} วิ) ภาพหลักเดิม: ตัดภาพใหม่/เปลี่ยนเลย์เอาต์ หรือจดเหตุผลใน review.md' for a, b in holds]
         or ['- ไม่มี'])
+    if held_share > SHARE_MAX:
+        lines.append(f'- WARN ภาพหลักค้างรวม {held_share:.0%} ของคลิป (> {SHARE_MAX:.0%}): ตัดภาพใหม่ให้ถี่ขึ้น (dev v3.8)')
+    lines += ['', f'## พื้นเรียบ/แผนภาพ (>= {FLAT_CELLS:.0%} ของจอสีเดียวกัน) เกิน {MAIN_HOLD:.0f} วิ หรือรวม > {SHARE_MAX:.0%}']
+    lines += [f'- WARN {a:.2f}-{b:.2f}s ({b - a:.1f} วิ) พื้นเรียบ/แผนภาพ: ใส่ภาพจริงของเรื่องเป็นพื้น หรือตัดสั้น' for a, b in flat
+              if b - a > MAIN_HOLD]
+    if flat_share > SHARE_MAX:
+        lines.append(f'- WARN พื้นเรียบ/แผนภาพรวม {flat_share:.0%} ของคลิป (> {SHARE_MAX:.0%}) (ทะเลทราย 2026-11-30 ~49%)')
+    if lines[-1].startswith('## '):
+        lines.append('- ไม่มี')
     (out / 'INDEX.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
     return sheets, spans
@@ -111,6 +131,35 @@ def main_holds(frames, times, step):
     return out
 
 
+def _grid(f):
+    from PIL import Image
+    import numpy as np
+    a = np.asarray(f.convert('RGB'), dtype=np.float32)
+    h = a.shape[0]
+    a = np.vstack([a[:int(h * CAP_BAND[0])], a[int(h * CAP_BAND[1]):]])      # captions out
+    return np.asarray(Image.fromarray(a.astype('uint8')).resize((9, 16), Image.BOX), dtype=np.float32)
+
+
+def flat_share_of(f):
+    """Share of the 9x16 grid cells within FLAT_DIST of the median colour (1.0 = one flat colour)."""
+    import numpy as np
+    g = _grid(f).reshape(-1, 3)
+    return float((np.linalg.norm(g - np.median(g, 0), axis=1) < FLAT_DIST).mean())
+
+
+def flat_spans(frames, times, step):
+    """(start, end) runs of flat-background frames (diagram / empty plate)."""
+    out, a0 = [], None
+    for i in range(len(frames) + 1):
+        fl = i < len(frames) and flat_share_of(frames[i]) >= FLAT_CELLS
+        if fl and a0 is None:
+            a0 = i
+        if not fl and a0 is not None:
+            out.append((times[a0], round(times[i - 1] + step, 3)))
+            a0 = None
+    return out
+
+
 def verify(project, out=None):
     if out is None:
         cands = sorted((project / 'renders').glob('frames-*/frames.json'), key=lambda f: f.stat().st_mtime)
@@ -122,6 +171,13 @@ def verify(project, out=None):
     sheets = [s['file'] for s in fj['sheets']]
     for a, b in fj.get('main_holds', []):
         print(f'WARN main picture held {a:.2f}-{b:.2f}s ({b - a:.1f} s > {MAIN_HOLD:.0f} s): new picture/layout, or a reason in review.md')
+    if fj.get('held_share', 0) > SHARE_MAX:
+        print(f'WARN held pictures cover {fj["held_share"]:.0%} of the clip (> {SHARE_MAX:.0%})')
+    for a, b in fj.get('flat_spans', []):
+        if b - a > MAIN_HOLD:
+            print(f'WARN flat background / diagram {a:.2f}-{b:.2f}s ({b - a:.1f} s > {MAIN_HOLD:.0f} s)')
+    if fj.get('flat_share', 0) > SHARE_MAX:
+        print(f'WARN flat background / diagram covers {fj["flat_share"]:.0%} of the clip (> {SHARE_MAX:.0%})')
     rv = project / 'review.md'
     text = rv.read_text() if rv.exists() else ''
     m = re.search(rf'^{re.escape(HEAD)}[^\n]*\n(.*?)(?=^## |\Z)', text, re.M | re.S)

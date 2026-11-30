@@ -26,6 +26,10 @@ WARN (exit 0, reviewer decides):
   - the "share" shot comes before the twist
   - cta longer than 4 s; last shot plays a different source than the first (check the loop by eye; skipped for
     brainrot-v3 projects, whose loop shot always replays the hook plate)
+  - dev v3.8 (desert 2026-11-30: ~49 % of the clip was one diagram on a flat background, user "คลิปโคตรกาก"):
+    brainrot-v3 projects (video/episode.json): a "graphic" (diagram) shot or the same picture source on screen for
+    > 3 s in a row, graphics > 25 % of the clip, one source > 25 % of the clip (hook + loop count once), a still plate
+    with "parallax": "off" (a still must move: parallax / Ken Burns + a trick)
 INFO (information only, never a warning: style.md 4, user 2026-11-25 "cut pace depends on the clip"):
   - an "explain" shot shorter than 2 s or longer than 3 s
   - hook+twist shots are not shorter on average than the other shots
@@ -42,6 +46,48 @@ REVEAL_AT = (0.50, 0.60)
 HOLD = (2.0, 3.0)
 LEN_DEFAULT, LEN_MAX = (20.0, 40.0), 59.0
 LEGEND_TWIST = 0.70
+HOLD_MAX, SHARE_MAX = 3.0, 0.25          # dev v3.8: one diagram / one picture <= 3 s in a row and <= 25 % of the clip
+
+
+def plate_src(v):
+    if isinstance(v, dict):
+        return 'split:' + '+'.join(v['split']) if v.get('split') else v.get('src'), v
+    return v, {}
+
+
+def dominance(shots, plates, dur):
+    """WARN lines: diagrams / one picture holding the screen (dev v3.8)."""
+    out, run, total, per = [], None, 0.0, {}
+    for s in shots:
+        if s.get('beat') == 'loop':
+            continue
+        src, raw = plate_src(plates.get(s['id']))
+        if src is None:
+            continue
+        key = 'graphic:' + s['id'] if src == 'graphic' else src
+        if src == 'graphic':
+            total += s['dur']
+        per[src if src != 'graphic' else key] = per.get(src if src != 'graphic' else key, 0) + s['dur']
+        if isinstance(src, str) and not src.lower().endswith(('.mp4', '.webm', '.mov')) and src != 'graphic' \
+                and not src.startswith('split:') and raw.get('parallax') in ('off', False):
+            out.append(f'shot {s["id"]}: still {src} with "parallax": "off" (a still must move: parallax/Ken Burns + a trick)')
+        same = run and run['src'] == src          # back-to-back diagrams count as one diagram section
+        if same:
+            run['dur'] += s['dur']; run['ids'].append(s['id'])
+        else:
+            if run and run['dur'] > HOLD_MAX:
+                out.append(f'{run["what"]} {"+".join(run["ids"])} on screen {run["dur"]:.1f} s in a row (> {HOLD_MAX:.0f} s): '
+                           'cut to a new picture, or break it with focus/counter/split')
+            run = {'src': src, 'dur': s['dur'], 'ids': [s['id']], 'what': 'diagram (graphic)' if src == 'graphic' else f'picture {src}'}
+    if run and run['dur'] > HOLD_MAX:
+        out.append(f'{run["what"]} {"+".join(run["ids"])} on screen {run["dur"]:.1f} s in a row (> {HOLD_MAX:.0f} s): '
+                   'cut to a new picture, or break it with focus/counter/split')
+    if dur and total / dur > SHARE_MAX:
+        out.append(f'diagrams ("graphic") fill {total / dur:.0%} of the clip (> {SHARE_MAX:.0%}): real pictures of the topic instead')
+    for src, d in per.items():
+        if not src.startswith('graphic:') and dur and d / dur > SHARE_MAX:
+            out.append(f'picture {src} fills {d / dur:.0%} of the clip (> {SHARE_MAX:.0%}): more different shots')
+    return out
 
 
 def norm(s):
@@ -172,6 +218,9 @@ def main(proj, lang='th'):
         infos.append(f'hook+twist shots avg {sum(fast) / len(fast):.2f} s are not faster than the rest '
                      f'({sum(rest) / len(rest):.2f} s)')
     v3 = (proj / 'video' / 'episode.json').exists()
+    if v3:
+        plates = json.loads((proj / 'video' / 'episode.json').read_text()).get('plates', {})
+        warns += dominance(shots, plates, dur)
     if shots and not v3 and shots[0].get('src') != shots[-1].get('src'):
         warns.append('last shot plays another source than the first: play end -> start and check the loop by eye')
 
