@@ -16,17 +16,41 @@
     }
    ],
    "photos": {
-    "hero": "hero",
+    "hero": "brushA",
     "bg": "bg",
     "zoom": "zoom"
    },
    "pos": {
     "zoom": "62% 40%",
     "ring": {
-     "left": 590,
-     "top": 690,
-     "width": 440,
-     "height": 440
+     "left": 600,
+     "top": 640,
+     "width": 420,
+     "height": 420
+    },
+    "hero": {
+     "left": 0,
+     "top": 700,
+     "width": 1080,
+     "height": 1220
+    },
+    "tags": [
+     {
+      "right": 64,
+      "top": 1520,
+      "transform": "rotate(3deg)"
+     }
+    ],
+    "arrow": {
+     "from": [
+      690,
+      1045
+     ],
+     "to": [
+      660,
+      1235
+     ],
+     "bend": -0.25
     }
    },
    "draft": [
@@ -50,35 +74,35 @@
     }
    ],
    "photos": {
-    "hero": "couple",
+    "hero": "kid",
     "bg": "bg"
    },
    "pos": {
     "blur": 4,
     "hero": {
      "left": 0,
-     "top": 490,
-     "width": 1080,
-     "height": 1900
-    },
-    "arrow": {
-     "from": [
-      820,
-      1545
-     ],
-     "to": [
-      690,
-      1140
-     ],
-     "bend": 0.3
+     "top": 589,
+     "width": 1600,
+     "height": 1331
     },
     "tags": [
      {
       "right": 64,
-      "top": 1560,
+      "top": 1720,
       "transform": "rotate(-3deg)"
      }
-    ]
+    ],
+    "arrow": {
+     "from": [
+      800,
+      1705
+     ],
+     "to": [
+      600,
+      1520
+     ],
+     "bend": 0.3
+    }
    },
    "draft": [
     "คุณบ้วนน้ำตามทุกครั้งหรือไม่",

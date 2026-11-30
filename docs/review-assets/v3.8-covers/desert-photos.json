@@ -25,7 +25,8 @@
    "cut_holes": 0.096,
    "touch": [
     "left"
-   ]
+   ],
+   "defringe": true
   },
   {
    "role": "bg",
@@ -58,31 +59,32 @@
    "note": ""
   },
   {
-   "role": "cold",
-   "file": "photos/cold.jpg",
+   "role": "shiver",
+   "file": "photos/shiver.jpg",
    "source": "pixabay",
-   "id": "7607695",
-   "page": "https://pixabay.com/photos/woman-pretty-portrait-looking-side-7607695/",
-   "title": "Thoughtful woman wrapped in a blanket outdoors photo",
-   "author": "Surprising_Media",
+   "id": "6753058",
+   "page": "https://pixabay.com/photos/chills-smiling-man-city-outdoors-6753058/",
+   "title": "Man hugging himself outdoors photo",
+   "author": "Hayatech",
    "license": "Pixabay Content License",
    "ai": "ok",
    "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
    "width": 853,
    "height": 1280,
    "note": "",
-   "cutout": "photos/cold-cut.png",
+   "cutout": "photos/shiver-cut.png",
    "cut_model": "birefnet-general-lite",
    "cut_box": [
-    107,
-    55,
-    826,
+    154,
+    285,
+    676,
     1280
    ],
    "cut_holes": 0.0,
    "touch": [
     "bottom"
-   ]
+   ],
+   "defringe": true
   }
  ]
 }

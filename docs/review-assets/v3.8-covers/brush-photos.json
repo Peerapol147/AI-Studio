@@ -1,35 +1,6 @@
 {
  "photos": [
   {
-   "role": "hero",
-   "file": "photos/hero.jpg",
-   "source": "pixabay",
-   "id": "18729",
-   "page": "https://pixabay.com/photos/brush-oral-care-clean-dental-18729/",
-   "title": "Young woman brushing teeth photo",
-   "author": "PublicDomainPictures",
-   "license": "Pixabay Content License",
-   "ai": "ok",
-   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
-   "width": 853,
-   "height": 1280,
-   "note": "",
-   "cutout": "photos/hero-cut.png",
-   "cut_model": "birefnet-general-lite",
-   "cut_box": [
-    0,
-    28,
-    853,
-    1280
-   ],
-   "cut_holes": 0.002,
-   "touch": [
-    "bottom",
-    "left",
-    "right"
-   ]
-  },
-  {
    "role": "bg",
    "file": "photos/bg.jpg",
    "source": "pixabay",
@@ -60,28 +31,57 @@
    "note": ""
   },
   {
-   "role": "couple",
-   "file": "photos/couple.jpg",
+   "role": "brushA",
+   "file": "photos/brushA.jpg",
    "source": "pixabay",
-   "id": "3436657",
-   "page": "https://pixabay.com/photos/morning-young-couple-woman-man-3436657/",
-   "title": "Couple during morning routine in studio Photo",
-   "author": "Icons8_team",
+   "id": "4818757",
+   "page": "https://pixabay.com/photos/teeth-brushing-teeth-dentist-4818757/",
+   "title": "Young woman brushing teeth in bathroom photo",
+   "author": "slavoljubovski",
    "license": "Pixabay Content License",
    "ai": "ok",
    "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
-   "width": 854,
-   "height": 1280,
+   "width": 1280,
+   "height": 879,
    "note": "",
-   "cutout": "photos/couple-cut.png",
+   "cutout": "photos/brushA-cut.png",
    "cut_model": "birefnet-general-lite",
    "cut_box": [
-    93,
-    43,
-    841,
-    1280
+    155,
+    50,
+    1081,
+    879
    ],
-   "cut_holes": 0.033,
+   "cut_holes": 0.008,
+   "touch": [
+    "bottom"
+   ],
+   "defringe": true
+  },
+  {
+   "role": "kid",
+   "file": "photos/kid.jpg",
+   "source": "pixabay",
+   "id": "694654",
+   "page": "https://pixabay.com/photos/best-dentist-bangalore-health-694654/",
+   "title": "Girl brushing teeth in bathroom photo",
+   "author": "confidentdentalcare",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 851,
+   "note": "",
+   "cutout": "photos/kid-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    63,
+    19,
+    1052,
+    851
+   ],
+   "defringe": true,
+   "cut_holes": 0.0,
    "touch": [
     "bottom"
    ]

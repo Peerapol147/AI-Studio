@@ -53,7 +53,7 @@
     }
    ],
    "photos": {
-    "hero": "cold",
+    "hero": "shiver",
     "bg": "bg",
     "zoom": "bg2"
    },
@@ -61,26 +61,40 @@
     "blur": 0,
     "bg": "50% 15%",
     "zoom": "50% 85%",
+    "zoomScale": 1.4,
     "ring": {
-     "left": 590,
-     "top": 660,
-     "width": 440,
-     "height": 440
+     "left": 620,
+     "top": 640,
+     "width": 410,
+     "height": 410
     },
     "hero": {
-     "left": -40,
+     "left": -20,
      "top": 700,
-     "width": 760,
+     "width": 700,
      "height": 1220
     },
     "tags": [
-     {},
      {
-      "left": 60,
-      "top": 1660
+      "right": 64,
+      "top": 1090
+     },
+     {
+      "left": 56,
+      "top": 1700
      }
     ],
-    "zoomScale": 1.4
+    "arrow": {
+     "from": [
+      640,
+      960
+     ],
+     "to": [
+      470,
+      1180
+     ],
+     "bend": 0.3
+    }
    },
    "draft": [
     "กลางวันร้อนมาก",

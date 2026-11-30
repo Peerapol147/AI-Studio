@@ -1,21 +1,6 @@
 {
  "photos": [
   {
-   "role": "bg",
-   "file": "photos/bg.jpg",
-   "source": "pixabay",
-   "id": "885563",
-   "page": "https://pixabay.com/photos/goosebumps-cold-arm-885563/",
-   "title": "Goosebumps on human arm close-up photo",
-   "author": "physicsgirl",
-   "license": "Pixabay Content License",
-   "ai": "ok",
-   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
-   "width": 1280,
-   "height": 960,
-   "note": ""
-  },
-  {
    "role": "hero",
    "file": "photos/hero.jpg",
    "source": "pixabay",
@@ -40,7 +25,8 @@
    "cut_holes": 0.0,
    "touch": [
     "bottom"
-   ]
+   ],
+   "defringe": true
   },
   {
    "role": "music",
@@ -70,7 +56,8 @@
     "bottom",
     "left",
     "right"
-   ]
+   ],
+   "defringe": true
   },
   {
    "role": "dark",
@@ -100,6 +87,21 @@
    "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
    "width": 853,
    "height": 1280,
+   "note": ""
+  },
+  {
+   "role": "bumps",
+   "file": "photos/bumps.jpg",
+   "source": "pixabay",
+   "id": "418266",
+   "page": "https://pixabay.com/photos/leather-shell-skin-goose-418266/",
+   "title": "Human skin with goosebumps detail photo",
+   "author": "kropekk_pl",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 853,
    "note": ""
   }
  ]

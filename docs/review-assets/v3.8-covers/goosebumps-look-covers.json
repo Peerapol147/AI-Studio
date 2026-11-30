@@ -22,11 +22,12 @@
    "photos": {
     "hero": "hero",
     "bg": "dark",
-    "zoom": "bg"
+    "zoom": "bumps"
    },
    "pos": {
     "blur": 6,
-    "zoom": "55% 40%",
+    "zoom": "50% 50%",
+    "zoomScale": 1.6,
     "ring": {
      "left": 610,
      "top": 690,
@@ -34,10 +35,10 @@
      "height": 420
     },
     "hero": {
-     "left": -40,
-     "top": 900,
-     "width": 1000,
-     "height": 1020
+     "left": 30,
+     "top": 1000,
+     "width": 960,
+     "height": 920
     },
     "tags": [
      {
@@ -45,19 +46,18 @@
       "top": 570
      },
      {
-      "left": 50,
-      "top": 1720
+      "left": 56,
+      "top": 1740
      }
     ],
-    "zoomScale": 2.4,
     "arrow": {
      "from": [
       640,
       1040
      ],
      "to": [
-      470,
-      1180
+      430,
+      1230
      ],
      "bend": 0.3
     }
