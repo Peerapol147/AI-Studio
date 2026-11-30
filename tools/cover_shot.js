@@ -43,8 +43,9 @@ const fs = require('fs');
     for (const [slot, role] of Object.entries(cv.photos || {})) {
       const e = photoDb.find(p => p.role === role);
       if (!e) { console.error(`cover-${cv.id}: photo role ${role} (slot ${slot}) not in ${pf}: tools/cover_photos.py get`); bad = 1; continue; }
-      const rel = slot === 'hero' ? (e.cutout || e.file) : e.file;
-      res[slot] = { src: 'file://' + path.resolve(out, rel), role, touch: slot === 'hero' ? (e.touch || []) : [],
+      const cut = slot === 'hero' || slot === 'hero2';
+      const rel = cut ? (e.cutout || e.file) : e.file;
+      res[slot] = { src: 'file://' + path.resolve(out, rel), role, touch: cut ? (e.touch || []) : [],
         w: e.cut_box ? e.cut_box[2] - e.cut_box[0] : 0, h: e.cut_box ? e.cut_box[3] - e.cut_box[1] : 0 };
     }
     return res;

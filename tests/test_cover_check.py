@@ -301,6 +301,20 @@ def test_template_four_layouts_photo_composite(tmp_path):
 
 
 @pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
+def test_versus_two_subjects_and_top_cut(tmp_path):
+    covers = [dict(GOOD[0], layout='versus', photos={'hero': 'hero', 'hero2': 'hero', 'bg': 'bg', 'bg2': 'bg2'},
+                   tags=[{'text': 'ร่างคน', 'tone': 'hot'}, {'text': 'ร่างคริสตัล', 'tone': 'cold'}]), GOOD[1]]
+    d = _template_ep(tmp_path, covers)
+    pj = json.loads((d / 'covers' / 'photos.json').read_text())
+    pj['photos'][0].update(touch=['top'], cut_box=[0, 0, 500, 700])
+    (d / 'covers' / 'photos.json').write_text(json.dumps(pj))
+    res = _shoot(d, 'a')
+    assert res.returncode == 0, res.stderr
+    heroes = [i for i in json.loads((d / 'covers' / 'cover-a.json').read_text())['items'] if i['kind'] == 'hero']
+    assert len(heroes) == 2 and heroes[0]['x'] < heroes[1]['x']           # one subject per side
+
+
+@pytest.mark.skipif(not _node_ok(), reason='node + playwright not installed')
 def test_template_text_from_look_json_and_restale(tmp_path):
     d = _template_ep(tmp_path, GOOD)
     res = _shoot(d, 'a,b')

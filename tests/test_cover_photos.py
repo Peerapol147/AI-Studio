@@ -121,3 +121,14 @@ def test_cutout_with_fake_model_records_touch_and_credits(net, tmp_path, monkeyp
     cp.credits(p)
     line = capsys.readouterr().out
     assert 'Alcantrez via Pixabay (Pixabay Content License)' in line and 'ตัดพื้นหลัง' in line
+
+
+def test_key_cut_keeps_white_inside_the_outline():
+    """White subject parts on a white backdrop (rembg drops them with the backdrop): flood-fill only from the border."""
+    im = Image.new('RGB', (200, 300), (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([50, 50, 150, 250], fill=(255, 255, 255), outline=(20, 20, 20), width=4)   # white body, dark outline
+    d.rectangle([54, 54, 99, 246], fill=(10, 10, 10))                                         # black half
+    a = cp.key_cut(im).split()[3]
+    assert a.getpixel((5, 5)) == 0 and a.getpixel((195, 295)) == 0                            # backdrop gone
+    assert a.getpixel((120, 150)) == 255 and a.getpixel((70, 150)) == 255                     # white + black half kept

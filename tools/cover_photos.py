@@ -12,6 +12,8 @@ AI check, and cuts the hero out. Every photo the cover uses must be in <project>
   python3 tools/cover_photos.py get <project> <role> pixabay:5778750 [--note "..."]
         role = hero | bg | bg2 | zoom ...  -> covers/photos/<role>.jpg + an entry in covers/photos.json
   python3 tools/cover_photos.py cutout <project> <role> [--model birefnet-general-lite]  -> covers/photos/<role>-cut.png (rembg)
+        --key: plain one-colour backdrop (studio white/black, flat art): flood-fill key, keeps white parts inside
+        the outline that rembg would remove with a white backdrop
   python3 tools/cover_photos.py credits <project>                       -> lines for upload.md / assets/credits
 
 AI check: Pixabay API "isAiGenerated" + tags/description words (the photo page itself is behind Cloudflare: 403 for
@@ -187,20 +189,45 @@ def get(project, role, ref, note=''):
     return 0
 
 
-def cutout(project, role, model=MODEL):
-    """Background removal (rembg) -> photos/<role>-cut.png trimmed to the subject, soft edge kept."""
+def key_cut(im, tol=48):
+    """Plain studio/flat background: flood-fill from the border where the colour is close to the border's own
+    colour. Keeps white parts that are enclosed by an outline (a white shirt or white body half on a white backdrop,
+    which rembg removes together with the backdrop)."""
+    from PIL import Image, ImageDraw
+    w, h = im.size
+    mark = im.copy()
+    key = (255, 0, 254)
+    border = [(x, 0) for x in range(0, w, 8)] + [(x, h - 1) for x in range(0, w, 8)] + \
+             [(0, y) for y in range(0, h, 8)] + [(w - 1, y) for y in range(0, h, 8)]
+    ref = im.getpixel(border[0])
+    for p in border:
+        c = mark.getpixel(p)
+        if c != key and sum(abs(a - b) for a, b in zip(c, ref)) < tol * 3:
+            ImageDraw.floodfill(mark, p, key, thresh=tol)
+    a = Image.new('L', (w, h), 255)
+    a.putdata([0 if c == key else 255 for c in (mark.get_flattened_data() if hasattr(mark, 'get_flattened_data') else mark.getdata())])
+    out = im.convert('RGBA')
+    out.putalpha(a)
+    return out
+
+
+def cutout(project, role, model=MODEL, key=False):
+    """Background removal (rembg, or --key for a plain backdrop) -> photos/<role>-cut.png trimmed to the subject."""
     from PIL import Image, ImageFilter
-    try:
-        import rembg
-    except ImportError:
-        sys.exit('pip install rembg  (downloads the u2net model once, ~170 MB)')
     f, data = _photos(project)
     e = next((p for p in data['photos'] if p['role'] == role), None)
     if not e:
         sys.exit(f'no photo with role {role} in {f}: run get first')
     src = project / 'covers' / e['file']
     im = Image.open(src).convert('RGB')
-    cut = rembg.remove(im, session=rembg.new_session(model), post_process_mask=True)
+    if key:
+        cut, model = key_cut(im), 'key'
+    else:
+        try:
+            import rembg
+        except ImportError:
+            sys.exit('pip install rembg  (downloads the model once, ~200 MB), or --key for a plain backdrop')
+        cut = rembg.remove(im, session=rembg.new_session(model), post_process_mask=True)
     a = cut.split()[3]
     a = a.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))   # eat the 1-px halo of the old bg
     cut.putalpha(a)
@@ -282,6 +309,7 @@ def main(argv=None):
     g.add_argument('--note', default='')
     c = sp.add_parser('cutout'); c.add_argument('project', type=pathlib.Path); c.add_argument('role')
     c.add_argument('--model', default=MODEL)
+    c.add_argument('--key', action='store_true', help='plain one-colour backdrop: flood-fill key instead of rembg')
     k = sp.add_parser('credits'); k.add_argument('project', type=pathlib.Path)
     a = ap.parse_args(argv)
     if a.cmd == 'search':
@@ -289,7 +317,7 @@ def main(argv=None):
     if a.cmd == 'get':
         return get(a.project.resolve(), a.role, a.ref, a.note)
     if a.cmd == 'cutout':
-        return cutout(a.project.resolve(), a.role, a.model)
+        return cutout(a.project.resolve(), a.role, a.model, a.key)
     return credits(a.project.resolve())
 
 
