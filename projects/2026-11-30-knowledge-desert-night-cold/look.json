@@ -7,13 +7,13 @@
   "cover": "card",
   "transition": "slide",
   "music_mood": "mysterious",
-  "voice": "george",
+  "voice": "liam",
   "tts_model": "eleven_v3",
   "atempo": 1.1,
   "vo_lufs": -18,
-  "music_file": "music-mixkit-127.mp3",
-  "cover_text": "ทะเลทรายร้อนระอุ แต่กลางคืนหนาว เพราะผ้าห่มบางมาก",
-  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน | ผู้กำกับแก้: palette night-violet + opening question + music mysterious ให้เข้าเรื่องกลางคืน",
+  "music_file": "music-jamendo-209419.mp3",
+  "cover_text": "ทะเลทรายร้อนระอุ แต่ตกกลางคืนกลับหนาว เพราะผ้าห่มบางมาก",
+  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน | ผู้กำกับแก้: palette night-violet + opening question + music mysterious ให้เข้าเรื่องกลางคืน | ผู้ใช้ 2026-11-30: เสียง Liam ทุกคลิป (channel_lock ใหม่); เพลง Jamendo CC BY (ห้าม Mixkit)",
   "covers": [
     {
       "id": "a",

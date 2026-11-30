@@ -53,7 +53,7 @@ if (c.badge) bd.textContent = c.badge; else bd.remove();
 // hero picture (real Pixabay photos, graded in prep_assets.sh; credits in assets/CREDITS.md)
 const art = document.getElementById('art');
 const ph = (src, h, extra='') => `<div style="width:900px;height:${h}px;background:url(${src}) center/cover;border-radius:36px;box-shadow:0 0 0 10px var(--ink),0 24px 50px rgba(0,0,0,.5);${extra}"></div>`;
-if (v === 'b') art.innerHTML = ph('assets/dry.jpg', 440) + `<div style="height:20px"></div>` + ph('assets/night.jpg', 440);
+if (v === 'b') art.innerHTML = ph('assets/notall.jpg', 440) + `<div style="height:20px"></div>` + ph('assets/night.jpg', 440);
 else art.innerHTML = ph('assets/night.jpg', 900, 'transform:rotate(-2deg)');
 </script>
 </body></html>

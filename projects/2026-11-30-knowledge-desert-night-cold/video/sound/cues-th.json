@@ -1,93 +1,86 @@
 [
  {
-  "t": 2.28,
+  "t": 1.18,
   "type": "scene_cut",
-  "desc": "cut to night dunes",
-  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "desc": "cut to night",
+  "sfx": "transition/kenney-interface-scroll-001.ogg",
   "gain": -9
  },
  {
-  "t": 3.72,
+  "t": 2.28,
   "type": "appear",
-  "desc": "blanket drops in",
+  "desc": "quilt drops in",
   "sfx": "pop/kenney-interface-drop-001.ogg",
-  "gain": -8
+  "gain": -9
  },
  {
-  "t": 6.16,
+  "t": 4.4,
   "type": "scene_cut",
   "desc": "cut to clouds",
-  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "sfx": "transition/kenney-interface-scroll-002.ogg",
   "gain": -10
  },
  {
-  "t": 8.84,
+  "t": 6.28,
   "type": "appear",
   "desc": "heat arrows appear",
   "sfx": "pop/kenney-interface-drop-001.ogg",
-  "gain": -9
+  "gain": -10
  },
  {
-  "t": 13.62,
+  "t": 10.3,
   "type": "appear",
   "desc": "cloud holds heat",
   "sfx": "pop/kenney-interface-drop-001.ogg",
-  "gain": -9
- },
- {
-  "t": 15.92,
-  "type": "scene_cut",
-  "desc": "cut to dry ground",
-  "sfx": "whoosh/fs-169867-swoosh.ogg",
   "gain": -10
  },
  {
-  "t": 20.46,
+  "t": 13.04,
   "type": "scene_cut",
-  "desc": "heat escapes",
-  "sfx": "whoosh/fs-169867-swoosh.ogg",
-  "gain": -9
- },
- {
-  "t": 22.06,
-  "type": "scene_cut",
-  "desc": "cut to sand (twist)",
-  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "desc": "cut to clear sky",
+  "sfx": "transition/kenney-interface-scroll-001.ogg",
   "gain": -10
  },
  {
-  "t": 24.78,
+  "t": 14.54,
   "type": "appear",
-  "desc": "gauges rise",
-  "sfx": "pop/kenney-interface-drop-001.ogg",
-  "gain": -9
+  "desc": "heat escapes (reveal)",
+  "sfx": "impact/kenney-impact-impactsoft-heavy-000.ogg",
+  "gain": -10
  },
  {
-  "t": 28.02,
+  "t": 15.88,
   "type": "scene_cut",
+  "desc": "twist cut",
+  "sfx": "transition/kenney-interface-scroll-002.ogg",
+  "gain": -10
+ },
+ {
+  "t": 17.24,
+  "type": "appear",
   "desc": "Death Valley card",
-  "sfx": "whoosh/fs-169867-swoosh.ogg",
-  "gain": -9
- },
- {
-  "t": 33.06,
-  "type": "appear",
-  "desc": "92 F number lands",
-  "sfx": "ding/kenney-interface-confirmation-001.ogg",
-  "gain": -8
- },
- {
-  "t": 35.48,
-  "type": "appear",
-  "desc": "share beat",
   "sfx": "pop/kenney-interface-drop-001.ogg",
+  "gain": -10
+ },
+ {
+  "t": 20.76,
+  "type": "appear",
+  "desc": "92 F lands",
+  "sfx": "ding/kenney-interface-confirmation-001.ogg",
   "gain": -9
  },
  {
-  "t": 38.66,
+  "t": 22.92,
+  "type": "click",
+  "desc": "share beat",
+  "sfx": "click/kenney-interface-select-001.ogg",
+  "gain": -10
+ },
+ {
+  "t": 25.5,
   "type": "scene_cut",
   "desc": "cta camp",
-  "sfx": "whoosh/fs-169867-swoosh.ogg",
+  "sfx": "transition/kenney-interface-scroll-001.ogg",
   "gain": -10
  }
 ]

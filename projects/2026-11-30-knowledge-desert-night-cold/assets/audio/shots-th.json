@@ -1,224 +1,195 @@
 {
  "lang": "th",
  "lead": 0.08,
- "duration": 41.664,
+ "duration": 28.185,
  "inputs": {
-  "shots.json": "a97e055e7bd989a230792f0fe6022d7ff40d3aaff3ab548652d7cc1b3e151148",
-  "footage.json": "4810ab6daa6fee321d10e8d94d1ec2ee62d72305769144e2c4cca67d3db056b6",
-  "assets/audio/words.json": "8a94fbd8b38af78a024aa38b79a3d8e6e86930f05a99ecf3496d2053af433b3c"
+  "shots.json": "37d5542f8c46830e917a4f1cb664444cba28c0f16dce905d3e8aa9a12af75599",
+  "footage.json": "e9669ba38662dee6c288a9c22b715c271d826530cac8f3ec5feda4e55ab0dce6",
+  "assets/audio/words.json": "aa68f1453bb4153e9766986a6ca621ccddb8582615fd01f7c7fed1e275f3e317"
  },
  "shots": [
   {
    "id": "hook",
-   "src": "assets/footage/pixabay-4134918.jpg",
-   "cue": "ทะเลทรายร้อน",
+   "src": "assets/footage/pixabay-7356.mp4",
+   "cue": "ทะเลทราย",
    "word_at": 0.06,
    "start": 0.0,
    "beat": "hook",
-   "end": 2.26,
-   "dur": 2.26
+   "end": 1.16,
+   "dur": 1.16,
+   "media_start": 1.0
   },
   {
    "id": "night",
    "src": "assets/footage/pixabay-10398079.jpg",
    "cue": "ตกกลางคืน",
-   "word_at": 2.34,
-   "start": 2.26,
+   "word_at": 1.24,
+   "start": 1.16,
    "beat": "hook",
-   "end": 3.7,
-   "dur": 1.44
+   "end": 2.26,
+   "dur": 1.1
   },
   {
    "id": "blanket",
    "src": null,
    "cue": "เพราะผ้าห่ม",
-   "word_at": 3.78,
-   "start": 3.7,
+   "word_at": 2.34,
+   "start": 2.26,
    "beat": "hook",
-   "end": 6.14,
-   "dur": 2.44
+   "end": 4.38,
+   "dur": 2.12
   },
   {
    "id": "clouds",
    "src": "assets/footage/pixabay-95188.mp4",
    "cue": "ที่ว่าคือ",
-   "word_at": 6.22,
-   "start": 6.14,
+   "word_at": 4.46,
+   "start": 4.38,
    "beat": "setup",
-   "end": 8.82,
-   "dur": 2.68
+   "end": 6.26,
+   "dur": 1.88
   },
   {
    "id": "ground",
    "src": null,
    "cue": "กลางคืนพื้น",
-   "word_at": 8.9,
-   "start": 8.82,
+   "word_at": 6.34,
+   "start": 6.26,
    "beat": "explain",
-   "end": 11.0,
-   "dur": 2.18
+   "end": 8.22,
+   "dur": 1.96
   },
   {
    "id": "ir",
    "src": null,
    "cue": "อินฟราเรด",
-   "word_at": 11.08,
-   "start": 11.0,
+   "word_at": 8.3,
+   "start": 8.22,
    "beat": "explain",
-   "end": 13.6,
-   "dur": 2.6
+   "end": 10.28,
+   "dur": 2.06
   },
   {
    "id": "hold",
    "src": null,
    "cue": "ช่วยกักไว้",
-   "word_at": 13.68,
-   "start": 13.6,
+   "word_at": 10.36,
+   "start": 10.28,
    "beat": "explain",
-   "end": 15.9,
-   "dur": 2.3
-  },
-  {
-   "id": "dry",
-   "src": "assets/footage/pixabay-21799.jpg",
-   "cue": "แห้งมาก",
-   "word_at": 15.98,
-   "start": 15.9,
-   "beat": "explain",
-   "end": 17.36,
-   "dur": 1.46
+   "end": 11.58,
+   "dur": 1.3
   },
   {
    "id": "nowater",
    "src": null,
-   "cue": "แทบไม่มี",
-   "word_at": 17.44,
-   "start": 17.36,
+   "cue": "แห้งมาก",
+   "word_at": 11.66,
+   "start": 11.58,
    "beat": "explain",
-   "end": 18.78,
-   "dur": 1.42
+   "end": 13.02,
+   "dur": 1.44
   },
   {
    "id": "clear",
    "src": "assets/footage/pixabay-5742416.jpg",
    "cue": "ฟ้าก็โปร่ง",
-   "word_at": 18.86,
-   "start": 18.78,
+   "word_at": 13.1,
+   "start": 13.02,
    "beat": "explain",
-   "end": 20.44,
-   "dur": 1.66
+   "end": 14.52,
+   "dur": 1.5
   },
   {
    "id": "escape",
    "src": null,
    "cue": "หนีขึ้นฟ้า",
-   "word_at": 20.52,
-   "start": 20.44,
+   "word_at": 14.6,
+   "start": 14.52,
    "beat": "reveal",
-   "end": 22.04,
-   "dur": 1.6
-  },
-  {
-   "id": "sand",
-   "src": "assets/footage/pixabay-10407209.jpg",
-   "cue": "ส่วนทราย",
-   "word_at": 22.12,
-   "start": 22.04,
-   "beat": "twist",
-   "end": 24.76,
-   "dur": 2.72
-  },
-  {
-   "id": "helper",
-   "src": null,
-   "cue": "ตัวช่วยเสริม",
-   "word_at": 24.84,
-   "start": 24.76,
-   "beat": "twist",
-   "end": 26.26,
-   "dur": 1.5
+   "end": 15.86,
+   "dur": 1.34
   },
   {
    "id": "notall",
    "src": "assets/footage/pixabay-4134934.jpg",
    "cue": "ไม่ได้หนาวทุกที่",
-   "word_at": 26.34,
-   "start": 26.26,
+   "word_at": 15.94,
+   "start": 15.86,
    "beat": "twist",
-   "end": 28.0,
-   "dur": 1.74
+   "end": 17.22,
+   "dur": 1.36
   },
   {
    "id": "dv",
    "src": null,
-   "cue": "Death Valley",
-   "word_at": 28.08,
-   "start": 28.0,
+   "cue": "เดธแวลลีย์",
+   "word_at": 17.3,
+   "start": 17.22,
    "beat": "twist",
-   "end": 30.06,
-   "dur": 2.06
+   "end": 18.5,
+   "dur": 1.28
   },
   {
    "id": "dvyr",
    "src": null,
    "cue": "ฤดูร้อนปี",
-   "word_at": 30.14,
-   "start": 30.06,
+   "word_at": 18.58,
+   "start": 18.5,
    "beat": "twist",
-   "end": 33.04,
-   "dur": 2.98
+   "end": 20.74,
+   "dur": 2.24
   },
   {
    "id": "dvnum",
    "src": null,
    "cue": "เกือบ",
-   "word_at": 33.12,
-   "start": 33.04,
+   "word_at": 20.82,
+   "start": 20.74,
    "beat": "twist",
    "hit": "92",
-   "hit_at": 33.48,
-   "end": 35.46,
-   "dur": 2.42
+   "hit_at": 21.26,
+   "end": 22.9,
+   "dur": 2.16
   },
   {
    "id": "share",
    "src": "assets/footage/pixabay-241224.mp4",
    "cue": "ส่งให้เพื่อน",
-   "word_at": 35.54,
-   "start": 35.46,
+   "word_at": 22.98,
+   "start": 22.9,
    "beat": "share",
-   "end": 36.26,
-   "dur": 0.8
+   "end": 23.8,
+   "dur": 0.9
   },
   {
    "id": "share2",
    "src": "assets/footage/pixabay-38084.mp4",
    "cue": "ทะเลทรายหนาวทุกที่",
-   "word_at": 36.34,
-   "start": 36.26,
+   "word_at": 23.88,
+   "start": 23.8,
    "beat": "share",
-   "end": 38.64,
-   "dur": 2.38
+   "end": 25.48,
+   "dur": 1.68
   },
   {
    "id": "camp",
    "src": "assets/footage/pixabay-8199764.jpg",
    "cue": "ใครเคยนอน",
-   "word_at": 38.72,
-   "start": 38.64,
+   "word_at": 25.56,
+   "start": 25.48,
    "beat": "cta",
-   "end": 40.78,
-   "dur": 2.14
+   "end": 27.42,
+   "dur": 1.94
   },
   {
    "id": "loop",
    "src": null,
    "cue": "เมนต์",
-   "word_at": 40.86,
-   "start": 40.78,
+   "word_at": 27.5,
+   "start": 27.42,
    "beat": "loop",
-   "end": 41.664,
-   "dur": 0.884
+   "end": 28.185,
+   "dur": 0.765
   }
  ]
 }
