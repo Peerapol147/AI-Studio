@@ -89,3 +89,41 @@ def toward_bg(cut, original, box):
     d = b - i
     n = float(np.linalg.norm(d))
     return float(np.dot(e - i, d) / n) if n > 1 else 0.0
+
+
+OPAQUE_BAND = 0.30   # opaque_toward above this = WARN: a solid band round the subject leaning to the backdrop
+
+
+def opaque_toward(cut, original, box):
+    """Like toward_bg but for the OPAQUE outer 0-4 px of the subject vs 6-14 px inside, as a fraction of the way
+    from the inner colour to the backdrop colour. Catches a solid glow/backdrop band that rembg kept as subject
+    (v3.8 review round 3: the child's hair). Natural rim light scores high too (a white T-shirt against bright
+    sky: 0.49), so it is a WARN pointing at the edge sheet, never an ERROR."""
+    cut = cut.convert('RGBA')
+    A = cut.split()[3]
+    a = np.asarray(A, dtype=np.float32) / 255
+    C = np.asarray(cut.convert('RGB'), dtype=np.float32)
+    O = np.asarray(original.convert('RGB').crop(tuple(box)), dtype=np.float32)
+    if O.shape[:2] != a.shape:
+        return 0.0
+    f = lambda k: np.asarray(A.filter(ImageFilter.MinFilter(k)), dtype=np.float32) / 255
+    edge = (a > 0.98) & (f(9) < 0.5)
+    ring = (f(13) > 0.98) & (f(29) < 0.5)
+    bgm = (a < 0.05) & (np.asarray(A.filter(ImageFilter.MaxFilter(31)), dtype=np.float32) / 255 > 0.5)
+    if edge.sum() < 100 or ring.sum() < 100 or bgm.sum() < 100:
+        return 0.0
+    e, i, b = C[edge].mean(0), C[ring].mean(0), O[bgm].mean(0)
+    d = b - i
+    n = float(np.linalg.norm(d))
+    return float(np.dot(e - i, d) / n / n) if n > 1 else 0.0
+
+
+def edge_points(alpha, n=6):
+    """n points spread along the subject's outline (x, y in the cut-out), for the edge sheet."""
+    a = np.asarray(alpha, dtype=np.uint8) > 128
+    inner = np.asarray(alpha.filter(ImageFilter.MinFilter(3)), dtype=np.uint8) > 128
+    ys, xs = np.nonzero(a & ~inner)
+    if not len(xs):
+        return []
+    order = np.argsort(np.arctan2(ys - ys.mean(), xs - xs.mean()))
+    return [(int(xs[order[k]]), int(ys[order[k]])) for k in np.linspace(0, len(order) - 1, n).astype(int)]

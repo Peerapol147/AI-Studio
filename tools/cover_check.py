@@ -36,7 +36,9 @@ ERROR (exit 1):
   - A and B with the same hero photo (same photos.json source:id): A/B must test two pictures
   - a formal/written word in the cover text (by word with pythainlp: pip install pythainlp; else substrings) (ข้อความต้องผ่านขั้นเกลาภาษาพูด style.md); --final: no "draft" (the
     text before the spoken-Thai pass) in a cover entry
-WARN: images missing (not final), no earlier cover images found to compare, no "draft" (not final), upscale.
+  - --final: a cover whose edge sheet (covers/edge-<id>.png) was not looked at (covers[].edge_checked != true)
+WARN: images missing (not final), no earlier cover images found to compare, no "draft" (not final), upscale,
+  edge not looked at yet (not final), a solid edge band leaning to the old backdrop (cutout_edge.opaque_toward).
 Writes <project>/covers/cover-<id>-200.png (what a phone grid shows) and covers/compare.png (this episode's A/B next to
 up to 6 earlier covers of the channel): the director looks at compare.png before sending.
 Thresholds are tool settings from the feedback (2 lines, 200 px), not research numbers. The v3.8 image thresholds were
@@ -368,6 +370,45 @@ def formal_words(text):
         return out
 
 
+def edge_review(geo, vid, cdir, photos, cover, img, final):
+    """Edge sheet covers/edge-<id>.png: 6 crops x2 of the RENDERED cover along the hero's outline (what a viewer sees).
+    A solid backdrop/glow band that rembg kept as subject is not reliably measurable (natural rim light looks the
+    same to a pixel test), so a person looks: --final needs covers[].edge_checked = true (v3.8 review round 3)."""
+    from PIL import Image
+    import cutout_edge
+    errs, warns = [], []
+    by_role = {p.get('role'): p for p in photos}
+    im = Image.open(img).convert('RGB')
+    tiles = []
+    for h in [i for i in geo.get('items', []) if i['kind'] == 'hero']:
+        p = by_role.get(h.get('role'))
+        if not p or not p.get('cutout') or not (cdir / p['cutout']).is_file():
+            continue
+        cut = Image.open(cdir / p['cutout'])
+        orig = cdir / p.get('file', '')
+        if p.get('cut_box') and orig.is_file():
+            ob = cutout_edge.opaque_toward(cut, Image.open(orig), p['cut_box'])
+            if ob > cutout_edge.OPAQUE_BAND:
+                warns.append(f'cover {vid}: hero {h["role"]} has a solid lighter band at its edge leaning to the old '
+                             f'backdrop ({ob:.2f}): look at covers/edge-{vid}.png (natural rim light also scores high)')
+        sc = h.get('scale') or 1
+        for x, y in cutout_edge.edge_points(cut.split()[3]):
+            cx, cy = h['x'] + x * sc, h['y'] + y * sc
+            if 0 <= cx < im.width and 0 <= cy < im.height:
+                box = (int(cx - 90), int(cy - 90), int(cx + 90), int(cy + 90))
+                tiles.append(im.crop(box).resize((360, 360), Image.LANCZOS))
+    if tiles:
+        sheet = Image.new('RGB', (3 * 370 + 10, ((len(tiles) + 2) // 3) * 370 + 10), (30, 30, 30))
+        for k, t in enumerate(tiles):
+            sheet.paste(t, (10 + (k % 3) * 370, 10 + (k // 3) * 370))
+        sheet.save(cdir / f'edge-{vid}.png')
+        if not cover.get('edge_checked'):
+            (errs if final else warns).append(
+                f'cover {vid}: open covers/edge-{vid}.png (the hero\'s outline x2) and look for a white/grey/glow band '
+                f'or a cut through the subject, then set "edge_checked": true in look.json covers[] ("ซูมดูขอบทุกครั้ง")')
+    return errs, warns
+
+
 def text_rules(c, final):
     """(errors, warnings): formal words, the spoken-Thai pass recorded as "draft"."""
     vid, text = c.get('id', '?'), ' '.join(c.get('lines') or [])
@@ -463,6 +504,9 @@ def check(root, project, final=False, use_git=True):
         warns += w3
         sm, e2 = small_and_contrast(img, geo, vid, cdir / f'cover-{vid}-{SMALL}.png')
         errs += e2 + look_errors(sm, vid)
+        e4, w4 = edge_review(geo, vid, cdir, photos, next((c for c in covers if c.get('id') == vid), {}), img, final)
+        errs += e4
+        warns += w4
         mine.append((vid, sm))
     if mine:
         m = look.ID_RE.match(project.name)

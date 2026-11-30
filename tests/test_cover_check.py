@@ -14,9 +14,9 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import cover_check  # noqa: E402
 
 GOOD = [{'id': 'a', 'lines': ['ร่างกายเรา', 'มี*อะไหล่*!?'], 'layout': 'hero', 'photos': {'hero': 'hero', 'bg': 'bg'},
-         'draft': ['ร่างกายของเรา', 'มีอะไหล่สำรอง']},
+         'draft': ['ร่างกายของเรา', 'มีอะไหล่สำรอง'], 'edge_checked': True},
         {'id': 'b', 'lines': ['หมอ*ตัด*เส้นนี้', 'ไปใช้ได้!?'], 'layout': 'zoom', 'photos': {'hero': 'heroB', 'bg': 'bg'},
-         'draft': ['แพทย์ตัดเส้นเอ็นนี้', 'ไปใช้งานได้']}]
+         'draft': ['แพทย์ตัดเส้นเอ็นนี้', 'ไปใช้งานได้'], 'edge_checked': True}]
 
 
 def noise(w, h, seed=1, dark=True, flat=False):
@@ -278,6 +278,19 @@ def test_backdrop_ring_on_a_defringed_hero_is_a_warning(tmp_path):
     (d / 'covers' / 'photos.json').write_text(json.dumps(pj))
     res = run(d, '--no-git')
     assert res.returncode == 0 and 'WARN  cover a: hero hero soft edge leans toward the old backdrop' in res.stdout
+
+
+def test_edge_sheet_must_be_looked_at(tmp_path):
+    """Review round 3: rembg can keep a solid backdrop/glow band no pixel test separates from rim light -> a zoom
+    sheet of the outline from the rendered cover, and --final needs edge_checked."""
+    covers = [dict(GOOD[0]), {k: v for k, v in GOOD[1].items() if k != 'edge_checked'}]
+    d = good_ep(repo(tmp_path), covers=covers)
+    res = run(d, '--no-git')
+    assert res.returncode == 0 and 'WARN  cover b: open covers/edge-b.png' in res.stdout
+    sheet = Image.open(d / 'covers' / 'edge-a.png')
+    assert sheet.width == 3 * 370 + 10 and sheet.height >= 370
+    res = run(d, '--final', '--no-git')
+    assert res.returncode == 1 and 'ERROR cover b: open covers/edge-b.png' in res.stdout and 'cover a: open' not in res.stdout
 
 
 def test_formal_words_by_word_not_substring():

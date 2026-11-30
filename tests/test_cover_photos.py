@@ -186,3 +186,19 @@ def test_defringe_removes_the_backdrop_ring():
     assert clean.split()[3].tobytes() == cut.split()[3].tobytes()          # alpha untouched
     r, g, b, a = clean.getpixel((150, 38))                                   # a feathered pixel outside the subject
     assert a > 0 and r < 120 and g < 100                                     # carries the subject colour, not white
+
+
+def test_opaque_band_and_edge_points():
+    import cutout_edge as ce
+    orig = Image.new('RGB', (300, 300), (250, 250, 250))
+    ImageDraw.Draw(orig).ellipse([40, 40, 260, 260], fill=(60, 40, 30))
+    a = Image.new('L', (300, 300), 0)
+    ImageDraw.Draw(a).ellipse([40, 40, 260, 260], fill=255)
+    clean = orig.convert('RGBA'); clean.putalpha(a)
+    band = orig.copy()
+    ImageDraw.Draw(band).ellipse([40, 40, 260, 260], outline=(235, 230, 225), width=4)    # solid glow kept as subject
+    band = band.convert('RGBA'); band.putalpha(a)
+    assert ce.opaque_toward(clean, orig, (0, 0, 300, 300)) < 0.05
+    assert ce.opaque_toward(band, orig, (0, 0, 300, 300)) > ce.OPAQUE_BAND
+    pts = ce.edge_points(a)
+    assert len(pts) == 6 and all(abs(((x - 150) ** 2 + (y - 150) ** 2) ** .5 - 110) < 4 for x, y in pts)

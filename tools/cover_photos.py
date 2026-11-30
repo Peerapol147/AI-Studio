@@ -227,7 +227,7 @@ def key_cut(im, tol=48):
     return out
 
 
-def cutout(project, role, model=MODEL, key=False):
+def cutout(project, role, model=MODEL, key=False, shrink=0):
     """Background removal (rembg, or --key for a plain backdrop) -> photos/<role>-cut.png trimmed to the subject."""
     from PIL import Image, ImageFilter
     f, data = _photos(project)
@@ -245,7 +245,8 @@ def cutout(project, role, model=MODEL, key=False):
             sys.exit('pip install rembg  (downloads the model once, ~200 MB), or --key for a plain backdrop')
         cut = rembg.remove(im, session=rembg.new_session(model), post_process_mask=True)
     a = cut.split()[3]
-    a = a.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))   # eat the 1-px halo of the old bg
+    a = a.filter(ImageFilter.MinFilter(3 + 2 * shrink)).filter(ImageFilter.GaussianBlur(1.2))  # eat the old bg's halo
+    # (--shrink N eats N px more: an opaque white/grey line the model kept, seen on covers/edge-<id>.png)
     cut.putalpha(a)
     box = a.point(lambda v: 255 if v > 24 else 0).getbbox()
     if not box:
@@ -259,7 +260,7 @@ def cutout(project, role, model=MODEL, key=False):
     holes = hole_share(cut.split()[3])
     touch = edges_touched(a, box)
     cover = sum(1 for v in (lambda b: b.get_flattened_data() if hasattr(b, "get_flattened_data") else b.getdata())(cut.split()[3]) if v > 128) / (cut.width * cut.height)
-    e.update(cutout=f'photos/{role}-cut.png', cut_model=model, cut_box=list(box), defringe=True)
+    e.update(cutout=f'photos/{role}-cut.png', cut_model=model, cut_box=list(box), defringe=True, shrink=shrink)
     f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     e['cut_holes'] = round(holes, 3)
     e['touch'] = touch
@@ -346,7 +347,7 @@ def restore(project):
         get(project, p['role'], f'{p["source"]}:{p["id"]}', keep.get('note', ''))
         if p.get('cutout'):
             m = p.get('cut_model') or MODEL
-            cutout(project, p['role'], MODEL if m == 'key' else m, key=(m == 'key'))
+            cutout(project, p['role'], MODEL if m == 'key' else m, key=(m == 'key'), shrink=p.get('shrink', 0))
     return bad
 
 
@@ -369,6 +370,7 @@ def main(argv=None):
     c = sp.add_parser('cutout'); c.add_argument('project', type=pathlib.Path); c.add_argument('role')
     c.add_argument('--model', default=MODEL)
     c.add_argument('--key', action='store_true', help='plain one-colour backdrop: flood-fill key instead of rembg')
+    c.add_argument('--shrink', type=int, default=0, help='erode the edge N px more (a line of old backdrop kept)')
     k = sp.add_parser('credits'); k.add_argument('project', type=pathlib.Path)
     r = sp.add_parser('restore'); r.add_argument('project', type=pathlib.Path)
     df = sp.add_parser('defringe'); df.add_argument('project', type=pathlib.Path); df.add_argument('role')
@@ -378,7 +380,7 @@ def main(argv=None):
     if a.cmd == 'get':
         return get(a.project.resolve(), a.role, a.ref, a.note)
     if a.cmd == 'cutout':
-        return cutout(a.project.resolve(), a.role, a.model, a.key)
+        return cutout(a.project.resolve(), a.role, a.model, a.key, a.shrink)
     if a.cmd == 'defringe':
         return defringe_cmd(a.project.resolve(), a.role)
     if a.cmd == 'restore':
