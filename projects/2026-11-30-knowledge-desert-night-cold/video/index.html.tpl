@@ -190,7 +190,7 @@ DIA.innerHTML=`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="po
 </defs>
 <rect width="1080" height="1920" fill="url(#dsky)"/>
 <g id="dstars">${STARS.map((s,i)=>`<circle id="ds${i}" cx="${s[0]}" cy="${s[1]}" r="${s[2]}" fill="var(--text)"/>`).join('')}</g>
-<circle cx="900" cy="470" r="70" fill="var(--text)" opacity=".95" filter="url(#dglow)"/><circle cx="930" cy="450" r="64" fill="var(--bg)"/>
+<g id="dmoon"><circle cx="900" cy="470" r="70" fill="var(--text)" opacity=".95" filter="url(#dglow)"/><circle cx="930" cy="450" r="64" fill="var(--bg)"/></g>
 <path d="M0 1290 C 160 1210 300 1190 470 1250 C 640 1310 800 1220 1080 1270 L1080 1920 L0 1920Z" fill="var(--bg2)" opacity=".9"/>
 <g id="dbl" opacity="0"><path id="dblp" d="M-40 860 C 120 760 220 940 380 840 C 540 740 640 940 800 840 C 920 770 1020 880 1120 820 L1120 1010 C 1000 1060 900 960 780 1020 C 620 1100 520 980 380 1030 C 240 1080 120 990 -40 1040Z" fill="url(#dblg)" stroke="var(--text)" stroke-opacity=".7" stroke-width="5" stroke-linejoin="round"/>
 <path d="M0 930 C 140 860 240 1000 400 920 S 700 860 820 930 S 1000 900 1080 880" fill="none" stroke="var(--text)" stroke-opacity=".6" stroke-width="4" stroke-dasharray="22 18" stroke-linecap="round"/>
@@ -231,6 +231,7 @@ function dia(tt){
   for(let i=0;i<7;i++){ const el=$('df'+i); const q=((tt*0.8+i*0.19)%1+1)%1, x=130+i*136, y=ceil+30+q*230;
     if(reflO<0.02){ el.setAttribute('d','M0 0'); continue; }
     el.setAttribute('d',`M${x} ${y} V${y+70} M${x-20} ${y+48} L${x} ${y+74} L${x+20} ${y+48}`); el.style.opacity=f2(reflO*Math.sin(Math.PI*q)); }
+  $('dmoon').style.opacity=phase==='blanket'&&w!==W3?'0':'1';
   chipSet(chip); $('dchip').style.opacity=chip?f2(clamp((tt-w[0])/0.12)):'0';
 }
 function episode(tt){ t=tt; dia(tt);

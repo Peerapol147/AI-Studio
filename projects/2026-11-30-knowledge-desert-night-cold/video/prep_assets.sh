@@ -18,7 +18,7 @@ img(){ # name src [extra eq]  (Pixabay stills are <= 1280 px: card on a blurred 
 vid hook    pixabay-7356.mp4 6 "crop=404:720:489:0"
 img night   pixabay-10398079.jpg
 vid clouds  pixabay-95188.mp4 4
-img clear   pixabay-10324870.jpg
+img clear   pixabay-9937087.jpg
 img notall  pixabay-4134934.jpg
 vid share   pixabay-241224.mp4 4 "crop=810:1440:1100:0"
 vid share2  pixabay-38084.mp4 3 "crop=404:720:377:0"
