@@ -9,3 +9,4 @@ projects/*/video/assets/
 __pycache__/
 # hyperframes CLI cache / studio state (per machine, regenerated on every check/render)
 .hyperframes/
+projects/*/covers/photos/

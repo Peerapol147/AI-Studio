@@ -1,0 +1,123 @@
+"""tools/cover_photos.py (v3.8 photo covers): source search + licence/AI check + photos.json + cut-out quality report.
+No network: fetch() is replaced in-process; rembg is replaced by a fake that cuts an ellipse."""
+import json, pathlib, sys, types
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+pytest.importorskip('PIL')
+from PIL import Image, ImageDraw  # noqa: E402
+
+sys.path.insert(0, str(ROOT / 'tools'))
+import cover_photos as cp  # noqa: E402
+
+
+def pix_hit(id_, ai=False, tags='camel, desert', desc='Resting camel', w=3024, h=4032):
+    return {'id': id_, 'pageURL': f'https://pixabay.com/photos/x-{id_}/', 'tags': tags, 'description': desc,
+            'heading': 'Camel photo', 'user': 'Alcantrez', 'isAiGenerated': ai, 'imageWidth': w, 'imageHeight': h,
+            'largeImageURL': f'https://cdn.example/{id_}_1280.jpg', 'previewURL': 'p'}
+
+
+@pytest.fixture
+def net(monkeypatch, tmp_path):
+    """Fake fetch: API URLs answer from `routes`, image URLs write a real JPEG."""
+    routes = {}
+
+    def fetch(url, out='-', headers=()):
+        for k, v in routes.items():
+            if k in url:
+                return json.dumps(v).encode()
+        im = Image.new('RGB', (853, 1280), (200, 120, 40))
+        ImageDraw.Draw(im).ellipse([200, 300, 650, 1100], fill=(90, 50, 20))
+        im.save(out, 'JPEG')
+        return b''
+    monkeypatch.setattr(cp, 'fetch', fetch)
+    monkeypatch.setenv('PIXABAY_API_KEY', 'test-not-a-key')
+    return routes
+
+
+def test_ai_flag_words_and_source_label():
+    assert cp.ai_flag('camel, desert') == 'ok'
+    assert cp.ai_flag('camel, ai generated, desert') == 'ai'
+    assert cp.ai_flag('made with Midjourney') == 'ai'
+    assert cp.ai_flag('fine', flag=True) == 'ai'
+
+
+def test_pixabay_hits_flag_ai_and_size(net):
+    net['pixabay.com/api'] = {'hits': [pix_hit(1), pix_hit(2, ai=True), pix_hit(3, tags='robot, ai-generated')]}
+    hits = cp.pixabay_hits(q='camel')
+    assert [h['ai'] for h in hits] == ['ok', 'ai', 'ai']
+    assert (hits[0]['w'], hits[0]['h']) == (960, 1280)            # API large image = 1280 px long side
+    assert hits[0]['license'] == 'Pixabay Content License' and 'isAiGenerated=False' in hits[0]['ai_check']
+
+
+def test_get_writes_photos_json_and_refuses_ai(net, tmp_path):
+    p = tmp_path / 'projects' / '2026-11-30-knowledge-x'
+    p.mkdir(parents=True)
+    net['pixabay.com/api'] = {'hits': [pix_hit(5778750)]}
+    assert cp.get(p, 'hero', 'pixabay:5778750') == 0
+    data = json.loads((p / 'covers' / 'photos.json').read_text())
+    e = data['photos'][0]
+    assert e['role'] == 'hero' and e['file'] == 'photos/hero.jpg' and e['ai'] == 'ok'
+    assert e['author'] == 'Alcantrez' and e['page'].endswith('x-5778750/') and (e['width'], e['height']) == (853, 1280)
+    assert (p / 'covers' / 'photos' / 'hero.jpg').exists()
+    cp.get(p, 'hero', 'pixabay:5778750', note='again')            # same role replaced, not duplicated
+    assert len(json.loads((p / 'covers' / 'photos.json').read_text())['photos']) == 1
+    net['pixabay.com/api'] = {'hits': [pix_hit(9, ai=True)]}
+    with pytest.raises(SystemExit, match='AI generated'):
+        cp.get(p, 'bg', 'pixabay:9')
+
+
+def test_wikimedia_keeps_free_licences_only(net):
+    def page(title, lic):
+        return {'title': title, 'imageinfo': [{'descriptionurl': 'u', 'url': 'x', 'thumburl': 'x', 'thumbwidth': 2000,
+                                               'thumbheight': 1500, 'extmetadata': {'LicenseShortName': {'value': lic},
+                                                                                    'Artist': {'value': '<a>Me</a>'}}}]}
+    net['commons.wikimedia.org'] = {'query': {'pages': {'1': page('File:a.jpg', 'CC BY-SA 4.0'), '2': page('File:b.jpg', 'CC BY-NC 2.0'),
+                                                        '3': page('File:c.jpg', 'Public domain'), '4': page('File:d.jpg', 'Fair use')}}}
+    hits = cp.wikimedia_hits(q='camel')
+    assert [h['id'] for h in hits] == ['File:a.jpg', 'File:c.jpg'] and hits[0]['author'] == 'Me'
+
+
+def test_smithsonian_cc0_only(net):
+    def row(i, access):
+        return {'id': i, 'title': 'Camel', 'content': {'descriptiveNonRepeating': {'record_link': 'r', 'online_media': {'media': [
+            {'type': 'Images', 'usage': {'access': access}, 'content': 'img', 'thumbnail': 't', 'resources': []}]}}}}
+    net['api.si.edu'] = {'response': {'rows': [row('a', 'CC0'), row('b', 'Usage conditions apply')]}}
+    hits = cp.smithsonian_hits(q='camel')
+    assert [h['id'] for h in hits] == ['a'] and hits[0]['license'].startswith('CC0')
+
+
+def test_edges_and_holes():
+    a = Image.new('L', (100, 100), 0)
+    ImageDraw.Draw(a).rectangle([0, 30, 70, 99], fill=255)       # runs into the left and bottom of the photo
+    assert cp.edges_touched(a, (0, 30, 71, 100)) == ['bottom', 'left']
+    ring = Image.new('L', (200, 200), 0)
+    ImageDraw.Draw(ring).ellipse([20, 20, 180, 180], fill=255)
+    assert cp.hole_share(ring) == 0
+    ImageDraw.Draw(ring).ellipse([70, 70, 130, 130], fill=0)      # a hole punched into the subject
+    assert cp.hole_share(ring) > cp.HOLES
+
+
+def test_cutout_with_fake_model_records_touch_and_credits(net, tmp_path, monkeypatch, capsys):
+    p = tmp_path / 'projects' / '2026-11-30-knowledge-x'
+    p.mkdir(parents=True)
+    net['pixabay.com/api'] = {'hits': [pix_hit(7)]}
+    cp.get(p, 'hero', 'pixabay:7')
+
+    def remove(im, session=None, post_process_mask=False):
+        out = im.convert('RGBA')
+        a = Image.new('L', im.size, 0)
+        ImageDraw.Draw(a).ellipse([200, 300, 650, im.height + 200], fill=255)   # cut by the bottom of the photo
+        out.putalpha(a)
+        return out
+    monkeypatch.setitem(sys.modules, 'rembg', types.SimpleNamespace(remove=remove, new_session=lambda m: m))
+    assert cp.cutout(p, 'hero') == 0
+    e = json.loads((p / 'covers' / 'photos.json').read_text())['photos'][0]
+    assert e['cutout'] == 'photos/hero-cut.png' and e['cut_model'] == cp.MODEL and e['touch'] == ['bottom']
+    cut = Image.open(p / 'covers' / 'photos' / 'hero-cut.png')
+    assert cut.mode == 'RGBA' and cut.width < 853                 # trimmed to the subject
+    capsys.readouterr()
+    cp.credits(p)
+    line = capsys.readouterr().out
+    assert 'Alcantrez via Pixabay (Pixabay Content License)' in line and 'ตัดพื้นหลัง' in line
