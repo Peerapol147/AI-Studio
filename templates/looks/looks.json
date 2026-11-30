@@ -184,6 +184,12 @@
     },
     "slide": {
       "label": "สไลด์ขึ้นแนวตั้ง (เหมือนไถฟีด)"
+    },
+    "wipe": {
+      "label": "mask wipe เฉียงกวาดเปิด (v3.8)"
+    },
+    "iris": {
+      "label": "mask วงกลมขยายเปิดจากกลางจอ (v3.8)"
     }
   },
   "music_mood": {
@@ -238,5 +244,80 @@
     "music_mood": null,
     "voice": "george",
     "music_file": null
+  },
+  "fx": {
+    "_doc": "dev v3.8 (ผู้ใช้ 2026-11-30 \"ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก\"): ชุดลูกเล่นต่อตอน look.json \"fx\" = {text, hit, impact, cut, ramp, beat}. tools/look.py pick สุ่มทุกช่องให้ต่างจากตอนก่อน (กัน inauthentic content); ไม่มี \"fx\" ใน look.json = build_index สุ่มจาก hash ของ look. ความหนาแน่นลูกเล่นสูงทั้งคลิปเสมอ (ไม่ใช่ช่องสุ่ม) — ดู templates/brainrot-v3/TEMPLATE.md หัวข้อ motion v3.8",
+    "text": {
+      "pop": {
+        "label": "คำเด้งขยายทีละคำ (spring)"
+      },
+      "bounce": {
+        "label": "คำตกลงมาเด้งทีละคำ"
+      },
+      "typewriter": {
+        "label": "พิมพ์ทีละคำ (กวาดเปิดซ้ายไปขวา)"
+      },
+      "slam": {
+        "label": "คำกระแทกจากใหญ่ลงเล็ก"
+      },
+      "scalein": {
+        "label": "คำขยายจากจุดเล็ก + เบลอเป็นคม"
+      }
+    },
+    "hit": {
+      "slam": {
+        "label": "คำสำคัญกระแทกลงจอ"
+      },
+      "pop": {
+        "label": "คำสำคัญเด้งใหญ่ + ส่าย"
+      },
+      "scalein": {
+        "label": "คำสำคัญซูมเข้า + เบลอเป็นคม"
+      },
+      "bounce": {
+        "label": "คำสำคัญตกลงเด้ง"
+      }
+    },
+    "impact": {
+      "shake": {
+        "label": "จอสั่น (impact) ตรงคำแรง"
+      },
+      "punch": {
+        "label": "ซูมเด้ง (zoom punch) ตรงคำแรง"
+      },
+      "glitch": {
+        "label": "glitch / RGB split สั้น 0.15 วิ ตรงคำแรง"
+      }
+    },
+    "cut": {
+      "kick": {
+        "label": "ช็อตใหม่เด้งเข้า 1.12 -> 1"
+      },
+      "blur": {
+        "label": "ช็อตใหม่เบลอเป็นคม 0.15 วิ"
+      },
+      "glitch": {
+        "label": "ช็อตใหม่ glitch 0.1 วิ"
+      },
+      "whip": {
+        "label": "ช็อตใหม่ปัดเบลอแนวนอน"
+      }
+    },
+    "ramp": {
+      "on": {
+        "label": "กล้อง speed ramp: พุ่งออกจากจุดตัด ช้ากลางช็อต เร่งเข้าจุดตัดถัดไป"
+      },
+      "off": {
+        "label": "กล้อง push ปกติ (v3.7)"
+      }
+    },
+    "beat": {
+      "pulse": {
+        "label": "ภาพเต้นเบาๆ ตามจังหวะเพลง (ต้องมี assets/audio/beats.json จาก tools/beats.py)"
+      },
+      "edge": {
+        "label": "ขอบจอเรืองแสงสี accent ตามจังหวะเพลง"
+      }
+    }
   }
 }
