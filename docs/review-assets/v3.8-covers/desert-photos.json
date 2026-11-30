@@ -1,0 +1,61 @@
+{
+ "photos": [
+  {
+   "role": "hero",
+   "file": "photos/hero.jpg",
+   "source": "pixabay",
+   "id": "5778750",
+   "page": "https://pixabay.com/photos/camel-desert-sahara-artiodactyla-5778750/",
+   "title": "Resting camel in desert dunes photo",
+   "author": "Alcantrez",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 960,
+   "height": 1280,
+   "note": "",
+   "cutout": "photos/hero-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    0,
+    340,
+    863,
+    1268
+   ],
+   "cut_holes": 0.096,
+   "touch": [
+    "left"
+   ]
+  },
+  {
+   "role": "bg",
+   "file": "photos/bg.jpg",
+   "source": "pixabay",
+   "id": "3281138",
+   "page": "https://pixabay.com/photos/astronomy-galaxy-moon-sky-space-3281138/",
+   "title": "Desert dune under the Milky Way and moon Photo",
+   "author": "farahjamalalfatly",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 852,
+   "height": 1280,
+   "note": ""
+  },
+  {
+   "role": "bg2",
+   "file": "photos/bg2.jpg",
+   "source": "pixabay",
+   "id": "4134918",
+   "page": "https://pixabay.com/photos/desert-sahara-sand-landscape-dry-4134918/",
+   "title": "Sahara sand dunes under blue sky Photo",
+   "author": "Wolfgang_Hasselmann",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 853,
+   "height": 1280,
+   "note": ""
+  }
+ ]
+}
