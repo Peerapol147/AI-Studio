@@ -3,8 +3,8 @@
  "lead": 0.08,
  "duration": 28.185,
  "inputs": {
-  "shots.json": "37d5542f8c46830e917a4f1cb664444cba28c0f16dce905d3e8aa9a12af75599",
-  "footage.json": "e9669ba38662dee6c288a9c22b715c271d826530cac8f3ec5feda4e55ab0dce6",
+  "shots.json": "3303d0b6a19a165271595968f34fc2038392ffb6db737b92b90c13932ea566dd",
+  "footage.json": "a90d51fe488af6b3f74f2a5c9ee46e957f1083868a2d7280b3d43ec6030a01c8",
   "assets/audio/words.json": "aa68f1453bb4153e9766986a6ca621ccddb8582615fd01f7c7fed1e275f3e317"
  },
  "shots": [
@@ -91,7 +91,7 @@
   },
   {
    "id": "clear",
-   "src": "assets/footage/pixabay-5742416.jpg",
+   "src": "assets/footage/pixabay-10324870.jpg",
    "cue": "ฟ้าก็โปร่ง",
    "word_at": 13.1,
    "start": 13.02,
@@ -121,7 +121,7 @@
   },
   {
    "id": "dv",
-   "src": null,
+   "src": "assets/footage/nasa-PIA25482.jpg",
    "cue": "เดธแวลลีย์",
    "word_at": 17.3,
    "start": 17.22,
@@ -131,7 +131,7 @@
   },
   {
    "id": "dvyr",
-   "src": null,
+   "src": "assets/footage/nasa-PIA25482.jpg",
    "cue": "ฤดูร้อนปี",
    "word_at": 18.58,
    "start": 18.5,
@@ -141,7 +141,7 @@
   },
   {
    "id": "dvnum",
-   "src": null,
+   "src": "assets/footage/nasa-PIA25482.jpg",
    "cue": "เกือบ",
    "word_at": 20.82,
    "start": 20.74,

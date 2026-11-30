@@ -54,6 +54,6 @@ if (c.badge) bd.textContent = c.badge; else bd.remove();
 const art = document.getElementById('art');
 const ph = (src, h, extra='') => `<div style="width:900px;height:${h}px;background:url(${src}) center/cover;border-radius:36px;box-shadow:0 0 0 10px var(--ink),0 24px 50px rgba(0,0,0,.5);${extra}"></div>`;
 if (v === 'b') art.innerHTML = ph('assets/notall.jpg', 440) + `<div style="height:20px"></div>` + ph('assets/night.jpg', 440);
-else art.innerHTML = ph('assets/night.jpg', 900, 'transform:rotate(-2deg)');
+else art.innerHTML = ph('assets/notall.jpg', 900, 'transform:rotate(-2deg)') + `<svg viewBox="0 0 200 200" style="position:absolute;right:30px;top:120px;width:260px;height:260px;overflow:visible"><path d="M100 190 C 100 120 100 80 100 20 M50 70 L100 15 L150 70" stroke="var(--accent)" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 </script>
 </body></html>
