@@ -1,0 +1,37 @@
+{
+  "template": "brainrot-v3",
+  "palette": "night-violet",
+  "font": "noto",
+  "caption": "underline",
+  "opening": "question",
+  "cover": "card",
+  "transition": "slide",
+  "music_mood": "mysterious",
+  "voice": "george",
+  "tts_model": "eleven_v3",
+  "atempo": 1.1,
+  "vo_lufs": -18,
+  "music_file": null,
+  "cover_text": "คืนทะเลทรายหนาว เพราะไม่มีผ้าห่ม?",
+  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน | ผู้กำกับแก้: palette night-violet + opening question + music mysterious ให้เข้าเรื่องกลางคืน",
+  "covers": [
+    {
+      "id": "a",
+      "lines": [
+        "ทะเลทรายคืนหนาว",
+        "เพราะ*ไม่มีผ้าห่ม*"
+      ],
+      "badge": "รู้ไหม?",
+      "image": "ภาพทะเลทรายเนินทรายตอนพลบค่ำ/กลางคืนจริง (Pixabay/Pexels) + ลูกศรวาดมือชี้ท้องฟ้า"
+    },
+    {
+      "id": "b",
+      "lines": [
+        "กลางวันร้อนระอุ",
+        "กลางคืน*ทำไมหนาว?*"
+      ],
+      "badge": "รู้ไหม?",
+      "image": "เนินทรายใต้ดาวเต็มฟ้า ภาพจริง ครอปเต็ม"
+    }
+  ]
+}
