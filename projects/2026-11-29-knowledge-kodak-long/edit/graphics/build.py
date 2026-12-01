@@ -1321,7 +1321,7 @@ window.__timelines["main"]=tl;
     rows = []
     for i, l in enumerate(labels):
         d = round(l["end"] - l["start"], 2)
-        rows.append({"text": l["text"], "tone": l["tone"], "dur": d, "_out": f"out/label-{i+1:02d}.mov", "_at": l["start"], "_shot": l["shot"]})
+        rows.append({"text": l["text"], "tone": l["tone"], "dur": d, "_out": f"out/label-{i+1:02d}.webm", "_at": l["start"], "_shot": l["shot"]})
     json.dump(rows, open(os.path.join(HERE, "labels.batch.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return rows
 
@@ -1399,9 +1399,9 @@ def main():
     with open(os.path.join(HERE, "render-all.sh"), "w") as f:
         f.write("#!/usr/bin/env bash\n# เรนเดอร์กราฟิกทั้งหมดลง out/ (รันในโฟลเดอร์นี้: bash render-all.sh)\nset -e\ncd \"$(dirname \"$0\")\"\nmkdir -p out\n")
         for n in sorted(files):
-            f.write(f"npx --yes hyperframes@0.10.4 render -c g/{n} --format mov -o out/{n[:-5]}.mov\n")
+            f.write(f"npx --yes hyperframes@0.10.4 render -c g/{n} --format webm -q delivery -o out/{n[:-5]}.webm\n")
         f.write("# ป้าย (พื้นโปร่งใส ProRes 4444): 1 ไฟล์ต่อแถวใน labels.batch.json\n")
-        f.write("npx --yes hyperframes@0.10.4 render -c label.html --format mov --batch labels.batch.json -o out/label.mov\n")
+        f.write("npx --yes hyperframes@0.10.4 render -c label.html --format webm -q delivery --batch labels.batch.json -o out/label.webm\n")
         f.write("# ซับทั้งคลิป (พื้นโปร่งใส) — หรือเบิร์น ../subs.srt ด้วย ffmpeg แทน\n# npx --yes hyperframes@0.10.4 render -c subtitles.html --format mov -o out/subtitles.mov\n")
     os.chmod(os.path.join(HERE, "render-all.sh"), 0o755)
     print(f"{len(files)} graphic files, {len(manifest)} graphic shots, {len(rows)} labels")
