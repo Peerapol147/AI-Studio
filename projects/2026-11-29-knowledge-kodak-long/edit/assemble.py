@@ -571,12 +571,34 @@ def build(tag, jobs=3):
                                                   "-preset", "medium", "-profile:v", "high", "-pix_fmt", "yuv420p", out]))
             f0 += nf
 
+    import hashlib
+
+    def key(w):
+        """คีย์ของชิ้น = คำสั่ง ffmpeg (เฟรม/ตำแหน่ง/ป้าย) + แฮช seg + mtime ซับ/ป้ายที่ใช้ → ชิ้นเดิมใช้ซ้ำได้"""
+        parts = [" ".join(w[4][:-1])]
+        for a in w[4]:
+            if isinstance(a, str) and a.endswith((".mp4", ".webm")) and os.path.exists(a):
+                side = a[:-4] + ".json"
+                parts.append(open(side).read() if a.endswith(".mp4") and os.path.exists(side) else f"{a}:{int(os.path.getmtime(a))}")
+        return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
+
     def run(w):
-        r = subprocess.run(w[4], capture_output=True, text=True)
+        cache = f"{R}/build-cache/{os.path.basename(w[0])}"
+        k = key(w)
+        if os.path.exists(cache) and os.path.exists(cache + ".key") and open(cache + ".key").read() == k:
+            return w[0], 0, "cached"
+        cmd = w[4][:-1] + [cache]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0:
+            open(cache + ".key", "w").write(k)
         return w[0], r.returncode, r.stderr[-300:]
 
+    os.makedirs(f"{R}/build-cache", exist_ok=True)
     with ThreadPoolExecutor(jobs) as ex:
-        errs = [(o, e) for o, rc, e in ex.map(run, work) if rc]
+        res_ = list(ex.map(run, work))
+    errs = [(o, e) for o, rc, e in res_ if rc]
+    print("ชิ้นใช้ซ้ำ", sum(1 for o, rc, e in res_ if e == "cached"), "/", len(res_))
+    work = [(f"{R}/build-cache/{os.path.basename(w[0])}",) + tuple(w[1:]) for w in work]
     if errs:
         raise SystemExit(f"ERR {errs[:3]}")
     lst = f"{od}/list.txt"

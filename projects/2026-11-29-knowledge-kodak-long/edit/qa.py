@@ -421,6 +421,11 @@ if __name__ == "__main__":
     if not os.path.exists(MP4):
         raise SystemExit(f"ไม่มี {MP4}")
     st = stream_info()
+    if "--quick" in sys.argv:  # รอบแก้: A1-A5 + D (ซับ/ชน) + C5 เท่านั้น ไม่ทำ contact sheet — qa เต็มครั้งเดียวก่อนส่ง
+        checks_A(st)
+        checks_D()
+        print("quick:", {k: v[0] for k, v in res.items()})
+        raise SystemExit(0)
     checks_A(st)
     checks_F(st)
     checks_D()
