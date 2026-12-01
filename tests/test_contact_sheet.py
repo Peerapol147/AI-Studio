@@ -94,17 +94,18 @@ def test_flat_diagram_dominance_warns(tmp_path):
 
 @pytest.mark.skipif(not shutil.which('ffmpeg'), reason='ffmpeg not installed')
 def test_murky_low_contrast_warns(tmp_path):
-    """dev v3.8 followup (review v3.8-B: dark blurry palm / mouse): a low-contrast stretch >= 1.25 s = WARN."""
+    """dev v3.8 (review v3.8-B: dark blurry palm / mouse): a blurry stretch >= 1.25 s = WARN (edge sharpness rule)."""
     v = tmp_path / 'clip.mp4'
     # 0-3 s test pattern (contrast), 3-5 s the same pattern blurred + squashed to a narrow grey range (murky)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=108x192:r=30:d=3',
-                    '-f', 'lavfi', '-i', 'testsrc2=s=108x192:r=30:d=2', '-filter_complex',
-                    '[1]gblur=sigma=8,eq=contrast=0.25:brightness=-0.1[m];[0][m]concat=n=2:v=1', '-pix_fmt', 'yuv420p', str(v)],
+    # sharp 432x768 pattern (a 108 px source upscaled to the 216 px tiles reads as blurry itself)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=432x768:r=30:d=3',
+                    '-f', 'lavfi', '-i', 'testsrc2=s=432x768:r=30:d=2', '-filter_complex',
+                    '[1]gblur=sigma=14[m];[0][m]concat=n=2:v=1', '-pix_fmt', 'yuv420p', str(v)],
                    check=True)
     out = tmp_path / 'p' / 'renders' / 'frames-th'
     r = run('make', v, out)
     assert r.returncode == 0, r.stderr
     fj = json.loads((out / 'frames.json').read_text())
     assert len(fj['murky_spans']) == 1 and 2.75 <= fj['murky_spans'][0][0] <= 3.5, fj['murky_spans']
-    assert 'ภาพขุ่น/มืดแบน' in r.stdout
+    assert 'ภาพขุ่น/เบลอ' in r.stdout
     assert 'WARN murky' in run('verify', tmp_path / 'p').stdout

@@ -15,8 +15,8 @@ every sheet made here, and nobody may tell the reviewer to skip the visual side.
       dev v3.8 (desert 2026-11-30: a diagram on a flat purple background held ~49 % of the clip): also WARN when the
       held spans add up to > 25 % of the clip, and "flat background" (a diagram / empty plate: >= 70 % of the 9x16 grid
       within 28 of the median colour, captions cut out) runs > 3 s in a row or covers > 25 % of the clip.
-      dev v3.8 followup: WARN "murky / low-contrast" spans (luma p95-p5 < 135 in >= 4 of 5 frames), the dark blurry
-      palm / mouse of the demo (review v3.8-B).
+      dev v3.8: WARN "murky / blurry" spans (edge sharpness < 0.34, or contrast < 135 and edge < 0.45, in >= 4 of 5
+      frames; during a focus ring only the blur rule), the dark blurry palm / mouse of the demo (review v3.8-B).
   python3 tools/contact_sheet.py verify <project> [<out dir>]
       exit 1 unless review.md has a "## ตรวจภาพทุกเฟรม" section that names every sheet file of <out dir>
       (default: the newest renders/frames-*/ of the project) with a note per sheet.
@@ -36,7 +36,13 @@ FLAT_CELLS, FLAT_DIST = 0.70, 28.0
 # murky (planning room 2026-12-01, review v3.8-B: dark blurry palm / mouse shots): luma p95-p5 of the picture below the
 # title band without the caption band; measured on demo r3 at 216 px: good shots 140-240, the palm 117-130, a dark
 # headphones shot 83-94 -> < 135 for >= 4 of 5 frames (1.25 s) = WARN (reviewer decides: shallow-focus can be fine)
-MURKY_CONTRAST, MURKY_WIN, MURKY_MIN = 135.0, 5, 4   # measured: real photos/video 0.05-0.45, a diagram on a flat background 0.75-1.0
+MURKY_CONTRAST, MURKY_WIN, MURKY_MIN = 135.0, 5, 4
+# transitions round (planning room 2026-12-01): contrast alone flagged a crisp red shirt on black and missed a blurry
+# mouse -> add EDGE sharpness = p99 of the luma gradient / contrast (blur smooths edges whatever the contrast). Measured
+# on demo r3 at 216 px: mouse 0.20-0.33, palm 0.13-0.53, lab (shallow focus) 0.29-0.37, red shirt on black 0.37-0.58,
+# sharp shots 0.64-0.95. murky = edge < 0.34, or contrast < 135 with edge < 0.45. During a focus ring (the template
+# dims the outside on purpose; from the project's video/index.html) only the edge rule counts.
+MURKY_EDGE, MURKY_EDGE_LOWCON = 0.34, 0.45   # measured: real photos/video 0.05-0.45, a diagram on a flat background 0.75-1.0
 TILE_W = 216
 HEAD = '## ตรวจภาพทุกเฟรม'
 
@@ -69,7 +75,7 @@ def make(video, out, step=0.25, cols=8, rows=5):
             run0 = None
     holds = main_holds(frames, times, step)
     flat = flat_spans(frames, times, step)
-    murky = murky_spans(frames, times, step)
+    murky = murky_spans(frames, times, step, focus_windows(out))
     total = len(frames) * step
     held_share = sum(b - a for a, b in holds) / total if total else 0
     flat_share = sum(b - a for a, b in flat) / total if total else 0
@@ -113,8 +119,8 @@ def make(video, out, step=0.25, cols=8, rows=5):
         lines.append(f'- WARN พื้นเรียบ/แผนภาพรวม {flat_share:.0%} ของคลิป (> {SHARE_MAX:.0%}) (ทะเลทราย 2026-11-30 ~49%)')
     if lines[-1].startswith('## '):
         lines.append('- ไม่มี')
-    lines += ['', f'## ภาพขุ่น/คอนทราสต์ต่ำ (p95-p5 < {MURKY_CONTRAST:.0f} เกิน {MURKY_MIN} ใน {MURKY_WIN} เฟรม)']
-    lines += [f'- WARN {a:.2f}-{b:.2f}s ภาพขุ่น/มืดแบน: เปลี่ยน footage, ตัดช่วงที่คม, หรือเกรดเพิ่มคอนทราสต์ (reviewer ตัดสิน)' for a, b in murky] or ['- ไม่มี']
+    lines += ['', f'## ภาพขุ่น/เบลอ (ขอบ < {MURKY_EDGE} หรือคอนทราสต์ < {MURKY_CONTRAST:.0f} + ขอบ < {MURKY_EDGE_LOWCON}; {MURKY_MIN} ใน {MURKY_WIN} เฟรม)']
+    lines += [f'- WARN {a:.2f}-{b:.2f}s ภาพขุ่น/เบลอ: เปลี่ยน footage, ตัดช่วงที่คม, หรือเกรด (reviewer ตัดสิน: ชัดตื้นตั้งใจได้)' for a, b in murky] or ['- ไม่มี']
     (out / 'INDEX.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
     return sheets, spans
@@ -156,17 +162,37 @@ def flat_share_of(f):
     return float((np.linalg.norm(g - np.median(g, 0), axis=1) < FLAT_DIST).mean())
 
 
-def contrast_of(f):
+def quality_of(f):
+    """(contrast, edge): luma p95-p5 and p99 gradient / contrast, below the title band without the caption band."""
     import numpy as np
     a = np.asarray(f.convert('L'), dtype=np.float32)
     h = a.shape[0]
     a = np.vstack([a[int(h * 0.38):int(h * CAP_BAND[0])], a[int(h * CAP_BAND[1]):]])   # below the title, no captions
-    return float(np.percentile(a, 95) - np.percentile(a, 5))
+    con = float(np.percentile(a, 95) - np.percentile(a, 5))
+    g = np.hypot(np.abs(np.diff(a, axis=1))[:-1], np.abs(np.diff(a, axis=0))[:, :-1])
+    return con, float(np.percentile(g, 99)) / max(con, 1.0)
 
 
-def murky_spans(frames, times, step):
-    """(start, end) where >= MURKY_MIN of every MURKY_WIN frames are low-contrast (murky / dark-flat), merged."""
-    low = [contrast_of(f) < MURKY_CONTRAST for f in frames]
+def is_murky(f, focus=False):
+    """focus=True: the template's focus ring dims the outside on purpose -> only the edge (blur) rule counts."""
+    con, edge = quality_of(f)
+    return edge < MURKY_EDGE or (not focus and con < MURKY_CONTRAST and edge < MURKY_EDGE_LOWCON)
+
+
+def focus_windows(out):
+    """[(start, end)] of focus events from <project>/video/index.html (out = <project>/renders/frames-*), or []."""
+    idx = out.parent.parent / 'video' / 'index.html'
+    try:
+        m = re.search(r'const D=(\{.*?\}), DUR=', idx.read_text())
+        return [(e['t'], e['t'] + e['dur']) for e in json.loads(m.group(1)).get('events', []) if e.get('do') == 'focus']
+    except (OSError, AttributeError, ValueError):
+        return []
+
+
+def murky_spans(frames, times, step, skip=()):
+    """(start, end) where >= MURKY_MIN of every MURKY_WIN frames are murky (blurry, or low contrast and soft), merged;
+    frames inside a skip window (the template's focus dim) never count."""
+    low = [is_murky(f, any(a <= t < b for a, b in skip)) for f, t in zip(frames, times)]
     hit = [False] * len(frames)
     for i in range(len(frames) - MURKY_WIN + 1):
         if sum(low[i:i + MURKY_WIN]) >= MURKY_MIN:
@@ -178,7 +204,10 @@ def murky_spans(frames, times, step):
         if h and a0 is None:
             a0 = i
         if not h and a0 is not None:
-            out.append((times[a0], round(times[i - 1] + step, 3)))
+            if out and times[a0] - out[-1][1] <= step + 1e-6:          # a one-frame gap does not split a murky shot
+                out[-1] = (out[-1][0], round(times[i - 1] + step, 3))
+            else:
+                out.append((times[a0], round(times[i - 1] + step, 3)))
             a0 = None
     return out
 

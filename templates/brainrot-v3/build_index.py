@@ -667,7 +667,12 @@ def faces_at(t):
     the file cannot be read. Planning room 2026-12-01: the "พิมพ์มาเลย" sticker sat on the girl's face (demo r3 26.5 s)."""
     try:
         import cv2
-    except ImportError:
+        cv2.CascadeClassifier
+    except (ImportError, AttributeError):
+        if not _FACES.get('_warned'):
+            _FACES['_warned'] = True
+            print('WARN no OpenCV 4 (pip install "opencv-python-headless<5"): stickers are NOT checked against faces; '
+                  'look at every sticker frame yourself', file=sys.stderr)
         return []
     s = next((s for s in reversed(SC) if s['a'] <= t), SC[0])
     shot = next(x for x in SHOTS if x['id'] == s['id'])
