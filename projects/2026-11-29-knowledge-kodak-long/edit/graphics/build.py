@@ -13,6 +13,7 @@
 import json, os, re, glob, html, math, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from layers import PANEL
+import onscreen_rewrite as OS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOTS = json.load(open(os.path.join(HERE, "..", "shots.json"), encoding="utf-8"))
@@ -150,6 +151,19 @@ def IN(tl, sel, at, y=40, d=0.5, x=0, s=None):
 
 def KBURNS(tl, sel, dur, a=1.0, b=1.08, x0=0, x1=0, y0=0, y1=0):
     tl.ft(sel, {"scale": a, "xPercent": x0, "yPercent": y0}, {"scale": b, "xPercent": x1, "yPercent": y1, "duration": dur, "ease": "none"}, 0)
+
+
+def rewrite(gid, body):
+    """ข้อความบนจอฉบับภาษาพูด (onscreen_rewrite.py) — ข้อความเดิมต้องเจอในไฟล์"""
+    for old, new in OS.GRAPHIC.get(gid, []):
+        if old in body:
+            body = body.replace(old, new)
+        else:
+            NOTFOUND.append((gid, old))
+    return body
+
+
+NOTFOUND = []
 
 
 def page(name, dur, body, tl, css="", alpha=False, title=""):
@@ -387,7 +401,7 @@ def y37(gid, dur, p):
 <div class="abs" id="ar" style="left:1215px;top:500px;width:0;height:0;border-left:44px solid {GOLD};border-top:25px solid transparent;border-bottom:25px solid transparent"></div>
 <div class="abs t-h" id="gap" style="left:690px;width:540px;top:350px;text-align:center;font-size:84px;color:{GOLD}">{gap_html}</div>
 <div class="abs t-s" id="cap1" style="left:230px;top:620px;font-size:36px">กล้องดิจิทัลตัวแรก</div>
-<div class="abs t-s" id="cap2" style="right:230px;top:620px;font-size:36px;text-align:right">{'ยื่นล้มละลาย' if to=='2012' else ''}</div>"""
+<div class="abs t-s" id="cap2" style="right:230px;top:620px;font-size:36px;text-align:right">{'ยื่นล้มละลาย' if to=='2012' else 'ใช้กันทุกวัน'}</div>"""
     tl = TL()
     IN(tl, "#a", 0, x=-60, y=0, d=.4)
     IN(tl, "#cap1", .2, y=20, d=.4)
@@ -1390,6 +1404,7 @@ def main():
             body = body[:cut] + '<div class="pnl" id="pnl"><div class="pnlin">' + body[cut:] + '</div></div>'
             tl.s.insert(0, 'tl.fromTo("#pnl",{x:160,opacity:0},{x:0,opacity:1,duration:.35,ease:"power3.out"},0);')
         PANEL_MODE = False
+        body = rewrite(gid, body)
         page(name, round(dur + 0.04, 2), body, tl, css, alpha, title=gid)
     rows = build_label()
     build_subs()
@@ -1405,6 +1420,9 @@ def main():
         f.write("# ซับทั้งคลิป (พื้นโปร่งใส) — หรือเบิร์น ../subs.srt ด้วย ffmpeg แทน\n# npx --yes hyperframes@0.10.4 render -c subtitles.html --format mov -o out/subtitles.mov\n")
     os.chmod(os.path.join(HERE, "render-all.sh"), 0o755)
     print(f"{len(files)} graphic files, {len(manifest)} graphic shots, {len(rows)} labels")
+    nf = sorted(set(NOTFOUND))
+    if nf:
+        print("NOTE rewrite not applied (step without that text):", len(nf))
     if MISSING:
         print("WARN missing stills:", ", ".join(sorted(MISSING)))
 

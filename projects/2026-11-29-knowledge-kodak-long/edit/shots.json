@@ -24,7 +24,7 @@
    "footage_visible_pct": 71.7,
    "footage_fullscreen_pct": 27.8,
    "moving_base_pct": 100.0,
-   "sfx_count": 59
+   "sfx_count": 56
   },
   "shots": 161,
   "mean": 4.83,
@@ -70,12 +70,6 @@
     {
      "text": "ธันวาคม 1975",
      "tone": "year",
-     "start": 0.3,
-     "end": 3.2
-    },
-    {
-     "text": "สหรัฐอเมริกา",
-     "tone": "place",
      "start": 0.3,
      "end": 3.2
     }
@@ -177,7 +171,7 @@
    "transition_in": "flash (เฉลย)",
    "labels": [
     {
-     "text": "กล้องดิจิทัลต้นแบบ",
+     "text": "ตัวต้นแบบ ไม่เคยวางขาย",
      "tone": "name",
      "start": 16.58,
      "end": 19.48
@@ -578,7 +572,7 @@
    "transition_in": "cut",
    "labels": [
     {
-     "text": "ต้องล้างรูปเอง",
+     "text": "ยุคนั้น ถ่ายรูปทีเหนื่อยแทบตาย",
      "tone": "warn",
      "start": 59.4,
      "end": 62.3
@@ -1287,7 +1281,7 @@
    "transition_in": "whip",
    "labels": [
     {
-     "text": "กรณีศึกษา Harvard Business School",
+     "text": "เคสที่ฮาร์วาร์ดใช้สอน",
      "tone": "name",
      "start": 162.64,
      "end": 165.54
@@ -1363,7 +1357,7 @@
    "transition_in": "cut",
    "labels": [
     {
-     "text": "Kodak Express",
+     "text": "ร้านประจำปากซอยสมัยก่อน",
      "tone": "name",
      "start": 173.31,
      "end": 176.21
@@ -1632,7 +1626,7 @@
    "transition_in": "zoom (เข้าไปในชิป)",
    "labels": [
     {
-     "text": "ชิป CCD",
+     "text": "ชิปตัวนี้ = ตาของกล้อง",
      "tone": "name",
      "start": 207.86,
      "end": 210.76
@@ -1791,14 +1785,7 @@
    "visual": "เทปคาสเซ็ต",
    "motion": "Ken Burns ซูมเข้า 100→108%",
    "transition_in": "cut",
-   "labels": [
-    {
-     "text": "เทปคาสเซ็ต",
-     "tone": "name",
-     "start": 235.77,
-     "end": 238.67
-    }
-   ],
+   "labels": [],
    "text": "แล้วรูปไม่ได้เก็บในเมมโมรี่การ์ดนะครับ แต่จะบันทึกลงเทปคาสเซ็ต แบบเทปเพลงสมัยก่อน",
    "notes": "sfx ใส่เทป",
    "replaced_still": "S21",
@@ -1816,15 +1803,7 @@
     "note": "Pixabay 13916 (TheArkow) cassette tape"
    },
    "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
-   "sfx": [
-    {
-     "t": 235.82,
-     "sfx": "mouse-click-B",
-     "shot": "s051",
-     "why": "ป้ายเด้ง",
-     "gain_db": -14
-    }
-   ]
+   "sfx": []
   },
   {
    "id": "s052",
@@ -1987,7 +1966,7 @@
    "transition_in": "cut",
    "labels": [
     {
-     "text": "สิทธิบัตรสหรัฐ · 1978",
+     "text": "สิทธิบัตรเลขที่ 4,131,919",
      "tone": "year",
      "start": 262.99,
      "end": 265.89
@@ -2012,7 +1991,7 @@
    "sfx": [
     {
      "t": 263.04,
-     "sfx": "mouse-click-A",
+     "sfx": "mouse-click-B",
      "shot": "s057",
      "why": "ป้ายเด้ง",
      "gain_db": -14
@@ -2169,7 +2148,7 @@
    "transition_in": "cut",
    "labels": [
     {
-     "text": "Vince Barabba · หัวหน้าฝ่ายวิจัยตลาด",
+     "text": "Vince Barabba",
      "tone": "name",
      "start": 289.48,
      "end": 292.38
@@ -2576,7 +2555,7 @@
    "transition_in": "whip (ข้ามไปญี่ปุ่น)",
    "labels": [
     {
-     "text": "Fuji · ญี่ปุ่น",
+     "text": "คู่แข่งจากญี่ปุ่น",
      "tone": "fuji",
      "start": 346.44,
      "end": 349.34
@@ -2893,14 +2872,7 @@
    "visual": "DCS-100 ครอปใกล้",
    "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
    "transition_in": "cut",
-   "labels": [
-    {
-     "text": "สำหรับมืออาชีพ",
-     "tone": "warn",
-     "start": 382.77,
-     "end": 385.67
-    }
-   ],
+   "labels": [],
    "text": "แต่เป็นกล้องเพื่อมืออาชีพ ซึ่งราคาแพงมาก คนทั่วไปแทบไม่มีโอกาสจะได้ใช้มันเลยครับ",
    "notes": "",
    "layer": "card",
@@ -2917,15 +2889,7 @@
     "note": "Pixabay 24496 (ninosouza) digital camera"
    },
    "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
-   "sfx": [
-    {
-     "t": 382.82,
-     "sfx": "mouse-click-A",
-     "shot": "s083",
-     "why": "ป้ายเด้ง",
-     "gain_db": -14
-    }
-   ]
+   "sfx": []
   },
   {
    "id": "s084",
@@ -3323,12 +3287,6 @@
      "tone": "year",
      "start": 447.9,
      "end": 450.8
-    },
-    {
-     "text": "มือถือมีกล้อง ตั้งแต่ราวปี 2000",
-     "tone": "warn",
-     "start": 449.9,
-     "end": 451.51
     }
    ],
    "text": "ในปี 2007 Apple เปิดตัว iPhone จริงๆ มือถือมีกล้องมาตั้งแต่ราวปี 2000 แล้วนะครับ",
@@ -4099,14 +4057,8 @@
    "transition_in": "cut",
    "labels": [
     {
-     "text": "ชิเงทากะ โคโมริ",
+     "text": "โคโมริ · คนพลิกเกม Fujifilm",
      "tone": "fuji",
-     "start": 572.04,
-     "end": 574.94
-    },
-    {
-     "text": "2000",
-     "tone": "year",
      "start": 572.04,
      "end": 574.94
     }
@@ -4466,14 +4418,7 @@
    "visual": "อุปกรณ์การแพทย์ Fujifilm (หรือ A17)",
    "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
    "transition_in": "cut",
-   "labels": [
-    {
-     "text": "ธุรกิจการแพทย์",
-     "tone": "fuji",
-     "start": 626.29,
-     "end": 629.19
-    }
-   ],
+   "labels": [],
    "text": "แถมยังขยายไปทำธุรกิจด้านการแพทย์ จนกลายเป็นธุรกิจใหญ่ของบริษัทในทุกวันนี้",
    "notes": "",
    "replaced_still": "S18",
@@ -4491,15 +4436,7 @@
     "note": "Pixabay 4039 (F1Digitals) medical equipment hospital"
    },
    "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
-   "sfx": [
-    {
-     "t": 626.34,
-     "sfx": "mouse-click-B",
-     "shot": "s130",
-     "why": "ป้ายเด้ง",
-     "gain_db": -14
-    }
-   ]
+   "sfx": []
   },
   {
    "id": "s131",
@@ -4793,7 +4730,7 @@
    "transition_in": "cut",
    "labels": [
     {
-     "text": "Willy Shih · Harvard Business School",
+     "text": "Willy Shih",
      "tone": "name",
      "start": 670.82,
      "end": 673.72
@@ -4965,7 +4902,7 @@
    "transition_in": "cut",
    "labels": [
     {
-     "text": "ความเก่งด้านเคมี",
+     "text": "เก่งเคมี ≠ เก่งชิป",
      "tone": "name",
      "start": 694.77,
      "end": 697.67
@@ -8164,15 +8101,8 @@
    "gain_db": -14
   },
   {
-   "t": 235.82,
-   "sfx": "mouse-click-B",
-   "shot": "s051",
-   "why": "ป้ายเด้ง",
-   "gain_db": -14
-  },
-  {
    "t": 263.04,
-   "sfx": "mouse-click-A",
+   "sfx": "mouse-click-B",
    "shot": "s057",
    "why": "ป้ายเด้ง",
    "gain_db": -14
@@ -8253,13 +8183,6 @@
    "shot": "s082",
    "why": "ภาพถ่ายขึ้น",
    "gain_db": -12
-  },
-  {
-   "t": 382.82,
-   "sfx": "mouse-click-A",
-   "shot": "s083",
-   "why": "ป้ายเด้ง",
-   "gain_db": -14
   },
   {
    "t": 399.18,
@@ -8377,13 +8300,6 @@
    "t": 618.37,
    "sfx": "mouse-click-A",
    "shot": "s128",
-   "why": "ป้ายเด้ง",
-   "gain_db": -14
-  },
-  {
-   "t": 626.34,
-   "sfx": "mouse-click-B",
-   "shot": "s130",
    "why": "ป้ายเด้ง",
    "gain_db": -14
   },

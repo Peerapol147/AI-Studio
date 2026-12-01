@@ -456,7 +456,12 @@ def main():
         assert end > start, (start, end)
         text = " ".join(c["text"] for c in cues if c["start"] < end - 0.05 and c["end"] > start + 0.05)
         lab = []
+        import onscreen_rewrite as OS
         for (lt, tone, at) in labels:
+            if lt in OS.LABEL:
+                lt = OS.LABEL[lt]
+                if lt is None:
+                    continue
             assert tone in LABEL_TONES
             lab.append({"text": lt, "tone": tone, "start": round(start + at, 2), "end": round(min(end, start + at + 3.0) - 0.1, 2)})
         shots.append({
