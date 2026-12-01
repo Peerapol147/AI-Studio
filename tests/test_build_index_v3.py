@@ -393,3 +393,28 @@ def test_sticker_face_overlap_logic():
     assert ns['hits_face'](ns['stk_box'](0.76 * 1080, 0.27 * 1920), face)        # top-right spot is on her face
     assert not ns['hits_face'](ns['stk_box'](0.22 * 1080, 0.44 * 1920), [(506, 515, 1003, 1012)])
     assert 'def faces_at' in src and 'moved off a face' in src
+
+
+def test_transitions_by_meaning_and_zoom_in_every_clip(tmp_path):
+    """user 2026-12-01: "ใส่ transition ในบางจังหวะที่เหมาะสม เช่น ซูม" -> episode.json "enter" sets a shot's entrance
+    by meaning, zoom is in every clip's rotation, a zoom-through leaves the old shot rushing in; bad kinds refused."""
+    shots = json.loads((FIX / 'shots.json').read_text())
+    ex = next(i for i, s in enumerate(shots['shots']) if s['beat'] == 'explain')
+    shots['shots'][ex + 1]['beat'] = 'explain'
+    sj = json.dumps(shots, ensure_ascii=False)
+    look = {**LOOK_A, 'transition': 'wipe'}
+    proj, video = project(tmp_path / 'a', look, shots=sj, episode={'enter': {'twist': 'flash', 'cta': 'whip'}})
+    r = build(video)
+    assert r.returncode == 0, r.stderr
+    page = (video / 'index.html').read_text()
+    sc = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))['sc']
+    k = {s['id']: s['k'] for s in sc}
+    assert k['twist'] == 'flash' and k['cta'] == 'whip' and 'transitions:' in r.stdout
+    tpl_rot = [s['k'] for s in sc[1:-1] if s['id'] not in ('twist', 'cta')]
+    assert 'wipe' in tpl_rot or 'zoom' in tpl_rot
+    assert "nx.k==='zoom'){ sc=1+0.7" in page                              # zoom-through on the outgoing shot
+    src = (V3 / 'build_index.py').read_text()
+    assert "(['zoom'] if LOOK['transition'] != 'zoom' else [])" in src     # zoom always in the rotation
+    proj, video = project(tmp_path / 'b', look, shots=sj, episode={'enter': {'twist': 'explode'}})
+    r = build(video)
+    assert r.returncode != 0 and 'enter twist' in r.stderr

@@ -15,6 +15,7 @@
           reviewer saw @77af0ab and the team changed it 5 more times), and DELIVERY.md, if it names a sha256, names it too
         - has "## รอบคนดู Gen Z" answering the 6 questions (numbered 1-6, each with what was SEEN + a time)
         - has "## เทียบ palmaris" with a table of >= 4 rows (this clip vs "ร่างกายมีอะไหล่สำรอง")
+        - has a "ทรานซิชัน: <time> <kind> <fits the meaning?>" line (user 2026-12-01: transitions where they fit, e.g. zoom)
         - ends its verdict with "ผลตรวจ: ผ่าน"
         - its LAST "ผลตรวจ:" is exactly "ผ่าน" ("ผ่านไม่ได้", or "ไม่ผ่าน" in a later round = FAIL), no 🔴 table row left
           without แก้แล้ว / ✅
@@ -127,6 +128,13 @@ def final(project, mp4):
     if p is None or len(rows) < 5:                 # header + >= 4 rows
         errs.append(f'review.md needs "{PALM_HEAD}" with a table of >= 4 rows (shot length, explain %, viewer-about-themself, '
                     'CTA answerable now, frame 0)')
+    # user 2026-12-01 "ใส่ transition ในบางจังหวะที่เหมาะสม เช่น ซูม": the reviewer says whether transitions land on meaning
+    tr = [l for l in text.splitlines() if re.match(r'^\s*[-*]?\s*ทรานซิชัน\s*[:：]', l)]
+    if not tr:
+        errs.append('review.md has no "ทรานซิชัน: <time> <kind> <fits the words? why>" line (zoom = closer/inside, whip = '
+                    'another place/time, flash = the reveal; explain is not hard cuts only)')
+    elif not any(re.search(r'\d+(?:\.\d+)?\s*(?:วิ|s\b)', l) for l in tr):
+        errs.append('review.md "ทรานซิชัน:" line has no time in the clip')
     verdicts = VERDICT.findall(text)
     if not verdicts:
         errs.append('review.md has no "ผลตรวจ: ผ่าน" (the reviewer has not passed this clip)')

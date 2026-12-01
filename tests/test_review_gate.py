@@ -54,6 +54,8 @@ reviewed_sha256: {sha}
 | เกี่ยวกับคนดู | ร่างกายตัวเอง | ร่างกายตัวเอง |
 | CTA ตอบได้ทันที | ใช่ | ใช่ |
 
+- ทรานซิชัน: 4.4 วิ zoom ตรง "โคนขน" (พาเข้าไปข้างใน), 21.3 วิ iris เปิดช่วงเพลง ตรงความหมาย
+
 ผลตรวจ: ผ่าน
 '''
 
@@ -107,7 +109,9 @@ def test_final_gate(tmp_path):
                      (REVIEW.replace('ผลตรวจ: ผ่าน', 'ผลตรวจ: ผ่านไม่ได้ (🔴 2)'), 'last verdict'),
                      (REVIEW + '\n## รอบ 2\nผลตรวจ: ไม่ผ่าน\n', 'last verdict'),
                      (REVIEW.replace('| CTA ตอบได้ทันที | ใช่ | ใช่ |', '| CTA ตอบได้ทันที | ใช่ | ใช่ |\n| 🔴 ซับทับหน้า 3 วิ | | |'), 'not marked'),
-                     (REVIEW.replace('reviewed_sha256: {sha}', ''), 'reviewed_sha256')):
+                     (REVIEW.replace('reviewed_sha256: {sha}', ''), 'reviewed_sha256'),
+                     (REVIEW.replace('- ทรานซิชัน: 4.4 วิ zoom ตรง "โคนขน" (พาเข้าไปข้างใน), 21.3 วิ iris เปิดช่วงเพลง ตรงความหมาย\n', ''), 'ทรานซิชัน'),
+                     (REVIEW.replace('4.4 วิ zoom', 'zoom').replace('21.3 วิ iris', 'iris'), 'no time in the clip')):
         (p / 'review.md').write_text(bad.format(sha=sha))
         r = run('final', p, mp4)
         assert r.returncode == 1 and msg in r.stdout, (msg, r.stdout)
