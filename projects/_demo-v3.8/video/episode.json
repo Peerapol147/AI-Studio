@@ -45,18 +45,56 @@
   "พิมพ์มาหน่อย"
  ],
  "plates": {
-  "hook": {
-   "src": "assets/arm.jpg",
+  "hook": "assets/hook.mp4",
+  "puff": {
+   "src": "assets/puff.jpg",
    "parallax": [
     0.5,
     0.5,
     0.42
    ]
   },
-  "puff": "assets/puff.mp4",
+  "root": {
+   "src": "assets/root.jpg",
+   "parallax": [
+    0.5,
+    0.45,
+    0.36
+   ]
+  },
+  "cold": "assets/cold.mp4",
+  "shrink": "assets/shrink.mp4",
+  "stand": "assets/stand.mp4",
+  "human": "assets/human.mp4",
+  "ape": "assets/ape.mp4",
+  "ancestor": "assets/ancestor.mp4",
+  "twist": "assets/twist.mp4",
+  "harvard": "assets/harvard.mp4",
+  "mouse": "assets/mouse.mp4",
+  "regrow": "assets/regrow.mp4",
+  "music": "assets/music.mp4",
+  "brain": "assets/brain.mp4",
+  "good": "assets/good.mp4",
+  "cta": "assets/cta.mp4",
+  "muscle": {
+   "src": "assets/muscle.jpg",
+   "parallax": [
+    0.45,
+    0.4,
+    0.3
+   ]
+  },
+  "newhair": {
+   "src": "assets/newhair.jpg",
+   "parallax": [
+    0.5,
+    0.4,
+    0.34
+   ]
+  },
   "split1": {
    "split": [
-    "assets/cat.jpg",
+    "assets/split1a.jpg",
     "assets/split1b.mp4"
    ],
    "labels": [
@@ -64,33 +102,6 @@
     "เม่น"
    ]
   },
-  "root": {
-   "src": "assets/skin.jpg",
-   "parallax": [
-    0.5,
-    0.45,
-    0.36
-   ]
-  },
-  "muscle": {
-   "src": "assets/arm.jpg",
-   "parallax": [
-    0.55,
-    0.4,
-    0.3
-   ]
-  },
-  "cold": "assets/cold.mp4",
-  "shrink": "assets/shrink.mp4",
-  "stand": {
-   "src": "assets/skin.jpg",
-   "parallax": [
-    0.45,
-    0.55,
-    0.3
-   ]
-  },
-  "human": "assets/human.mp4",
   "nope": {
    "split": [
     "assets/nopea.mp4",
@@ -101,34 +112,13 @@
     "คน: แทบไม่ได้ผล"
    ]
   },
-  "ape": "assets/ape.mp4",
-  "ancestor": "assets/ancestor.mp4",
-  "twist": "assets/twist.mp4",
-  "harvard": "assets/harvard.mp4",
-  "mouse": "assets/mouse.mp4",
-  "regrow": "assets/regrow.mp4",
-  "newhair": {
-   "src": "assets/skin.jpg",
-   "parallax": [
-    0.5,
-    0.4,
-    0.34
-   ]
-  },
-  "music": "assets/music.mp4",
-  "brain": "assets/brain.mp4",
-  "good": "assets/good.mp4",
-  "cta": "assets/cta.mp4",
-  "loop": {
-   "src": "assets/arm.jpg",
-   "parallax": [
-    0.5,
-    0.5,
-    0.42
-   ]
-  }
+  "loop": "assets/hook.mp4"
  },
  "fx": [
+  {
+   "at": "*พองขน*",
+   "do": "punch"
+  },
   {
    "at": "เพราะที่โคนขน",
    "do": "focus",
@@ -142,8 +132,6 @@
    "do": "sticker",
    "icon": "target",
    "label": "กล้ามเนื้อจิ๋ว",
-   "x": 0.72,
-   "y": 0.27,
    "dur": 1.3
   },
   {
@@ -151,8 +139,6 @@
    "do": "sticker",
    "icon": "thermometer",
    "label": "หนาว",
-   "x": 0.26,
-   "y": 0.27,
    "dur": 1.0
   },
   {
@@ -165,19 +151,16 @@
   },
   {
    "at": "แต่คนเรา",
-   "do": "focus",
-   "x": 0.5,
-   "y": 0.45,
-   "r": 230,
-   "dur": 1.2
+   "do": "sticker",
+   "icon": "user",
+   "label": "ขนบางเฉียบ",
+   "dur": 1.4
   },
   {
    "at": "*ร่องรอย*",
    "do": "sticker",
    "icon": "dna",
    "label": "ร่องรอยบรรพบุรุษ",
-   "x": 0.7,
-   "y": 0.26,
    "dur": 1.3
   },
   {
@@ -189,7 +172,6 @@
    "at": "ทีมฮาร์วาร์ด",
    "do": "counter",
    "to": 2020,
-   "from": 1990,
    "group": false,
    "label": "ฮาร์วาร์ด ตีพิมพ์ใน Cell",
    "y": 0.17,
@@ -208,8 +190,6 @@
    "do": "sticker",
    "icon": "trending-up",
    "label": "งอกขนใหม่",
-   "x": 0.72,
-   "y": 0.27,
    "dur": 1.5,
    "delay": 0.45
   },
@@ -217,8 +197,6 @@
    "at": "ตอนฟังเพลง",
    "do": "sticker",
    "icon": "music",
-   "x": 0.76,
-   "y": 0.24,
    "dur": 1.4
   },
   {
@@ -226,8 +204,6 @@
    "do": "sticker",
    "icon": "brain",
    "label": "โดพามีน",
-   "x": 0.72,
-   "y": 0.27,
    "dur": 1.3
   },
   {
@@ -235,8 +211,6 @@
    "do": "sticker",
    "icon": "message-circle",
    "label": "พิมพ์มาเลย",
-   "x": 0.72,
-   "y": 0.27,
    "dur": 0.95
   }
  ],

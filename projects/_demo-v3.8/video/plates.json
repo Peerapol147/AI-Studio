@@ -1,0 +1,131 @@
+{
+ "grade": "eq=contrast=1.08:saturation=1.12",
+ "plates": {
+  "hook": {
+   "src": "assets/footage/pixabay-217271.mp4",
+   "ss": 15.0,
+   "size": "full",
+   "dur": 3.9
+  },
+  "puff": {
+   "src": "assets/footage/pixabay-885563.jpg",
+   "ss": 0,
+   "size": "full"
+  },
+  "split1a": {
+   "src": "assets/footage/pixabay-5534007.jpg",
+   "ss": 0,
+   "size": "half"
+  },
+  "split1b": {
+   "src": "assets/footage/pixabay-937.mp4",
+   "ss": 2,
+   "size": "half",
+   "dur": 2.1
+  },
+  "root": {
+   "src": "assets/footage/pixabay-222664.jpg",
+   "ss": 0,
+   "size": "full"
+  },
+  "muscle": {
+   "src": "assets/footage/pixabay-885563.jpg",
+   "ss": 0,
+   "size": "full",
+   "flip": true
+  },
+  "cold": {
+   "src": "assets/footage/pixabay-335201.mp4",
+   "ss": 1,
+   "size": "full"
+  },
+  "shrink": {
+   "src": "assets/footage/pixabay-332391.mp4",
+   "ss": 3,
+   "size": "full"
+  },
+  "stand": {
+   "src": "assets/footage/pixabay-3867.mp4",
+   "ss": 4,
+   "size": "full"
+  },
+  "human": {
+   "src": "assets/footage/pixabay-38079.mp4",
+   "ss": 3,
+   "size": "full",
+   "vf": "eq=brightness=0.04"
+  },
+  "nopea": {
+   "src": "assets/footage/pixabay-937.mp4",
+   "ss": 8,
+   "size": "half",
+   "dur": 1.9
+  },
+  "nopeb": {
+   "src": "assets/footage/pixabay-38079.mp4",
+   "ss": 6,
+   "size": "half",
+   "dur": 1.9,
+   "vf": "eq=brightness=0.04"
+  },
+  "ape": {
+   "src": "assets/footage/pixabay-85379.mp4",
+   "ss": 15,
+   "size": "full"
+  },
+  "ancestor": {
+   "src": "assets/footage/pixabay-146124.mp4",
+   "ss": 5,
+   "size": "full"
+  },
+  "twist": {
+   "src": "assets/footage/pixabay-197486.mp4",
+   "ss": 0.5,
+   "size": "full"
+  },
+  "harvard": {
+   "src": "assets/footage/pixabay-197486.mp4",
+   "ss": 7,
+   "size": "full"
+  },
+  "mouse": {
+   "src": "assets/footage/pixabay-139660.mp4",
+   "ss": 0.5,
+   "size": "full",
+   "vf": "eq=brightness=0.07:gamma=1.3"
+  },
+  "regrow": {
+   "src": "assets/footage/pixabay-139660.mp4",
+   "ss": 6,
+   "size": "full",
+   "vf": "eq=brightness=0.07:gamma=1.3"
+  },
+  "newhair": {
+   "src": "assets/footage/pixabay-222664.jpg",
+   "ss": 0,
+   "size": "full",
+   "flip": true
+  },
+  "music": {
+   "src": "assets/footage/pixabay-44686.mp4",
+   "ss": 1,
+   "size": "full"
+  },
+  "brain": {
+   "src": "assets/footage/pixabay-91633.mp4",
+   "ss": 0.5,
+   "size": "full",
+   "vf": "eq=brightness=0.03:saturation=1.2"
+  },
+  "good": {
+   "src": "assets/footage/pixabay-29322.mp4",
+   "ss": 0.5,
+   "size": "full"
+  },
+  "cta": {
+   "src": "assets/footage/pixabay-129426.mp4",
+   "ss": 2,
+   "size": "full"
+  }
+ }
+}

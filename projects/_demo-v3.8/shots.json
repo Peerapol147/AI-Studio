@@ -11,7 +11,8 @@
    "cue": {
     "th": "ทุกครั้งที่ขนลุก"
    },
-   "long_ok": true
+   "long_ok": true,
+   "media_start": 1.0
   },
   {
    "id": "puff",

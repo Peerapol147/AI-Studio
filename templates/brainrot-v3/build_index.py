@@ -364,9 +364,10 @@ def events(ep_fx, caps_tok, dur, icons_have):
                 icons_have.append(e['icon'])
         if do == 'counter' and not isinstance(e.get('to'), (int, float)):
             raise SystemExit(f'counter {e!r}: needs a number "to" (from research.md, Thai units: °C, บาท, กม.)')
-        if do == 'counter' and isinstance(e['to'], int) and 1800 <= e['to'] <= 2100 and e.get('from', e['to']) != e['to']:
-            print(f'WARN counter to {e["to"]} looks like a year: it lands without rolling through years that never happened '
-                  '(review v3.8-B: 2005 -> 2017 -> 2020)', file=sys.stderr)
+        if do == 'counter' and isinstance(e['to'], int) and 1800 <= e['to'] <= 2100:
+            if e.get('from', 0) != e['to']:      # no "from" counts up from 0 in fx.js: a year would roll 0 -> 1807 -> 2020
+                print(f'WARN counter to {e["to"]} looks like a year: it lands without rolling through years that never '
+                      'happened (review v3.8-B: 2005 -> 2017 -> 2020)', file=sys.stderr)
             ev['from'] = e['to']; ev['group'] = False
         out.append(ev)
     return sorted(out, key=lambda x: x['t'])

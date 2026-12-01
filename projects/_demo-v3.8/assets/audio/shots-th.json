@@ -3,7 +3,7 @@
  "lead": 0.08,
  "duration": 27.959,
  "inputs": {
-  "shots.json": "eb663f30137ba577289cdf0d28135fe3d877f204d6e86b1ac412c6b02fd793c5",
+  "shots.json": "5b21fd095a5293a5bbac0266eff8bc52f42803c9e3441ee43e3b40f0ac9be4cf",
   "footage.json": null,
   "assets/audio/words.json": "872df66db371370be5a928e84659aac634065b3bafd95f8ec70dedc01637137e"
  },
@@ -16,7 +16,8 @@
    "start": 0.0,
    "beat": "hook",
    "end": 2.16,
-   "dur": 2.16
+   "dur": 2.16,
+   "media_start": 1.0
   },
   {
    "id": "puff",

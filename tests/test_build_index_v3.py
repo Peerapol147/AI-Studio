@@ -363,7 +363,7 @@ def test_v38_r3_variety_rules(tmp_path):
     plates = json.loads((FIX / 'episode.json').read_text())['plates']
     plates = {k: (v if v != 'assets/b-v.mp4' or k == 'setup' else 'assets/c-v.mp4') for k, v in plates.items()}
     ep = {'plates': plates,
-          'fx': [{'at': 'ช่วงอธิบาย', 'do': 'counter', 'to': 2020, 'from': 1990, 'label': 'ปี'},
+          'fx': [{'at': 'ช่วงอธิบาย', 'do': 'counter', 'to': 2020, 'label': 'ปี'},          # no "from" = would roll from 0
                  {'at': '*ค้างภาพ*', 'do': 'sticker', 'icon': 'flame'}, {'at': 'หักมุม', 'do': 'sticker', 'icon': 'star'}]}
     look = {**LOOK_A, 'caption': 'box', 'fx': {'text': ['typewriter', 'slam'], 'hit': ['slam'], 'impact': 'shake',
             'cut': ['kick'], 'ramp': 'off', 'beat': 'pulse', 'sticker': ['badge', 'tag'], 'camera': 'mixed', 'frame': 'polaroid'}}

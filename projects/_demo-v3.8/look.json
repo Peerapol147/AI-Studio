@@ -15,8 +15,14 @@
   "vo_lufs": -18,
   "cover_palette": "sunrise-coral",
   "fx": {
-    "text": "bounce",
-    "hit": "slam",
+    "text": [
+      "bounce",
+      "pop"
+    ],
+    "hit": [
+      "slam",
+      "scalein"
+    ],
     "impact": "shake",
     "cut": [
       "whip",
@@ -25,7 +31,10 @@
     ],
     "ramp": "on",
     "beat": "pulse",
-    "sticker": "badge",
+    "sticker": [
+      "badge",
+      "tag"
+    ],
     "camera": "mixed",
     "frame": "polaroid"
   },
