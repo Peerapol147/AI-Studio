@@ -87,17 +87,33 @@ resolve() {  # $1=url  -> ตั้งค่า M_META/M_V/M_A ; คืน 1 ถ
 }
 
 # ffmpeg ตัดช่วงจาก input (URL หรือไฟล์) — re-encode เพื่อให้ตรงเฟรม
+# บั๊กที่เจอ 2026-12-01: -ss ก่อน -i บน HLS กระโดดไป segment ถัดไป (ภาพหาย 2-6 วิแรก, เสียงยังอยู่ ไฟล์ดูยาวครบ)
+# แก้: seek ก่อน -i แค่ถึง (start-12 วิ) แล้ว seek ที่เหลือหลัง -i (ตรงเฟรม) + ตรวจว่าภาพเริ่มที่ 0 และยาวครบ ไม่งั้นลองใหม่แบบไม่ seek ก่อน -i
 cut_clip() {  # $1=out $2=start $3=dur $4=video-input [$5=audio-input]
-  local o="$1" s="$2" d="$3" v="$4" a="${5:-}" net=()
+  local o="$1" s="$2" d="$3" v="$4" a="${5:-}" pre post try
+  for try in 1 2; do
+    if [ "$try" = 1 ]; then pre=$(calc "($s>12)?$s-12:0"); else pre=0; fi
+    post=$(calc "$s-$pre")
+    _cut_once "$o.part" "$pre" "$post" "$d" "$v" "$a" && _cut_ok "$o.part" "$d" && { mv -f "$o.part" "$o"; return 0; }
+    echo "  ตรวจไม่ผ่าน (ภาพเริ่มช้า/สั้น) ลองใหม่แบบอ่านตั้งแต่ต้น" >&2
+  done
+  rm -f "$o.part"; return 1
+}
+_cut_once() {  # $1=out $2=pre-seek $3=post-seek $4=dur $5=v [$6=a]
+  local o="$1" pre="$2" post="$3" d="$4" v="$5" a="${6:-}" net=() in map=(-map 0:v:0)
   case "$v" in http*) net=(-rw_timeout 30000000 -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5) ;; esac
-  local in=("${net[@]}" -ss "$s" -i "$v") map=(-map 0:v:0)
+  in=("${net[@]}"); [ "$(calc "$pre>0")" = 1 ] && in+=(-ss "$pre"); in+=(-i "$v")
   if [ "$audio" = 1 ]; then
-    if [ -n "$a" ]; then in+=("${net[@]}" -ss "$s" -i "$a"); map+=(-map 1:a:0); else map+=(-map '0:a:0?'); fi
+    if [ -n "$a" ]; then in+=("${net[@]}"); [ "$(calc "$pre>0")" = 1 ] && in+=(-ss "$pre"); in+=(-i "$a"); map+=(-map 1:a:0); else map+=(-map '0:a:0?'); fi
     map+=(-c:a aac -b:a 160k)
   else map+=(-an); fi
-  ffmpeg -nostdin -hide_banner -loglevel error -y "${in[@]}" -t "$d" "${map[@]}" \
-    -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart -f mp4 "$o.part" \
-    && mv -f "$o.part" "$o"
+  ffmpeg -nostdin -hide_banner -loglevel error -y "${in[@]}" -ss "$post" -t "$d" "${map[@]}" \
+    -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart -avoid_negative_ts make_zero -f mp4 "$o"
+}
+_cut_ok() {  # $1=file $2=dur : ภาพเริ่ม ≤0.15 วิ และยาว ≥ dur-0.25 วิ
+  local st du
+  IFS=, read -r st du < <(ffprobe -v error -select_streams v:0 -show_entries stream=start_time,duration -of csv=p=0 "$1" | tr -d '\r')
+  [ -n "$st" ] && [ "$(calc "$st<=0.15 && ${du:-0}>=$2-0.25")" = 1 ]
 }
 
 fallback_full() {  # $1=url $2=out $3=start $4=dur  : โหลดทั้งไฟล์ลง cache แล้วตัด
