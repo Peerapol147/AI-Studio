@@ -44,6 +44,8 @@ short กับ long จากหัวข้อเดียวกัน: ทำ
 - `assets/vendor/`: rough.js (ลายเส้นวาดมือ), flubber (morph รูปทรง), d3-shape (กราฟ/โดนัท), ไอคอน lucide ~70 อัน ดู `assets/vendor/README.md`
 - ถอดเสียงมีอยู่แล้ว (ElevenLabs scribe ใน `words.sh`) และจังหวะเพลงอยู่ใน skill `sound-effects` จึงไม่เพิ่ม faster-whisper/librosa
 
+**สูตรถาวร v3.8 (ผู้ใช้อนุมัติ 2026-12-01): `docs/formula-v3.8.md`** = ค่าตายตัวทุกขั้น (ด่านหัวข้อ, เสียง Liam ตัดช่วงหยุด + atempo 1.2, เพลง 110-140 BPM ต่ำกว่าพูด 16 LU duck 5 dB, motion v3.8, ปกภาพจริงตัดต่อ, ห้องตรวจ Gen Z 6 ข้อ + review_gate) อ่านก่อนเริ่มทุกตอน; ถ้ากฎในไฟล์นี้ขัดกับสูตร ให้ยึดสูตรแล้วแจ้งห้องวางแผน
+
 ## ด่าน v3.8 (2026-11-30 หลังห้องตรวจเข้มตอนทะเลทราย)
 - หลัง research ก่อนเขียนบท: `python3 tools/review_gate.py topic <project>` (ตัวเลขว้าวหน่วยไทย ✅ + เดิมพัน + ภาพจริง ≥3)
 - ก่อนส่งผู้ใช้: `python3 tools/review_gate.py final <project> <mp4>` (reviewer ตรวจไฟล์นี้จริง sha256 ตรง, รอบคนดู Gen Z 6 ข้อ, เทียบ palmaris, ผลตรวจ: ผ่าน, ผู้กำกับไม่ลดระดับเอง)

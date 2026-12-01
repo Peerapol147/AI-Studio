@@ -111,3 +111,15 @@ def test_final_gate(tmp_path):
         (p / 'review.md').write_text(bad.format(sha=sha))
         r = run('final', p, mp4)
         assert r.returncode == 1 and msg in r.stdout, (msg, r.stdout)
+
+
+def test_formula_is_referenced_everywhere():
+    """planning room 2026-12-01: the v3.8 formula is THE recipe; every guide that starts an episode points at it."""
+    f = ROOT / 'docs' / 'formula-v3.8.md'
+    text = f.read_text()
+    for must in ('atempo 1.2', '16 LU', '5 dB', '110-140 BPM', 'review_gate.py topic', 'review_gate.py final', 'Gen Z',
+                 'cover_check.py', 'plates.py', 'TX3LPaxmHKxFdv7VOQHJ'):
+        assert must in text, must
+    for g in ('CLAUDE.md', '.claude/skills/make-clip/SKILL.md', 'channels/knowledge/style.md', '.claude/agents/reviewer.md',
+              'docs/pipeline.md', 'templates/brief.md.tpl'):
+        assert 'formula-v3.8.md' in (ROOT / g).read_text(), g
