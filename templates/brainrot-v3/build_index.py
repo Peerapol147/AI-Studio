@@ -658,6 +658,54 @@ DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END, 'capStyle': cap
 
 
 STK_SPOTS = [(0.76, 0.27), (0.24, 0.28), (0.78, 0.45), (0.22, 0.44)]   # clear of title (hook) and caption band (Y 55-73 %)
+_FACES = {}
+
+
+def faces_at(t):
+    """Face boxes (x0, y0, x1, y1 in 1080x1920 px) in the plate on screen at clip time t, from the plate file itself
+    (camera push <= 1.22x ignored; boxes grown 15 % for it). [] when OpenCV is missing, the shot is a graphic / split, or
+    the file cannot be read. Planning room 2026-12-01: the "พิมพ์มาเลย" sticker sat on the girl's face (demo r3 26.5 s)."""
+    try:
+        import cv2
+    except ImportError:
+        return []
+    s = next((s for s in reversed(SC) if s['a'] <= t), SC[0])
+    shot = next(x for x in SHOTS if x['id'] == s['id'])
+    pl = plate_of(hook_plate if s['beat'] == 'loop' else PLATES[s['id']])
+    src = pl['src']
+    if not src or src == 'graphic' or pl['split']:
+        return []
+    f = HERE / src
+    if not f.exists():
+        return []
+    ms = (shot.get('media_start') or 0) + (t - s['a'])
+    key = (str(f), round(ms, 1))
+    if key not in _FACES:
+        if is_video(src):
+            cap = cv2.VideoCapture(str(f)); cap.set(cv2.CAP_PROP_POS_MSEC, ms * 1000); ok, img = cap.read(); cap.release()
+        else:
+            img = cv2.imread(str(f)); ok = img is not None
+        boxes = []
+        if ok:
+            img = cv2.resize(img, (1080, 1920)) if img.shape[:2] != (1920, 1080) else img
+            g = cv2.equalizeHist(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
+            for name in ('haarcascade_frontalface_default.xml', 'haarcascade_profileface.xml'):
+                det = cv2.CascadeClassifier(cv2.data.haarcascades + name)
+                # strict (10 neighbours): a sweater / phone read as a face at 6 (demo r3 cta plate)
+                for (x, y, w, h) in det.detectMultiScale(g, 1.1, 10, minSize=(140, 140)):
+                    gx, gy = 0.15 * w, 0.15 * h
+                    boxes.append((x - gx, y - gy, x + w + gx, y + h + gy))
+        _FACES[key] = boxes
+    return _FACES[key]
+
+
+def stk_box(x, y):
+    """Screen box of a sticker centred at (x, y) px: badge ~260 px + label below."""
+    return (x - 150, y - 150, x + 150, y + 210)
+
+
+def hits_face(box, faces):
+    return any(not (box[2] < f[0] or box[0] > f[2] or box[3] < f[1] or box[1] > f[3]) for f in faces)
 
 
 def fx_html():
@@ -680,6 +728,19 @@ def fx_html():
         elif e['do'] == 'sticker':
             sx, sy = STK_SPOTS[(n_stk + FX['_seed']) % len(STK_SPOTS)]   # not always top-right (review v3.8-B)
             x, y = float(e.get('x', sx)) * 1080, float(e.get('y', sy)) * 1920
+            fc = faces_at(e['t'] + 0.3)
+            if fc and hits_face(stk_box(x, y), fc):
+                if 'x' in e or 'y' in e:
+                    print(f'WARN sticker {e.get("icon") or e.get("src")} at {e["t"]:.2f} s covers a face: move its x/y', file=sys.stderr)
+                else:                                   # a default spot: take the next spot that keeps the face clear
+                    for k in range(1, len(STK_SPOTS) + 1):
+                        cx, cy = STK_SPOTS[(n_stk + FX['_seed'] + k) % len(STK_SPOTS)]
+                        if not hits_face(stk_box(cx * 1080, cy * 1920), fc):
+                            x, y = cx * 1080, cy * 1920
+                            print(f'sticker at {e["t"]:.2f} s moved off a face to ({cx}, {cy})')
+                            break
+                    else:
+                        print(f'WARN sticker at {e["t"]:.2f} s: every spot covers a face, give it x/y', file=sys.stderr)
             if e.get('icon'):
                 body = f'<div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-{html.escape(e["icon"])}"/></svg></div>'
             else:

@@ -13,7 +13,7 @@ description: Use when the user asks for a new clip or episode ("ทำคลิ�
 - อ่าน `channels/<channel>/channel.md` + `style.md` (ถ้ามี) เสมอ ช่องฟุตบอลยังไม่มี style.md: ขอคลิปตัวอย่างจากผู้ใช้ก่อน (ดูข้อ "เรียนสไตล์")
 - branch `claude/ep-<YYYY-MM-DD>-<slug>` แตกจาก `main` (ถ้ายังไม่มี `main` ให้แตกจาก `claude/stoic-cray-6z2ajs`) โฟลเดอร์ `projects/<YYYY-MM-DD>-<channel>-<slug>/`
 - หัวข้อที่ผู้ใช้ระบุมาแล้ว → ข้ามขั้น 1 ไปขั้น 2 เลย
-- ติดตั้งครั้งเดียวต่อเครื่อง (เครื่องคลาวด์ใหม่ไม่มี): `pip install --user librosa soundfile scipy matplotlib` (ต้องใช้กับ `tools/sound_pass_vo.py`)
+- ติดตั้งครั้งเดียวต่อเครื่อง (เครื่องคลาวด์ใหม่ไม่มี): `pip install --user librosa soundfile scipy matplotlib "opencv-python-headless<5"` (librosa ฯลฯ: `tools/sound_pass_vo.py`, `tools/beats.py`; OpenCV 4: สติกเกอร์หลบหน้าใน build_index — OpenCV 5 ไม่มีตัวจับหน้า Haar)
 - อ่าน `channels/<channel>/results.md` (ผลวิวจริง) ก่อนเลือกหัวข้อ ทิศทางล่าสุดอยู่หัว `style.md` และชนะกฎเก่าในไฟล์เดียวกัน
 - ค่าเริ่มต้น: short **20-40 วิ** (ยาวกว่าต้องมี `long_reason` ใน shots.json, เพดาน 59 วิ; style.md ทิศทาง 2026-11-22 ข้อ 7), ภาคต่อหัวข้อเดิม: พักไว้ (2026-11-23): ภาคต่อหัวข้อเดิมได้ ~1.2K ทั้ง 2 ครั้ง (เข่าดังกร๊อบ, ปวดอึในอวกาศ) → ทำหัวข้อใหม่แนวเดียวกันแทน, **ภาษาไทยอย่างเดียว** (ผู้ใช้สั่งเลิกทำอังกฤษ 2026-11-18) ทำอังกฤษเฉพาะเมื่อผู้ใช้สั่งชัดๆ ในตอนนั้น
   ไม่ทำ: `script-en.md`, `vo-en`, `words-en`, `render -en`, ปก -en, `upload-en.md`; ส่วนอื่นในไฟล์นี้ที่พูดถึง en/สองภาษาให้ข้าม

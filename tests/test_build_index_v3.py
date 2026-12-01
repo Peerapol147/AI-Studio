@@ -381,3 +381,15 @@ def test_v38_r3_variety_rules(tmp_path):
     assert all(b - a >= 3 for a, b in zip(idx, idx[1:]))
     spots = re.findall(r'class="stk sty-\w+" id="fx\d" style="left:(\d+)px;top:(\d+)px"', page)
     assert len(spots) == 2 and spots[0] != spots[1]                       # default sticker spots rotate
+
+
+def test_sticker_face_overlap_logic():
+    """planning room 2026-12-01 ("พิมพ์มาเลย" sticker on the girl's face, demo r3 26.5 s): sticker box vs face boxes.
+    Face detection itself (OpenCV Haar, strict) was checked on the demo cta plate: face 506-1003 x 515-1012 px."""
+    src = (V3 / 'build_index.py').read_text()
+    ns = {}
+    exec(re.search(r'(def stk_box\(x, y\):.*?def hits_face\(box, faces\):\n[^\n]*\n)', src, re.S).group(1), ns)
+    face = [(506 - 75, 515 - 75, 1003 + 75, 1012 + 75)]
+    assert ns['hits_face'](ns['stk_box'](0.76 * 1080, 0.27 * 1920), face)        # top-right spot is on her face
+    assert not ns['hits_face'](ns['stk_box'](0.22 * 1080, 0.44 * 1920), [(506, 515, 1003, 1012)])
+    assert 'def faces_at' in src and 'moved off a face' in src

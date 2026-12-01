@@ -15,6 +15,8 @@ every sheet made here, and nobody may tell the reviewer to skip the visual side.
       dev v3.8 (desert 2026-11-30: a diagram on a flat purple background held ~49 % of the clip): also WARN when the
       held spans add up to > 25 % of the clip, and "flat background" (a diagram / empty plate: >= 70 % of the 9x16 grid
       within 28 of the median colour, captions cut out) runs > 3 s in a row or covers > 25 % of the clip.
+      dev v3.8 followup: WARN "murky / low-contrast" spans (luma p95-p5 < 135 in >= 4 of 5 frames), the dark blurry
+      palm / mouse of the demo (review v3.8-B).
   python3 tools/contact_sheet.py verify <project> [<out dir>]
       exit 1 unless review.md has a "## ตรวจภาพทุกเฟรม" section that names every sheet file of <out dir>
       (default: the newest renders/frames-*/ of the project) with a note per sheet.
@@ -30,7 +32,11 @@ MAIN_DIFF = 25.0     # mean |diff| of the 9x16 RGB grid vs the frame the picture
                      # push 1.04 -> 1.21 = 5-24, cut between two photos = 41-54)
 CAP_BAND = (0.55, 0.73)
 SHARE_MAX = 0.25     # dev v3.8: held / flat pictures may cover at most 25 % of the clip
-FLAT_CELLS, FLAT_DIST = 0.70, 28.0   # measured: real photos/video 0.05-0.45, a diagram on a flat background 0.75-1.0
+FLAT_CELLS, FLAT_DIST = 0.70, 28.0
+# murky (planning room 2026-12-01, review v3.8-B: dark blurry palm / mouse shots): luma p95-p5 of the picture below the
+# title band without the caption band; measured on demo r3 at 216 px: good shots 140-240, the palm 117-130, a dark
+# headphones shot 83-94 -> < 135 for >= 4 of 5 frames (1.25 s) = WARN (reviewer decides: shallow-focus can be fine)
+MURKY_CONTRAST, MURKY_WIN, MURKY_MIN = 135.0, 5, 4   # measured: real photos/video 0.05-0.45, a diagram on a flat background 0.75-1.0
 TILE_W = 216
 HEAD = '## ตรวจภาพทุกเฟรม'
 
@@ -63,6 +69,7 @@ def make(video, out, step=0.25, cols=8, rows=5):
             run0 = None
     holds = main_holds(frames, times, step)
     flat = flat_spans(frames, times, step)
+    murky = murky_spans(frames, times, step)
     total = len(frames) * step
     held_share = sum(b - a for a, b in holds) / total if total else 0
     flat_share = sum(b - a for a, b in flat) / total if total else 0
@@ -87,7 +94,7 @@ def make(video, out, step=0.25, cols=8, rows=5):
     (out / 'frames.json').write_text(json.dumps({'video': str(video), 'step': step, 'times': times,
                                                  'diff': diffs, 'still_spans': spans, 'main_holds': holds,
                                                  'held_share': round(held_share, 3), 'flat_spans': flat,
-                                                 'flat_share': round(flat_share, 3),
+                                                 'flat_share': round(flat_share, 3), 'murky_spans': murky,
                                                  'sheets': sheets}, indent=1))
     lines = [f'# Contact sheets: {video} (every {step} s, {len(frames)} frames)', '',
              'ผู้กำกับและ reviewer ต้องเปิดดู**ทุกแผ่น**ก่อนส่งผู้ใช้ (feedback palmaris ข้อ 1) แล้วจดใน review.md หัวข้อ',
@@ -106,6 +113,8 @@ def make(video, out, step=0.25, cols=8, rows=5):
         lines.append(f'- WARN พื้นเรียบ/แผนภาพรวม {flat_share:.0%} ของคลิป (> {SHARE_MAX:.0%}) (ทะเลทราย 2026-11-30 ~49%)')
     if lines[-1].startswith('## '):
         lines.append('- ไม่มี')
+    lines += ['', f'## ภาพขุ่น/คอนทราสต์ต่ำ (p95-p5 < {MURKY_CONTRAST:.0f} เกิน {MURKY_MIN} ใน {MURKY_WIN} เฟรม)']
+    lines += [f'- WARN {a:.2f}-{b:.2f}s ภาพขุ่น/มืดแบน: เปลี่ยน footage, ตัดช่วงที่คม, หรือเกรดเพิ่มคอนทราสต์ (reviewer ตัดสิน)' for a, b in murky] or ['- ไม่มี']
     (out / 'INDEX.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
     return sheets, spans
@@ -147,6 +156,33 @@ def flat_share_of(f):
     return float((np.linalg.norm(g - np.median(g, 0), axis=1) < FLAT_DIST).mean())
 
 
+def contrast_of(f):
+    import numpy as np
+    a = np.asarray(f.convert('L'), dtype=np.float32)
+    h = a.shape[0]
+    a = np.vstack([a[int(h * 0.38):int(h * CAP_BAND[0])], a[int(h * CAP_BAND[1]):]])   # below the title, no captions
+    return float(np.percentile(a, 95) - np.percentile(a, 5))
+
+
+def murky_spans(frames, times, step):
+    """(start, end) where >= MURKY_MIN of every MURKY_WIN frames are low-contrast (murky / dark-flat), merged."""
+    low = [contrast_of(f) < MURKY_CONTRAST for f in frames]
+    hit = [False] * len(frames)
+    for i in range(len(frames) - MURKY_WIN + 1):
+        if sum(low[i:i + MURKY_WIN]) >= MURKY_MIN:
+            for k in range(i, i + MURKY_WIN):
+                hit[k] = hit[k] or low[k]
+    out, a0 = [], None
+    for i in range(len(frames) + 1):
+        h = i < len(frames) and hit[i]
+        if h and a0 is None:
+            a0 = i
+        if not h and a0 is not None:
+            out.append((times[a0], round(times[i - 1] + step, 3)))
+            a0 = None
+    return out
+
+
 def flat_spans(frames, times, step):
     """(start, end) runs of flat-background frames (diagram / empty plate)."""
     out, a0 = [], None
@@ -176,6 +212,8 @@ def verify(project, out=None):
     for a, b in fj.get('flat_spans', []):
         if b - a > MAIN_HOLD:
             print(f'WARN flat background / diagram {a:.2f}-{b:.2f}s ({b - a:.1f} s > {MAIN_HOLD:.0f} s)')
+    for a, b in fj.get('murky_spans', []):
+        print(f'WARN murky / low-contrast picture {a:.2f}-{b:.2f}s: other footage, a sharper part, or more contrast')
     if fj.get('flat_share', 0) > SHARE_MAX:
         print(f'WARN flat background / diagram covers {fj["flat_share"]:.0%} of the clip (> {SHARE_MAX:.0%})')
     rv = project / 'review.md'
