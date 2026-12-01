@@ -5,7 +5,7 @@
       BEFORE the script is written (after research): research.md needs a section "## ด่านหัวข้อ" with
         ตัวเลขว้าว: <the main number, in Thai units (°C, บาท, กม., กก., %, ครั้ง, วินาที/นาที/ชั่วโมง/วัน/ปี, เท่า ...)> ✅
         เดิมพัน: <why a Thai viewer cares, about their own body / life / money>
-        ภาพ: <file or URL>, <file or URL>, <file or URL>      (>= 3 real pictures of the topic; files must exist)
+        ภาพ: <file>, <file>, <file>      (>= 3 DIFFERENT real pictures of the topic, downloaded into the project)
       exit 1 when a line is missing, the number has no ✅, uses Fahrenheit / miles / pounds / feet, or < 3 pictures.
       Desert: no ✅ number of "how cold", 92 °F on screen, no desert-at-night picture anywhere -> the team went on anyway.
 
@@ -16,8 +16,10 @@
         - has "## รอบคนดู Gen Z" answering the 6 questions (numbered 1-6, each with what was SEEN + a time)
         - has "## เทียบ palmaris" with a table of >= 4 rows (this clip vs "ร่างกายมีอะไหล่สำรอง")
         - ends its verdict with "ผลตรวจ: ผ่าน"
-      and DELIVERY.md / HANDOFF.md / STATUS.md do not "accept" (ยอมรับ / accept / ผ่านได้) a 🔴 or 🟡 on their own:
-      only the reviewer (review.md) or the user may lower a reviewer's level.
+        - its LAST "ผลตรวจ:" is exactly "ผ่าน" ("ผ่านไม่ได้", or "ไม่ผ่าน" in a later round = FAIL), no 🔴 table row left
+          without แก้แล้ว / ✅
+      and no other *.md / *.txt of the project lowers a 🔴 / 🟡 (ยอมรับ / ไม่แก้ / ปล่อยไว้ / ส่งเลย ...) unless the line
+      says "reviewer รอบ N ยอมรับ" or "ผู้ใช้อนุมัติ YYYY-MM-DD".
 """
 import hashlib, pathlib, re, sys
 
@@ -29,7 +31,12 @@ THAI_UNITS = re.compile(r'°C|องศา(?:เซลเซียส)?|บา�
                         r'ครั้ง|วินาที|นาที|ชั่วโมง|ชม\.|วัน|สัปดาห์|เดือน|ปี|เท่า|คน|ตัว|เส้น|ล้าน|พัน|หมื่น|แสน|กิโลแคลอรี|แคลอรี|'
                         r'ไมโครเมตร|นาโนเมตร|รอบ|ชิ้น')
 NON_THAI = re.compile(r'°\s*F\b|ฟาเรนไฮต์|Fahrenheit|\bmiles?\b|ไมล์|\bpounds?\b|ปอนด์|\bfeet\b|\bft\b|ฟุต|\blbs?\b', re.I)
-ACCEPT = re.compile(r'(ยอมรับ|accept|ผ่านได้|ปล่อยผ่าน)', re.I)
+ACCEPT = re.compile(r'(ยอมรับ|accept|ผ่านได้|ปล่อยผ่าน|ไม่แก้|ปล่อยไว้|ส่งเลย|ข้ามไป|ไม่เป็นไร|ไว้ทีหลัง)', re.I)
+# the only ways a 🔴/🟡 may be lowered: the reviewer's own later round, or the user with a date (review v3.8-B: a bare
+# "reviewer" / "ผู้ใช้" anywhere on the line let the director accept it)
+ALLOWED = re.compile(r'reviewer\s*รอบ\s*\d+\s*(?:ยอมรับ|ปิด)|ผู้ใช้อนุมัติ\s*\d{4}-\d{2}-\d{2}')
+VERDICT = re.compile(r'^\s*\**ผลตรวจ\**\s*[:：]\s*\**\s*([^\s*(（|]+)', re.M)
+OPEN_RED = re.compile(r'แก้แล้ว|✅|ปิดแล้ว|fixed', re.I)
 
 
 def section(text, head):
@@ -52,7 +59,8 @@ def topic(project):
             errs.append(f'ตัวเลขว้าว {num!r} has no ✅ (a ⚠️/unconfirmed number cannot carry the clip: change the angle)')
         if not re.search(r'\d', num):
             errs.append(f'ตัวเลขว้าว {num!r} has no number')
-        if NON_THAI.search(num):
+        bare = re.sub(r'\([^)]*\)', '', num)       # "(ไม่ใช่ 122 °F)" next to the Thai number is a note, not the unit
+        if NON_THAI.search(bare):
             errs.append(f'ตัวเลขว้าว {num!r} uses a unit Thai viewers do not read (°F / miles / pounds / feet): convert it '
                         '(desert: "92 องศาฟาเรนไฮต์")')
         elif not THAI_UNITS.search(num):
@@ -62,13 +70,24 @@ def topic(project):
         errs.append('no "เดิมพัน:" line (why a Thai viewer cares: their body / life / money)')
     pics = line('ภาพ')
     items = [x.strip().strip('`') for x in re.split(r'[,\s]+', pics or '') if x.strip().strip('`')]
-    ok = [x for x in items if x.startswith('http') or (project / x).exists()]
-    missing = [x for x in items if x not in ok]
+    # real files only, counted once by content (review v3.8-B: "a.jpg a.jpg a.jpg" and any 3 URLs passed)
+    ok, seen = [], set()
+    for x in items:
+        f = project / x
+        if x.startswith('http') or not f.is_file():
+            continue
+        h = hashlib.sha256(f.read_bytes()).hexdigest()
+        if h not in seen:
+            seen.add(h); ok.append(x)
+    urls = [x for x in items if x.startswith('http')]
+    if urls:
+        errs.append(f'ภาพ: download the picture(s) into the project (assets/footage/), a URL is not checked: {", ".join(urls)}')
+    missing = [x for x in items if not x.startswith('http') and not (project / x).is_file()]
     if missing:
         errs.append(f'ภาพ: not found in the project: {", ".join(missing)}')
     if len(ok) < 3:
         errs.append(f'ภาพ: {len(ok)} real picture(s) of the topic, need >= 3 before the script (desert: no picture of a '
-                    'desert at night was ever found)')
+                    'desert at night was ever found); the same file twice counts once')
     return errs
 
 
@@ -108,16 +127,23 @@ def final(project, mp4):
     if p is None or len(rows) < 5:                 # header + >= 4 rows
         errs.append(f'review.md needs "{PALM_HEAD}" with a table of >= 4 rows (shot length, explain %, viewer-about-themself, '
                     'CTA answerable now, frame 0)')
-    if not re.search(r'ผลตรวจ:\s*ผ่าน', text):
+    verdicts = VERDICT.findall(text)
+    if not verdicts:
         errs.append('review.md has no "ผลตรวจ: ผ่าน" (the reviewer has not passed this clip)')
-    for name in ('DELIVERY.md', 'HANDOFF.md', 'STATUS.md'):
-        f = project / name
-        if not f.exists():
+    elif verdicts[-1] != 'ผ่าน':          # the LAST round counts, and "ผ่านไม่ได้" is not "ผ่าน" (review v3.8-B 🔴)
+        errs.append(f'review.md last verdict is "ผลตรวจ: {verdicts[-1]}", not "ผลตรวจ: ผ่าน"')
+    # a 🔴 still open in the reviewer's own table cannot ship under a pass
+    last = text[text.rfind('\n## '):] if '\n## ' in text else text
+    open_red = [l.strip() for l in text.splitlines() if l.strip().startswith('|') and '🔴' in l and not OPEN_RED.search(l)]
+    if open_red:
+        errs.append(f'review.md has {len(open_red)} 🔴 row(s) not marked แก้แล้ว/✅: {open_red[0][:80]}')
+    for f in sorted(project.glob('*.md')) + sorted(project.glob('*.txt')):
+        if f.name.startswith('review'):
             continue
-        for n, l in enumerate(f.read_text().splitlines(), 1):
-            if ('🔴' in l or '🟡' in l) and ACCEPT.search(l) and 'reviewer' not in l.lower() and 'ผู้ใช้' not in l:
-                errs.append(f'{name}:{n} accepts a reviewer 🔴/🟡 ({l.strip()[:80]}): only the reviewer (review.md) or the '
-                            'user may lower it; the director fixes it or sends it back')
+        for n, l in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            if ('🔴' in l or '🟡' in l) and ACCEPT.search(l) and not ALLOWED.search(l):
+                errs.append(f'{f.name}:{n} lowers a reviewer 🔴/🟡 ({l.strip()[:80]}): only the reviewer ("reviewer รอบ N '
+                            'ยอมรับ") or the user ("ผู้ใช้อนุมัติ YYYY-MM-DD") may; the director fixes it or sends it back')
     return errs
 
 

@@ -11,17 +11,22 @@ def run(*a):
 def test_topic_gate(tmp_path):
     p = tmp_path / 'proj'
     (p / 'assets' / 'footage').mkdir(parents=True)
-    for n in ('a.jpg', 'b.mp4'):
-        (p / 'assets' / 'footage' / n).write_bytes(b'x')
+    for n in ('a.jpg', 'b.mp4', 'c.jpg'):
+        (p / 'assets' / 'footage' / n).write_bytes(n.encode())
+    (p / 'assets' / 'footage' / 'a2.jpg').write_bytes(b'a.jpg')            # same picture, another name
     good = ('# research\n\n## ด่านหัวข้อ\n- ตัวเลขว้าว: ซาฮาราตอนบ่าย 38 °C คืนเดียวกันเหลือ 4 °C ✅ (research 2.1)\n'
             '- เดิมพัน: คนไทยคิดว่าทะเลทรายร้อนตลอด ไปเที่ยวแล้วหนาวตาย\n'
-            '- ภาพ: assets/footage/a.jpg, assets/footage/b.mp4, https://images.nasa.gov/x\n\n## แหล่ง\n')
+            '- ภาพ: assets/footage/a.jpg, assets/footage/b.mp4, assets/footage/c.jpg\n\n## แหล่ง\n')
     (p / 'research.md').write_text(good)
     r = run('topic', p)
     assert r.returncode == 0 and 'topic: OK' in r.stdout, r.stdout
+    (p / 'research.md').write_text(good.replace('4 °C ✅', '4 °C ✅ (ไม่ใช่ 39 °F)'))     # a °F note in brackets is fine
+    assert run('topic', p).returncode == 0
     for bad, msg in ((good.replace(' ✅', ''), 'has no ✅'),
                      (good.replace('38 °C คืนเดียวกันเหลือ 4 °C', '92 องศาฟาเรนไฮต์'), 'Thai viewers do not read'),
-                     (good.replace(', https://images.nasa.gov/x', ''), 'need >= 3'),
+                     (good.replace(', assets/footage/c.jpg', ''), 'need >= 3'),
+                     (good.replace('assets/footage/c.jpg', 'assets/footage/a2.jpg'), 'need >= 3'),        # duplicate counted once
+                     (good.replace('assets/footage/c.jpg', 'https://example.com/x.jpg'), 'a URL is not checked'),
                      (good.replace('b.mp4', 'zzz.mp4'), 'not found'),
                      (good.replace('- เดิมพัน: คนไทยคิดว่าทะเลทรายร้อนตลอด ไปเที่ยวแล้วหนาวตาย\n', ''), 'เดิมพัน'),
                      ('# research\n', 'no "## ด่านหัวข้อ"')):
@@ -60,9 +65,12 @@ def test_final_gate(tmp_path):
     mp4.write_bytes(b'video-v2')
     sha = hashlib.sha256(b'video-v2').hexdigest()
     (p / 'review.md').write_text(REVIEW.format(sha=sha))
-    (p / 'DELIVERY.md').write_text(f'ส่ง final.mp4 sha256 {sha}\n- 🟡 ซับ 3.1 วิ reviewer ยอมรับในรอบ 2\n')
+    (p / 'DELIVERY.md').write_text(f'ส่ง final.mp4 sha256 {sha}\n- 🟡 ซับ 3.1 วิ: reviewer รอบ 2 ยอมรับ\n')
     r = run('final', p, mp4)
     assert r.returncode == 0 and 'final: OK' in r.stdout, r.stdout
+    (p / 'review.md').write_text(REVIEW.format(sha=sha).replace('ผลตรวจ: ผ่าน', 'ผลตรวจ: แก้') + '\n## รอบ 2\nผลตรวจ: ผ่าน\n')
+    assert run('final', p, mp4).returncode == 0                        # round 1 แก้ -> round 2 ผ่าน = pass
+    (p / 'review.md').write_text(REVIEW.format(sha=sha))
     # the clip changed after the review (desert: reviewer saw an older render)
     mp4.write_bytes(b'video-v3')
     r = run('final', p, mp4)
@@ -73,10 +81,25 @@ def test_final_gate(tmp_path):
     r = run('final', p, mp4)
     assert r.returncode == 1 and 'only the reviewer' in r.stdout
     (p / 'HANDOFF.md').unlink()
+    # review v3.8-B loopholes: a bare "ผู้ใช้"/"reviewer" on the line, "ไม่แก้ ส่งเลย", another file name
+    for name, line in (('DELIVERY.md', f'sha256 {sha}\n- 🔴 ซับทับหน้า ยอมรับไว้ก่อน ผู้ใช้คงไม่ว่า\n'),
+                       ('DELIVERY.md', f'sha256 {sha}\n- 🔴 ที่ reviewer ให้: ผู้กำกับยอมรับเอง\n'),
+                       ('DELIVERY.md', f'sha256 {sha}\n- 🔴 ซับทับหน้า: ไม่แก้ ส่งเลย\n'),
+                       ('NOTES.md', '- 🟡 ภาพขุ่น ปล่อยไว้\n')):
+        (p / name).write_text(line)
+        r = run('final', p, mp4)
+        assert r.returncode == 1 and 'lowers a reviewer' in r.stdout, (line, r.stdout)
+        (p / name).unlink() if name == 'NOTES.md' else (p / name).write_text(f'sha256 {sha}\n')
+    (p / 'DELIVERY.md').write_text(f'sha256 {sha}\n- 🟡 ภาพขุ่น: ผู้ใช้อนุมัติ 2026-12-01\n')
+    assert run('final', p, mp4).returncode == 0
     for bad, msg in ((REVIEW.replace('3. 4.2 วิ พูด "แมว" เห็นแมวขู่ขนพอง ตรงคำ ทุกช็อตตรง', '3. ok'), 'question 3'),
                      (REVIEW.replace('5. จะดูจบ: ไม่มีช่วงอธิบายยาว ช่วงยาวสุด 2.1 วิ ที่ 9.0', '5. จะดูจบแน่นอน เพราะสนุกมากเลยครับ'), 'no time'),
                      (REVIEW.replace('| CTA ตอบได้ทันที | ใช่ | ใช่ |\n', ''), 'เทียบ palmaris'),
                      (REVIEW.replace('ผลตรวจ: ผ่าน', 'ผลตรวจ: แก้'), 'ผลตรวจ: ผ่าน'),
+                     # review v3.8-B 🔴: "ผ่านไม่ได้" is not a pass, and the LAST round counts
+                     (REVIEW.replace('ผลตรวจ: ผ่าน', 'ผลตรวจ: ผ่านไม่ได้ (🔴 2)'), 'last verdict'),
+                     (REVIEW + '\n## รอบ 2\nผลตรวจ: ไม่ผ่าน\n', 'last verdict'),
+                     (REVIEW.replace('| CTA ตอบได้ทันที | ใช่ | ใช่ |', '| CTA ตอบได้ทันที | ใช่ | ใช่ |\n| 🔴 ซับทับหน้า 3 วิ | | |'), 'not marked'),
                      (REVIEW.replace('reviewed_sha256: {sha}', ''), 'reviewed_sha256')):
         (p / 'review.md').write_text(bad.format(sha=sha))
         r = run('final', p, mp4)
