@@ -157,7 +157,9 @@ window.__timelines["main"] = tl;
 </body>
 </html>
 """
-    open(os.path.join(HERE, name), "w", encoding="utf-8").write(doc)
+    os.makedirs(os.path.join(HERE, "g"), exist_ok=True)
+    doc = doc.replace('src="assets/', 'src="../assets/').replace("url('assets/", "url('../assets/")
+    open(os.path.join(HERE, "g", name), "w", encoding="utf-8").write(doc)
 
 
 def filmstrip(cls="fs"):
@@ -1334,7 +1336,7 @@ def params(notes):
 
 def main():
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    for f in glob.glob(os.path.join(HERE, "g-*.html")):
+    for f in glob.glob(os.path.join(HERE, "g-*.html")) + glob.glob(os.path.join(HERE, "g", "g-*.html")):
         os.remove(f)
     manifest, files = [], {}
     for s in SHOTS["shots"]:
@@ -1365,7 +1367,7 @@ def main():
     with open(os.path.join(HERE, "render-all.sh"), "w") as f:
         f.write("#!/usr/bin/env bash\n# เรนเดอร์กราฟิกทั้งหมดลง out/ (รันในโฟลเดอร์นี้: bash render-all.sh)\nset -e\ncd \"$(dirname \"$0\")\"\nmkdir -p out\n")
         for n in sorted(files):
-            f.write(f"npx --yes hyperframes@0.10.4 render -c {n} --format mov -o out/{n[:-5]}.mov\n")
+            f.write(f"npx --yes hyperframes@0.10.4 render -c g/{n} --format mov -o out/{n[:-5]}.mov\n")
         f.write("# ป้าย (พื้นโปร่งใส ProRes 4444): 1 ไฟล์ต่อแถวใน labels.batch.json\n")
         f.write("npx --yes hyperframes@0.10.4 render -c label.html --format mov --batch labels.batch.json -o out/label.mov\n")
         f.write("# ซับทั้งคลิป (พื้นโปร่งใส) — หรือเบิร์น ../subs.srt ด้วย ffmpeg แทน\n# npx --yes hyperframes@0.10.4 render -c subtitles.html --format mov -o out/subtitles.mov\n")
