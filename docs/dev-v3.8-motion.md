@@ -96,3 +96,11 @@ contact sheets: `docs/review-assets/dev-v3.8-demo-sheet-0{1,2,3}.jpg`; ภาพ
 - ภาพขุ่น: กฎเบลอใช้ tile ที่คมสุด (<0.50) → แล็บชัดตื้นไม่โดนแล้ว; เดโมเหลือหนู 18.5-19.5 + ฝ่ามือ 10-11.5
 - formula: แถว 6 เรียงใหม่, แถว motion เพิ่มป้ายระบบเดียว
 - เดโม: `renders/demo-v3.8-typo-th-final.mp4` sha256 f37b8cb403a7b1cea30068784a018e4a16e91175b66f90361c1ef9dcf4d24321 (เสียงเดิม); ป้ายทุกจุด `docs/review-assets/dev-v3.8-labels.jpg`
+
+## polish round (2026-12-01, branch `claude/dev-v3.8-polish` จาก 795e022; ห้องตรวจรอบ 5 = 7.5/10)
+- ท่า bounce = ตกลงเบาๆ 22 px ในกล่องซับ (เดิม 110 px ลอยออกนอกกล่อง/ต่ำกว่าแนว)
+- ซับ/หัวข้อ `data-motion-blur="off"`: เงาซ้อนตัวหนังสือ ("ไม่ได้ ไม่ได้" 15.4 วิ, "หรือ" 7.25) มาจาก motion blur ของตัวเรนเดอร์ — ทดสอบเรนเดอร์ 15-16 วิแล้วหาย
+- ตัวย่อวิทยาศาสตร์ที่ใช้ได้อยู่ที่เดียว `templates/looks/looks.json` `label_abbr` (DNA, UV, CO2, pH …); ป้าย/kicker/prefix-suffix ตัวนับผ่านเช็กเดียวกัน; °F และหน่วยละติน (km, kg) ห้าม = หน่วยไทย
+- ซูม: ภาพเก่าพุ่งเข้า 1.8x โดยไม่จางออก ภาพใหม่จางเข้าช้าลง (0.24 วิ) ให้อ่านเป็นซูม
+- kicker ค่าเริ่ม "ถ้าเป็นคุณ:" (แทน "มุมคุณ:")
+- เดโม: `renders/demo-v3.8-polish-th-final.mp4` sha256 8b337ccb1b16636f42211efeeb63ec55c754aebb3711990926b3c7559d5fe21b (เสียงเดิม); ภาพทีละเฟรม `docs/review-assets/dev-v3.8-polish.jpg` (เรนเดอร์ก่อนปิด motion blur ซับ)

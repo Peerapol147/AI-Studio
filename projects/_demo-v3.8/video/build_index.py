@@ -20,7 +20,7 @@ most one per PUNCH_GAP s (episode.json "punch": "off" | ["caption text", ...] ov
 episode.json:
 {
   "title":  ["บรรทัด 1", "บรรทัด *2*"],      # hook question on screen = the spoken hook word for word; *x* = accent
-  "kicker": "มุมคุณ: ..." | "71%" | null,     # opening pov: the POV line IN THAI (labels are Thai only); number: research number
+  "kicker": "ถ้าเป็นคุณ: ..." | "71%" | null,  # opening pov: the POV line IN THAI (labels are Thai only); number: research number
   "caps":   ["ซับ", "*คำสำคัญ*", ...],         # 1-3 words per chunk, in speech order, found in words.json
   "plates": {"<shot id>": "assets/x.mp4" | "assets/x.jpg" | "graphic"},   # one per shot; graphic = empty slot #g-<id>
   "vo": "assets/vo-th.mp3"
@@ -632,7 +632,7 @@ def title():
     rows = []
     kick = EP.get('kicker')
     if LOOK['opening'] == 'pov':
-        rows.append(f'<div class="kick pov lab acc">{html.escape(kick or "มุมคุณ:")}</div>')
+        rows.append(f'<div class="kick pov lab acc">{html.escape(kick or "ถ้าเป็นคุณ:")}</div>')
     if LOOK['opening'] == 'number':
         if not kick:
             raise SystemExit('opening "number" needs episode.json kicker = the number (from research.md)')
@@ -780,7 +780,17 @@ def check_labels():
     """One label system (review round 4, user: "ฟอนต์บางช็อตไม่เข้า"): every on-screen label is Thai (no "Cell" /
     "POV:"), says something the caption on screen at the same time does not, and fits the frame. ERROR (build stops)."""
     errs = []
-    latin = lambda x: re.search(r'[A-Za-z]', re.sub(r'°C', '', x or ''))
+    abbr = [a for a in (CAT.get('label_abbr') or {}).get('ok', []) if a != '°F']
+
+    def latin(x):
+        """English left after removing the whitelisted abbreviations (looks.json label_abbr), or °F (never allowed)."""
+        x = x or ''
+        if re.search(r'°\s*F|ฟาเรนไฮต์', x):
+            return '°F'
+        for a in sorted(abbr, key=len, reverse=True):
+            x = re.sub(rf'(?<![A-Za-z]){re.escape(a)}(?![A-Za-z])', '', x)
+        m = re.search(r'[A-Za-z]+', x)
+        return m.group(0) if m else None
     caps_at = lambda a, b: [c for c, t0, t1 in zip(CAPS, capt, capt[1:] + [DUR]) if t0 < b and t1 > a]
 
     def dup(lab, caps):
@@ -792,13 +802,18 @@ def check_labels():
         return None
     kick = EP.get('kicker')
     if LOOK['opening'] == 'pov' and kick and latin(kick):
-        errs.append(f'kicker {kick!r}: write it in Thai (labels are Thai only, e.g. "มุมคุณ: ...")')
+        errs.append(f'kicker {kick!r}: write it in Thai (labels are Thai only, e.g. "ถ้าเป็นคุณ: ...")')
     for e in EVENTS:
+        for part in ('prefix', 'suffix'):
+            if e.get(part) and latin(e[part]):
+                errs.append(f'{e["do"]} {part} {e[part]!r} at {e["t"]:.2f} s: Thai units (°C, กม., กก., %, เท่า ...), not '
+                            f'{latin(e[part])!r}')
         lab = e.get('label')
         if not lab:
             continue
         if latin(lab):
-            errs.append(f'{e["do"]} label {lab!r} at {e["t"]:.2f} s: Thai only (no English words like "Cell")')
+            errs.append(f'{e["do"]} label {lab!r} at {e["t"]:.2f} s: Thai only ({latin(lab)!r}; abbreviations allowed: '
+                        'templates/looks/looks.json label_abbr)')
         c = dup(lab, caps_at(e['t'] - 0.3, e['t'] + e['dur']))
         if c:
             errs.append(f'{e["do"]} label {lab!r} at {e["t"]:.2f} s repeats the caption {c!r}: say something the caption '

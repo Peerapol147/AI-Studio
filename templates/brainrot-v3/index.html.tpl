@@ -82,16 +82,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="scenes" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;isolation:isolate">
 %%SCENES%%
 </div>
+<!-- captions/title: motion blur off (review round 5: moving words left a doubled ghost "ไม่ได้ ไม่ได้", 15.4 s) -->
 <!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
 <div id="flash"></div>
 </div>
 </div>
 %%FXHTML%%
 <div id="tshade"></div>
-<div id="title">
+<div id="title" data-motion-blur="off">
 %%TITLE%%
 </div>
-<div id="caps">
+<div id="caps" data-motion-blur="off">
 %%CAPS%%
 </div>
 <audio id="vo" class="clip" data-start="0" data-duration="%%DUR%%" data-track-index="30" data-volume="1" src="%%VO%%"></audio>

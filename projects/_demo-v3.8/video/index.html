@@ -175,6 +175,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <div class="sc" id="sh-cta"><div class="kb" id="kb-cta"><video id="v-cta" class="clip vid" data-start="26.38" data-duration="1.18" data-media-start="0" data-track-index="1" muted playsinline src="assets/cta.mp4"></video></div><div class="vig"></div></div>
   <div class="sc" id="sh-loop"><div class="kb" id="kb-loop"><video id="v-loop" class="clip vid" data-start="27.44" data-duration="0.493" data-media-start="0.507" data-track-index="2" muted playsinline src="assets/hook.mp4"></video></div><div class="vig"></div></div>
 </div>
+<!-- captions/title: motion blur off (review round 5: moving words left a doubled ghost "ไม่ได้ ไม่ได้", 15.4 s) -->
 <!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
 <div id="flash"></div>
 </div>
@@ -197,12 +198,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div class="stk sty-tag" id="fx14" style="left:242px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-message-circle"/></svg></div><div class="stk-lab lab">คอมเมนต์เลย</div></div>
 </div>
 <div id="tshade"></div>
-<div id="title">
-<div class="kick pov lab acc">มุมคุณ: ขนลุกซู่</div>
+<div id="title" data-motion-blur="off">
+<div class="kick pov lab acc">ถ้าเป็นคุณ: ขนลุกซู่</div>
 <div class="tl" style="font-size:96px">ขนลุกทีไร ร่างกาย</div>
 <div class="tl" style="font-size:113px">พยายาม<em>พองขน</em></div>
 </div>
-<div id="caps">
+<div id="caps" data-motion-blur="off">
   <div id="c0" class="clip cap" data-start="0.04" data-duration="1.0" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="0.04">ทุกครั้งที่</i><i class="w hit" data-t="0.48"><em>ขนลุก</em></i></span></div>
   <div id="c1" class="clip cap" data-start="1.04" data-duration="0.54" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="1.04">ร่างกายเรา</i></span></div>
   <div id="c2" class="clip cap" data-start="1.58" data-duration="0.66" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="1.58">กำลังพยายาม</i></span></div>
@@ -266,7 +267,7 @@ function sceneState(s,t){
   if(t<s.a) return null;
   const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1,clip='';
   if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
-  else if(s.k==='zoom'){o=eio(u/0.12); sc=1+0.3*(1-eo(u/ZXF));} else if(s.k==='match') o=eio(u/0.1);
+  else if(s.k==='zoom'){o=eio(u/0.24); sc=1+0.3*(1-eo(u/ZXF));}   // slower fade-in: the old shot's rush stays visible else if(s.k==='match') o=eio(u/0.1);
   // v3.8 mask reveals: diagonal wipe / iris circle from the middle (the outgoing shot stays under it until covered)
   else if(s.k==='wipe'&&u<MASK){const x=f2(-500+2080*eo(u/MASK)); clip=`polygon(0px 0px,${x}px 0px,${f2(+x-500)}px 1920px,0px 1920px)`;}
   else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
@@ -274,7 +275,7 @@ function sceneState(s,t){
     else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:nx.k==='zoom'?ZXF:XF)) return null;
       if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16);
       // v3.8 zoom-through: the outgoing shot rushes into the screen while the next one lands from 1.3x
-      if(t>=end&&nx.k==='zoom'){ sc=1+0.7*eio((t-end)/ZXF); o=1-eio((t-end)/ZXF); } } }
+      if(t>=end&&nx.k==='zoom'){ sc=1+0.8*eio((t-end)/ZXF); } } }   // polish: rushes in without fading out
   return {o,tx,ty,sc,clip};
 }
 function scenes(t){
@@ -403,7 +404,7 @@ const capWordEls=CAPT.map((_,i)=>[...$('c'+i).querySelectorAll('.w')].map(el=>({
 function wordMotion(mode,u){
   switch(mode){
     case 'pop': {const a=S(u,26,0.42); return {o:clamp(u/0.04),tf:`scale(${(0.88+0.12*a).toFixed(4)})`};}   // near full size, small overshoot
-    case 'bounce': {const a=S(u,24,0.32); return {o:clamp(u/0.05),tf:`translateY(${f2(-110*(1-a))}px)`};}
+    case 'bounce': {const a=S(u,26,0.62); return {o:clamp(u/0.05),tf:`translateY(${f2(-22*(1-a))}px)`};}   // polish: a small drop that stays inside the caption box (was -110 px: words floated out of / under the box)
     case 'typewriter': {const p=clamp(u/0.16); return {o:p>0?1:0,clip:`inset(-60% ${f2(100*(1-p))}% -60% -8%)`};}
     case 'slam': {const k=1+0.3*Math.exp(-u*17); return {o:clamp(u/0.03),tf:`scale(${k.toFixed(4)}) translateY(${f2(8*Math.exp(-u*12)*Math.sin(u*60))}px)`};}
     case 'scalein': {const a=eo(u/0.2); return {o:clamp(u/0.06),tf:`scale(${(0.9+0.1*a).toFixed(4)})`,blur:6*(1-a)};}

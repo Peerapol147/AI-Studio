@@ -82,16 +82,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="scenes" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;isolation:isolate">
 %%SCENES%%
 </div>
+<!-- captions/title: motion blur off (review round 5: moving words left a doubled ghost "ไม่ได้ ไม่ได้", 15.4 s) -->
 <!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
 <div id="flash"></div>
 </div>
 </div>
 %%FXHTML%%
 <div id="tshade"></div>
-<div id="title">
+<div id="title" data-motion-blur="off">
 %%TITLE%%
 </div>
-<div id="caps">
+<div id="caps" data-motion-blur="off">
 %%CAPS%%
 </div>
 <audio id="vo" class="clip" data-start="0" data-duration="%%DUR%%" data-track-index="30" data-volume="1" src="%%VO%%"></audio>
@@ -118,7 +119,7 @@ function sceneState(s,t){
   if(t<s.a) return null;
   const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1,clip='';
   if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
-  else if(s.k==='zoom'){o=eio(u/0.12); sc=1+0.3*(1-eo(u/ZXF));} else if(s.k==='match') o=eio(u/0.1);
+  else if(s.k==='zoom'){o=eio(u/0.24); sc=1+0.3*(1-eo(u/ZXF));}   // slower fade-in: the old shot's rush stays visible else if(s.k==='match') o=eio(u/0.1);
   // v3.8 mask reveals: diagonal wipe / iris circle from the middle (the outgoing shot stays under it until covered)
   else if(s.k==='wipe'&&u<MASK){const x=f2(-500+2080*eo(u/MASK)); clip=`polygon(0px 0px,${x}px 0px,${f2(+x-500)}px 1920px,0px 1920px)`;}
   else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
@@ -126,7 +127,7 @@ function sceneState(s,t){
     else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:nx.k==='zoom'?ZXF:XF)) return null;
       if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16);
       // v3.8 zoom-through: the outgoing shot rushes into the screen while the next one lands from 1.3x
-      if(t>=end&&nx.k==='zoom'){ sc=1+0.7*eio((t-end)/ZXF); o=1-eio((t-end)/ZXF); } } }
+      if(t>=end&&nx.k==='zoom'){ sc=1+0.8*eio((t-end)/ZXF); } } }   // polish: rushes in without fading out
   return {o,tx,ty,sc,clip};
 }
 function scenes(t){

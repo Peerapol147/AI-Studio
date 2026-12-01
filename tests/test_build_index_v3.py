@@ -486,3 +486,4 @@ def test_polish_abbreviations_units_bounce_zoom(tmp_path):
     tpl = (V3 / 'index.html.tpl').read_text()
     assert "nx.k==='zoom'){ sc=1+0.8*eio((t-end)/ZXF); }" in tpl and 'o=eio(u/0.24)' in tpl
     assert 'ถ้าเป็นคุณ:' in (V3 / 'build_index.py').read_text()
+    assert '<div id="caps" data-motion-blur="off">' in tpl and '<div id="title" data-motion-blur="off">' in tpl
