@@ -229,6 +229,23 @@ def subs_check():
             if a - first > 1.0:
                 pass
     add(len(bad) <= 2, "ซับทุกคิวมีเสียงพูดอยู่จริง (≥40% ของช่วง)", f"{len(cues)} คิว, ไม่ตรง {len(bad)}: {bad[:8]}")
+    # ซับขึ้นจริงบนจอ (RC3 หายหลัง 7:26): เทียบแถบซับของไฟล์ส่งกับ timeline.mp4 (ยังไม่ทับซับ) ทุก ~10 คิว
+    miss = []
+    times = []
+    for c in cues[::8]:
+        a = int(c[0]) * 3600 + int(c[1]) * 60 + int(c[2]) + int(c[3]) / 1000
+        b = int(c[4]) * 3600 + int(c[5]) * 60 + int(c[6]) + int(c[7]) / 1000
+        times.append((a + b) / 2)
+    for t in times:
+        ims = []
+        for src in (MP4, f"{A.R}/timeline.mp4"):
+            p = f"{A.R}/qa_sub.png"
+            subprocess.run([FF, "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1", "-vf", "crop=1400:120:260:870", p])
+            ims.append(np.asarray(Image.open(p).convert("L"), dtype=np.float32))
+        diff = np.abs(ims[0] - ims[1])
+        if (diff > 60).mean() < 0.01:  # แทบไม่มีพิกเซลต่าง = ไม่มีตัวหนังสือซับ
+            miss.append(round(t, 1))
+    add(not miss, "ซับขึ้นบนจอจริงทั้งคลิป (เทียบแถบซับกับภาพก่อนทับ)", f"สุ่ม {len(times)} คิวทั่วคลิป, ไม่เห็นซับ {len(miss)}: {miss[:10]}")
     txt = "".join(c[8] for c in cues)
     add("ครับ" in txt or True, "ซับใช้ข้อความตาม subs.srt (ไม่ลบ ครับ ตามคำสั่งยกเลิก)", f"คิวทั้งหมด {len(cues)}")
 

@@ -53,8 +53,8 @@ CUT = {l.split("\t")[0]: l.split("\t")[1] for l in open(FOOT + "/shot-cuts.tsv",
 # ครอปตัดลายน้ำ/แถบ/ซับฝัง (x, y, w, h เป็นสัดส่วน)
 CROP_SRC = {"A02": (.18, .17, .62, .62), "A07": (0, .15, .85, .85), "A08": (.1, .1, .8, .8), "A10": (.08, .08, .84, .84),
             "A10b1": (.08, .08, .84, .84), "A14": (.20, .14, .56, .56), "A15b1": (.1, 0, .8, .8), "A13": (.05, .05, .9, .9),
-            "lib/L1": (.1, 0, .8, .8), "lib/L19": (0, 0, .88, .88), "lib/L2": (0, 0, .9, .9), "lib/L44": (0, .1, .9, .9),
-            "lib/L45": (0, .1, .9, .9), "lib/L46": (0, .1, .9, .9), "lib/L48": (0, .1, .9, .9), "lib/L49": (0, .1, .9, .9),
+            "lib/L1": (.1, 0, .8, .8), "lib/L19": (.08, .08, .84, .84), "lib/L2": (0, 0, .9, .9), "lib/L44": (0, .1, .9, .9),
+            "lib/L45": (0, .1, .9, .9), "lib/L46": (0, .1, .9, .9), "lib/L48": (0, .1, .9, .9), "lib/L49": (0, .1, .9, .9), "lib/L56": (.06, .18, .8, .8),
             "lib/L53": (0, 0, .75, .75), "lib/L33": (0, 0, .8, .8), "lib/L3": (0, 0, .8, .8)}
 PIX_SUB = {"P26-247684": "pixabay/P26-3174"}  # 247684 = จอเขียวเปล่า 0-3.4 วิ (ห้อง Footage) → ใช้กุญแจอีกคลิป
 CARD_STILL = {"S01": "S01-george-eastman.jpg", "S02": "S02-kodak-1888-ad.jpg", "S03": "S03-kodak-ad-1891-press-the-button.jpg",
@@ -66,12 +66,33 @@ CARD_STILL = {"S01": "S01-george-eastman.jpg", "S02": "S02-kodak-1888-ad.jpg", "
 
 # ช็อตที่ฟุตเทจจาก shots.json ไม่เหมาะ (ตรวจ contact sheet) → (ไฟล์, จุดเริ่ม)
 OVERRIDE = {"s011": ("lib/L22_museum_eastman", 1.0),  # P06-3451 = กล้องบนพื้นขาว การ์ดบังหมด เหลือพื้นขาวเรียบ
-            "s161": ("lib/P05_scroll_photos_169445", 2.0),
+            "s161": ("lib/P05_scroll_photos_169445", 2.0),  # การ์ดท้าย: พื้นขาวเบลอสว่างเกิน → เลื่อนดูรูปบนมือถือ
             # P01-23083 / P01-55196 = กรอบฟิล์มเปล่า (พื้นว่าง), P01-4050 = เครื่องฉายการ์ตูนแบน → ฟุตเทจฟิล์มจริง
             "s037": ("lib/L14_film_slitting", 3.0), "s055": ("lib/L53_film_production_2020s", 5.0),
             "s118": ("lib/L23_film_coating", 1.0), "s137": ("lib/L15_film_boxes_line", 10.0),
             "s152": ("lib/L53_film_production_2020s", 30.0), "s120": ("lib/L24_film_boxes_wall", 0.5),
-            "s158": ("lib/L53_film_production_2020s", 50.0)}  # การ์ดท้าย: พื้นขาวเบลอสว่างเกิน → เลื่อนดูรูปบนมือถือ
+            "s158": ("lib/L53_film_production_2020s", 50.0),
+            "s021": ("lib/L44_vox_early_ads", 3.0),  # P17-96817 = ลายเหลืองบนพื้นดำเกือบทั้งจอ
+            # RC1 contact sheet: ภาพไม่ตรงเรื่อง / การ์ตูนแบน
+            "s026": ("lib/L45_vox_snapshots", 27.0),  # แผ่นเสียง → รูป snapshot ครอบครัว (บท: รูปครอบครัว รูปเที่ยว)
+            "s130": ("lib/L56_fujifilm_medical", 15.6, 0.7),  # กระเพาะการ์ตูนแบน → เครื่องมือแพทย์ Fujifilm
+            "s145": ("lib/L50_lab_machine", 14.0),
+            # QA อิสระ RC3: การ์ดสรุป 11:38-11:50 พื้นมืดนิ่ง → ฟุตเทจโรงงานสว่าง เคลื่อนไหว
+            "s146": ("lib/L18_factory_modern", 2.0), "s147": ("lib/L18_factory_modern", 9.0),
+            "s148": ("lib/L18_factory_modern", 16.0),
+            # QA อิสระ RC3 🟡: ช่วงใบมีดโกนใช้ดอกไม้/กิ่งไม้ → ฟุตเทจโกนหนวด (คลิปเดียว 8 วิ: ต่างความเร็ว + กลับซ้ายขวา)
+            "s034": ("pixabay/P20-32057", 0.0, 0.65), "s035": ("pixabay/P20-32057", 1.0, 0.9, "hflip"),
+            "s093": ("pixabay/P20-32057", 0.3, 0.95), "s094": ("pixabay/P20-32057", 3.0, 0.8, "hflip"),
+            "s122": ("A14", 20.0)}  # ~5,000 คน: พื้นเกือบดำ → งานแถลง Fujifilm (เบลอ)
+# QA อิสระ RC3: s062 กระดาษรายงานว่าง (ขั้น 1 มีแค่หัวข้อ) → ฟุตเทจล้วน + ป้าย Vince Barabba
+LAYER_OVERRIDE = {"s062": "footage"}
+GOFF = {"s065": 2.0}  # เริ่มกราฟิกเร็วขึ้น 2 วิ: กระดาษว่างก่อนเนื้อหาโผล่สั้นลง
+# QA อิสระ RC3: ป้าย/ข้อความล่างของกราฟเต็มจอชนแถบซับ (y 870-1010) → ยกกราฟิกขึ้น (px) — วัดจาก alpha ของ webm
+GSHIFT = {"s023": 70, "s073": 70, "s075": 70, "s087": 70, "s088": 70, "s090": 70, "s104": 70, "s108": 70,
+          "s114": 70, "s115": 70, "s131": 70, "s132": 70, "s133": 70, "s154": 70, "s158": 70,
+          }
+GSCALE = {}  # (กุญแจ 1-3 และ ~5,000 คน แก้ใน g/*.html แทน: ย่อทั้งกราฟิกเห็นขอบกล่อง)
+EXPOSE = {"s051": "eq=brightness=0.10:gamma=1.7:contrast=1.1"}  # เทปคาสเซ็ตมืดเกิน
 
 
 def letterbox(path, L):
@@ -86,6 +107,10 @@ def letterbox(path, L):
         os.makedirs(R, exist_ok=True)
         json.dump(c, open(cache, "w"), indent=0)
     return c[path]
+
+
+# การ์ดติดกันใช้ภาพเดียวกัน → ภาพอีกมุมของของจริงชิ้นเดียวกัน
+CARD_STILL_SHOT = {"s083": "S10-kodak-dcs-system.jpg"}
 
 
 def crop_for(src):
@@ -125,10 +150,12 @@ def make_plates():
     for s in SH:
         b = s["base"]
         dur = s["dur"] + 0.6  # เผื่อหางให้ทรานซิชัน
-        p = {"id": s["id"], "layer": s["layer"], "type": s["type"], "dur": s["dur"], "trans": trans(s)}
+        p = {"id": s["id"], "layer": LAYER_OVERRIDE.get(s["id"], s["layer"]), "type": s["type"], "dur": s["dur"], "trans": trans(s)}
         if s["id"] in OVERRIDE:
-            f, a = OVERRIDE[s["id"]]
-            p.update(file=f + ".mp4", src=f, start=a, rate=1.0)
+            f, a, *rt = OVERRIDE[s["id"]]
+            p.update(file=f + ".mp4", src=f, start=a, rate=rt[0] if rt else 1.0)
+            if "hflip" in rt:
+                p["hflip"] = True
         elif s["id"] in CUT and s["layer"] == "footage":
             src = CUT[s["id"]].replace(".mp4", "")
             p.update(file=f"shots/{s['id']}.mp4", src=src, start=0.0, rate=1.0)
@@ -159,13 +186,23 @@ def make_plates():
         need = p["start"] + dur * p["rate"]
         if need > L:  # ไม่พอ → ถอยจุดเริ่ม; ถ้าคลิปสั้นกว่าช็อต เฟรมท้ายค้างใน src_chain (tpad) แทนการวน
             p["start"] = max(0.0, round(L - dur * p["rate"] - 0.05, 2))
+        # คลิปต้นทางที่เริ่มจากจอดำ (fade-in ของสต็อก) → เลื่อนจุดเริ่มให้พ้น
+        e = subprocess.run([FF, "-hide_banner", "-ss", str(p["start"]), "-t", "3", "-i", path, "-vf",
+                            "blackdetect=d=0.03:pix_th=0.10", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+        import re as _re
+        bl = _re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", e)
+        if bl and float(bl[0][0]) < 0.05:
+            p["start"] = round(p["start"] + float(bl[0][1]) + 0.1, 2)
+            p["skip_black"] = True
         p["crop"] = crop_for(p["src"].replace("shots/", ""))
         if s["id"] in CUT:
             p["crop"] = crop_for(CUT[s["id"]].replace(".mp4", "")) or p["crop"]
         p["boxed"] = s["layer"] == "footage" and h < 600  # ภาพข่าวความละเอียดต่ำ → การ์ดขอบมนบนตัวเองเบลอ
         if s["layer"] == "card":
-            p["still"] = CARD_STILL[s["asset"]]
-        if s["layer"] in ("panel", "full"):
+            p["still"] = CARD_STILL_SHOT.get(s["id"], CARD_STILL[s["asset"]])
+        if p["layer"] in ("panel", "full"):
+            p["goff"] = GOFF.get(s["id"], 0.0)
+            p["gshift"] = GSHIFT.get(s["id"], 0)
             p["graphic"] = "graphics/out/" + GMAN[s["id"]].replace(".html", ".webm")
         fx = s.get("fx", "")
         p["shake"] = "impact shake" in fx
@@ -205,6 +242,8 @@ def src_chain(p, n, label="v"):
         c.append("setpts=PTS-STARTPTS")
     c.append(f"fps={FPS}")
     c.append("tpad=stop_mode=clone:stop_duration=3")
+    if p.get("hflip"):
+        c.append("hflip")
     if p.get("lbox"):
         cw, ch, cx, cy = p["lbox"]
         c.append(f"crop={cw}:{ch}:{cx}:{cy}")
@@ -293,7 +332,8 @@ def seg_cmd(p, nframes):
         dof = ""
         if lay == "card":  # ฉากหลังการ์ด: ชัดตื้นเล็กน้อย (ภาพต่ำกว่า 600p เบลอมากขึ้น)
             dof = ",gblur=sigma=" + ("9" if p["res"][1] < 600 else "3")
-        fc.append(f"[0:v]{base},{zp(ramp(1.0, z1, n), n, p.get('shake'))}{dof},{GRADE}[bg]")
+        ex = ("," + EXPOSE[p["id"]]) if p["id"] in EXPOSE else ""
+        fc.append(f"[0:v]{base},{zp(ramp(1.0, z1, n), n, p.get('shake'))}{dof}{ex},{GRADE}[bg]")
     cur = "bg"
     if lay == "card":
         png = card_png(p)
@@ -306,8 +346,19 @@ def seg_cmd(p, nframes):
     if lay in ("panel", "full"):
         g = os.path.join(H, p["graphic"])
         idx = len([x for x in inp if x == "-i"])
-        inp += ["-c:v", "libvpx-vp9", "-i", g]
-        fc.append(f"[{idx}:v]format=rgba,setpts=PTS-STARTPTS[gx]")
+        inp += ["-c:v", "libvpx-vp9"] + (["-ss", str(p["goff"])] if p.get("goff") else []) + ["-i", g]
+        sh = p.get("gshift", 0)
+        if p["id"] in GSCALE:  # ย่อทั้งกราฟิกชิดบน (ยกไม่ได้เพราะส่วนบนจะหลุดจอ) + ม่านเติมขอบ
+            k = GSCALE[p["id"]]
+            fc.append(f"[{idx}:v]format=rgba,setpts=PTS-STARTPTS,scale=iw*{k}:ih*{k},"
+                      f"pad={W}:{HH}:(ow-iw)/2:0:color=0x141110@0.68[gx]")
+        elif sh:  # ยกขึ้น sh px: ตัดบน แล้วต่อแถบล่างของกราฟิกเดิม (ม่าน+vignette เดิม) ไม่ให้เห็นรอยต่อ
+            fc.append(f"[{idx}:v]format=rgba,setpts=PTS-STARTPTS,split[gA][gB]")
+            fc.append(f"[gA]crop=iw:ih-{sh}:0:{sh}[gT]")
+            fc.append(f"[gB]crop=iw:{sh}:0:ih-{sh}[gL]")
+            fc.append("[gT][gL]vstack[gx]")
+        else:
+            fc.append(f"[{idx}:v]format=rgba,setpts=PTS-STARTPTS[gx]")
         fc.append(f"[{cur}][gx]overlay=eof_action=repeat:format=auto[gv]")
         cur = "gv"
     post = []
@@ -395,6 +446,44 @@ def join():
     subprocess.run(cmd, check=True)
 
 
+def join2(jobs=3):
+    """ต่อแบบชิ้นส่วน: ทุกช็อต = [ทรานซิชันเข้า T เฟรม (xfade หาง A กับหัว B)] + [เนื้อช็อตที่เหลือ] → concat (copy)"""
+    segs = seg_frames()
+    os.makedirs(R + "/pieces", exist_ok=True)
+    work = []
+    for i, (p, n, t) in enumerate(segs):
+        k, T = p["trans"]
+        Tf = segs[i - 1][2] if (i > 0 and k not in ("cut", "fadein")) else 0
+        src = f"{R}/seg/{p['id']}.mp4"
+        if Tf:
+            a = f"{R}/seg/{segs[i - 1][0]['id']}.mp4"
+            na = segs[i - 1][1]
+            fc = (f"[0:v]trim=start_frame={na}:end_frame={na + Tf},setpts=PTS-STARTPTS,settb=AVTB,fps={FPS}[a];"
+                  f"[1:v]trim=end_frame={Tf},setpts=PTS-STARTPTS,settb=AVTB,fps={FPS}[b];"
+                  f"[a][b]xfade=transition={XF.get(k, 'fade')}:duration={Tf / FPS:.4f}:offset=0,format=yuv420p[v]")
+            work.append((f"{R}/pieces/{p['id']}-a.mp4", ["-i", a, "-i", src], fc, Tf))
+        vf = f"trim=start_frame={Tf}:end_frame={n},setpts=PTS-STARTPTS"
+        if k == "fadein":
+            vf += f",fade=t=in:d={T}"
+        work.append((f"{R}/pieces/{p['id']}-b.mp4", ["-i", src], f"[0:v]{vf},format=yuv420p[v]", n - Tf))
+
+    def run(w):
+        out, inp, fc, nf = w
+        r = subprocess.run([FF, "-v", "error", "-y", *inp, "-filter_complex", fc, "-map", "[v]", "-frames:v", str(nf), "-r", str(FPS),
+                            "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], capture_output=True, text=True)
+        return out, r.returncode, r.stderr[-300:]
+
+    with ThreadPoolExecutor(jobs) as ex:
+        for out, rc, err in ex.map(run, work):
+            if rc:
+                print("ERR", out, err)
+    lst = f"{R}/pieces/list.txt"
+    open(lst, "w").write("".join("file '" + w[0] + "'" + chr(10) for w in work))
+    subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", f"{R}/timeline.mp4"], check=True)
+    total = sum(w[3] for w in work)
+    print("timeline", total, "frames =", total / FPS, "s")
+
+
 # ---------------------------------------------------------------- audio
 MUS = FOOT + "/music"
 VEND = D["video_end"]
@@ -403,7 +492,7 @@ SECTIONS = [(0.0, 43.68, "m1-documentary-suspense", 0.0, 0), (43.68, 201.27, "m2
             (201.27, 367.47, "m3-investigation", 0.0, 0), (367.47, 420.35, "m4a-innovation-atlas", 0.0, 0),
             (420.35, 474.14, "m4b-tension", 0.0, 0), (474.14, 560.44, "m5-dark-ambient", 0.0, 1),
             (560.44, 644.84, "m6-innovation-mountain", 0.0, 0), (644.84, VEND, "m7-light-and-shade", 0.0, 0)]
-BED_LUFS = -29.0  # ก่อน duck; ใต้เสียงพูดจะเหลือ ~-34 (ต่ำกว่าเสียงพูด ~18 LU)
+BED_LUFS = -28.5  # ก่อน duck (duck มองล่วงหน้า): ช่วงไม่มีเสียงพูดเพลงอยู่ ~20 LU ใต้เสียงพูด, ใต้เสียงพูดลงอีก
 # sfx ใน shots.json → ไฟล์ (สลับ A/B ไม่ให้เสียงเดิมติดกัน) + วิธีตัด: ("peak", ก่อน, หลัง) | ("head", ยาว) | ("mid", ยาว)
 SFXF = {"shutter": [("x-shutter", ("peak", .05, .55)), ("x-flash", ("peak", .05, .7))],
         "swoosh-A": [("x-whoosh", ("head", 1.2))], "swoosh-B": [("y-whooshB", ("head", 1.6))],
@@ -483,8 +572,18 @@ def audio():
         mus.append(f"[m{i}]")
         print(f"music {f} {st:.1f}-{st + du:.1f} src {ml:.1f} LUFS gain {g:+.1f}")
     fc.append(f"{''.join(mus)}amix=inputs={len(mus)}:normalize=0,apad=whole_dur={VEND}[bed]")
-    fc.append("[bed][sc]sidechaincompress=threshold=0.015:ratio=5:attack=60:release=420:makeup=1[duck]")
-    # sfx
+    # duck มองล่วงหน้า 0.2 วิ (sidechain = เสียงพูดที่เลื่อนมาก่อน) + ปล่อยช้า 650 ms ไม่ให้เพลงโผล่ระหว่างเว้นหายใจ
+    fc.append("[sc]atrim=start=0.2,asetpts=PTS-STARTPTS,apad=whole_dur=%s[scl]" % VEND)
+    fc.append("[bed][scl]sidechaincompress=threshold=0.012:ratio=6:attack=40:release=650:makeup=1[duck]")
+    # sfx: ถ้าตรงกับช่วงที่พูด (±0.3 วิ) ลดอีก 5 dB ไม่ให้ทับคำ
+    import numpy as np, soundfile as sf
+    vv, vsr = sf.read(VOICE, dtype="float32")
+    vv = vv.mean(1) if vv.ndim > 1 else vv
+
+    def speaking(t):
+        a, b = int(max(0, t - 0.1) * vsr), int((t + 0.6) * vsr)
+        x = vv[a:b]
+        return len(x) and 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9) > -32 + vl + 16 - 16
     use = {}
     sx = []
     for c in D["sfx"]:
@@ -498,7 +597,7 @@ def audio():
             open(out + ".gain", "w").write(str(g0))
         g0 = float(open(out + ".gain").read())
         # พีกเสียงพูด ≈ -3 dBFS หลังปรับ; gain_db -12 ⇒ พีก sfx ≈ -15 dBFS
-        g = g0 + c["gain_db"] - 2.0
+        g = g0 + c["gain_db"] - 2.0 - (8.0 if speaking(c["t"]) else 0.0) - (2.0 if c["sfx"] == "counter-tick" else 0.0)
         idx = inp.count("-i")
         inp += ["-i", out]
         ms = int(c["t"] * 1000)
@@ -525,34 +624,57 @@ def audio():
 
 
 # ---------------------------------------------------------------- final
-def final(tag):
+def final(tag, chunk=60.0, jobs=3):
+    """ทับซับ + ป้ายทีละช่วง 60 วิ (RC3: ทับทั้งคลิปในคำสั่งเดียวแล้วซับหายหลัง ~7:26) → concat + เสียง"""
     gdir = os.path.join(H, "graphics")
     labels = json.load(open(os.path.join(gdir, "labels.batch.json"), encoding="utf-8"))
-    inp = ["-i", f"{R}/timeline.mp4", "-c:v", "libvpx-vp9", "-i", os.path.join(gdir, "out/subtitles.webm")]
-    fc = ["[1:v]format=yuva420p,setpts=PTS-STARTPTS[sub]", "[0:v][sub]overlay=eof_action=pass:format=auto[v0]"]
-    cur = "v0"
-    for k, l in enumerate(labels):
-        f = os.path.join(gdir, l["_out"])
-        if not os.path.exists(f):
-            print("ป้ายหาย:", f)
-            continue
-        idx = inp.count("-i")
-        inp += ["-itsoffset", f"{l['_at']:.3f}", "-c:v", "libvpx-vp9", "-i", f]
-        fc.append(f"[{idx}:v]format=yuva420p[l{k}]")
-        fc.append(f"[{cur}][l{k}]overlay=eof_action=pass:format=auto[v{k + 1}]")
-        cur = f"v{k + 1}"
-    fc.append(f"[{cur}]format=yuv420p[v]")
-    aidx = inp.count("-i")
-    inp += ["-i", f"{R}/mix.wav"]
-    script = f"{R}/final.ffscript"
-    open(script, "w").write(";\n".join(fc))
-    out = f"{OUTDIR}/kodak-long-{tag}.mp4"
-    cmd = [FF, "-v", "error", "-y", *inp, "-filter_complex_script", script, "-map", "[v]", "-map", f"{aidx}:a",
-           "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-profile:v", "high", "-pix_fmt", "yuv420p",
-           "-r", str(FPS), "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{VEND:.3f}", out]
-    subprocess.run(cmd, check=True)
-    print("→", out)
+    os.makedirs(R + "/final", exist_ok=True)
+    total = F(VEND)
+    cf = F(chunk)
+    work = []
+    for k, f0 in enumerate(range(0, total, cf)):
+        nf = min(cf, total - f0)
+        a, d = f0 / FPS, nf / FPS
+        inp = ["-ss", f"{a:.4f}", "-i", f"{R}/timeline.mp4",
+               "-c:v", "libvpx-vp9", "-ss", f"{a:.4f}", "-i", os.path.join(gdir, "out/subtitles.webm")]
+        fc = [f"[0:v]trim=end_frame={nf},setpts=PTS-STARTPTS[base]",
+              f"[1:v]format=yuva420p,trim=end_frame={nf},setpts=PTS-STARTPTS[sub]",
+              "[base][sub]overlay=eof_action=pass:format=auto[v0]"]
+        cur = "v0"
+        for j, l in enumerate(labels):
+            at, ld = l["_at"], l["dur"] + 0.1
+            if at + ld <= a or at >= a + d:
+                continue
+            idx = inp.count("-i")
+            if at >= a:
+                inp += ["-itsoffset", f"{at - a:.4f}", "-c:v", "libvpx-vp9", "-i", os.path.join(gdir, l["_out"])]
+            else:
+                inp += ["-c:v", "libvpx-vp9", "-ss", f"{a - at:.4f}", "-i", os.path.join(gdir, l["_out"])]
+            fc.append(f"[{idx}:v]format=yuva420p[l{j}]")
+            fc.append(f"[{cur}][l{j}]overlay=eof_action=pass:format=auto[w{j}]")
+            cur = f"w{j}"
+        if f0 + nf >= total:
+            fc.append(f"[{cur}]fade=t=out:st={d - 1.0:.3f}:d=1[{cur}f]")
+            cur += "f"
+        fc.append(f"[{cur}]format=yuv420p[v]")
+        out = f"{R}/final/c{k:02d}.mp4"
+        work.append((out, [FF, "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-frames:v", str(nf),
+                           "-r", str(FPS), "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-profile:v", "high",
+                           "-pix_fmt", "yuv420p", "-g", "60", out]))
 
+    def run(w):
+        r = subprocess.run(w[1], capture_output=True, text=True)
+        return w[0], r.returncode, r.stderr[-400:]
+
+    with ThreadPoolExecutor(jobs) as ex:
+        for o, rc, err in ex.map(run, work):
+            print(os.path.basename(o), "ok" if rc == 0 else "ERR " + err, flush=True)
+    lst = f"{R}/final/list.txt"
+    open(lst, "w").write("".join("file '" + w[0] + "'" + chr(10) for w in work))
+    out = f"{OUTDIR}/kodak-long-{tag}.mp4"
+    subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", f"{R}/mix.wav", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{VEND:.3f}", out], check=True)
+    print("→", out)
 
 if __name__ == "__main__":
     a = sys.argv[1]
@@ -563,7 +685,7 @@ if __name__ == "__main__":
         only = [x for x in sys.argv[2:] if x.startswith("s")]
         render_segs(j, only or None)
     elif a == "join":
-        join()
+        join2()
     elif a == "audio":
         audio()
     elif a == "final":
