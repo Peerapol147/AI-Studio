@@ -38,7 +38,7 @@ def test_title_lines_fit_and_marks_clear_line_above(tmp_path):
                     i += 1
                     look = {'palette': 'sunrise-coral', 'font': font, 'caption': 'stroke', 'opening': opening,
                             'cover': cover, 'transition': 'flash', 'music_mood': 'lofi', 'voice': 'liam', 'music_file': None}
-                    proj, video = project(tmp_path / f'p{i}', look, episode={'title': t, 'kicker': '86%' if opening == 'number' else 'POV: เพิ่งกินข้าว'})
+                    proj, video = project(tmp_path / f'p{i}', look, episode={'title': t, 'kicker': '86%' if opening == 'number' else 'มุมคุณ: เพิ่งกินข้าว'})
                     shutil.copytree(V3 / 'fonts', video / 'fonts')
                     r = build(video)
                     assert r.returncode == 0, r.stderr

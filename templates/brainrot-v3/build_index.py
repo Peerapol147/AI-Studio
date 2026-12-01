@@ -20,7 +20,7 @@ most one per PUNCH_GAP s (episode.json "punch": "off" | ["caption text", ...] ov
 episode.json:
 {
   "title":  ["บรรทัด 1", "บรรทัด *2*"],      # hook question on screen = the spoken hook word for word; *x* = accent
-  "kicker": "POV: ..." | "71%" | null,       # opening pov: the POV line; opening number: the big number (from research.md)
+  "kicker": "มุมคุณ: ..." | "71%" | null,     # opening pov: the POV line IN THAI (labels are Thai only); number: research number
   "caps":   ["ซับ", "*คำสำคัญ*", ...],         # 1-3 words per chunk, in speech order, found in words.json
   "plates": {"<shot id>": "assets/x.mp4" | "assets/x.jpg" | "graphic"},   # one per shot; graphic = empty slot #g-<id>
   "vo": "assets/vo-th.mp3"
@@ -526,7 +526,7 @@ def scenes():
                     raise SystemExit(f'split plate of {sid}: a half cannot be "graphic"')
                 m = media(src, f'v-{sid}-{k}', a, end, s.get('media_start') or 0, 3 + (i + k) % 2, 'vid half-m')
                 lab = pl['labels'][k] if k < len(pl['labels']) else ''
-                lab = f'<div class="half-lab">{html.escape(lab)}</div>' if lab else ''
+                lab = f'<div class="half-lab lab">{html.escape(lab)}</div>' if lab else ''
                 halves.append(f'<div class="half h{k}" id="half-{sid}-{k}">{m}{lab}</div>')
             inner = ''.join(halves) + '<div class="half-div"></div>'
         elif plate == 'graphic':
@@ -631,7 +631,7 @@ def title():
     rows = []
     kick = EP.get('kicker')
     if LOOK['opening'] == 'pov':
-        rows.append(f'<div class="kick pov">{html.escape(kick or "POV:")}</div>')
+        rows.append(f'<div class="kick pov lab acc">{html.escape(kick or "มุมคุณ:")}</div>')
     if LOOK['opening'] == 'number':
         if not kick:
             raise SystemExit('opening "number" needs episode.json kicker = the number (from research.md)')
@@ -768,6 +768,56 @@ def hits_face(box, faces):
     return any(not (box[2] < f[0] or box[0] > f[2] or box[3] < f[1] or box[1] > f[3]) for f in faces)
 
 
+LAB_PX, LAB_PAD = 58, 64           # label font size / box padding (fx.css .lab)
+
+
+def lab_width(text):
+    return line_ems(text) * LAB_PX + LAB_PAD
+
+
+def check_labels():
+    """One label system (review round 4, user: "ฟอนต์บางช็อตไม่เข้า"): every on-screen label is Thai (no "Cell" /
+    "POV:"), says something the caption on screen at the same time does not, and fits the frame. ERROR (build stops)."""
+    errs = []
+    latin = lambda x: re.search(r'[A-Za-z]', re.sub(r'°C', '', x or ''))
+    caps_at = lambda a, b: [c for c, t0, t1 in zip(CAPS, capt, capt[1:] + [DUR]) if t0 < b and t1 > a]
+
+    def dup(lab, caps):
+        pl = _plain(lab)
+        for c in caps:
+            pc = _plain(c)
+            if len(pl) >= 3 and (pl in pc or (len(pc) >= 3 and pc in pl)):
+                return c
+        return None
+    kick = EP.get('kicker')
+    if LOOK['opening'] == 'pov' and kick and latin(kick):
+        errs.append(f'kicker {kick!r}: write it in Thai (labels are Thai only, e.g. "มุมคุณ: ...")')
+    for e in EVENTS:
+        lab = e.get('label')
+        if not lab:
+            continue
+        if latin(lab):
+            errs.append(f'{e["do"]} label {lab!r} at {e["t"]:.2f} s: Thai only (no English words like "Cell")')
+        c = dup(lab, caps_at(e['t'] - 0.3, e['t'] + e['dur']))
+        if c:
+            errs.append(f'{e["do"]} label {lab!r} at {e["t"]:.2f} s repeats the caption {c!r}: say something the caption '
+                        'does not (or drop the label, icon only)')
+        if lab_width(lab) > 1000:
+            errs.append(f'{e["do"]} label {lab!r} is ~{lab_width(lab):.0f} px wide (> 1000): shorten it')
+    for s in SC:
+        pl = plate_of(hook_plate if s['beat'] == 'loop' else PLATES[s['id']])
+        for lab in pl['labels']:
+            if latin(lab):
+                errs.append(f'split label {lab!r} ({s["id"]}): Thai only')
+            if lab_width(lab) > 860:
+                errs.append(f'split label {lab!r} ({s["id"]}) is ~{lab_width(lab):.0f} px wide (> 860): shorten it')
+            c = dup(lab, caps_at(s['a'], s['b']))
+            if c:
+                errs.append(f'split label {lab!r} ({s["id"]}) repeats the caption {c!r}: say something the caption does not')
+    if errs:
+        raise SystemExit('labels:\n  ' + '\n  '.join(errs))
+
+
 def fx_html():
     """Overlay layer above the picture, below title/captions: focus dim + ring, counters, stickers, glitch bars."""
     out = ['<div id="fxl" data-layout-allow-overflow data-layout-allow-overlap>',
@@ -782,7 +832,7 @@ def fx_html():
                        f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" pathLength="100"/></svg>')
         elif e['do'] == 'counter':
             y = float(e.get('y', 0.2)) * 1920
-            lab = f'<div class="ctr-lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
+            lab = f'<div class="ctr-lab lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
             out.append(f'<div class="ctr" id="fx{i}" style="top:{y:.0f}px"><div class="ctr-num"><b id="cn{i}">'
                        f'{html.escape(str(e.get("from", 0)))}</b><small>{html.escape(e.get("suffix", ""))}</small></div>{lab}</div>')
         elif e['do'] == 'sticker':
@@ -805,7 +855,9 @@ def fx_html():
                 body = f'<div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-{html.escape(e["icon"])}"/></svg></div>'
             else:
                 body = f'<div class="stk-photo"><img src="{html.escape(e["src"])}" alt=""/></div>'
-            lab = f'<div class="stk-lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
+            lab = f'<div class="stk-lab lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
+            half = max(150, lab_width(e['label']) / 2) if e.get('label') else 150    # badge or label, whichever is wider
+            x = min(max(x, 30 + half), 1050 - half)                                  # inside the frame (demo 14.0 s overflow)
             sty = e.get('style') or FX['sticker'][n_stk % len(FX['sticker'])]     # shapes rotate inside the clip
             n_stk += 1
             out.append(f'<div class="stk sty-{sty}" id="fx{i}" style="left:{x:.0f}px;top:{y:.0f}px">{body}{lab}</div>')
@@ -821,6 +873,7 @@ def asset(name):
     raise SystemExit(f'{name} missing (templates/brainrot-v3/{name})')
 
 
+check_labels()
 rep = {'%%DUR%%': str(DUR), '%%FXHTML%%': fx_html(), '%%FXCSS%%': asset('fx.css'), '%%FXJS%%': asset('fx.js'), '%%VARS%%': ';'.join(f'{k}:{v}' for k, v in VARS.items()),
        '%%SCENES%%': SCENES, '%%CAPS%%': caps(), '%%TITLE%%': title(), '%%ICONS%%': icons(),
        '%%CAPSTYLE%%': 'cap-' + LOOK['caption'], '%%OPENING%%': f"op-{LOOK['opening']} cv-{LOOK['cover']}",

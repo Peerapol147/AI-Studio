@@ -186,7 +186,7 @@ def test_title_min_size_every_look_and_refuse_too_long(tmp_path):
         for cv in opts('cover'):
             i += 1
             proj, video = project(tmp_path / f'p{i}', {**LOOK_A, 'opening': op, 'cover': cv},
-                                  episode={'title': ['*ท้องร้อง*', 'ทั้งที่เพิ่งกินข้าว?'], 'kicker': '70%' if op == 'number' else 'POV: x'})
+                                  episode={'title': ['*ท้องร้อง*', 'ทั้งที่เพิ่งกินข้าว?'], 'kicker': '70%' if op == 'number' else 'มุมคุณ: ก'})
             r = build(video)
             assert r.returncode == 0, (op, cv, r.stderr)
             sizes = [int(x) for x in re.findall(r'class="tl" style="font-size:(\d+)px"', (video / 'index.html').read_text())]
@@ -218,7 +218,7 @@ def test_frame0_title_every_opening_cover_itch_regression(tmp_path):
         for cv in opts('cover'):
             i += 1
             proj, video = project(tmp_path / f'p{i}', {**LOOK_A, 'font': 'sarabun', 'opening': op, 'cover': cv},
-                                  episode={'title': itch, 'kicker': '70%' if op == 'number' else 'POV: โดนยุงกัด'})
+                                  episode={'title': itch, 'kicker': '70%' if op == 'number' else 'มุมคุณ: โดนยุงกัด'})
             r = build(video)
             assert r.returncode == 0, (op, cv, r.stderr)
             got[op, cv] = [int(x) for x in re.findall(r'class="tl" style="font-size:(\d+)px"', (video / 'index.html').read_text())]
@@ -437,3 +437,29 @@ def test_enter_typos_hook_and_zoom_spacing(tmp_path):
     ri = next(i for i, s in enumerate(sc) if s['id'] == 'reveal')
     assert all(sc[j]['k'] != 'zoom' for j in (ri - 1, ri + 1) if 0 < j < len(sc) - 1)
     assert 'ZXF=0.3' in page
+
+
+def test_one_label_system_thai_no_repeat_in_frame(tmp_path):
+    """review round 4 (user "ฟอนต์บางช็อตไม่เข้า"): every label uses the one .lab style of the look's captions, Thai only,
+    never repeats the caption on screen with it, stays inside the frame; box captions keep one box colour per line."""
+    ok = {'fx': [{'at': 'ช่วงอธิบาย', 'do': 'sticker', 'icon': 'flame', 'label': 'ร้อนจี๋เลยนะ', 'x': 0.99, 'y': 0.3},
+                 {'at': '*หักมุม*เร็ว', 'do': 'counter', 'to': 33, 'label': 'องศาตอนบ่าย'}]}
+    proj, video = project(tmp_path / 'a', LOOK_A, episode=ok)
+    r = build(video)
+    assert r.returncode == 0, r.stderr
+    page = (video / 'index.html').read_text()
+    assert 'class="stk-lab lab"' in page and 'class="ctr-lab lab"' in page and 'class="kick pov lab acc"' in page
+    x = int(re.search(r'class="stk sty-\w+" id="fx0" style="left:(\d+)px', page).group(1))
+    assert x <= 1050 - 150                                    # x 0.99 pulled back inside the frame
+    css = (V3 / 'fx.css').read_text() + (V3 / 'index.html.tpl').read_text()
+    assert '.cap-box .lab{' in css and '.cap-box .cap em{color:var(--accent);background:none}' in css
+    assert "scale(${(0.88+0.12*a)" in (V3 / 'fx.js').read_text()          # captions start near full size
+    for bad, msg in (({'at': 'ช่วงอธิบาย', 'do': 'sticker', 'icon': 'flame', 'label': 'Cell'}, 'Thai only'),
+                     ({'at': 'ช่วงอธิบาย', 'do': 'sticker', 'icon': 'flame', 'label': 'ช่วงอธิบาย'}, 'repeats the caption'),
+                     ({'at': 'ช่วงอธิบาย', 'do': 'sticker', 'icon': 'flame', 'label': 'ยาวมาก' * 12}, 'shorten it')):
+        proj, video = project(tmp_path / f'b{len(msg)}', LOOK_A, episode={'fx': [bad]})
+        r = build(video)
+        assert r.returncode != 0 and msg in r.stderr, r.stderr
+    proj, video = project(tmp_path / 'c', LOOK_A, episode={'kicker': 'POV: ทดสอบ'})
+    r = build(video)
+    assert r.returncode != 0 and 'kicker' in r.stderr

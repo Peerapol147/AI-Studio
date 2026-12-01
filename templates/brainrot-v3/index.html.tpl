@@ -32,7 +32,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .op-midstory #title em{color:var(--text);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
 /* pov: kicker + question centred like every other opening (itch 2026-11-27: left-aligned 65 px read as a small corner note) */
 .kick{font-weight:var(--tw);white-space:nowrap;line-height:1}
-.kick.pov{font-size:64px;color:var(--ink);background:var(--accent);padding:10px 28px;border-radius:999px;margin-bottom:10px}
+.kick.pov{margin-bottom:10px}   /* its look = .lab (fx.css): the same box as the captions */
 /* frame-0 title layouts (look.json "cover" axis; the uploaded A/B covers are cover.html, separate) */
 .cv-card #title{background:var(--panel);border-radius:44px;box-shadow:0 0 0 9px var(--ink),0 26px 60px rgba(0,0,0,.5);padding:34px 40px 40px}
 .cv-card #title .tl{-webkit-text-stroke:0;color:var(--paneltext);text-shadow:none}
@@ -55,7 +55,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .cap-stroke .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
 .cap-stroke .cap em{color:var(--accent)}
 .cap-box .cap>span{left:50%;width:auto;transform-origin:50% 80%;padding:6px 30px 12px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--ink);color:var(--paneltext)}
-.cap-box .cap em{color:var(--ink);background:var(--accent);padding:0 12px;border-radius:12px}
+.cap-box .cap em{color:var(--accent);background:none}   /* one box colour per line (review round 4: 27.0 s) */
 .cap-pop .cap>span{-webkit-text-stroke:10px #000;paint-order:stroke fill}
 .cap-pop .cap em{display:inline-block;color:var(--ink);-webkit-text-stroke:0;background:var(--accent);padding:0 18px;border-radius:16px;transform:rotate(-2deg)}
 .cap-underline .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
@@ -170,7 +170,7 @@ function captions(t){
   let i=-1; for(let k=0;k<CAPT.length;k++) if(t>=CAPT[k]) i=k;
   if(i<0) return; const a=S(t-CAPT[i],30,0.6), fade=i===CAPT.length-1?1-clamp((t-(DUR-0.17))/0.1):1;
   capEls[i].style.opacity=f2(fade);
-  const tr=`translateY(${f2(22*(1-a))}px) scale(${(0.78+0.22*a).toFixed(4)})`;
+  const tr=`translateY(${f2(16*(1-a))}px) scale(${(0.94+0.06*a).toFixed(4)})`;   // near-constant size (review round 4)
   capEls[i].style.transform=BOX?`translateX(-50%) ${tr}`:tr;
   capWords(i,t);
 }
