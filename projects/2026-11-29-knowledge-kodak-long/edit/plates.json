@@ -93,7 +93,7 @@
   ],
   "crop": null,
   "boxed": false,
-  "still": "@lib/L03_first_digicam@6.0",
+  "still": "X-S06-proto.jpg",
   "shake": false,
   "glitch": false,
   "focus": false
@@ -620,7 +620,7 @@
   "crop": null,
   "boxed": false,
   "goff": 0.0,
-  "gshift": 70,
+  "gshift": 0,
   "graphic": "graphics/out/g-price.webm",
   "shake": false,
   "glitch": false,
@@ -1154,7 +1154,7 @@
   ],
   "crop": null,
   "boxed": false,
-  "still": "@lib/L03_first_digicam@6.0",
+  "still": "X-S06-proto.jpg",
   "shake": false,
   "glitch": false,
   "focus": false
@@ -1338,7 +1338,7 @@
  },
  {
   "id": "s051",
-  "layer": "footage",
+  "layer": "card",
   "type": "photo",
   "dur": 6.37,
   "trans": [
@@ -1355,6 +1355,7 @@
   ],
   "crop": null,
   "boxed": false,
+  "still": "S21-cassette-tape.jpg",
   "shake": false,
   "glitch": false,
   "focus": false
@@ -2095,10 +2096,10 @@
    2
   ],
   "crop": [
-   0.1,
-   0.1,
-   0.8,
-   0.8
+   0.12,
+   0.14,
+   0.76,
+   0.76
   ],
   "boxed": false,
   "goff": 0.0,
@@ -2256,10 +2257,10 @@
    2
   ],
   "crop": [
-   0.1,
-   0.1,
-   0.8,
-   0.8
+   0.12,
+   0.14,
+   0.76,
+   0.76
   ],
   "boxed": false,
   "shake": false,
@@ -2290,10 +2291,10 @@
    2
   ],
   "crop": [
-   0.1,
-   0.1,
-   0.8,
-   0.8
+   0.12,
+   0.14,
+   0.76,
+   0.76
   ],
   "boxed": false,
   "still": "S11-kodak-easyshare-cx7300.jpg",
@@ -2399,10 +2400,10 @@
    2
   ],
   "crop": [
-   0.1,
-   0.1,
-   0.8,
-   0.8
+   0.12,
+   0.14,
+   0.76,
+   0.76
   ],
   "boxed": false,
   "shake": false,
@@ -2932,7 +2933,7 @@
   ],
   "crop": null,
   "boxed": false,
-  "still": "@lib/L03_first_digicam@6.0",
+  "still": "X-S06-proto.jpg",
   "shake": false,
   "glitch": false,
   "focus": false
@@ -3443,10 +3444,10 @@
    1080
   ],
   "crop": [
-   0.05,
-   0.05,
-   0.9,
-   0.9
+   0.18,
+   0.04,
+   0.8,
+   0.8
   ],
   "boxed": false,
   "shake": false,
@@ -4070,7 +4071,7 @@
   ],
   "crop": null,
   "boxed": false,
-  "still": "@lib/L03_first_digicam@6.0",
+  "still": "X-S06-proto.jpg",
   "shake": false,
   "glitch": false,
   "focus": false

@@ -51,14 +51,15 @@ POOLS = {
 # ช็อตหลักที่ห้อง Footage ตัดไว้แล้ว (shots/sXXX.mp4)
 CUT = {l.split("\t")[0]: l.split("\t")[1] for l in open(FOOT + "/shot-cuts.tsv", encoding="utf-8") if l.strip() and not l.startswith("#")}
 # ครอปตัดลายน้ำ/แถบ/ซับฝัง (x, y, w, h เป็นสัดส่วน)
-CROP_SRC = {"A02": (.18, .17, .62, .62), "A07": (0, .15, .85, .85), "A08": (.1, .1, .8, .8), "A10": (.08, .08, .84, .84),
-            "A10b1": (.08, .08, .84, .84), "A14": (.20, .14, .56, .56), "A15b1": (.1, 0, .8, .8), "A13": (.05, .05, .9, .9),
+CROP_SRC = {"A02": (.18, .17, .62, .62), "A07": (0, .15, .85, .85), "A08": (.12, .14, .76, .76), "A10": (.08, .08, .84, .84),
+            "A10b1": (.08, .08, .84, .84), "A14": (.20, .14, .56, .56), "A15b1": (.1, 0, .8, .8), "A13": (.18, .04, .8, .8),
             "lib/L1": (.1, 0, .8, .8), "lib/L19": (.08, .08, .84, .84), "lib/L2": (0, 0, .9, .9), "lib/L44": (0, .1, .9, .9),
             "lib/L45": (0, .1, .9, .9), "lib/L46": (0, .1, .9, .9), "lib/L48": (0, .1, .9, .9), "lib/L49": (0, .1, .9, .9), "lib/L56": (.06, .18, .8, .8),
             "lib/L53": (0, 0, .75, .75), "lib/L33": (0, 0, .8, .8), "lib/L3": (0, 0, .8, .8)}
 PIX_SUB = {"P26-247684": "pixabay/P26-3174"}  # 247684 = จอเขียวเปล่า 0-3.4 วิ (ห้อง Footage) → ใช้กุญแจอีกคลิป
 CARD_STILL = {"S01": "S01-george-eastman.jpg", "S02": "S02-kodak-1888-ad.jpg", "S03": "S03-kodak-ad-1891-press-the-button.jpg",
-              "S04": "S04-brownie-1900.jpg", "S06": "@lib/L03_first_digicam@6.0", "S07": "S07-steve-sasson.jpg",
+              "S04": "S04-brownie-1900.jpg", "S06": "X-S06-proto.jpg",  # เฟรม A01 (PBS) 0:11 — เฟรม L03 มีลายน้ำ Kodak (qa RC7 B5)
+              "S07": "S07-steve-sasson.jpg",
               "S09": "S09-sony-mavica-1981-prototype.jpg", "S10": "S10b-kodak-dcs-100.jpg", "S11": "S11-kodak-easyshare-cx7300.jpg",
               "S12": "S12-iphone-original-docked.jpg", "S13": "S13-kodak-tower.jpg", "S17": "S17-shigetaka-komori.jpg",
               "S30": "S30-hbs-baker-library.jpg"}
@@ -86,10 +87,10 @@ OVERRIDE = {"s011": ("lib/L22_museum_eastman", 1.0),  # P06-3451 = กล้อ�
             "s122": ("A14", 20.0),
             "s030": ("lib/L15_film_boxes_line", 30.0)}  # qa RC4: ภาพแทบไม่ขยับ 141.5-144 (พื้นนิ่ง) → สายพานกลักฟิล์ม  # ~5,000 คน: พื้นเกือบดำ → งานแถลง Fujifilm (เบลอ)
 # QA อิสระ RC3: s062 กระดาษรายงานว่าง (ขั้น 1 มีแค่หัวข้อ) → ฟุตเทจล้วน + ป้าย Vince Barabba
-LAYER_OVERRIDE = {"s062": "footage"}
+LAYER_OVERRIDE = {"s062": "footage", "s051": "card"}  # s051 เทปคาสเซ็ตมืด/เบลอ (RC7) → การ์ดภาพนิ่ง S21 บนฟุตเทจเดิม
 GOFF = {"s065": 2.0}  # เริ่มกราฟิกเร็วขึ้น 2 วิ: กระดาษว่างก่อนเนื้อหาโผล่สั้นลง
 # QA อิสระ RC3: ป้าย/ข้อความล่างของกราฟเต็มจอชนแถบซับ (y 870-1010) → ยกกราฟิกขึ้น (px) — วัดจาก alpha ของ webm
-GSHIFT = {"s023": 70, "s073": 70, "s075": 70, "s087": 70, "s088": 70, "s090": 70, "s104": 70, "s108": 70,
+GSHIFT = {"s073": 70, "s075": 70, "s087": 70, "s088": 70, "s090": 70, "s104": 70, "s108": 70,
           "s114": 70, "s115": 70, "s131": 70, "s132": 70, "s133": 70, "s154": 70, "s158": 70,
           }
 GSCALE = {}  # (กุญแจ 1-3 และ ~5,000 คน แก้ใน g/*.html แทน: ย่อทั้งกราฟิกเห็นขอบกล่อง)
@@ -111,7 +112,7 @@ def letterbox(path, L):
 
 
 # การ์ดติดกันใช้ภาพเดียวกัน → ภาพอีกมุมของของจริงชิ้นเดียวกัน
-CARD_STILL_SHOT = {"s083": "S10-kodak-dcs-system.jpg"}
+CARD_STILL_SHOT = {"s083": "S10-kodak-dcs-system.jpg", "s051": "S21-cassette-tape.jpg"}
 
 
 def crop_for(src):
@@ -199,8 +200,8 @@ def make_plates():
         if s["id"] in CUT:
             p["crop"] = crop_for(CUT[s["id"]].replace(".mp4", "")) or p["crop"]
         p["boxed"] = s["layer"] == "footage" and h < 600  # ภาพข่าวความละเอียดต่ำ → การ์ดขอบมนบนตัวเองเบลอ
-        if s["layer"] == "card":
-            p["still"] = CARD_STILL_SHOT.get(s["id"], CARD_STILL[s["asset"]])
+        if p["layer"] == "card":
+            p["still"] = CARD_STILL_SHOT.get(s["id"]) or CARD_STILL[s["asset"]]
         if p["layer"] in ("panel", "full"):
             p["goff"] = GOFF.get(s["id"], 0.0)
             p["gshift"] = GSHIFT.get(s["id"], 0)
@@ -646,7 +647,8 @@ def sfx_clip(name, how, out):
     return -1.0 - mx
 
 
-def audio():
+def audio(dips=None):
+    """dips = [(เริ่ม, จบ)] ช่วงที่เพลงยังใกล้เสียงพูด <13 dB หลัง duck → ลดเพลงอีก 6 dB เฉพาะช่วง (รอบ 2 อัตโนมัติ)"""
     os.makedirs(R + "/a", exist_ok=True)
     vl = loud(VOICE)
     print(f"voice {vl:.1f} LUFS")
@@ -675,7 +677,11 @@ def audio():
         fc.append(ch)
         mus.append(f"[m{i}]")
         print(f"music {f} {st:.1f}-{st + du:.1f} src {ml:.1f} LUFS gain {g:+.1f}")
-    fc.append(f"{''.join(mus)}amix=inputs={len(mus)}:normalize=0,apad=whole_dur={VEND}[bed]")
+    dip = ""
+    if dips:
+        cond = "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in dips)
+        dip = f",volume='if({cond},0.5,1)':eval=frame"
+    fc.append(f"{''.join(mus)}amix=inputs={len(mus)}:normalize=0{dip},apad=whole_dur={VEND}[bed]")
     # duck มองล่วงหน้า 0.2 วิ (sidechain = เสียงพูดที่เลื่อนมาก่อน) + ปล่อยช้า 650 ms ไม่ให้เพลงโผล่ระหว่างเว้นหายใจ
     fc.append("[sc]atrim=start=0.2,asetpts=PTS-STARTPTS,apad=whole_dur=%s[scl]" % VEND)
     fc.append("[bed][scl]sidechaincompress=threshold=0.012:ratio=6:attack=40:release=650:makeup=1[duck]")
@@ -795,6 +801,17 @@ if __name__ == "__main__":
         join2()
     elif a == "audio":
         audio()
+        import numpy as np, soundfile as sf
+        vs, sr = sf.read(f"{R}/stem-voice.wav", dtype="float32")
+        bs, _ = sf.read(f"{R}/stem-bed.wav", dtype="float32")
+        w = int(0.4 * sr)
+        n = min(len(vs), len(bs)) // w
+        rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x[:n * w, 0].reshape(n, w) ** 2, axis=1)) + 1e-9)
+        vr, br = rms(vs), rms(bs)
+        bad = [i * 0.4 for i in np.where((vr > -30) & ((vr - br) < 13))[0]]
+        if bad:
+            print("รอบ 2: ลดเพลงเฉพาะช่วง", bad)
+            audio([(t - 0.6, t + 1.0) for t in bad])
     elif a == "final":
         final(sys.argv[2])
     elif a == "build":

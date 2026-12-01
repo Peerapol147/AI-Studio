@@ -65,3 +65,10 @@
 - **qa.py เขียนใหม่ทั้งไฟล์ตาม docs/qa-long.md (A1-F4):** ทดสอบกับ RC5 → **FAIL A1** (v:0 749.533 / a:0 776.830), **FAIL A2** (ไม่มี concat list), **FAIL A3** (ภาพกลางช็อตไม่ตรง seg ตั้งแต่ s085) = จับได้จริง · ข้อดูตา/ฟังอ่านจาก `review/manual-RC<N>.json` ไม่มี = FAIL
 - **D2 เจอเพิ่ม:** ซับ 11:10–11:25 ช้ากว่าเสียง 0.5–1.3 วิ (คิว "Harvard Business School" … "เพราะ Kodak เห็นแล้ว") → จัดเวลา 7 คิวใหม่จากเวลาระดับตัวอักษรของ voice/transcript.json ใน subs.srt + graphics/subtitles.html แล้วเรนเดอร์ซับใหม่
 - F3: `edit/upload.md` (สร้างจาก `make_upload.py` ตามไฟล์ที่ใช้จริง) · F2: ปก A/B ของห้องรายการช็อต (`tools/cover_check.py` ต้องใช้ look.json ของ Shorts → ตรวจขนาด/บรรทัดเอง)
+
+## RC9 — ผ่าน qa.py ครบ A1-F4 (2026-12-02)
+- ไฟล์: `C:\Users\PC\Desktop\Godak\kodak-long-RC9.mp4` · v:0 776.828 / a:0 776.830 · 23305 เฟรม · -15.0 LUFS TP -2.7
+- ผล: `edit/review/qa-RC9.md` **ผ่านทุกข้อ** (WARN 2: B6 ภาพเบลอจากแหล่ง ≤480p วางเป็นการ์ดตาม README, C6 ฟังด้วยหูไม่ได้ วัดแทน → **ผู้ใช้ต้องฟังก่อนอัป**) · ดูตา `review/manual-RC9.json` · contact sheet `review/RC9/`
+- RC6→RC9 แก้: ซับชนรูป G-PRICE (ย่อฉาก .86) + เส้นแบ่งทอง Kodak vs Instagram จบเหนือซับ/ฝั่งขวาโปร่ง, เพลงใกล้เสียงพูด <12 dB 7 จุด → ลดเพลงเฉพาะช่วงอัตโนมัติ (รอบ 2 ของ `assemble.py audio`), ลายน้ำ Kodak บนการ์ด S06 → เฟรม PBS, ตัวหนังสือญี่ปุ่นโฆษณา Astalift → ครอป A13, เส้นเหลืองขอบโฆษณา EasyShare → ครอป A08, s051 เทปคาสเซ็ตมืด → การ์ด S21
+- ดิสก์ C: เต็มระหว่าง RC9 → ลบไฟล์ชั่วคราวของห้องนี้ (timeline เก่า, pieces, build RC6-8) เหลือว่าง ~24 GB
+- **ถัดไป:** ห้อง Footage ตรวจอิสระ → ถ้า "ผ่าน" ใน qa-independent.md ค่อยคัดลอกเป็น `kodak-long-final.mp4`

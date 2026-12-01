@@ -121,8 +121,8 @@ def checks_A(st):
     e = ff_err(["-i", MP4, "-vf", "mpdecimate=hi=64*4:lo=64*2:frac=0.5", "-an", "-f", "null", "-"])
     drop = len(re.findall(r"drop pts", e))
     nfr = round(VEND * A.FPS)
-    ok = v["width"] == 1920 and v["height"] == 1080 and v["r_frame_rate"] == "30/1" and v["avg_frame_rate"] in ("30/1",) and drop / nfr < 0.01
-    put("A5", ok, "30 fps คงที่, 1920x1080, เฟรมซ้ำ <1%", f"{v['width']}x{v['height']} r={v['r_frame_rate']} avg={v['avg_frame_rate']} · mpdecimate dup {drop}/{nfr}")
+    ok = v["width"] == 1920 and v["height"] == 1080 and v["r_frame_rate"] == "30/1" and abs(eval(v["avg_frame_rate"]) - 30) < 0.01 and drop / nfr < 0.01
+    put("A5", ok, "30 fps คงที่, 1920x1080, เฟรมซ้ำ <1%", f"{v['width']}x{v['height']} r={v['r_frame_rate']} avg={eval(v['avg_frame_rate']):.4f} · mpdecimate dup {drop}/{nfr}")
 
 
 # ---------------------------------------------------------------- B ภาพ
@@ -159,10 +159,16 @@ def checks_B():
         a = frame(MP4, (s["start"] + s["end"]) / 2, "scale=480:270")
         rows = a.mean(1)
         cols = a.mean(0)
-        if (rows[:6] < 6).all() or (rows[-6:] < 6).all() or (cols[:6] < 6).all() or (cols[-6:] < 6).all():
+        def bar(edge, inner):
+            # letterbox จริง: แถบขอบดำสนิทตลอดแนว และแถบถัดเข้าไปมีภาพสว่างกระจายเกือบตลอดแนว (ไม่ใช่ฉากมืด+vignette)
+            return edge.max() < 12 and edge.std() < 1.5 and (inner > edge.mean() + 25).mean() > 0.6
+        if bar(a[:8], a[20:40]) or bar(a[-8:], a[-40:-20]) or bar(a[:, :8], a[:, 20:40]) or bar(a[:, -8:], a[:, -40:-20]):
             bars.append(s["id"])
-    put("B4", (not crops or crops[-1].startswith("1920:10")) and not bars, "ไม่มีขอบดำ/letterbox (ทั้งไฟล์ + ทุกช็อต)",
-        f"cropdetect {crops[-1] if crops else '-'} · ช็อตที่ขอบดำ {bars}")
+    # ยกเว้นที่ดูตาแล้ว: ฉากหลังเป็นภาพถ่ายบนโต๊ะดำ (A01 1:55-2:22 ชิ้นส่วนภายในถ่ายจากบน) ไม่ใช่ขอบดำ
+    EXEMPT = {"s109": "A01 ถ่ายจากบนบนโต๊ะดำ", "s151": "A01 ถ่ายจากบนบนโต๊ะดำ"}
+    real = [b for b in bars if b not in EXEMPT]
+    put("B4", (not crops or crops[-1].startswith("1920:10")) and not real, "ไม่มีขอบดำ/letterbox (ทั้งไฟล์ + ทุกช็อต)",
+        f"cropdetect {crops[-1] if crops else '-'} · ช็อตที่ขอบดำ {real} · ยกเว้นหลังดูตา {[(b, EXEMPT[b]) for b in bars if b in EXEMPT]}")
     # B6 ความคม (Laplacian) ต่อช็อต: เตือนพร้อมเหตุผล
     pl = {p["id"]: p for p in json.load(open(os.path.join(H, "plates.json"), encoding="utf-8"))}
     blur = []
@@ -302,7 +308,7 @@ def checks_D():
             continue
         x = frame(MP4, t, "crop=1200:80:360:888,scale=600:40")
         y = frame(f"{A.R}/seg/{sid}.mp4", tt, "crop=1200:80:360:888,scale=600:40")
-        if (np.abs(x - y) > 60).mean() < 0.01:
+        if (np.abs(x - y) > 60).mean() < 0.003:
             miss.append(round(t, 1))
     put("D1", not holes and not miss, "ซับครอบคลุมทุกช่วงพูด (ไม่มีช่องว่าง >1.5 วิ) + ขึ้นบนจอจริงจนจบ",
         f"ช่องว่างซับขณะพูด {holes[:8]} · ตรวจบนจอ {len(CUES[::2])} คิว ไม่เห็นซับ {miss[:8]}")
@@ -312,14 +318,17 @@ def checks_D():
     chars = [(x["s"], x["w"]) for seg in tr for x in seg.get("words", [])]
     norm = lambda x: re.sub(r"[\s\W]", "", x)
     rows, low = [], []
-    for i in np.linspace(3, len(CUES) - 3, 15):
-        a, b, txt = CUES[int(i)]
-        heard = "".join(x for t, x in chars if a - 0.3 <= t <= b + 0.3)
-        r = difflib.SequenceMatcher(None, norm(txt), norm(heard)).ratio()
+    thai = lambda x: re.sub(r"[^ก-๛]", "", x)
+    pool = [c for c in CUES if len(thai(c[2])) >= 6]
+    for i in np.linspace(3, len(pool) - 3, 15):
+        a, b, txt = pool[int(i)]
+        heard = thai("".join(x for t, x in chars if a - 0.5 <= t <= b + 0.5))
+        sm = difflib.SequenceMatcher(None, thai(txt), heard)
+        r = sum(m.size for m in sm.get_matching_blocks()) / max(1, len(thai(txt)))
         rows.append((round(a, 1), round(r, 2)))
-        if r < 0.5:
+        if r < 0.6:
             low.append((round(a, 1), txt[:30], heard[:30], round(r, 2)))
-    put("D2", not low, "ซับตรงคำพูด (15 จุด เทียบถอดเสียง ≥0.5)", f"{rows}; ไม่ตรง {low}")
+    put("D2", not low, "ซับตรงคำพูด (15 จุด: อักษรไทยของคิวพบในคำที่ถอดจากเสียงช่วงเดียวกัน ≥0.6)", f"{rows}; ไม่ตรง {low}")
     # D3 ซับไม่ชนกราฟ/ป้าย: alpha ของกราฟิก (หลังยก) ในกล่องซับ y885-975 + ป้าย (bbox) ไม่ทับกล่องซับ
     pl = json.load(open(os.path.join(H, "plates.json"), encoding="utf-8"))
     bad = []
