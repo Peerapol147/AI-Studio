@@ -281,13 +281,52 @@ def cut_kind(i, s, prev):
         return 'none'
     if s['beat'] == 'loop':
         return 'match'
-    if s['id'] in ENTER:
-        return ENTER[s['id']]
-    if s['beat'] in FAST or s['beat'] != prev['beat']:
-        return TRANS_CYCLE[i % len(TRANS_CYCLE)]
-    if not ENTER and (i + FX['_seed']) % 3 == 0:     # the director's "enter" replaces the automatic in-beat zooms
-        return 'zoom'
-    return 'cut'
+    return KINDS[s['id']]
+
+
+ZOOM_GAP, ENTER_GAP = 3.0, 2      # review round 4: no automatic zoom < 3 s from another zoom or < 2 shots from an enter
+
+
+def plan_kinds():
+    """Entrance of every shot. Director's enter first; automatic choices (rotation at beat changes, a zoom on every
+    3rd cut inside a beat) then drop a zoom that lands < ZOOM_GAP s after another zoom or < ENTER_GAP shots from a
+    shot the director set (16.6-19.6 s of demo had 3 zooms: one chosen, two automatic)."""
+    ids = [x['id'] for x in SHOTS]
+    for sid, k in ENTER.items():
+        if sid not in ids:
+            raise SystemExit(f'episode.json enter: no shot {sid!r} in shots.json (typo? shots: {", ".join(ids)})')
+        if sid in (ids[0], ids[-1]):
+            print(f'WARN episode.json enter {sid}: the first (hook) and loop shots keep their own entrance; ignored',
+                  file=sys.stderr)
+    kinds, auto = {}, {}
+    for i, s in enumerate(SHOTS):
+        prev = SHOTS[i - 1] if i else None
+        if i == 0:
+            kinds[s['id']] = 'none'
+        elif s['beat'] == 'loop':
+            kinds[s['id']] = 'match'
+        elif s['id'] in ENTER:
+            kinds[s['id']] = ENTER[s['id']]
+        elif s['beat'] in FAST or s['beat'] != prev['beat']:
+            kinds[s['id']] = TRANS_CYCLE[i % len(TRANS_CYCLE)]; auto[s['id']] = 'rot'
+        elif (i + FX['_seed']) % 3 == 0:
+            kinds[s['id']] = 'zoom'; auto[s['id']] = 'beat'
+        else:
+            kinds[s['id']] = 'cut'
+    enter_idx = [ids.index(k) for k in ENTER if k in ids[1:-1]]
+    last_zoom = -99.0
+    for i, s in enumerate(SHOTS):
+        sid = s['id']
+        if kinds[sid] != 'zoom':
+            continue
+        near_enter = sid in auto and any(0 < abs(i - j) < ENTER_GAP for j in enter_idx)
+        later_chosen = [x['start'] for x in SHOTS[i + 1:] if kinds[x['id']] == 'zoom' and x['id'] not in auto
+                        and x['start'] - s['start'] < ZOOM_GAP]
+        if sid in auto and (near_enter or s['start'] - last_zoom < ZOOM_GAP or later_chosen):
+            kinds[sid] = next((k for k in TRANS_CYCLE if k != 'zoom'), 'cut') if auto[sid] == 'rot' else 'cut'
+            continue
+        last_zoom = s['start']
+    return kinds
 
 
 # v3.8: the look's transition + zoom + another, rotated over the clip's beat changes (user 2026-12-01: "ใส่ transition
@@ -297,6 +336,7 @@ TRANS_CYCLE = [LOOK['transition']] + (['zoom'] if LOOK['transition'] != 'zoom' e
     sorted(_tr, key=lambda k: hashlib.sha256(f"{LOOK.get('cover_text')}|{k}".encode()).hexdigest())[:1 if LOOK['transition'] != 'zoom' else 2]
 TRANS_OK = [k for k in CAT['transition'] if not k.startswith('_')] + ['cut']
 ENTER = EP.get('enter') or {}
+KINDS = None                      # filled by plan_kinds() once SHOTS / FX are known (below)
 for _sid, _k in ENTER.items():
     if _k not in TRANS_OK:
         raise SystemExit(f'episode.json enter {_sid}: {_k!r} not one of {", ".join(TRANS_OK)} (zoom = in/closer, whip = '
@@ -636,6 +676,7 @@ def icons():
     return '\n'.join(out)
 
 
+KINDS = plan_kinds()
 FRAMED = frame_plan()
 SCENES, SC = scenes()
 ICONS_USED = list(EP.get('icons', []))

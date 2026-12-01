@@ -418,3 +418,22 @@ def test_transitions_by_meaning_and_zoom_in_every_clip(tmp_path):
     proj, video = project(tmp_path / 'b', look, shots=sj, episode={'enter': {'twist': 'explode'}})
     r = build(video)
     assert r.returncode != 0 and 'enter twist' in r.stderr
+
+
+def test_enter_typos_hook_and_zoom_spacing(tmp_path):
+    """review round 4: a typo in "enter" stops the build, enter on hook/loop = WARN (ignored), automatic zooms keep
+    >= 3 s from any zoom and >= 2 shots from a director's enter; zooms last ~0.3 s."""
+    proj, video = project(tmp_path / 'a', LOOK_A, episode={'enter': {'twsit': 'flash'}})
+    r = build(video)
+    assert r.returncode != 0 and "no shot 'twsit'" in r.stderr
+    proj, video = project(tmp_path / 'b', LOOK_A, episode={'enter': {'hook': 'zoom', 'reveal': 'zoom'}})
+    r = build(video)
+    assert r.returncode == 0 and 'enter hook' in r.stderr and 'ignored' in r.stderr
+    page = (video / 'index.html').read_text()
+    sc = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))['sc']
+    assert sc[0]['k'] == 'none' and next(s for s in sc if s['id'] == 'reveal')['k'] == 'zoom'
+    zooms = [s['a'] for s in sc if s['k'] == 'zoom']
+    assert all(b - a >= 3.0 for a, b in zip(zooms, zooms[1:])), zooms
+    ri = next(i for i, s in enumerate(sc) if s['id'] == 'reveal')
+    assert all(sc[j]['k'] != 'zoom' for j in (ri - 1, ri + 1) if 0 < j < len(sc) - 1)
+    assert 'ZXF=0.3' in page

@@ -110,7 +110,7 @@ const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
   return 1-Math.exp(-z*w*tau)*(Math.cos(wd*tau)+z*w/wd*Math.sin(wd*tau));} return 1-Math.exp(-w*tau)*(1+w*tau);};
 const $=id=>document.getElementById(id), f2=v=>v.toFixed(2);
 const FASTB={hook:1,twist:1};
-const XF=0.12, MASK=0.24;
+const XF=0.12, MASK=0.24, ZXF=0.3;   // ZXF: a zoom reads as a zoom, not a flicker (review round 4)
 // entry of shot s = s.k from build_index.py cut_kind(): the look's transition inside hook/twist and wherever the beat
 // changes, a HARD cut inside one beat (v3.7, brainrot-v2 feel; was a 0.1 s crossfade), a 0.1 s match into the loop seam
 SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1);});
@@ -118,15 +118,15 @@ function sceneState(s,t){
   if(t<s.a) return null;
   const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1,clip='';
   if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
-  else if(s.k==='zoom'){o=eio(u/0.1); sc=1+0.3*(1-S(u,18,0.9));} else if(s.k==='match') o=eio(u/0.1);
+  else if(s.k==='zoom'){o=eio(u/0.12); sc=1+0.3*(1-eo(u/ZXF));} else if(s.k==='match') o=eio(u/0.1);
   // v3.8 mask reveals: diagonal wipe / iris circle from the middle (the outgoing shot stays under it until covered)
   else if(s.k==='wipe'&&u<MASK){const x=f2(-500+2080*eo(u/MASK)); clip=`polygon(0px 0px,${x}px 0px,${f2(+x-500)}px 1920px,0px 1920px)`;}
   else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
   if(nx){ if(nx.k==='flash'||nx.k==='cut'){ if(t>=end) return null; }
-    else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:XF)) return null;
+    else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:nx.k==='zoom'?ZXF:XF)) return null;
       if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16);
       // v3.8 zoom-through: the outgoing shot rushes into the screen while the next one lands from 1.3x
-      if(t>=end&&nx.k==='zoom'){ sc=1+0.7*eio((t-end)/XF); o=1-eio((t-end)/XF); } } }
+      if(t>=end&&nx.k==='zoom'){ sc=1+0.7*eio((t-end)/ZXF); o=1-eio((t-end)/ZXF); } } }
   return {o,tx,ty,sc,clip};
 }
 function scenes(t){
