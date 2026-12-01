@@ -1,0 +1,4112 @@
+[
+ {
+  "id": "s001",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 6.4,
+  "trans": [
+   "fadein",
+   0.6
+  ],
+  "file": "shots/s001.mp4",
+  "src": "A01",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s002",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 6.07,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P04-4942.mp4",
+  "src": "pixabay/P04-4942",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-timer23.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s003",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.61,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P33-58013.mp4",
+  "src": "pixabay/P33-58013",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-crt.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s004",
+  "layer": "card",
+  "type": "photo",
+  "dur": 3.5,
+  "trans": [
+   "flash",
+   0.3
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 15.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "@lib/L03_first_digicam@6.0",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s005",
+  "layer": "card",
+  "type": "photo",
+  "dur": 5.87,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P23-214888.mp4",
+  "src": "pixabay/P23-214888",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S13-kodak-tower.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s006",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 4.95,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A10.mp4",
+  "src": "A10",
+  "start": 2.0,
+  "rate": 1.0,
+  "res": [
+   854,
+   478
+  ],
+  "crop": [
+   0.08,
+   0.08,
+   0.84,
+   0.84
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-37y.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s007",
+  "layer": "footage",
+  "type": "news",
+  "dur": 4.7,
+  "trans": [
+   "flash",
+   0.3
+  ],
+  "file": "shots/s007.mp4",
+  "src": "A10",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   854,
+   478
+  ],
+  "crop": [
+   0.08,
+   0.08,
+   0.84,
+   0.84
+  ],
+  "boxed": true,
+  "shake": false,
+  "glitch": true,
+  "focus": true
+ },
+ {
+  "id": "s008",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.83,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 19.6,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-hook.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s009",
+  "layer": "full",
+  "type": "card",
+  "dur": 2.75,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P21-4050.mp4",
+  "src": "pixabay/P21-4050",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-title.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s010",
+  "layer": "full",
+  "type": "card",
+  "dur": 2.42,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A02.mp4",
+  "src": "A02",
+  "start": 5.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1426,
+   1038,
+   252,
+   16
+  ],
+  "crop": [
+   0.18,
+   0.17,
+   0.62,
+   0.62
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-ch01.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s011",
+  "layer": "card",
+  "type": "photo",
+  "dur": 2.53,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L22_museum_eastman.mp4",
+  "src": "lib/L22_museum_eastman",
+  "start": 1.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "still": "S01-george-eastman.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s012",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 2.68,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s012.mp4",
+  "src": "A02",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1426,
+   1040,
+   252,
+   16
+  ],
+  "crop": [
+   0.18,
+   0.17,
+   0.62,
+   0.62
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s013",
+  "layer": "panel",
+  "type": "map",
+  "dur": 3.3,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P22-272511.mp4",
+  "src": "pixabay/P22-272511",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-map-roc.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s014",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 3.99,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P03-24497.mp4",
+  "src": "pixabay/P03-24497",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s015",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.42,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P06-115324.mp4",
+  "src": "pixabay/P06-115324",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s016",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.43,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P03-30852.mp4",
+  "src": "pixabay/P03-30852",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S02-kodak-1888-ad.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s017",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.35,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A02.mp4",
+  "src": "A02",
+  "start": 11.7,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1426,
+   1038,
+   252,
+   16
+  ],
+  "crop": [
+   0.18,
+   0.17,
+   0.62,
+   0.62
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-kodakword.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s018",
+  "layer": "card",
+  "type": "photo",
+  "dur": 6.38,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P17-55903.mp4",
+  "src": "pixabay/P17-55903",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S03-kodak-ad-1891-press-the-button.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s019",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 7.93,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L21_eastman_bw.mp4",
+  "src": "lib/L21_eastman_bw",
+  "start": 1.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-loop1888.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s020",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.52,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P17-115324.mp4",
+  "src": "pixabay/P17-115324",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S03-kodak-ad-1891-press-the-button.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s021",
+  "layer": "panel",
+  "type": "card",
+  "dur": 3.63,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P17-96817.mp4",
+  "src": "pixabay/P17-96817",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-slogan.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s022",
+  "layer": "card",
+  "type": "photo",
+  "dur": 5.4,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "lib/L54_brownie_cameras.mp4",
+  "src": "lib/L54_brownie_cameras",
+  "start": 5.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S04-brownie-1900.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s023",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 3.96,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L54_brownie_cameras.mp4",
+  "src": "lib/L54_brownie_cameras",
+  "start": 11.5,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-price.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s024",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.98,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s024.mp4",
+  "src": "lib/L55_brownie_bw_ads",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "lbox": [
+   1030,
+   720,
+   124,
+   0
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s025",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.54,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P17-55903.mp4",
+  "src": "pixabay/P17-55903",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s026",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.71,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P06-57307.mp4",
+  "src": "pixabay/P06-57307",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s027",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.65,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "lib/L54_brownie_cameras.mp4",
+  "src": "lib/L54_brownie_cameras",
+  "start": 16.56,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S04-brownie-1900.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s028",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 3.96,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P21-9597.mp4",
+  "src": "pixabay/P21-9597",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-timeline-focus19002012.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s029",
+  "layer": "full",
+  "type": "card",
+  "dur": 2.54,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A04.mp4",
+  "src": "A04",
+  "start": 6.0,
+  "rate": 1.0,
+  "res": [
+   640,
+   480
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ch02.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s030",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.26,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P12-12564.mp4",
+  "src": "pixabay/P12-12564",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-money-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s031",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 5.38,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s031.mp4",
+  "src": "A04",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   640,
+   480
+  ],
+  "crop": null,
+  "boxed": true,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s032",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 6.51,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P12-119.mp4",
+  "src": "pixabay/P12-119",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-money-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s033",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 3.21,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P20-32057.mp4",
+  "src": "pixabay/P20-32057",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s034",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.21,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P20-11688.mp4",
+  "src": "pixabay/P20-11688",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-razor-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s035",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 6.67,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P20-238392.mp4",
+  "src": "pixabay/P20-238392",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-razor-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s036",
+  "layer": "card",
+  "type": "photo",
+  "dur": 6.6,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P23-24136.mp4",
+  "src": "pixabay/P23-24136",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S30-hbs-baker-library.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s037",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.07,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L14_film_slitting.mp4",
+  "src": "lib/L14_film_slitting",
+  "start": 3.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1476,
+   1080,
+   222,
+   0
+  ],
+  "crop": [
+   0.1,
+   0,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s038",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.82,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L49_vox_1hrlab_times_sq.mp4",
+  "src": "lib/L49_vox_1hrlab_times_sq",
+  "start": 1.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0.1,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s039",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 5.84,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s039.mp4",
+  "src": "A05",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1320,
+   1060,
+   280,
+   12
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s040",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.83,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P12-34616.mp4",
+  "src": "pixabay/P12-34616",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-money-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s041",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.74,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P23-30450.mp4",
+  "src": "pixabay/P23-30450",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S13-kodak-tower.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s042",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.44,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P12-12564.mp4",
+  "src": "pixabay/P12-12564",
+  "start": 4.26,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-money-step4.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s043",
+  "layer": "card",
+  "type": "photo",
+  "dur": 3.69,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 26.53,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "@lib/L03_first_digicam@6.0",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s044",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.35,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 31.32,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ch03.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s045",
+  "layer": "card",
+  "type": "photo",
+  "dur": 2.64,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 35.77,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S07-steve-sasson.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s046",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.9,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P19-192281.mp4",
+  "src": "pixabay/P19-192281",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ccd.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s047",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 6.37,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s047.mp4",
+  "src": "A01",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s048",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.44,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 39.51,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-spec-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s049",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.78,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P07-179.mp4",
+  "src": "pixabay/P07-179",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-pixel-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s050",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.52,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P07-202987.mp4",
+  "src": "pixabay/P07-202987",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-pixel-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s051",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 6.37,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P04-13916.mp4",
+  "src": "pixabay/P04-13916",
+  "start": 0.0,
+  "rate": 0.94,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s052",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.72,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P33-58011.mp4",
+  "src": "pixabay/P33-58011",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-crt-modewire.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s053",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.24,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s053.mp4",
+  "src": "A01",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s054",
+  "layer": "panel",
+  "type": "card",
+  "dur": 4.93,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 95.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-quote-sasson.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s055",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 3.77,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L53_film_production_2020s.mp4",
+  "src": "lib/L53_film_production_2020s",
+  "start": 5.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.75,
+   0.75
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s056",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.29,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P05-88738.mp4",
+  "src": "pixabay/P05-88738",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s057",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 6.65,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P13-24527.mp4",
+  "src": "pixabay/P13-24527",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-patent.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s058",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.44,
+  "trans": [
+   "flash",
+   0.3
+  ],
+  "file": "pixabay/P26-3174.mp4",
+  "src": "pixabay/P26-3174",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-key1.webm",
+  "shake": true,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s059",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 8.34,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P29-125254.mp4",
+  "src": "pixabay/P29-125254",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-drawer.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s060",
+  "layer": "full",
+  "type": "card",
+  "dur": 2.78,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P23-214888.mp4",
+  "src": "pixabay/P23-214888",
+  "start": 5.87,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ch04.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s061",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 2.68,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P22-47335.mp4",
+  "src": "pixabay/P22-47335",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s062",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 8.42,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P23-24136.mp4",
+  "src": "pixabay/P23-24136",
+  "start": 6.6,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-report-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s063",
+  "layer": "card",
+  "type": "photo",
+  "dur": 3.48,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "lib/L48_vox_digital_headlines.mp4",
+  "src": "lib/L48_vox_digital_headlines",
+  "start": 2.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0.1,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "still": "S09-sony-mavica-1981-prototype.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s064",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.71,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P06-3451.mp4",
+  "src": "pixabay/P06-3451",
+  "start": 2.53,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1920,
+   708,
+   0,
+   186
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s065",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 7.21,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P23-30450.mp4",
+  "src": "pixabay/P23-30450",
+  "start": 4.74,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-report-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s066",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.77,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P23-214888.mp4",
+  "src": "pixabay/P23-214888",
+  "start": 8.65,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-report-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s067",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.85,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P23-24136.mp4",
+  "src": "pixabay/P23-24136",
+  "start": 15.02,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-report-step4.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s068",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 3.68,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P21-28014.mp4",
+  "src": "pixabay/P21-28014",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1920,
+   1012,
+   0,
+   34
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-timeline-focus1981.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s069",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.93,
+  "trans": [
+   "flash",
+   0.3
+  ],
+  "file": "pixabay/P26-3174.mp4",
+  "src": "pixabay/P26-3174",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-key2.webm",
+  "shake": true,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s070",
+  "layer": "full",
+  "type": "card",
+  "dur": 4.0,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A07.mp4",
+  "src": "A07",
+  "start": 11.0,
+  "rate": 1.0,
+  "res": [
+   1440,
+   1080
+  ],
+  "crop": [
+   0,
+   0.15,
+   0.85,
+   0.85
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-ch05.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s071",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.73,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s071.mp4",
+  "src": "A07",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1440,
+   1080
+  ],
+  "crop": [
+   0,
+   0.15,
+   0.85,
+   0.85
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s072",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 6.32,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P25-189991.mp4",
+  "src": "pixabay/P25-189991",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s073",
+  "layer": "full",
+  "type": "chart",
+  "dur": 4.56,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A07.mp4",
+  "src": "A07",
+  "start": 16.1,
+  "rate": 1.0,
+  "res": [
+   1440,
+   1080
+  ],
+  "crop": [
+   0,
+   0.15,
+   0.85,
+   0.85
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-olympic-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s074",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.18,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P15-243075.mp4",
+  "src": "pixabay/P15-243075",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s075",
+  "layer": "full",
+  "type": "chart",
+  "dur": 5.87,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A07.mp4",
+  "src": "A07",
+  "start": 21.76,
+  "rate": 1.0,
+  "res": [
+   1440,
+   1080
+  ],
+  "crop": [
+   0,
+   0.15,
+   0.85,
+   0.85
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-olympic-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s076",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.31,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s076.mp4",
+  "src": "A07b1",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   810,
+   480
+  ],
+  "crop": null,
+  "boxed": true,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s077",
+  "layer": "panel",
+  "type": "map",
+  "dur": 3.59,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P16-53125.mp4",
+  "src": "pixabay/P16-53125",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-map-us.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s078",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.38,
+  "trans": [
+   "flash",
+   0.3
+  ],
+  "file": "pixabay/P26-239788.mp4",
+  "src": "pixabay/P26-239788",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-key3.webm",
+  "shake": true,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s079",
+  "layer": "full",
+  "type": "card",
+  "dur": 2.73,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A08.mp4",
+  "src": "A08",
+  "start": 9.4,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "lbox": [
+   1066,
+   718,
+   100,
+   2
+  ],
+  "crop": [
+   0.1,
+   0.1,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-ch06.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s080",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 4.03,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P21-4050.mp4",
+  "src": "pixabay/P21-4050",
+  "start": 2.75,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-timeline-focus2000.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s081",
+  "layer": "card",
+  "type": "photo",
+  "dur": 3.68,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P23-30450.mp4",
+  "src": "pixabay/P23-30450",
+  "start": 11.95,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S13-kodak-tower.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s082",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.36,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P18-24497.mp4",
+  "src": "pixabay/P18-24497",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S10b-kodak-dcs-100.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s083",
+  "layer": "card",
+  "type": "photo",
+  "dur": 6.57,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P18-24496.mp4",
+  "src": "pixabay/P18-24496",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S10b-kodak-dcs-100.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s084",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.66,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P27-169445.mp4",
+  "src": "pixabay/P27-169445",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ofoto.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s085",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.53,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s085.mp4",
+  "src": "A08",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "lbox": [
+   1064,
+   718,
+   100,
+   2
+  ],
+  "crop": [
+   0.1,
+   0.1,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s086",
+  "layer": "card",
+  "type": "photo",
+  "dur": 2.06,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A08.mp4",
+  "src": "A08",
+  "start": 19.2,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "lbox": [
+   1066,
+   718,
+   100,
+   2
+  ],
+  "crop": [
+   0.1,
+   0.1,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "still": "S11-kodak-easyshare-cx7300.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s087",
+  "layer": "full",
+  "type": "chart",
+  "dur": 8.71,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L29_ad_instamatic.mp4",
+  "src": "lib/L29_ad_instamatic",
+  "start": 1.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1440,
+   1080,
+   240,
+   0
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-share-year2004.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s088",
+  "layer": "full",
+  "type": "chart",
+  "dur": 6.12,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L29_ad_instamatic.mp4",
+  "src": "lib/L29_ad_instamatic",
+  "start": 10.81,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1440,
+   1080,
+   240,
+   0
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-share-year2005.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s089",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.43,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s089.mp4",
+  "src": "A08",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "lbox": [
+   1066,
+   718,
+   100,
+   2
+  ],
+  "crop": [
+   0.1,
+   0.1,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s090",
+  "layer": "full",
+  "type": "chart",
+  "dur": 4.65,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L29_ad_instamatic.mp4",
+  "src": "lib/L29_ad_instamatic",
+  "start": 18.03,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1440,
+   1080,
+   240,
+   0
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-share-yearfade.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s091",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.04,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P18-154384.mp4",
+  "src": "pixabay/P18-154384",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1080,
+   1920
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s092",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.3,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P06-115324.mp4",
+  "src": "pixabay/P06-115324",
+  "start": 5.42,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-nofilm.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s093",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 7.27,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P20-32057.mp4",
+  "src": "pixabay/P20-32057",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-razor-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s094",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.35,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P20-11688.mp4",
+  "src": "pixabay/P20-11688",
+  "start": 5.21,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-razor-step4.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s095",
+  "layer": "full",
+  "type": "card",
+  "dur": 2.64,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A09.mp4",
+  "src": "A09",
+  "start": 30.0,
+  "rate": 1.0,
+  "res": [
+   640,
+   352
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ch07.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s096",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.01,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s096.mp4",
+  "src": "A09",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   640,
+   352
+  ],
+  "crop": null,
+  "boxed": true,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s097",
+  "layer": "card",
+  "type": "photo",
+  "dur": 5.83,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A09.mp4",
+  "src": "A09",
+  "start": 33.74,
+  "rate": 1.0,
+  "res": [
+   640,
+   352
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S12-iphone-original-docked.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s098",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.0,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P07-38084.mp4",
+  "src": "pixabay/P07-38084",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s099",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 8.38,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P07-179.mp4",
+  "src": "pixabay/P07-179",
+  "start": 0.0,
+  "rate": 0.72,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-squeeze.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s100",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 3.32,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s100.mp4",
+  "src": "A15b1",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": [
+   0.1,
+   0,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s101",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.26,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "A10.mp4",
+  "src": "A10",
+  "start": 8.05,
+  "rate": 1.0,
+  "res": [
+   854,
+   478
+  ],
+  "crop": [
+   0.08,
+   0.08,
+   0.84,
+   0.84
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-ch08.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s102",
+  "layer": "footage",
+  "type": "news",
+  "dur": 5.39,
+  "trans": [
+   "flash",
+   0.3
+  ],
+  "file": "shots/s102.mp4",
+  "src": "A10",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   854,
+   478
+  ],
+  "crop": [
+   0.08,
+   0.08,
+   0.84,
+   0.84
+  ],
+  "boxed": true,
+  "shake": false,
+  "glitch": true,
+  "focus": true
+ },
+ {
+  "id": "s103",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.62,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P30-198887.mp4",
+  "src": "pixabay/P30-198887",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-chapter11.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s104",
+  "layer": "full",
+  "type": "chart",
+  "dur": 8.84,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P14-349089.mp4",
+  "src": "pixabay/P14-349089",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-debt.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s105",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 5.39,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P14-349091.mp4",
+  "src": "pixabay/P14-349091",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-sale-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s106",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 3.43,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P14-166289.mp4",
+  "src": "pixabay/P14-166289",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-sale-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s107",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 7.15,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P14-349089.mp4",
+  "src": "pixabay/P14-349089",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-sale-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s108",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 6.86,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P14-349091.mp4",
+  "src": "pixabay/P14-349091",
+  "start": 5.39,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-sale-step4.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s109",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.92,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 120.0,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "@lib/L03_first_digicam@6.0",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s110",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 4.47,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s110.mp4",
+  "src": "lib/L19_building_implosion",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.88,
+   0.88
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s111",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 6.16,
+  "trans": [
+   "flash",
+   0.3
+  ],
+  "file": "pixabay/P11-107336.mp4",
+  "src": "pixabay/P11-107336",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-2012.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s112",
+  "layer": "footage",
+  "type": "news",
+  "dur": 4.97,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s112.mp4",
+  "src": "A11",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   854,
+   478
+  ],
+  "crop": null,
+  "boxed": true,
+  "shake": false,
+  "glitch": true,
+  "focus": true
+ },
+ {
+  "id": "s113",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 6.33,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P27-1360.mp4",
+  "src": "pixabay/P27-1360",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-insta.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s114",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 7.46,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A10.mp4",
+  "src": "A10",
+  "start": 23.0,
+  "rate": 1.0,
+  "res": [
+   854,
+   478
+  ],
+  "crop": [
+   0.08,
+   0.08,
+   0.84,
+   0.84
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-vs2012-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s115",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 6.05,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L33_wroc_kodak_signs.mp4",
+  "src": "lib/L33_wroc_kodak_signs",
+  "start": 1.0,
+  "rate": 1.0,
+  "res": [
+   640,
+   480
+  ],
+  "crop": [
+   0,
+   0,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-vs2012-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s116",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.19,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P15-167404.mp4",
+  "src": "pixabay/P15-167404",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ch09.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s117",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.27,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P15-256109.mp4",
+  "src": "pixabay/P15-256109",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s118",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 3.84,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L23_film_coating.mp4",
+  "src": "lib/L23_film_coating",
+  "start": 1.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s119",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.88,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A14.mp4",
+  "src": "A14",
+  "start": 16.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0.2,
+   0.14,
+   0.56,
+   0.56
+  ],
+  "boxed": false,
+  "still": "S17-shigetaka-komori.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s120",
+  "layer": "panel",
+  "type": "chart",
+  "dur": 4.67,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L24_film_boxes_wall.mp4",
+  "src": "lib/L24_film_boxes_wall",
+  "start": 0.5,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-filmpeak.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s121",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 6.75,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P15-243075.mp4",
+  "src": "pixabay/P15-243075",
+  "start": 4.18,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-fuji-tl-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s122",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 7.38,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P08-135851.mp4",
+  "src": "pixabay/P08-135851",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-5000.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s123",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 3.93,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s123.mp4",
+  "src": "A14",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0.2,
+   0.14,
+   0.56,
+   0.56
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s124",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.33,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P19-262464.mp4",
+  "src": "pixabay/P19-262464",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-collagen-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s125",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.54,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P19-40353.mp4",
+  "src": "pixabay/P19-40353",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-collagen-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s126",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.58,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P10-6015.mp4",
+  "src": "pixabay/P10-6015",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s127",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.12,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P19-192281.mp4",
+  "src": "pixabay/P19-192281",
+  "start": 5.9,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-collagen-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s128",
+  "layer": "footage",
+  "type": "archive",
+  "dur": 5.38,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "shots/s128.mp4",
+  "src": "A13",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0.05,
+   0.05,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s129",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 2.49,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P15-167404.mp4",
+  "src": "pixabay/P15-167404",
+  "start": 3.19,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-fuji-tl-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s130",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.31,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P10-4039.mp4",
+  "src": "pixabay/P10-4039",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s131",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 4.64,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P11-199856.mp4",
+  "src": "pixabay/P11-199856",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-fuji-vs-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s132",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 3.26,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P11-30218.mp4",
+  "src": "pixabay/P11-30218",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-fuji-vs-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s133",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 5.84,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P11-107336.mp4",
+  "src": "pixabay/P11-107336",
+  "start": 6.16,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-fuji-vs-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s134",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.5,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P29-125973.mp4",
+  "src": "pixabay/P29-125973",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ch10.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s135",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 2.96,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P23-214888.mp4",
+  "src": "pixabay/P23-214888",
+  "start": 13.42,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-debate-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s136",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.92,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P23-24136.mp4",
+  "src": "pixabay/P23-24136",
+  "start": 18.87,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-debate-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s137",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.15,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L15_film_boxes_line.mp4",
+  "src": "lib/L15_film_boxes_line",
+  "start": 10.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1476,
+   1080,
+   222,
+   0
+  ],
+  "crop": [
+   0.1,
+   0,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s138",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.87,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P33-58010.mp4",
+  "src": "pixabay/P33-58010",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-crt-modeblur.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s139",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 4.18,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P07-202987.mp4",
+  "src": "pixabay/P07-202987",
+  "start": 4.52,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-pixel-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s140",
+  "layer": "card",
+  "type": "photo",
+  "dur": 4.58,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P23-30450.mp4",
+  "src": "pixabay/P23-30450",
+  "start": 15.63,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S30-hbs-baker-library.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s141",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.23,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P23-214888.mp4",
+  "src": "pixabay/P23-214888",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-debate-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s142",
+  "layer": "card",
+  "type": "photo",
+  "dur": 3.37,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L29_ad_instamatic.mp4",
+  "src": "lib/L29_ad_instamatic",
+  "start": 23.78,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "lbox": [
+   1440,
+   1080,
+   240,
+   0
+  ],
+  "crop": [
+   0,
+   0,
+   0.9,
+   0.9
+  ],
+  "boxed": false,
+  "still": "S11-kodak-easyshare-cx7300.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s143",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 5.14,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P08-12543.mp4",
+  "src": "pixabay/P08-12543",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ecosys.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s144",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 5.53,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P34-44514.mp4",
+  "src": "pixabay/P34-44514",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s145",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.11,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P06-57307.mp4",
+  "src": "pixabay/P06-57307",
+  "start": 5.71,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s146",
+  "layer": "full",
+  "type": "card",
+  "dur": 5.47,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P35-11722.mp4",
+  "src": "pixabay/P35-11722",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-summary-step1.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s147",
+  "layer": "full",
+  "type": "card",
+  "dur": 5.21,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P35-32630.mp4",
+  "src": "pixabay/P35-32630",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-summary-step2.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s148",
+  "layer": "full",
+  "type": "card",
+  "dur": 3.03,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P35-100279.mp4",
+  "src": "pixabay/P35-100279",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-summary-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s149",
+  "layer": "full",
+  "type": "card",
+  "dur": 2.51,
+  "trans": [
+   "whip",
+   0.3
+  ],
+  "file": "pixabay/P21-9597.mp4",
+  "src": "pixabay/P21-9597",
+  "start": 3.96,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-ch11.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s150",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.7,
+  "trans": [
+   "zoom",
+   0.4
+  ],
+  "file": "pixabay/P33-58013.mp4",
+  "src": "pixabay/P33-58013",
+  "start": 3.61,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-crt.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s151",
+  "layer": "card",
+  "type": "photo",
+  "dur": 3.46,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A01.mp4",
+  "src": "A01",
+  "start": 126.02,
+  "rate": 1.0,
+  "res": [
+   1280,
+   720
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "@lib/L03_first_digicam@6.0",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s152",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.24,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L53_film_production_2020s.mp4",
+  "src": "lib/L53_film_production_2020s",
+  "start": 30.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.75,
+   0.75
+  ],
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s153",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.72,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P15-256109.mp4",
+  "src": "pixabay/P15-256109",
+  "start": 4.27,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s154",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 3.9,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P11-199856.mp4",
+  "src": "pixabay/P11-199856",
+  "start": 4.64,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-fuji-vs-step3.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s155",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.78,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P07-38084.mp4",
+  "src": "pixabay/P07-38084",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s156",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 4.33,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L33_wroc_kodak_signs.mp4",
+  "src": "lib/L33_wroc_kodak_signs",
+  "start": 8.15,
+  "rate": 1.0,
+  "res": [
+   640,
+   480
+  ],
+  "crop": [
+   0,
+   0,
+   0.8,
+   0.8
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-37y-gap50y-to.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s157",
+  "layer": "card",
+  "type": "photo",
+  "dur": 3.63,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "A09.mp4",
+  "src": "A09",
+  "start": 40.67,
+  "rate": 1.0,
+  "res": [
+   640,
+   352
+  ],
+  "crop": null,
+  "boxed": false,
+  "still": "S12-iphone-original-docked.jpg",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s158",
+  "layer": "full",
+  "type": "graphic",
+  "dur": 5.87,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "lib/L53_film_production_2020s.mp4",
+  "src": "lib/L53_film_production_2020s",
+  "start": 50.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   0.75,
+   0.75
+  ],
+  "boxed": false,
+  "graphic": "graphics/out/g-diptych.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s159",
+  "layer": "footage",
+  "type": "photo",
+  "dur": 4.49,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P34-44536.mp4",
+  "src": "pixabay/P34-44536",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s160",
+  "layer": "panel",
+  "type": "graphic",
+  "dur": 3.11,
+  "trans": [
+   "cut",
+   0
+  ],
+  "file": "pixabay/P29-125255.mp4",
+  "src": "pixabay/P29-125255",
+  "start": 0.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-drawer-modeend.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ },
+ {
+  "id": "s161",
+  "layer": "full",
+  "type": "card",
+  "dur": 16.0,
+  "trans": [
+   "fade",
+   0.6
+  ],
+  "file": "lib/P05_scroll_photos_169445.mp4",
+  "src": "lib/P05_scroll_photos_169445",
+  "start": 2.0,
+  "rate": 1.0,
+  "res": [
+   1920,
+   1080
+  ],
+  "crop": null,
+  "boxed": false,
+  "graphic": "graphics/out/g-endq.webm",
+  "shake": false,
+  "glitch": false,
+  "focus": false
+ }
+]

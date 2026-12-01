@@ -1,0 +1,570 @@
+"""ประกอบคลิปยาว Kodak (16:9 1920x1080 30fps) จาก shots.json — ห้องตัดต่อบนเครื่องผู้ใช้
+
+ขั้น:  python -X utf8 assemble.py plates     → plates.json (ช็อต → ไฟล์ฟุตเทจ/ช่วง/ครอป/โหมด) ให้ตรวจ
+       python -X utf8 assemble.py segs [-j 3] → render/seg/sNNN.mp4 ทีละช็อต (ฟุตเทจ + การเคลื่อน + กราฟิก/การ์ด)
+       python -X utf8 assemble.py join        → render/timeline.mp4 (ทรานซิชัน xfade ตามความหมาย)
+       python -X utf8 assemble.py audio       → render/mix.wav (เสียงพูด + เพลง duck + sfx, -15 LUFS)
+       python -X utf8 assemble.py final RC1   → C:/Users/PC/Desktop/Godak/kodak-long-RC1.mp4 (ทับซับ + ป้าย + เสียง)
+
+ไฟล์ฟุตเทจ/เพลงอยู่นอก repo (FOOT) ห้าม commit; ภาษาเวลา = วินาทีของ voice_clean.wav
+การเคลื่อน (motion v3.8 ปรับ 16:9): ramp-push (rampU ของ fx.js: 55% ใน 30% แรก ช้ากลาง เร่งเข้าคัต),
+การ์ดภาพนิ่ง parallax, แผง/เต็มจอบนฟุตเทจ, impact shake+flash ที่กุญแจ, glitch-in ข่าว, ทรานซิชัน whip/zoom/flash/fade
+"""
+import json, math, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+
+H = os.path.dirname(os.path.abspath(__file__))
+FOOT = "C:/Users/PC/Downloads/footage/kodak"
+R = FOOT + "/render"
+VOICE = "C:/Users/PC/Desktop/Godak/work/voice_clean.wav"
+OUTDIR = "C:/Users/PC/Desktop/Godak"
+FPS = 30
+W, HH = 1920, 1080
+FF = "ffmpeg"
+
+D = json.load(open(os.path.join(H, "shots.json"), encoding="utf-8"))
+SH = D["shots"]
+GMAN = {g["shot"]: g["file"] for g in json.load(open(os.path.join(H, "graphics/manifest.json"), encoding="utf-8"))["graphics"]}
+
+
+def F(t):  # วินาที → เฟรม
+    return int(round(t * FPS))
+
+
+# ---------------------------------------------------------------- plates
+# ช่วงใช้ได้ต่อแหล่ง (จาก footage-manifest.md) สำหรับฟุตเทจพื้นใต้การ์ด/แผง/กราฟิก — ไม่ซ้ำช่วงของช็อตหลัก
+POOLS = {
+    "A01": [("A01", 15, 48), ("A01", 95, 102), ("A01", 120, 142), ("A01", 160, 172), ("lib/L05_sasson_holding", 1, 10), ("lib/L09_sasson_talk", 1, 11)],
+    "A02": [("A02", 5, 9), ("A02", 11.7, 19), ("lib/L21_eastman_bw", 1, 11), ("lib/L22_museum_eastman", 1, 15)],
+    "A03": [("lib/L54_brownie_cameras", 5, 90), ("lib/L46_vox_brownie_ads", 5, 75)],
+    "A04": [("A04", 6, 30), ("A04", 37, 55)],
+    "A05": [("lib/L49_vox_1hrlab_times_sq", 1, 15), ("lib/L50_lab_machine", 2, 48)],
+    "A06": [("lib/L48_vox_digital_headlines", 2, 36)],
+    "A07": [("A07", 11, 87), ("A07b1", 5, 23)],
+    "A08": [("A08", 9.4, 14.5), ("A08", 19.2, 25), ("lib/L29_ad_instamatic", 1, 40), ("lib/L07_laptop_printer", 1, 10)],
+    "A09": [("A09", 30, 100)],
+    "A10": [("A10", 2, 17), ("A10", 23, 37), ("lib/L33_wroc_kodak_signs", 1, 37)],
+    "A13": [("A13", 5, 9), ("A14", 16, 52), ("lib/L56_fujifilm_medical", 1, 23)],
+    "A14": [("A14", 16, 52), ("lib/L57_fujifilm_building", 0.5, 6.5)],
+    "A15": [("A15b1", 3, 16), ("lib/L19_building_implosion", 1, 12)],
+}
+# ช็อตหลักที่ห้อง Footage ตัดไว้แล้ว (shots/sXXX.mp4)
+CUT = {l.split("\t")[0]: l.split("\t")[1] for l in open(FOOT + "/shot-cuts.tsv", encoding="utf-8") if l.strip() and not l.startswith("#")}
+# ครอปตัดลายน้ำ/แถบ/ซับฝัง (x, y, w, h เป็นสัดส่วน)
+CROP_SRC = {"A02": (.18, .17, .62, .62), "A07": (0, .15, .85, .85), "A08": (.1, .1, .8, .8), "A10": (.08, .08, .84, .84),
+            "A10b1": (.08, .08, .84, .84), "A14": (.20, .14, .56, .56), "A15b1": (.1, 0, .8, .8), "A13": (.05, .05, .9, .9),
+            "lib/L1": (.1, 0, .8, .8), "lib/L19": (0, 0, .88, .88), "lib/L2": (0, 0, .9, .9), "lib/L44": (0, .1, .9, .9),
+            "lib/L45": (0, .1, .9, .9), "lib/L46": (0, .1, .9, .9), "lib/L48": (0, .1, .9, .9), "lib/L49": (0, .1, .9, .9),
+            "lib/L53": (0, 0, .75, .75), "lib/L33": (0, 0, .8, .8), "lib/L3": (0, 0, .8, .8)}
+PIX_SUB = {"P26-247684": "pixabay/P26-3174"}  # 247684 = จอเขียวเปล่า 0-3.4 วิ (ห้อง Footage) → ใช้กุญแจอีกคลิป
+CARD_STILL = {"S01": "S01-george-eastman.jpg", "S02": "S02-kodak-1888-ad.jpg", "S03": "S03-kodak-ad-1891-press-the-button.jpg",
+              "S04": "S04-brownie-1900.jpg", "S06": "@lib/L03_first_digicam@6.0", "S07": "S07-steve-sasson.jpg",
+              "S09": "S09-sony-mavica-1981-prototype.jpg", "S10": "S10b-kodak-dcs-100.jpg", "S11": "S11-kodak-easyshare-cx7300.jpg",
+              "S12": "S12-iphone-original-docked.jpg", "S13": "S13-kodak-tower.jpg", "S17": "S17-shigetaka-komori.jpg",
+              "S30": "S30-hbs-baker-library.jpg"}
+
+
+# ช็อตที่ฟุตเทจจาก shots.json ไม่เหมาะ (ตรวจ contact sheet) → (ไฟล์, จุดเริ่ม)
+OVERRIDE = {"s011": ("lib/L22_museum_eastman", 1.0),  # P06-3451 = กล้องบนพื้นขาว การ์ดบังหมด เหลือพื้นขาวเรียบ
+            "s161": ("lib/P05_scroll_photos_169445", 2.0),
+            # P01-23083 / P01-55196 = กรอบฟิล์มเปล่า (พื้นว่าง), P01-4050 = เครื่องฉายการ์ตูนแบน → ฟุตเทจฟิล์มจริง
+            "s037": ("lib/L14_film_slitting", 3.0), "s055": ("lib/L53_film_production_2020s", 5.0),
+            "s118": ("lib/L23_film_coating", 1.0), "s137": ("lib/L15_film_boxes_line", 10.0),
+            "s152": ("lib/L53_film_production_2020s", 30.0), "s120": ("lib/L24_film_boxes_wall", 0.5),
+            "s158": ("lib/L53_film_production_2020s", 50.0)}  # การ์ดท้าย: พื้นขาวเบลอสว่างเกิน → เลื่อนดูรูปบนมือถือ
+
+
+def letterbox(path, L):
+    """หาขอบดำฝังในไฟล์ (cropdetect) → (w,h,x,y) หรือ None; แคชไว้"""
+    cache = os.path.join(R, "letterbox.json")
+    c = json.load(open(cache)) if os.path.exists(cache) else {}
+    if path not in c:
+        o = subprocess.run([FF, "-hide_banner", "-ss", str(min(2, L / 3)), "-t", "6", "-i", path, "-vf",
+                            "cropdetect=limit=24:round=2:reset=0", "-f", "null", "-"], capture_output=True, text=True).stderr
+        last = [l for l in o.splitlines() if "crop=" in l]
+        c[path] = last[-1].split("crop=")[1].strip() if last else ""
+        os.makedirs(R, exist_ok=True)
+        json.dump(c, open(cache, "w"), indent=0)
+    return c[path]
+
+
+def crop_for(src):
+    best = None
+    for k, v in CROP_SRC.items():
+        if src == k or (k.startswith("lib/") and src.startswith(k)):
+            if best is None or len(k) > len(best[0]):
+                best = (k, v)
+    return best[1] if best else None
+
+
+def probe(path):
+    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                        "-show_entries", "format=duration", "-of", "json", path], capture_output=True, text=True).stdout
+    j = json.loads(o)
+    return j["streams"][0]["width"], j["streams"][0]["height"], float(j["format"]["duration"])
+
+
+def trans(s):
+    t = s["transition_in"]
+    if t.startswith("fade จากดำ"):
+        return "fadein", 0.6
+    if t.startswith("fade"):
+        return "fade", 0.6
+    if t.startswith("whip"):
+        return "whip", 0.3
+    if t.startswith("zoom"):
+        return "zoom", 0.4
+    if t.startswith("flash"):
+        return "flash", 0.3
+    return "cut", 0
+
+
+def make_plates():
+    cursor = {k: [0, 0.0] for k in POOLS}  # [index ช่วง, offset ภายในช่วง]
+    plates = []
+    for s in SH:
+        b = s["base"]
+        dur = s["dur"] + 0.6  # เผื่อหางให้ทรานซิชัน
+        p = {"id": s["id"], "layer": s["layer"], "type": s["type"], "dur": s["dur"], "trans": trans(s)}
+        if s["id"] in OVERRIDE:
+            f, a = OVERRIDE[s["id"]]
+            p.update(file=f + ".mp4", src=f, start=a, rate=1.0)
+        elif s["id"] in CUT and s["layer"] == "footage":
+            src = CUT[s["id"]].replace(".mp4", "")
+            p.update(file=f"shots/{s['id']}.mp4", src=src, start=0.0, rate=1.0)
+        elif b["kind"] == "pixabay":
+            f = PIX_SUB.get(b["code"], "pixabay/" + b["code"])
+            p.update(file=f + ".mp4", src=f, start=b["start"], rate=b.get("rate") or 1.0)
+        else:
+            pool = POOLS[b["src"]]
+            i, off = cursor[b["src"]]
+            for _ in range(len(pool) + 1):
+                f, a, z = pool[i % len(pool)]
+                if z - (a + off) >= dur:
+                    break
+                i, off = i + 1, 0.0
+            f, a, z = pool[i % len(pool)]
+            p.update(file=f + ".mp4", src=f, start=round(a + off, 2), rate=1.0)
+            cursor[b["src"]] = [i, off + dur + 0.5]
+        path = FOOT + "/" + p["file"]
+        w, h, L = probe(path)
+        p["res"] = [w, h]
+        lb = letterbox(path, L)
+        if lb:
+            cw, ch, cx, cy = map(int, lb.split(":"))
+            sym = abs(cx - (w - cw) / 2) < w * 0.02 and abs(cy - (h - ch) / 2) < h * 0.02
+            one_axis = cw > w * 0.95 or ch > h * 0.95  # ขอบดำจริงอยู่แกนเดียว (letterbox/pillarbox) ไม่ใช่ฉากมืด
+            if (ch < h * 0.97 or cw < w * 0.97) and sym and one_axis and ch > h * 0.4 and cw > w * 0.4:
+                p["lbox"] = [cw, ch, cx, cy]
+        need = p["start"] + dur * p["rate"]
+        if need > L:  # ไม่พอ → ถอยจุดเริ่ม; ถ้าคลิปสั้นกว่าช็อต เฟรมท้ายค้างใน src_chain (tpad) แทนการวน
+            p["start"] = max(0.0, round(L - dur * p["rate"] - 0.05, 2))
+        p["crop"] = crop_for(p["src"].replace("shots/", ""))
+        if s["id"] in CUT:
+            p["crop"] = crop_for(CUT[s["id"]].replace(".mp4", "")) or p["crop"]
+        p["boxed"] = s["layer"] == "footage" and h < 600  # ภาพข่าวความละเอียดต่ำ → การ์ดขอบมนบนตัวเองเบลอ
+        if s["layer"] == "card":
+            p["still"] = CARD_STILL[s["asset"]]
+        if s["layer"] in ("panel", "full"):
+            p["graphic"] = "graphics/out/" + GMAN[s["id"]].replace(".html", ".webm")
+        fx = s.get("fx", "")
+        p["shake"] = "impact shake" in fx
+        p["glitch"] = "glitch-in" in fx
+        p["focus"] = "focus ring" in fx
+        plates.append(p)
+    json.dump(plates, open(os.path.join(H, "plates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(len(plates), "plates →", os.path.join(H, "plates.json"))
+
+
+# ---------------------------------------------------------------- segments
+GRADE = "eq=saturation=0.92:contrast=1.05:gamma=0.97,colorbalance=rs=0.04:gs=0.01:bs=-0.05:rm=0.02:bm=-0.03"
+FINISH = "vignette=PI/5,noise=alls=4:allf=t,format=yuv420p"
+
+
+def ramp(z0, z1, n):
+    """rampU ของ fx.js: ดัน 55% ใน 30% แรก (ease-out) ช้ากลาง เร่ง 15% สุดท้ายเข้าคัต"""
+    u = f"min(on/{n},1)"
+    return (f"{z0}+({z1}-{z0})*if(lt({u},0.3),0.55*sin({u}/0.3*PI/2),"
+            f"if(lt({u},0.85),0.55+0.30*({u}-0.3)/0.55,0.85+0.15*pow(({u}-0.85)/0.15,2)))")
+
+
+def zp(z, n, shake=False):
+    x, y = "iw/2-iw/zoom/2", "ih/2-ih/zoom/2"
+    if shake:  # impact shake amp 18px (ที่ 1080p) ค่อยๆ หายใน 0.6 วิ
+        x += f"+if(lt(on,18),36*(1-on/18)*sin(on*2.3),0)"
+        y += f"+if(lt(on,18),24*(1-on/18)*cos(on*3.1),0)"
+    return f"zoompan=z='{z}':x='{x}':y='{y}':d=1:s={W}x{HH}:fps={FPS}"
+
+
+def src_chain(p, n, label="v"):
+    """อินพุต 0 → ภาพเต็มจอ 2880x1620 ที่ตัด/ครอปแล้ว (ยังไม่เคลื่อน)"""
+    c = []
+    if p.get("rate", 1.0) != 1.0:
+        c.append(f"setpts=(PTS-STARTPTS)/{p['rate']}")
+    else:
+        c.append("setpts=PTS-STARTPTS")
+    c.append(f"fps={FPS}")
+    c.append("tpad=stop_mode=clone:stop_duration=3")
+    if p.get("lbox"):
+        cw, ch, cx, cy = p["lbox"]
+        c.append(f"crop={cw}:{ch}:{cx}:{cy}")
+    if p.get("crop"):
+        x, y, w, h = p["crop"]
+        c.append(f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}")
+    c.append("scale=2880:1620:force_original_aspect_ratio=increase:flags=bicubic,crop=2880:1620,setsar=1")
+    return ",".join(c)
+
+
+def card_png(p):
+    """ภาพนิ่งของจริง → การ์ดขอบมน + ขอบครีม + เงา (PNG RGBA 1920x1080) — ทำด้วย PIL"""
+    from PIL import Image, ImageDraw, ImageFilter
+    os.makedirs(R + "/cards", exist_ok=True)
+    out = f"{R}/cards/{p['id']}.png"
+    st = p["still"]
+    if st.startswith("@"):
+        f, t = st[1:].split("@")
+        tmp = f"{R}/cards/{p['id']}-src.png"
+        subprocess.run([FF, "-v", "error", "-y", "-ss", t, "-i", f"{FOOT}/{f}.mp4", "-frames:v", "1", tmp], check=True)
+        im = Image.open(tmp).convert("RGB")
+    else:
+        im = Image.open(f"{FOOT}/stills/{st}").convert("RGB")
+    maxw, maxh = 1180, 760
+    k = min(maxw / im.width, maxh / im.height)
+    im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    bw = 10
+    cw, ch = im.width + 2 * bw, im.height + 2 * bw
+    canvas = Image.new("RGBA", (W, HH), (0, 0, 0, 0))
+    cx, cy = (W - cw) // 2, (HH - ch) // 2 - 30
+    sh = Image.new("RGBA", (W, HH), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([cx + 10, cy + 26, cx + cw + 10, cy + ch + 26], 30, fill=(0, 0, 0, 170))
+    sh = sh.filter(ImageFilter.GaussianBlur(28))
+    canvas.alpha_composite(sh)
+    card = Image.new("RGBA", (cw, ch), (244, 235, 221, 255))
+    card.paste(im, (bw, bw))
+    m = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, cw - 1, ch - 1], 26, fill=255)
+    card.putalpha(m)
+    canvas.alpha_composite(card, (cx, cy))
+    canvas.save(out)
+    return out
+
+
+def box_mask():
+    from PIL import Image, ImageDraw, ImageFilter
+    out = f"{R}/cards/_boxmask.png"
+    if os.path.exists(out):
+        return out
+    os.makedirs(R + "/cards", exist_ok=True)
+    m = Image.new("RGBA", (W, HH), (0, 0, 0, 0))
+    bw, bh = 1344, 756
+    x0, y0 = (W - bw) // 2, (HH - bh) // 2 - 20
+    sh = Image.new("RGBA", (W, HH), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x0 + 8, y0 + 22, x0 + bw + 8, y0 + bh + 22], 30, fill=(0, 0, 0, 170))
+    sh.filter(ImageFilter.GaussianBlur(26)).save(f"{R}/cards/_boxshadow.png")
+    a = Image.new("L", (W, HH), 0)
+    ImageDraw.Draw(a).rounded_rectangle([x0, y0, x0 + bw, y0 + bh], 28, fill=255)
+    a.save(out)
+    return out
+
+
+def seg_cmd(p, nframes):
+    n = nframes
+    dur = n / FPS + 0.2
+    src = FOOT + "/" + p["file"]
+    inp = []
+    inp += ["-ss", str(p["start"]), "-t", f"{dur * p.get('rate', 1.0) + 0.2:.3f}", "-i", src]
+    fc = []
+    base = src_chain(p, n)
+    lay = p["layer"]
+    if lay == "full":
+        fc.append(f"[0:v]{base},{zp(f'1.04+0.05*on/{n}', n)},gblur=sigma=16,eq=brightness=-0.05,{GRADE}[bg]")
+    elif p.get("boxed"):
+        box_mask()
+        inp += ["-i", f"{R}/cards/_boxmask.png", "-i", f"{R}/cards/_boxshadow.png"]
+        fc.append(f"[0:v]{base},split[a][b]")
+        fc.append(f"[a]scale={W}:{HH},gblur=sigma=22,eq=brightness=-0.18:saturation=0.7[blur]")
+        fc.append(f"[b]scale=1344:756,{GRADE},pad={W}:{HH}:(ow-iw)/2:(oh-ih)/2-20,format=rgba[fg0]")
+        fc.append("[1:v]format=gray,scale=1920:1080[m]")
+        fc.append("[fg0][m]alphamerge[fg]")
+        fc.append("[blur][2:v]overlay[bs]")
+        fc.append(f"[bs][fg]overlay,scale=2880:1620,{zp(ramp(1.0, 1.10 if p['focus'] else 1.05, n), n)}[bg]")
+    else:
+        z1 = 1.18 if p.get("focus") else 1.08
+        dof = ""
+        if lay == "card":  # ฉากหลังการ์ด: ชัดตื้นเล็กน้อย (ภาพต่ำกว่า 600p เบลอมากขึ้น)
+            dof = ",gblur=sigma=" + ("9" if p["res"][1] < 600 else "3")
+        fc.append(f"[0:v]{base},{zp(ramp(1.0, z1, n), n, p.get('shake'))}{dof},{GRADE}[bg]")
+    cur = "bg"
+    if lay == "card":
+        png = card_png(p)
+        idx = len([x for x in inp if x == "-i"])
+        inp += ["-loop", "1", "-t", f"{dur:.3f}", "-i", png]
+        # parallax: การ์ดขยาย 100→104% สวนกับฉากหลัง
+        fc.append(f"[{idx}:v]format=rgba,scale=w='2112*(1+0.04*t/{dur:.2f})':h=-2:eval=frame[cd]")
+        fc.append(f"[{cur}][cd]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1[cv]")
+        cur = "cv"
+    if lay in ("panel", "full"):
+        g = os.path.join(H, p["graphic"])
+        idx = len([x for x in inp if x == "-i"])
+        inp += ["-c:v", "libvpx-vp9", "-i", g]
+        fc.append(f"[{idx}:v]format=rgba,setpts=PTS-STARTPTS[gx]")
+        fc.append(f"[{cur}][gx]overlay=eof_action=repeat:format=auto[gv]")
+        cur = "gv"
+    post = []
+    if p.get("shake") and lay != "footage":
+        # กุญแจ: เขย่าทั้งเฟรม + แฟลชขาว 0.15 วิ
+        post.append("scale=2016:1134,crop=1920:1080:'48+if(lt(n,18),36*(1-n/18)*sin(n*2.3),0)':'27+if(lt(n,18),24*(1-n/18)*cos(n*3.1),0)'")
+        post.append("eq=brightness='if(lt(t,0.15),0.35*(1-t/0.15),0)':eval=frame")
+    if p.get("glitch"):
+        post.append("rgbashift=rh=14:bh=-14:gv=4:enable='lt(t,0.25)',noise=alls=30:allf=t:enable='lt(t,0.25)'")
+    post.append(FINISH)
+    fc.append(f"[{cur}]" + ",".join(post) + "[out]")
+    out = f"{R}/seg/{p['id']}.mp4"
+    return [FF, "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[out]", "-frames:v", str(n),
+            "-an", "-c:v", "libx264", "-crf", "13", "-preset", "veryfast", "-g", "30", out]
+
+
+def seg_frames():
+    """เฟรมต่อช็อต (ไม่รวมหาง) + หางที่ต้องเผื่อให้ทรานซิชันเข้าช็อตถัดไป"""
+    pl = json.load(open(os.path.join(H, "plates.json"), encoding="utf-8"))
+    res = []
+    for i, p in enumerate(pl):
+        s = SH[i]
+        n = F(s["end"]) - F(s["start"])
+        tail = 0
+        if i + 1 < len(pl):
+            k, T = pl[i + 1]["trans"]
+            if k != "cut":
+                tail = F(T)
+        res.append((p, n, tail))
+    return res
+
+
+def render_segs(jobs=3, only=None):
+    os.makedirs(R + "/seg", exist_ok=True)
+    work = [(p, n + t) for p, n, t in seg_frames() if not only or p["id"] in only]
+
+    def run(x):
+        p, nf = x
+        out = f"{R}/seg/{p['id']}.mp4"
+        if not only and os.path.exists(out) and os.path.getsize(out) > 0:
+            return p["id"], "skip"
+        if p.get("graphic") and not os.path.exists(os.path.join(H, p["graphic"])):
+            return p["id"], "wait-graphic"
+        r = subprocess.run(seg_cmd(p, nf), capture_output=True, text=True)
+        return p["id"], ("ok" if r.returncode == 0 else "ERR " + r.stderr[-600:])
+
+    with ThreadPoolExecutor(jobs) as ex:
+        for sid, st in ex.map(run, work):
+            print(sid, st, flush=True)
+
+
+# ---------------------------------------------------------------- join
+XF = {"whip": "hblur", "zoom": "zoomin", "flash": "fadewhite", "fade": "fade"}
+
+
+def join():
+    segs = seg_frames()
+    inp, fc = [], []
+    for p, n, t in segs:
+        inp += ["-i", f"{R}/seg/{p['id']}.mp4"]
+    cur = "0:v"
+    acc = segs[0][1]  # เฟรมสะสมของเส้นเวลา (ไม่รวมหาง)
+    k0, T0 = segs[0][0]["trans"]
+    if k0 == "fadein":
+        fc.append(f"[0:v]fade=t=in:d={T0}[c0]")
+        cur = "c0"
+    for i in range(1, len(segs)):
+        p, n, t = segs[i]
+        k, T = p["trans"]
+        prev_tail = segs[i - 1][2]
+        if k == "cut":
+            fc.append(f"[{cur}][{i}:v]concat=n=2:v=1:a=0[c{i}]")
+        else:
+            off = acc / FPS
+            fc.append(f"[{cur}][{i}:v]xfade=transition={XF.get(k, 'fade')}:duration={prev_tail / FPS:.4f}:offset={off:.4f}[c{i}]")
+        cur = f"c{i}"
+        acc += n
+    total = acc
+    fc.append(f"[{cur}]fade=t=out:st={(total - 30) / FPS:.3f}:d=1,format=yuv420p[v]")
+    script = f"{R}/join.ffscript"
+    open(script, "w").write(";\n".join(fc))
+    cmd = [FF, "-v", "error", "-y", *inp, "-filter_complex_script", script, "-map", "[v]", "-frames:v", str(total),
+           "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", f"{R}/timeline.mp4"]
+    print("join", len(segs), "segs", total, "frames")
+    subprocess.run(cmd, check=True)
+
+
+# ---------------------------------------------------------------- audio
+MUS = FOOT + "/music"
+VEND = D["video_end"]
+# ช่วงเพลง (music.md "จุดเปลี่ยนเพลงตามเวลาจริง") : (เริ่ม, จบ, ไฟล์, จุดเริ่มในเพลง, ปรับ dB)
+SECTIONS = [(0.0, 43.68, "m1-documentary-suspense", 0.0, 0), (43.68, 201.27, "m2-vintage-transport", 0.0, -2),
+            (201.27, 367.47, "m3-investigation", 0.0, 0), (367.47, 420.35, "m4a-innovation-atlas", 0.0, 0),
+            (420.35, 474.14, "m4b-tension", 0.0, 0), (474.14, 560.44, "m5-dark-ambient", 0.0, 1),
+            (560.44, 644.84, "m6-innovation-mountain", 0.0, 0), (644.84, VEND, "m7-light-and-shade", 0.0, 0)]
+BED_LUFS = -29.0  # ก่อน duck; ใต้เสียงพูดจะเหลือ ~-34 (ต่ำกว่าเสียงพูด ~18 LU)
+# sfx ใน shots.json → ไฟล์ (สลับ A/B ไม่ให้เสียงเดิมติดกัน) + วิธีตัด: ("peak", ก่อน, หลัง) | ("head", ยาว) | ("mid", ยาว)
+SFXF = {"shutter": [("x-shutter", ("peak", .05, .55)), ("x-flash", ("peak", .05, .7))],
+        "swoosh-A": [("x-whoosh", ("head", 1.2))], "swoosh-B": [("y-whooshB", ("head", 1.6))],
+        "counter-tick": [("y-tick", ("peak", .02, .25)), ("y-tickend", ("peak", .02, .3))],
+        "mouse-click-A": [("y-clickA", ("peak", .02, .3))], "mouse-click-B": [("y-clickB", ("peak", .02, .3))],
+        "low-boom": [("x-boom", ("head", 2.0)), ("y-lowhit", ("head", 2.3))],
+        "typewriter-burst": [("y-keys", ("head", 1.0))], "film-reel-1s": [("y-reel", ("mid", 1.2))]}
+
+
+def loud(path, ss=None, t=None):
+    a = [FF, "-hide_banner", "-nostats"] + (["-ss", str(ss)] if ss is not None else []) + (["-t", str(t)] if t else []) + \
+        ["-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"]
+    o = subprocess.run(a, capture_output=True, text=True).stderr
+    i = [l for l in o.splitlines() if l.strip().startswith("I:")][-1]
+    return float(i.split()[1])
+
+
+def peak_time(path):
+    import wave, struct
+    tmp = f"{R}/a/_pk.wav"
+    subprocess.run([FF, "-v", "error", "-y", "-i", path, "-ac", "1", "-ar", "8000", tmp], check=True)
+    w = wave.open(tmp)
+    n = w.getnframes()
+    x = struct.unpack(f"<{n}h", w.readframes(n))
+    k = max(range(n), key=lambda i: abs(x[i]))
+    return k / 8000.0
+
+
+def sfx_clip(name, how, out):
+    src = f"{MUS}/{name}.mp3"
+    L = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+                             capture_output=True, text=True).stdout)
+    if how[0] == "peak":
+        pk = peak_time(src)
+        a, z = max(0, pk - how[1]), min(L, pk + how[2])
+    elif how[0] == "head":
+        a, z = 0, min(L, how[1])
+    else:
+        a = max(0, L / 2 - how[1] / 2)
+        z = a + how[1]
+    d = z - a
+    subprocess.run([FF, "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", src, "-ac", "2", "-ar", "48000",
+                    "-af", f"afade=t=in:d=0.005,afade=t=out:st={max(0, d - 0.08):.3f}:d=0.08", out], check=True)
+    # ระดับ: วัดค่าพีกแล้วตั้งให้พีก -1 dBFS (เสียงสั้นวัด LUFS ไม่เสถียร) — gain_db ของคิวคิดจากตรงนี้ + offset
+    o = subprocess.run([FF, "-hide_banner", "-i", out, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mx = float([l for l in o.splitlines() if "max_volume" in l][0].split("max_volume:")[1].split()[0])
+    return -1.0 - mx
+
+
+def audio():
+    os.makedirs(R + "/a", exist_ok=True)
+    vl = loud(VOICE)
+    print(f"voice {vl:.1f} LUFS")
+    inp = ["-i", VOICE]
+    fc = [f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={-16 - vl:.2f}dB,apad=whole_dur={VEND}[vo]",
+          "[vo]asplit=3[voice][sc][voS]"]
+    mus = []
+    for i, (a, z, f, off, adj) in enumerate(SECTIONS):
+        src = f"{MUS}/{f}.mp3"
+        xa = 1.0 if i > 0 else 0.0  # ครอสเฟด 2 วิ คร่อมจุดเปลี่ยน
+        xz = 1.0 if i < len(SECTIONS) - 1 else 0.0
+        st, du = a - xa, (z - a) + xa + xz
+        ml = loud(src, off, min(du, 120))
+        g = BED_LUFS - ml + adj
+        idx = inp.count("-i")
+        inp += ["-ss", f"{off:.2f}", "-t", f"{du + 0.5:.2f}", "-i", src]
+        fin = 2.0 if i > 0 else 1.5
+        fout = 2.0 if i < len(SECTIONS) - 1 else 3.5
+        ch = f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{du:.3f},volume={g:.2f}dB," \
+             f"afade=t=in:d={fin},afade=t=out:st={du - fout:.3f}:d={fout}"
+        if f.startswith("m7"):  # การ์ดท้ายไม่มีเสียงพูด: ยกเพลง +4 dB 10 วิสุดท้าย
+            ch += f",volume='if(gte(t,{D['voice_end'] - st:.2f}),1.58,1)':eval=frame"
+        if f.startswith("m5"):  # ล่ม: เพลงขาดแล้ว drone ค่อยขึ้น (fade in ยาว)
+            ch = ch.replace(f"afade=t=in:d={fin}", "afade=t=in:d=4")
+        ch += f",adelay={int(st * 1000)}|{int(st * 1000)}[m{i}]"
+        fc.append(ch)
+        mus.append(f"[m{i}]")
+        print(f"music {f} {st:.1f}-{st + du:.1f} src {ml:.1f} LUFS gain {g:+.1f}")
+    fc.append(f"{''.join(mus)}amix=inputs={len(mus)}:normalize=0,apad=whole_dur={VEND}[bed]")
+    fc.append("[bed][sc]sidechaincompress=threshold=0.015:ratio=5:attack=60:release=420:makeup=1[duck]")
+    # sfx
+    use = {}
+    sx = []
+    for c in D["sfx"]:
+        opts = SFXF[c["sfx"]]
+        k = use.get(c["sfx"], 0)
+        use[c["sfx"]] = k + 1
+        name, how = opts[k % len(opts)]
+        out = f"{R}/a/{name}.wav"
+        if not os.path.exists(out + ".gain"):
+            g0 = sfx_clip(name, how, out)
+            open(out + ".gain", "w").write(str(g0))
+        g0 = float(open(out + ".gain").read())
+        # พีกเสียงพูด ≈ -3 dBFS หลังปรับ; gain_db -12 ⇒ พีก sfx ≈ -15 dBFS
+        g = g0 + c["gain_db"] - 2.0
+        idx = inp.count("-i")
+        inp += ["-i", out]
+        ms = int(c["t"] * 1000)
+        fc.append(f"[{idx}:a]volume={g:.2f}dB,adelay={ms}|{ms}[x{len(sx)}]")
+        sx.append(f"[x{len(sx)}]")
+    fc.append(f"{''.join(sx)}amix=inputs={len(sx)}:normalize=0,apad=whole_dur={VEND}[fx]")
+    fc.append("[duck]asplit=2[duck1][duckS]")
+    fc.append("[fx]asplit=2[fx1][fxS]")
+    fc.append(f"[voice][duck1][fx1]amix=inputs=3:normalize=0,atrim=0:{VEND},asetpts=PTS-STARTPTS[mix]")
+    script = f"{R}/audio.ffscript"
+    open(script, "w").write(";\n".join(fc))
+    raw = f"{R}/mix-raw.wav"
+    subprocess.run([FF, "-v", "error", "-y", *inp, "-filter_complex_script", script, "-map", "[mix]", "-c:a", "pcm_s24le", raw,
+                    "-map", "[voS]", "-c:a", "pcm_s16le", f"{R}/stem-voice.wav", "-map", "[duckS]", "-c:a", "pcm_s16le", f"{R}/stem-bed.wav",
+                    "-map", "[fxS]", "-c:a", "pcm_s16le", f"{R}/stem-fx.wav"], check=True)
+    # loudnorm 2 รอบ (linear) → -15 LUFS, TP -1.5
+    o = subprocess.run([FF, "-hide_banner", "-i", raw, "-af", "loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    j = json.loads(o[o.rindex("{"):o.rindex("}") + 1])
+    ln = (f"loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    subprocess.run([FF, "-v", "error", "-y", "-i", raw, "-af", ln + ",aresample=48000", "-c:a", "pcm_s24le", f"{R}/mix.wav"], check=True)
+    print("mix →", f"{R}/mix.wav", "in", j["input_i"], "LUFS")
+
+
+# ---------------------------------------------------------------- final
+def final(tag):
+    gdir = os.path.join(H, "graphics")
+    labels = json.load(open(os.path.join(gdir, "labels.batch.json"), encoding="utf-8"))
+    inp = ["-i", f"{R}/timeline.mp4", "-c:v", "libvpx-vp9", "-i", os.path.join(gdir, "out/subtitles.webm")]
+    fc = ["[1:v]format=yuva420p,setpts=PTS-STARTPTS[sub]", "[0:v][sub]overlay=eof_action=pass:format=auto[v0]"]
+    cur = "v0"
+    for k, l in enumerate(labels):
+        f = os.path.join(gdir, l["_out"])
+        if not os.path.exists(f):
+            print("ป้ายหาย:", f)
+            continue
+        idx = inp.count("-i")
+        inp += ["-itsoffset", f"{l['_at']:.3f}", "-c:v", "libvpx-vp9", "-i", f]
+        fc.append(f"[{idx}:v]format=yuva420p[l{k}]")
+        fc.append(f"[{cur}][l{k}]overlay=eof_action=pass:format=auto[v{k + 1}]")
+        cur = f"v{k + 1}"
+    fc.append(f"[{cur}]format=yuv420p[v]")
+    aidx = inp.count("-i")
+    inp += ["-i", f"{R}/mix.wav"]
+    script = f"{R}/final.ffscript"
+    open(script, "w").write(";\n".join(fc))
+    out = f"{OUTDIR}/kodak-long-{tag}.mp4"
+    cmd = [FF, "-v", "error", "-y", *inp, "-filter_complex_script", script, "-map", "[v]", "-map", f"{aidx}:a",
+           "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-profile:v", "high", "-pix_fmt", "yuv420p",
+           "-r", str(FPS), "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{VEND:.3f}", out]
+    subprocess.run(cmd, check=True)
+    print("→", out)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1]
+    if a == "plates":
+        make_plates()
+    elif a == "segs":
+        j = int(sys.argv[sys.argv.index("-j") + 1]) if "-j" in sys.argv else 3
+        only = [x for x in sys.argv[2:] if x.startswith("s")]
+        render_segs(j, only or None)
+    elif a == "join":
+        join()
+    elif a == "audio":
+        audio()
+    elif a == "final":
+        final(sys.argv[2])
