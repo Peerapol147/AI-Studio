@@ -1,0 +1,147 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "smoke",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/smoke.jpg",
+   "natural_w": 960,
+   "natural_h": 1280,
+   "scale": 1.5625,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": -40,
+   "y": 1150,
+   "w": 1000,
+   "h": 770,
+   "font_px": 16,
+   "overflow": false,
+   "role": "german",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/german-cut.png",
+   "natural_w": 768,
+   "natural_h": 576,
+   "scale": 1.3020833333333333,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 0,
+   "y": 560,
+   "w": 420,
+   "h": 567,
+   "font_px": 16,
+   "overflow": false,
+   "role": "popcat",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/popcat-cut.png",
+   "natural_w": 514,
+   "natural_h": 693,
+   "scale": 0.8171206225680934,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 650,
+   "y": 540,
+   "w": 430,
+   "h": 351,
+   "font_px": 16,
+   "overflow": false,
+   "role": "keyboard",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/keyboard-cut.png",
+   "natural_w": 288,
+   "natural_h": 235,
+   "scale": 1.4930555555555556,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 280,
+   "y": 780,
+   "w": 470,
+   "h": 403,
+   "font_px": 16,
+   "overflow": false,
+   "role": "maxwell",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/maxwell-cut.png",
+   "natural_w": 329,
+   "natural_h": 282,
+   "scale": 1.4285714285714286,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "?",
+   "x": 787.5365600585938,
+   "y": 979.1866455078125,
+   "w": 244.92694091796875,
+   "h": 271.626708984375,
+   "font_px": 180,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "จัดอันดับมีมแมว",
+   "x": 99.41649627685547,
+   "y": 163.34416961669922,
+   "w": 880.4809036254883,
+   "h": 126.6146469116211,
+   "font_px": 126,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ที่ 1 คือใคร?",
+   "x": 212.4557647705078,
+   "y": 334.5882568359375,
+   "w": 655.5460205078125,
+   "h": 133.260009765625,
+   "font_px": 126,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "5 อันดับ",
+   "x": 52.86630630493164,
+   "y": 46.085445404052734,
+   "w": 237.36114501953125,
+   "h": 101.8291015625,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/look.json",
+  "lines": [
+   "จัดอันดับ*มีมแมว*",
+   "ที่ 1 คือใคร?"
+  ],
+  "palette": "night-violet",
+  "font": "kanit",
+  "vars": {
+   "--bg": "#0B1026",
+   "--bg2": "#3A2477",
+   "--ink": "#10080A",
+   "--text": "#FFFFFF",
+   "--accent": "#FFE14D",
+   "--accent2": "#FF6FAE",
+   "--panel": "#1A1440",
+   "--font": "'Kanit'",
+   "--tw": "900"
+  }
+ }
+}

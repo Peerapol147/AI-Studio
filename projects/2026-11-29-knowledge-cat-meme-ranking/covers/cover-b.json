@@ -1,0 +1,115 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "space",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/space.jpg",
+   "natural_w": 853,
+   "natural_h": 1280,
+   "scale": 1.5625,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": 160,
+   "y": 760,
+   "w": 1000,
+   "h": 1160,
+   "font_px": 16,
+   "overflow": false,
+   "role": "popcat",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/popcat-cut.png",
+   "natural_w": 514,
+   "natural_h": 693,
+   "scale": 1.673881673881674,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -57.40897750854492,
+   "y": 496.0418701171875,
+   "w": 794.8179931640625,
+   "h": 394.916259765625,
+   "font_px": 16,
+   "overflow": false,
+   "role": "nyan",
+   "src": "file:///home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/covers/photos/nyan-cut.png",
+   "natural_w": 393,
+   "natural_h": 138,
+   "scale": 2.022437641638836,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "อ้าปากป๊อป!",
+   "x": 677.9581298828125,
+   "y": 1680.8992919921875,
+   "w": 354.052490234375,
+   "h": 104.201416015625,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "มีมดังทั่วโลก",
+   "x": 272.25299072265625,
+   "y": 146.5689697265625,
+   "w": 534.7744140625,
+   "h": 105.74400329589844,
+   "font_px": 98,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "บางตัวไม่ใช่แมวจริง",
+   "x": 117.96468353271484,
+   "y": 325.14874267578125,
+   "w": 844.5505447387695,
+   "h": 92.06253051757812,
+   "font_px": 98,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "รู้ไหม?",
+   "x": 52.79789733886719,
+   "y": 47.65220260620117,
+   "w": 201.54483032226562,
+   "h": 98.69558715820312,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/AI-Studio/projects/2026-11-29-knowledge-cat-meme-ranking/look.json",
+  "lines": [
+   "มีมดังทั่วโลก",
+   "บางตัว*ไม่ใช่แมวจริง*"
+  ],
+  "palette": "night-violet",
+  "font": "kanit",
+  "vars": {
+   "--bg": "#0B1026",
+   "--bg2": "#3A2477",
+   "--ink": "#10080A",
+   "--text": "#FFFFFF",
+   "--accent": "#FFE14D",
+   "--accent2": "#FF6FAE",
+   "--panel": "#1A1440",
+   "--font": "'Kanit'",
+   "--tw": "900"
+  }
+ }
+}

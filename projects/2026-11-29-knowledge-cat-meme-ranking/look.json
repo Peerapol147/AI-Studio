@@ -17,19 +17,52 @@
   "covers": [
     {
       "id": "a",
+      "layout": "rank",
       "lines": [
-        "แมวดังระดับโลก",
-        "บางตัว*ไม่ใช่แมวจริง*"
+        "จัดอันดับ*มีมแมว*",
+        "ที่ 1 คือใคร?"
       ],
-      "badge": "จัดอันดับ"
+      "badge": "5 อันดับ",
+      "grade": "night",
+      "photos": {
+        "hero": "german",
+        "bg": "smoke",
+        "cut5": "popcat",
+        "cut4": "maxwell",
+        "cut3": "keyboard"
+      },
+      "draft": [
+        "จัดอันดับมีมแมวดังระดับโลก",
+        "อันดับหนึ่งคือตัวไหน"
+      ],
+      "edge_checked": true
     },
     {
       "id": "b",
+      "layout": "popnyan",
       "lines": [
-        "จัดอันดับ*มีมแมว*",
-        "ตัวไหนที่ 1?"
+        "มีมดังทั่วโลก",
+        "บางตัว*ไม่ใช่แมวจริง*"
       ],
-      "badge": "5 ตัว"
+      "badge": "รู้ไหม?",
+      "grade": "night",
+      "tags": [
+        {
+          "text": "อ้าปากป๊อป!",
+          "tone": "cold"
+        }
+      ],
+      "photos": {
+        "hero": "popcat",
+        "bg": "space",
+        "cut1": "nyan"
+      },
+      "draft": [
+        "แมวดังระดับโลก",
+        "บางตัวไม่ใช่แมวจริง"
+      ],
+      "edge_checked": true
     }
-  ]
+  ],
+  "cover_palette": "night-violet"
 }

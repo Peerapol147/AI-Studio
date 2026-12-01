@@ -1,0 +1,168 @@
+{
+ "photos": [
+  {
+   "role": "space",
+   "file": "photos/space.jpg",
+   "source": "pixabay",
+   "id": "1845852",
+   "page": "https://pixabay.com/photos/stars-sky-night-starry-night-1845852/",
+   "title": "Milky Way in the night sky photo",
+   "author": "Pexels",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 853,
+   "height": 1280,
+   "note": ""
+  },
+  {
+   "role": "smoke",
+   "file": "photos/smoke.jpg",
+   "source": "pixabay",
+   "id": "4721188",
+   "page": "https://pixabay.com/photos/disco-party-smoke-stage-4721188/",
+   "title": "Abstract purple smoke background photo",
+   "author": "valoivsku",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 960,
+   "height": 1280,
+   "note": ""
+  },
+  {
+   "role": "popcat",
+   "file": "photos/popcat.jpg",
+   "source": "youtube-still",
+   "id": "M05a",
+   "page": "https://www.youtube.com/watch?v=6ccVZMaZkuI",
+   "title": "Pop Cat (Oatmeal) original video",
+   "author": "see footage-sources.tsv",
+   "license": "meme still (commentary/ranking, same footage as the clip; footage-sources.tsv)",
+   "ai": "ok",
+   "ai_check": "original meme footage, not AI",
+   "width": 560,
+   "height": 720,
+   "note": "still from review/cover-stills (graded); not re-downloadable by restore; cropped to x<560 (door frame on the right)",
+   "cutout": "photos/popcat-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    7,
+    27,
+    521,
+    720
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.0,
+   "touch": [
+    "bottom"
+   ]
+  },
+  {
+   "role": "keyboard",
+   "file": "photos/keyboard.jpg",
+   "source": "youtube-still",
+   "id": "M03a",
+   "page": "https://www.youtube.com/watch?v=J---aiyznGQ",
+   "title": "Keyboard Cat! - THE ORIGINAL!",
+   "author": "see footage-sources.tsv",
+   "license": "meme still (commentary/ranking, same footage as the clip; footage-sources.tsv)",
+   "ai": "ok",
+   "ai_check": "original meme footage, not AI",
+   "width": 320,
+   "height": 240,
+   "note": "still from review/cover-stills (graded); not re-downloadable by restore",
+   "cutout": "photos/keyboard-cut.png",
+   "cut_model": "u2net",
+   "cut_box": [
+    5,
+    5,
+    293,
+    240
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.001,
+   "touch": [
+    "bottom"
+   ]
+  },
+  {
+   "role": "german",
+   "file": "photos/german.jpg",
+   "source": "youtube-still",
+   "id": "M02a",
+   "page": "https://www.youtube.com/watch?v=yaqyPh2jQgw",
+   "title": "german cat meme",
+   "author": "see footage-sources.tsv",
+   "license": "meme still (commentary/ranking, same footage as the clip; footage-sources.tsv)",
+   "ai": "ok",
+   "ai_check": "original meme footage, not AI",
+   "width": 768,
+   "height": 576,
+   "note": "still from review/cover-stills (graded); not re-downloadable by restore; cut-out sharpened (unsharp mask r4/140 + r1.5/80): soft video still",
+   "cutout": "photos/german-cut.png",
+   "cut_model": "birefnet-general",
+   "cut_box": [
+    0,
+    0,
+    768,
+    576
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.0,
+   "touch": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ]
+  },
+  {
+   "role": "nyan",
+   "file": "photos/nyan.jpg",
+   "source": "youtube-still",
+   "id": "M01b",
+   "page": "https://www.youtube.com/watch?v=2yJgwwDcgV8",
+   "title": "Nyan Cat! [Official]",
+   "author": "see footage-sources.tsv",
+   "license": "meme still (commentary/ranking, same footage as the clip; footage-sources.tsv)",
+   "ai": "ok",
+   "ai_check": "original meme footage, not AI",
+   "width": 542,
+   "height": 480,
+   "note": "still from review/cover-stills (graded); not re-downloadable by restore",
+   "cutout": "photos/nyan-cut.png",
+   "cut_model": "colour key on the flat blue (pixel art), largest component"
+  },
+  {
+   "role": "maxwell",
+   "file": "photos/maxwell.png",
+   "source": "youtube-still",
+   "id": "M04a",
+   "page": "https://www.youtube.com/watch?v=rXh8Hvo7gfs",
+   "title": "Maxwell the Cat green screen (spin+dance)",
+   "author": "see footage-sources.tsv",
+   "license": "meme still (commentary/ranking, same footage as the clip; footage-sources.tsv)",
+   "ai": "ok",
+   "ai_check": "original meme footage (3D model of a real cat), not AI",
+   "width": 852,
+   "height": 480,
+   "note": "review/cover-stills/M04-maxwell-alpha.png flattened on magenta for --key",
+   "cutout": "photos/maxwell-cut.png",
+   "cut_model": "green-screen alpha (Footage room) + cutout_edge.defringe",
+   "cut_box": [
+    231,
+    95,
+    560,
+    377
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.0,
+   "touch": []
+  }
+ ]
+}

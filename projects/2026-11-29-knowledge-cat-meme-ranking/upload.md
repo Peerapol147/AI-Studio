@@ -30,3 +30,7 @@
 
 ## คำแนะนำลงคลิป
 วันละ 1-2 คลิป เว้นระยะ ไม่ลง 5-6 คลิปวันเดียว
+
+## เครดิตภาพพื้นหลังปก (Pixabay Content License)
+- Milky Way in the night sky photo by Pexels via Pixabay https://pixabay.com/photos/stars-sky-night-starry-night-1845852/
+- Abstract purple smoke background photo by valoivsku via Pixabay https://pixabay.com/photos/disco-party-smoke-stage-4721188/
