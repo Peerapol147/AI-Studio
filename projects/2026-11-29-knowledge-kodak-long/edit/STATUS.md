@@ -16,3 +16,7 @@
 
 ## ถัดไป
 - รอ `edit/fetch-list.md`, `edit/shots.json`, `edit/graphics`, `edit/footage-manifest.md` (fetch ทุก ~10 นาที)
+
+## รับทราบคำสั่ง QA (ห้องวางแผน, 2026-12-01)
+- ขั้น 4 เปลี่ยน: เรนเดอร์ `kodak-long-RC1.mp4` → ตรวจอัตโนมัติ (เสียง/ภาพ/ซับ/contact sheet ทุก 2 วิ + รอยต่อ ±3 เฟรม) เขียนผลใน `edit/review/qa-RC1.md` → แก้ วน RC จนสะอาด
+- ห้องนี้ไม่ตัดสิน final เอง: รอห้อง Footage (fork) เขียน "ผ่าน" ใน `edit/review/qa-independent.md` ก่อน จึงคัดลอกเป็น `kodak-long-final.mp4`
