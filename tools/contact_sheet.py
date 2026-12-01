@@ -15,7 +15,7 @@ every sheet made here, and nobody may tell the reviewer to skip the visual side.
       dev v3.8 (desert 2026-11-30: a diagram on a flat purple background held ~49 % of the clip): also WARN when the
       held spans add up to > 25 % of the clip, and "flat background" (a diagram / empty plate: >= 70 % of the 9x16 grid
       within 28 of the median colour, captions cut out) runs > 3 s in a row or covers > 25 % of the clip.
-      dev v3.8: WARN "murky / blurry" spans (edge sharpness < 0.34, or contrast < 135 and edge < 0.45, in >= 4 of 5
+      dev v3.8: WARN "murky / blurry" spans (sharpest-tile edge < 0.50, or contrast < 135 and frame edge < 0.45, in >= 4 of 5
       frames; during a focus ring only the blur rule), the dark blurry palm / mouse of the demo (review v3.8-B).
   python3 tools/contact_sheet.py verify <project> [<out dir>]
       exit 1 unless review.md has a "## ตรวจภาพทุกเฟรม" section that names every sheet file of <out dir>
@@ -42,7 +42,10 @@ MURKY_CONTRAST, MURKY_WIN, MURKY_MIN = 135.0, 5, 4
 # on demo r3 at 216 px: mouse 0.20-0.33, palm 0.13-0.53, lab (shallow focus) 0.29-0.37, red shirt on black 0.37-0.58,
 # sharp shots 0.64-0.95. murky = edge < 0.34, or contrast < 135 with edge < 0.45. During a focus ring (the template
 # dims the outside on purpose; from the project's video/index.html) only the edge rule counts.
-MURKY_EDGE, MURKY_EDGE_LOWCON = 0.34, 0.45   # measured: real photos/video 0.05-0.45, a diagram on a flat background 0.75-1.0
+MURKY_EDGE, MURKY_EDGE_LOWCON = 0.50, 0.45
+# typo round (review round 4): the whole-frame edge flagged a shallow-focus lab shot whose subject is crisp -> the BLUR
+# rule uses the sharpest of 3x3 tiles (a sharp subject anywhere = not blurry): demo lab 0.57-0.79, pufferfish 0.74-0.79,
+# blurry mouse 0.35-0.44 -> < 0.50. The low-contrast rule keeps the whole-frame edge (dark soft palm 0.12-0.42).   # measured: real photos/video 0.05-0.45, a diagram on a flat background 0.75-1.0
 TILE_W = 216
 HEAD = '## ตรวจภาพทุกเฟรม'
 
@@ -119,7 +122,7 @@ def make(video, out, step=0.25, cols=8, rows=5):
         lines.append(f'- WARN พื้นเรียบ/แผนภาพรวม {flat_share:.0%} ของคลิป (> {SHARE_MAX:.0%}) (ทะเลทราย 2026-11-30 ~49%)')
     if lines[-1].startswith('## '):
         lines.append('- ไม่มี')
-    lines += ['', f'## ภาพขุ่น/เบลอ (ขอบ < {MURKY_EDGE} หรือคอนทราสต์ < {MURKY_CONTRAST:.0f} + ขอบ < {MURKY_EDGE_LOWCON}; {MURKY_MIN} ใน {MURKY_WIN} เฟรม)']
+    lines += ['', f'## ภาพขุ่น/เบลอ (ขอบส่วนที่คมสุด < {MURKY_EDGE} หรือคอนทราสต์ < {MURKY_CONTRAST:.0f} + ขอบ < {MURKY_EDGE_LOWCON}; {MURKY_MIN} ใน {MURKY_WIN} เฟรม)']
     lines += [f'- WARN {a:.2f}-{b:.2f}s ภาพขุ่น/เบลอ: เปลี่ยน footage, ตัดช่วงที่คม, หรือเกรด (reviewer ตัดสิน: ชัดตื้นตั้งใจได้)' for a, b in murky] or ['- ไม่มี']
     (out / 'INDEX.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
@@ -163,20 +166,24 @@ def flat_share_of(f):
 
 
 def quality_of(f):
-    """(contrast, edge): luma p95-p5 and p99 gradient / contrast, below the title band without the caption band."""
+    """(contrast, edge, best tile edge): luma p95-p5, p99 gradient / contrast for the frame and for its sharpest 3x3 tile,
+    below the title band without the caption band."""
     import numpy as np
     a = np.asarray(f.convert('L'), dtype=np.float32)
     h = a.shape[0]
     a = np.vstack([a[int(h * 0.38):int(h * CAP_BAND[0])], a[int(h * CAP_BAND[1]):]])   # below the title, no captions
     con = float(np.percentile(a, 95) - np.percentile(a, 5))
     g = np.hypot(np.abs(np.diff(a, axis=1))[:-1], np.abs(np.diff(a, axis=0))[:, :-1])
-    return con, float(np.percentile(g, 99)) / max(con, 1.0)
+    H, W = g.shape
+    best = max(float(np.percentile(g[y:y + H // 3, x:x + W // 3], 99))
+               for y in range(0, H - H // 3 + 1, H // 3) for x in range(0, W - W // 3 + 1, W // 3))
+    return con, float(np.percentile(g, 99)) / max(con, 1.0), best / max(con, 1.0)
 
 
 def is_murky(f, focus=False):
     """focus=True: the template's focus ring dims the outside on purpose -> only the edge (blur) rule counts."""
-    con, edge = quality_of(f)
-    return edge < MURKY_EDGE or (not focus and con < MURKY_CONTRAST and edge < MURKY_EDGE_LOWCON)
+    con, edge, best = quality_of(f)
+    return best < MURKY_EDGE or (not focus and con < MURKY_CONTRAST and edge < MURKY_EDGE_LOWCON)
 
 
 def focus_windows(out):
