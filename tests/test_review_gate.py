@@ -65,7 +65,7 @@ def test_final_gate(tmp_path):
     mp4.write_bytes(b'video-v2')
     sha = hashlib.sha256(b'video-v2').hexdigest()
     (p / 'review.md').write_text(REVIEW.format(sha=sha))
-    (p / 'DELIVERY.md').write_text(f'ส่ง final.mp4 sha256 {sha}\n- 🟡 ซับ 3.1 วิ: reviewer รอบ 2 ยอมรับ\n')
+    (p / 'DELIVERY.md').write_text(f'ส่ง final.mp4 sha256 {sha}\n')
     r = run('final', p, mp4)
     assert r.returncode == 0 and 'final: OK' in r.stdout, r.stdout
     (p / 'review.md').write_text(REVIEW.format(sha=sha).replace('ผลตรวจ: ผ่าน', 'ผลตรวจ: แก้') + '\n## รอบ 2\nผลตรวจ: ผ่าน\n')
@@ -79,7 +79,7 @@ def test_final_gate(tmp_path):
     # the director accepts a reviewer 🟡 on their own
     (p / 'HANDOFF.md').write_text('- 🟡 ทะเลสาบหมอก: ยอมรับตามเดิม\n')
     r = run('final', p, mp4)
-    assert r.returncode == 1 and 'only the reviewer' in r.stdout
+    assert r.returncode == 1 and 'only review.md may' in r.stdout
     (p / 'HANDOFF.md').unlink()
     # review v3.8-B loopholes: a bare "ผู้ใช้"/"reviewer" on the line, "ไม่แก้ ส่งเลย", another file name
     for name, line in (('DELIVERY.md', f'sha256 {sha}\n- 🔴 ซับทับหน้า ยอมรับไว้ก่อน ผู้ใช้คงไม่ว่า\n'),
@@ -90,8 +90,15 @@ def test_final_gate(tmp_path):
         r = run('final', p, mp4)
         assert r.returncode == 1 and 'lowers a reviewer' in r.stdout, (line, r.stdout)
         (p / name).unlink() if name == 'NOTES.md' else (p / name).write_text(f'sha256 {sha}\n')
-    (p / 'DELIVERY.md').write_text(f'sha256 {sha}\n- 🟡 ภาพขุ่น: ผู้ใช้อนุมัติ 2026-12-01\n')
-    assert run('final', p, mp4).returncode == 0
+    # planning room 2026-12-01: the allowed phrases count only in review.md, not in the director's DELIVERY.md
+    for line in ('- 🟡 ภาพขุ่น: ผู้ใช้อนุมัติ 2026-12-01', '- 🟡 ซับ 3.1 วิ: reviewer รอบ 2 ยอมรับ'):
+        (p / 'DELIVERY.md').write_text(f'sha256 {sha}\n{line}\n')
+        r = run('final', p, mp4)
+        assert r.returncode == 1 and 'only review.md may' in r.stdout, (line, r.stdout)
+    (p / 'DELIVERY.md').write_text(f'sha256 {sha}\n')
+    (p / 'review.md').write_text(REVIEW.format(sha=sha) + '\n- 🟡 ภาพขุ่น: ผู้ใช้อนุมัติ 2026-12-01 (reviewer รอบ 2 ยอมรับ)\n')
+    assert run('final', p, mp4).returncode == 0                       # the same line inside review.md is fine
+    (p / 'review.md').write_text(REVIEW.format(sha=sha))
     for bad, msg in ((REVIEW.replace('3. 4.2 วิ พูด "แมว" เห็นแมวขู่ขนพอง ตรงคำ ทุกช็อตตรง', '3. ok'), 'question 3'),
                      (REVIEW.replace('5. จะดูจบ: ไม่มีช่วงอธิบายยาว ช่วงยาวสุด 2.1 วิ ที่ 9.0', '5. จะดูจบแน่นอน เพราะสนุกมากเลยครับ'), 'no time'),
                      (REVIEW.replace('| CTA ตอบได้ทันที | ใช่ | ใช่ |\n', ''), 'เทียบ palmaris'),

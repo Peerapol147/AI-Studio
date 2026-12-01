@@ -18,8 +18,8 @@
         - ends its verdict with "ผลตรวจ: ผ่าน"
         - its LAST "ผลตรวจ:" is exactly "ผ่าน" ("ผ่านไม่ได้", or "ไม่ผ่าน" in a later round = FAIL), no 🔴 table row left
           without แก้แล้ว / ✅
-      and no other *.md / *.txt of the project lowers a 🔴 / 🟡 (ยอมรับ / ไม่แก้ / ปล่อยไว้ / ส่งเลย ...) unless the line
-      says "reviewer รอบ N ยอมรับ" or "ผู้ใช้อนุมัติ YYYY-MM-DD".
+      and no other *.md / *.txt of the project lowers a 🔴 / 🟡 (ยอมรับ / ไม่แก้ / ปล่อยไว้ / ส่งเลย ...) at all: that is
+      written only in review.md ("reviewer รอบ N ยอมรับ", or "ผู้ใช้อนุมัติ YYYY-MM-DD" recorded by the reviewer).
 """
 import hashlib, pathlib, re, sys
 
@@ -31,10 +31,10 @@ THAI_UNITS = re.compile(r'°C|องศา(?:เซลเซียส)?|บา�
                         r'ครั้ง|วินาที|นาที|ชั่วโมง|ชม\.|วัน|สัปดาห์|เดือน|ปี|เท่า|คน|ตัว|เส้น|ล้าน|พัน|หมื่น|แสน|กิโลแคลอรี|แคลอรี|'
                         r'ไมโครเมตร|นาโนเมตร|รอบ|ชิ้น')
 NON_THAI = re.compile(r'°\s*F\b|ฟาเรนไฮต์|Fahrenheit|\bmiles?\b|ไมล์|\bpounds?\b|ปอนด์|\bfeet\b|\bft\b|ฟุต|\blbs?\b', re.I)
-ACCEPT = re.compile(r'(ยอมรับ|accept|ผ่านได้|ปล่อยผ่าน|ไม่แก้|ปล่อยไว้|ส่งเลย|ข้ามไป|ไม่เป็นไร|ไว้ทีหลัง)', re.I)
-# the only ways a 🔴/🟡 may be lowered: the reviewer's own later round, or the user with a date (review v3.8-B: a bare
-# "reviewer" / "ผู้ใช้" anywhere on the line let the director accept it)
-ALLOWED = re.compile(r'reviewer\s*รอบ\s*\d+\s*(?:ยอมรับ|ปิด)|ผู้ใช้อนุมัติ\s*\d{4}-\d{2}-\d{2}')
+ACCEPT = re.compile(r'(ยอมรับ|อนุมัติ|approved?|accept|ผ่านได้|ปล่อยผ่าน|ไม่แก้|ปล่อยไว้|ส่งเลย|ข้ามไป|ไม่เป็นไร|ไว้ทีหลัง)', re.I)
+# a 🔴/🟡 is lowered ONLY inside review.md (the reviewer's own later round, or the reviewer recording "ผู้ใช้อนุมัติ
+# YYYY-MM-DD"). Planning room 2026-12-01: those phrases in DELIVERY.md / HANDOFF.md are written by the director, so
+# they do not count there (review v3.8-B first found a bare "reviewer" / "ผู้ใช้" on the line let the director accept)
 VERDICT = re.compile(r'^\s*\**ผลตรวจ\**\s*[:：]\s*\**\s*([^\s*(（|]+)', re.M)
 OPEN_RED = re.compile(r'แก้แล้ว|✅|ปิดแล้ว|fixed', re.I)
 
@@ -140,9 +140,9 @@ def final(project, mp4):
         if f.name.startswith('review'):
             continue
         for n, l in enumerate(f.read_text(errors='ignore').splitlines(), 1):
-            if ('🔴' in l or '🟡' in l) and ACCEPT.search(l) and not ALLOWED.search(l):
-                errs.append(f'{f.name}:{n} lowers a reviewer 🔴/🟡 ({l.strip()[:80]}): only the reviewer ("reviewer รอบ N '
-                            'ยอมรับ") or the user ("ผู้ใช้อนุมัติ YYYY-MM-DD") may; the director fixes it or sends it back')
+            if ('🔴' in l or '🟡' in l) and ACCEPT.search(l):
+                errs.append(f'{f.name}:{n} lowers a reviewer 🔴/🟡 ({l.strip()[:80]}): only review.md may (the reviewer\'s '
+                            'next round, or the reviewer recording "ผู้ใช้อนุมัติ YYYY-MM-DD"); the director fixes it or sends it back')
     return errs
 
 

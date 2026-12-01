@@ -6,7 +6,7 @@ Defaults (palmaris feedback 4, 2026-11-26 "เพลงก็ดังเกิ�
 voice should already be normalized to -18 LUFS (tools/vo_finish.sh); the report warns when the voice is not near -18
 LUFS or the music bed is less than 12 LU under the voice.
 dev v3.8 (desert review 2026-11-30: a -22 LUFS master at the fixed -24 dB sat 37 LU under the voice = gone): the bed is
-set RELATIVE to the voice: --music-lu 19 (default) puts the ducked bed 19 LU under the voice as measured, whatever the
+set RELATIVE to the voice: --music-lu 16 (default since r3; was 19) puts the ducked bed 16 LU under the voice as measured, whatever the
 master; --music-lu off falls back to the fixed --music-db. WARN when the bed is < 13 or > 19 LU under the voice.
 r3 (review v3.8-B): with pauses cut to <= 0.2 s the duck (release 350 ms) never let go, so the bed sat ~-35 LUFS all
 clip long ("เพลงสนุก" barely audible) -> defaults 16 LU / duck 5 dB, and a WARN when the music is ducked > 90 % of the time.
