@@ -214,5 +214,13 @@
    "dur": 0.95
   }
  ],
- "vo": "assets/vo-th.mp3"
+ "vo": "assets/vo-th.mp3",
+ "enter": {
+  "root": "zoom",
+  "cold": "whip",
+  "human": "flash",
+  "mouse": "zoom",
+  "brain": "zoom",
+  "music": "whip"
+ }
 }

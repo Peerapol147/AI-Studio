@@ -285,7 +285,7 @@ def cut_kind(i, s, prev):
         return ENTER[s['id']]
     if s['beat'] in FAST or s['beat'] != prev['beat']:
         return TRANS_CYCLE[i % len(TRANS_CYCLE)]
-    if (i + FX['_seed']) % 3 == 0:
+    if not ENTER and (i + FX['_seed']) % 3 == 0:     # the director's "enter" replaces the automatic in-beat zooms
         return 'zoom'
     return 'cut'
 

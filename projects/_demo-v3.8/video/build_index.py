@@ -274,19 +274,33 @@ def framed(i, s, kind):
 
 
 def cut_kind(i, s, prev):
-    """How shot i enters: none (first), match (loop seam), the look's transition (beat change / hook / twist), else cut."""
+    """How shot i enters: none (first), match (loop seam), episode.json "enter" (the director's choice by meaning),
+    the rotation (beat change / hook / twist), a zoom on every 3rd cut inside a beat (explain is not hard cuts only),
+    else a hard cut."""
     if i == 0:
         return 'none'
     if s['beat'] == 'loop':
         return 'match'
+    if s['id'] in ENTER:
+        return ENTER[s['id']]
     if s['beat'] in FAST or s['beat'] != prev['beat']:
         return TRANS_CYCLE[i % len(TRANS_CYCLE)]
+    if not ENTER and (i + FX['_seed']) % 3 == 0:     # the director's "enter" replaces the automatic in-beat zooms
+        return 'zoom'
     return 'cut'
 
 
-# v3.8: the look's transition + 2 others, rotated over the clip's beat changes (one clip = several transitions)
-_tr = [k for k in CAT['transition'] if not k.startswith('_') and k not in (LOOK['transition'], 'match')]
-TRANS_CYCLE = [LOOK['transition']] + sorted(_tr, key=lambda k: hashlib.sha256(f"{LOOK.get('cover_text')}|{k}".encode()).hexdigest())[:2]
+# v3.8: the look's transition + zoom + another, rotated over the clip's beat changes (user 2026-12-01: "ใส่ transition
+# ในบางจังหวะที่เหมาะสม เช่น ซูม" -> zoom is in every clip)
+_tr = [k for k in CAT['transition'] if not k.startswith('_') and k not in (LOOK['transition'], 'match', 'zoom')]
+TRANS_CYCLE = [LOOK['transition']] + (['zoom'] if LOOK['transition'] != 'zoom' else []) + \
+    sorted(_tr, key=lambda k: hashlib.sha256(f"{LOOK.get('cover_text')}|{k}".encode()).hexdigest())[:1 if LOOK['transition'] != 'zoom' else 2]
+TRANS_OK = [k for k in CAT['transition'] if not k.startswith('_')] + ['cut']
+ENTER = EP.get('enter') or {}
+for _sid, _k in ENTER.items():
+    if _k not in TRANS_OK:
+        raise SystemExit(f'episode.json enter {_sid}: {_k!r} not one of {", ".join(TRANS_OK)} (zoom = in/closer, whip = '
+                         'another place/time, flash = the reveal, wipe/iris/slide = a new section, cut = hard cut)')
 
 
 PUNCH_GAP = 1.2    # dev v3.8: impacts (punch / shake / glitch, mixed) on strong words, denser than v3.7 (1.5 s, 8)
@@ -667,7 +681,12 @@ def faces_at(t):
     the file cannot be read. Planning room 2026-12-01: the "พิมพ์มาเลย" sticker sat on the girl's face (demo r3 26.5 s)."""
     try:
         import cv2
-    except ImportError:
+        cv2.CascadeClassifier
+    except (ImportError, AttributeError):
+        if not _FACES.get('_warned'):
+            _FACES['_warned'] = True
+            print('WARN no OpenCV 4 (pip install "opencv-python-headless<5"): stickers are NOT checked against faces; '
+                  'look at every sticker frame yourself', file=sys.stderr)
         return []
     s = next((s for s in reversed(SC) if s['a'] <= t), SC[0])
     shot = next(x for x in SHOTS if x['id'] == s['id'])
@@ -776,6 +795,7 @@ if left:
 A.out.write_text(page)
 if __name__ == '__main__':
     print('dur', DUR, 'shots', len(SHOTS), 'captions', len(CAPS), 'look', rep['%%LOOKNAME%%'])
+    print('transitions: ' + ' '.join(f"{s['id']}={s['k']}" for s in SC[1:] if s['k'] != 'cut'))
     print(f"fx: {len(EVENTS)} events + {len(IMPACTS)} impacts + {len(CUTFX)} cut accents / {DUR} s "
           f"({DENS_RATE:.2f} events/s); text={FX['text']} hit={FX['hit']} impact={FX['impact']} cut={'/'.join(FX['cut'])} "
           f"ramp={FX['ramp']} beat={FX['beat']} sticker={FX['sticker']} camera={FX['camera']} frame={FX['frame']}" + (f" beats={len(BEATS['beats'])} @ {BEATS['bpm']} BPM" if BEATS else ' (no beats.json)'))

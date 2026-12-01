@@ -124,7 +124,9 @@ function sceneState(s,t){
   else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
   if(nx){ if(nx.k==='flash'||nx.k==='cut'){ if(t>=end) return null; }
     else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:XF)) return null;
-      if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16); } }
+      if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16);
+      // v3.8 zoom-through: the outgoing shot rushes into the screen while the next one lands from 1.3x
+      if(t>=end&&nx.k==='zoom'){ sc=1+0.7*eio((t-end)/XF); o=1-eio((t-end)/XF); } } }
   return {o,tx,ty,sc,clip};
 }
 function scenes(t){

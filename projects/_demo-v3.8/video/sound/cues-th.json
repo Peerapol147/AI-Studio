@@ -2,13 +2,13 @@
  {
   "t": 2.16,
   "type": "movement",
-  "desc": "slide into puff",
+  "desc": "zoom into puff",
   "gain": -24
  },
  {
   "t": 2.92,
   "type": "movement",
-  "desc": "iris into split1",
+  "desc": "slide into split1",
   "gain": -24
  },
  {
@@ -20,7 +20,7 @@
  {
   "t": 4.4,
   "type": "movement",
-  "desc": "wipe into root",
+  "desc": "zoom into root",
   "gain": -24
  },
  {
@@ -31,9 +31,9 @@
  },
  {
   "t": 6.78,
-  "type": "error_or_tech",
-  "desc": "cut accent glitch",
-  "gain": -22
+  "type": "movement",
+  "desc": "whip into cold",
+  "gain": -24
  },
  {
   "t": 7.26,
@@ -42,28 +42,34 @@
   "gain": -16
  },
  {
-  "t": 8.76,
-  "type": "movement",
-  "desc": "cut accent whip",
-  "gain": -24
- },
- {
-  "t": 9.96,
-  "type": "movement",
-  "desc": "iris into human",
-  "gain": -24
- },
- {
-  "t": 11.44,
+  "t": 7.88,
   "type": "error_or_tech",
   "desc": "cut accent glitch",
   "gain": -22
  },
  {
-  "t": 13.54,
+  "t": 8.84,
+  "type": "reveal",
+  "desc": "punch",
+  "gain": -16
+ },
+ {
+  "t": 9.96,
+  "type": "movement",
+  "desc": "flash into human",
+  "gain": -24
+ },
+ {
+  "t": 11.44,
   "type": "movement",
   "desc": "cut accent whip",
   "gain": -24
+ },
+ {
+  "t": 12.66,
+  "type": "error_or_tech",
+  "desc": "cut accent glitch",
+  "gain": -22
  },
  {
   "t": 13.78,
@@ -86,7 +92,7 @@
  {
   "t": 16.64,
   "type": "movement",
-  "desc": "slide into harvard",
+  "desc": "zoom into harvard",
   "gain": -24
  },
  {
@@ -98,7 +104,7 @@
  {
   "t": 17.6,
   "type": "movement",
-  "desc": "iris into mouse",
+  "desc": "zoom into mouse",
   "gain": -24
  },
  {
@@ -116,13 +122,13 @@
  {
   "t": 19.64,
   "type": "movement",
-  "desc": "slide into newhair",
+  "desc": "zoom into newhair",
   "gain": -24
  },
  {
   "t": 21.3,
   "type": "movement",
-  "desc": "iris into music",
+  "desc": "whip into music",
   "gain": -24
  },
  {
@@ -133,9 +139,9 @@
  },
  {
   "t": 23.54,
-  "type": "error_or_tech",
-  "desc": "cut accent glitch",
-  "gain": -22
+  "type": "movement",
+  "desc": "zoom into brain",
+  "gain": -24
  },
  {
   "t": 24.06,
@@ -144,9 +150,15 @@
   "gain": -22
  },
  {
+  "t": 24.78,
+  "type": "movement",
+  "desc": "cut accent whip",
+  "gain": -24
+ },
+ {
   "t": 26.38,
   "type": "movement",
-  "desc": "iris into cta",
+  "desc": "slide into cta",
   "gain": -24
  }
 ]
