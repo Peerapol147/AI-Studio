@@ -1,0 +1,1321 @@
+{
+ "P01": {
+  "q": "film roll",
+  "clips": [
+   {
+    "id": 4050,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-4050/",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4050-176748994_large.mp4",
+    "dur": 20,
+    "w": 1920,
+    "user": "AzamKamolov",
+    "tags": "movie projector, animation, reel, film, retro, nostalgia, theater, wheel, roll, motion, vintage, classic, entertainment, video, old-fashioned, 35mm",
+    "ai_generated": false
+   },
+   {
+    "id": 23083,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-23083/",
+    "url": "https://cdn.pixabay.com/video/2019/04/26/23083-334223964_large.mp4",
+    "dur": 40,
+    "w": 1920,
+    "user": "MilanWulf",
+    "tags": "super8, overlay, old, movie, film roll, grain, retro, vintage, effect, overlay effect, dirty, edge, vignette, vhs, cassette, video recorder, 80s, 70s, 60s, alpha channel, greenscreen, texture",
+    "ai_generated": false
+   },
+   {
+    "id": 55196,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-55196/",
+    "url": "https://cdn.pixabay.com/video/2020/11/07/55196-499488957_large.mp4",
+    "dur": 46,
+    "w": 1920,
+    "user": "tommyvideo",
+    "tags": "film, strip, cinema, movie, stripes, hollywood, media, photography, roll, negative, vintage, filmstrip, retro, entertainment",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P02": {
+  "q": "photo negatives",
+  "clips": [
+   {
+    "id": 3698,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-3698/",
+    "url": "https://cdn.pixabay.com/video/2016/07/03/3698-173505132_large.mp4",
+    "dur": 40,
+    "w": 1920,
+    "user": "KlausHausmann",
+    "tags": "clouds, fog, black-and-white, wind, weather, negative, nature, dramatic",
+    "ai_generated": false
+   },
+   {
+    "id": 4733,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-4733/",
+    "url": "https://cdn.pixabay.com/video/2016/08/22/4733-179738669_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "Coverr-Free-Footage",
+    "tags": "source code, development, code, programming, typing, screen, developing, software, developer, coding, digital, information, application, computer, data, technology, web, internet, program, source, engineering, computing, platform, www, binary, web developer, programming code, programmer, php, java, javascript",
+    "ai_generated": false
+   },
+   {
+    "id": 1021,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-1021/",
+    "url": "https://cdn.pixabay.com/video/2015/10/16/1021-142621249_large.mp4",
+    "dur": 12,
+    "w": 1920,
+    "user": "Coverr-Free-Footage",
+    "tags": "coding, developing, girls, woman, programming code, internet, web, computer, technology, web developer, computer programming, development, web development, programming, website, application, software, mobile, website design",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P03": {
+  "q": "vintage camera",
+  "clips": [
+   {
+    "id": 24497,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-24497/",
+    "url": "https://cdn.pixabay.com/video/2019/06/17/24497-344562750_large.mp4",
+    "dur": 41,
+    "w": 1920,
+    "user": "ninosouza",
+    "tags": "cam, camera, analog camera, camera equipment, camera man, digital camera, action camera, vintage camera, video recording, videographer, videotape, video production, filmmakers",
+    "ai_generated": false
+   },
+   {
+    "id": 30852,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-30852/",
+    "url": "https://cdn.pixabay.com/video/2020/01/03/30852-382770816_large.mp4",
+    "dur": 8,
+    "w": 1920,
+    "user": "SamuelFJohanns",
+    "tags": "lens, vintage, old, camera, nostalgia, classic, antique",
+    "ai_generated": false
+   },
+   {
+    "id": 184133,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-184133/",
+    "url": "https://cdn.pixabay.com/video/2023/10/08/184133-872701402_large.mp4",
+    "dur": 6,
+    "w": 3840,
+    "user": "blackmarketmusic",
+    "tags": "camera, lens, photography, film, photographer, flash, vintage, retro, concept, art",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P04": {
+  "q": "cassette tape",
+  "clips": [
+   {
+    "id": 4942,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-4942/",
+    "url": "https://cdn.pixabay.com/video/2016/09/05/4942-181472383_large.mp4",
+    "dur": 18,
+    "w": 1920,
+    "user": "motion5",
+    "tags": "magnetic tape, cassette, storage, analog, track, remix, dj, conceptual, reel, device, hi-fi, switch, volume, tuner, electronic, bass, communication, eject, tape-player, turn, past, historical, acoustic, multimedia, 1980, element, message, studio, information, engagement, tape cassette, cassette tapes, audio tape, mix tape, songs, tape player, audio cassette tape, rock, audio equipment, type, pop music, closeup, close, massachusetts, pop, time, speed, sound",
+    "ai_generated": false
+   },
+   {
+    "id": 13916,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-13916/",
+    "url": "https://cdn.pixabay.com/video/2018/01/24/13916-252799100_large.mp4",
+    "dur": 6,
+    "w": 1920,
+    "user": "TheArkow",
+    "tags": "cassette, tape, electronics",
+    "ai_generated": false
+   },
+   {
+    "id": 29939,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-29939/",
+    "url": "https://cdn.pixabay.com/video/2019/12/07/29939-378294542_large.mp4",
+    "dur": 10,
+    "w": 3840,
+    "user": "sharaed",
+    "tags": "rotating, background tape, loop animation, 80s, 90s, audio, audio cassette, beautiful wallpaper, background, cassette, melody, music, music-cassette, musical, nostalgia, old, old-fashioned, recordable, recording, retro, rolling, stereo, style, tape, wave",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P05": {
+  "q": "old television",
+  "clips": [
+   {
+    "id": 88738,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-88738/",
+    "url": "https://cdn.pixabay.com/video/2021/09/15/88738-608445717_large.mp4",
+    "dur": 10,
+    "w": 1920,
+    "user": "E_S_Mayorga",
+    "tags": "television, fear, spooky, noise, dark, old, malfunction, signal, raw, vintage, nostalgia, stress, equipment",
+    "ai_generated": false
+   },
+   {
+    "id": 11465,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-11465/",
+    "url": "https://cdn.pixabay.com/video/2017/08/19/11465-230268481_large.mp4",
+    "dur": 6,
+    "w": 1920,
+    "user": "piviso",
+    "tags": "view, skylines, old, town, buildings, panorama, outdoors, architecture, prague, praha, czech, republic, europe, city, cityscapes, urban, travel, television, tower, clouds, skyline",
+    "ai_generated": false
+   },
+   {
+    "id": 4935,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-4935/",
+    "url": "https://cdn.pixabay.com/video/2016/09/05/4935-181466751_large.mp4",
+    "dur": 20,
+    "w": 1920,
+    "user": "motion5",
+    "tags": "tv, broadcasting, white noise, interferences, broken, image noise, old, view, gray, snow, grain, white, media, blank, video, black, retro, empty, radar, style, image, noise, object, signal, grained, spotted, texture, jamming, classic, clutter, vintage, pattern, nothing, isolated, abstract, transmit, receiver, textured, broadcast, television, beautiful wallpaper, technology, background, disturbance, transmission, communication",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P06": {
+  "q": "old photos",
+  "clips": [
+   {
+    "id": 3451,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-3451/",
+    "url": "https://cdn.pixabay.com/video/2016/06/11/3451-170348491_large.mp4",
+    "dur": 74,
+    "w": 1920,
+    "user": "Nova_27",
+    "tags": "camera, retro, old, taking photos, flea market, photo camera",
+    "ai_generated": false
+   },
+   {
+    "id": 115324,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-115324/",
+    "url": "https://cdn.pixabay.com/video/2022/04/27/115324-704347593_large.mp4",
+    "dur": 12,
+    "w": 3840,
+    "user": "AttilaPergel",
+    "tags": "memories, old photos, photographs, depressed mood, passing, pisa, mockup, resin, candles, paper images, paper photos, people, couple in love",
+    "ai_generated": false
+   },
+   {
+    "id": 57307,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-57307/",
+    "url": "https://cdn.pixabay.com/video/2020/11/25/57307-484331149_large.mp4",
+    "dur": 30,
+    "w": 3840,
+    "user": "padrinan",
+    "tags": "vinyl, lp, turntable, analog, retro, sound, record, music, audio, album, classic, old, media, vintage, stereo, gramophone, technology, soundtrack",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P07": {
+  "q": "smartphone taking photo",
+  "clips": [
+   {
+    "id": 179,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-179/",
+    "url": "https://cdn.pixabay.com/video/2015/08/09/179-135788583_large.mp4",
+    "dur": 6,
+    "w": 1920,
+    "user": "Republica",
+    "tags": "smartphone, taking pictures, taking photos, touchscreen, display, ios, android, device, electronics, mobile, phone, communication, technology, man",
+    "ai_generated": false
+   },
+   {
+    "id": 202987,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-202987/",
+    "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+    "dur": 15,
+    "w": 3840,
+    "user": "Natures_Embrace",
+    "tags": "phone, smartphone, mobile, portable, screen, digital, communication, texting, business, work",
+    "ai_generated": false
+   },
+   {
+    "id": 38084,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-38084/",
+    "url": "https://cdn.pixabay.com/video/2020/05/04/38084-416330724_large.mp4",
+    "dur": 8,
+    "w": 1920,
+    "user": "mephala1980",
+    "tags": "woman, phone, smartphone, technology, mobile, telephone, cellphone, person, female, wireless, device, media, communication, people, holding, business",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P08": {
+  "q": "factory machine",
+  "clips": [
+   {
+    "id": 135851,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-135851/",
+    "url": "https://cdn.pixabay.com/video/2022/10/21/135851-764362075_large.mp4",
+    "dur": 8,
+    "w": 1920,
+    "user": "messden",
+    "tags": "welder, industry, industrial, metal, steel, vehicle, technology, equipment, factory, stainless, power, weld, machine, workshop, work",
+    "ai_generated": false
+   },
+   {
+    "id": 12543,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-12543/",
+    "url": "https://cdn.pixabay.com/video/2017/10/21/12543-239934681_large.mp4",
+    "dur": 17,
+    "w": 1920,
+    "user": "wastedgeneration",
+    "tags": "sparkles, industry, worker, industrial, metal, steel, equipment, production, technology, factory, manufacture, welding, sparks, machine, iron, manufacturing, light, machinery, work, tool, fire, engineering, bright, shiny, energy, plant, modern, heavy, mechanical, plasma, working, burn, arc, electric, automobile",
+    "ai_generated": false
+   },
+   {
+    "id": 88220,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-88220/",
+    "url": "https://cdn.pixabay.com/video/2021/09/11/88220-602915848_large.mp4",
+    "dur": 14,
+    "w": 1920,
+    "user": "Digital_Expert",
+    "tags": "factory, industry, machinery, machine, work",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P09": {
+  "q": "skincare cream",
+  "clips": [
+   {
+    "id": 117113,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-117113/",
+    "url": "https://cdn.pixabay.com/video/2022/05/16/117113-710546537_large.mp4",
+    "dur": 6,
+    "w": 1920,
+    "user": "Lucfier",
+    "tags": "hand, cream, skincare, spa, hand cream",
+    "ai_generated": false
+   },
+   {
+    "id": 38080,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-38080/",
+    "url": "https://cdn.pixabay.com/video/2020/05/04/38080-416330699_large.mp4",
+    "dur": 10,
+    "w": 1920,
+    "user": "mephala1980",
+    "tags": "hands, hand cream, cream, health, skin, care, skincare, wellness, lotion, cosmetics, treatment, woman",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P10": {
+  "q": "medical equipment hospital",
+  "clips": [
+   {
+    "id": 6015,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-6015/",
+    "url": "https://cdn.pixabay.com/video/2016/10/18/6015-187893769_large.mp4",
+    "dur": 31,
+    "w": 1920,
+    "user": "AleksAndrC",
+    "tags": "dummy, preparation, students, cardiologist, tests, medical equipment, medical labor personnel, medical education, medical research, health care, doctor, hospital, doctors, nurse, surgical instruments, mannequin, fictitious, cardiologists, cardiology, cardiological, hearts, cardiogram, ecg, cardiograph, graduate school, assistant, doctors office, medic, treatment, therapy, training apparatus",
+    "ai_generated": false
+   },
+   {
+    "id": 4039,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-4039/",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4039-176748894_large.mp4",
+    "dur": 20,
+    "w": 1920,
+    "user": "F1Digitals",
+    "tags": "mini gastric bypass surgery, stomach, medical, care, treatment, procedure, obesity, medicine, laparoscopic, healthcare, health, abdomen, nutrition, people, human, ill, illness, intestinal, intestine, exam, medic, assistant, medicare, equipment, nurse, hospital, endoscopy, patient, doctor, room, science, urgency, sick, specialist, sterile, surgeon, surgical",
+    "ai_generated": false
+   },
+   {
+    "id": 21936,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-21936/",
+    "url": "https://cdn.pixabay.com/video/2019/03/11/21936-322869299_large.mp4",
+    "dur": 9,
+    "w": 1920,
+    "user": "SAHN_VIT",
+    "tags": "dental equipment, hospital, dental clinic, medicine, clinic",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P11": {
+  "q": "storm clouds timelapse",
+  "clips": [
+   {
+    "id": 107336,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-107336/",
+    "url": "https://cdn.pixabay.com/video/2022/02/10/107336-676158829_large.mp4",
+    "dur": 39,
+    "w": 3840,
+    "user": "adege",
+    "tags": "clouds, heaven, storm, weather, mood, time lapse, timelapse",
+    "ai_generated": false
+   },
+   {
+    "id": 199856,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-199856/",
+    "url": "https://cdn.pixabay.com/video/2024/02/08/199856-911423242_large.mp4",
+    "dur": 14,
+    "w": 3840,
+    "user": "DancingSky",
+    "tags": "sky, clouds, storm, weather, storm clouds, drone, aerial, nature, timelapse, time-lapse, time lapse",
+    "ai_generated": false
+   },
+   {
+    "id": 30218,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-30218/",
+    "url": "https://cdn.pixabay.com/video/2019/12/15/30218-380473786_large.mp4",
+    "dur": 60,
+    "w": 3840,
+    "user": "adege",
+    "tags": "sunrise, clouds, tree, heaven, landscape, mood, scenic, sunlight, law, baselland, storm, wind, time lapse, timelapse",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P12": {
+  "q": "coins money",
+  "clips": [
+   {
+    "id": 12564,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-12564/",
+    "url": "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4",
+    "dur": 22,
+    "w": 1920,
+    "user": "ARTXROOM",
+    "tags": "coin, back, money, slowly",
+    "ai_generated": false
+   },
+   {
+    "id": 119,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-119/",
+    "url": "https://cdn.pixabay.com/video/2015/08/08/119-135736472_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "Coverr-Free-Footage",
+    "tags": "coin, spinning, head or tails, money, currency, finance, financial, business, trade, cash, specie, hard money, metal, blur",
+    "ai_generated": false
+   },
+   {
+    "id": 34616,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-34616/",
+    "url": "https://cdn.pixabay.com/video/2020/03/30/34616-402679736_large.mp4",
+    "dur": 7,
+    "w": 1920,
+    "user": "Monoar_CGI_Artist",
+    "tags": "bitcoin, coin, money, currency, crypto, cash, digital, virtual, gold, electronic, payment, exchange, financial, mining, cryptography, cryptocurrency, trade",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P13": {
+  "q": "newspaper",
+  "clips": [
+   {
+    "id": 24527,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-24527/",
+    "url": "https://cdn.pixabay.com/video/2019/06/18/24527-343454446_large.mp4",
+    "dur": 25,
+    "w": 1920,
+    "user": "arthurreeder",
+    "tags": "keyboard, mechanical, writer, blogger, secretary, newspaper, journalist, writing, author, typing, type",
+    "ai_generated": false
+   },
+   {
+    "id": 2241,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-2241/",
+    "url": "https://cdn.pixabay.com/video/2016/02/24/2241-156683607_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "Maria_Briones",
+    "tags": "newspaper, read, reading, paper",
+    "ai_generated": false
+   },
+   {
+    "id": 99856,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-99856/",
+    "url": "https://cdn.pixabay.com/video/2021/12/06/99856-658707374_large.mp4",
+    "dur": 11,
+    "w": 1920,
+    "user": "mrpixel000",
+    "tags": "newsstand, media, newspapers",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P14": {
+  "q": "stock market chart",
+  "clips": [
+   {
+    "id": 349089,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-349089/",
+    "url": "https://cdn.pixabay.com/video/2026/04/26/349089_large.mp4",
+    "dur": 15,
+    "w": 3840,
+    "user": "MuhammadAhmad10",
+    "tags": "finance, money, currency, growth, investment, success, financial, banking, accounting, bitcoin, forex, trading, crypto, trader, investor, chart, analysis, market, data, investing, cryptocurrency, stock, computer, graph",
+    "ai_generated": false
+   },
+   {
+    "id": 349091,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-349091/",
+    "url": "https://cdn.pixabay.com/video/2026/04/26/349091_large.mp4",
+    "dur": 17,
+    "w": 3840,
+    "user": "MuhammadAhmad10",
+    "tags": "finance, money, currency, growth, investment, success, financial, banking, accounting, bitcoin, forex, trading, crypto, trader, investor, chart, analysis, market, data, investing, cryptocurrency, stock, computer, graph",
+    "ai_generated": false
+   },
+   {
+    "id": 166289,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-166289/",
+    "url": "https://cdn.pixabay.com/video/2023/06/08/166289-834580739_large.mp4",
+    "dur": 20,
+    "w": 3840,
+    "user": "Dimitri_K",
+    "tags": "graph, decline, economy, finance, inflation, value, stock, stock market, graph bars, bars, demographics, elections, red bars, financial, data, chart, nasdaq, smp500",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P15": {
+  "q": "tokyo city",
+  "clips": [
+   {
+    "id": 243075,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-243075/",
+    "url": "https://cdn.pixabay.com/video/2024/11/24/243075_large.mp4",
+    "dur": 25,
+    "w": 3840,
+    "user": "Natures_Embrace",
+    "tags": "buildings, tokyo, japan, aerial view, asian, city, urban landscape, clouds, downtown, drone, landscape, modern, scene, sky, sun, sunrise, sunset, tokyo city, tokyo sky tree, tower, travel, japancontest",
+    "ai_generated": false
+   },
+   {
+    "id": 167404,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-167404/",
+    "url": "https://cdn.pixabay.com/video/2023/06/15/167404-836755033_large.mp4",
+    "dur": 21,
+    "w": 3840,
+    "user": "u_33gaolzbk3",
+    "tags": "traffic, cars, vehicles, transportation, roads, urban, city, tokyo, japan",
+    "ai_generated": false
+   },
+   {
+    "id": 256109,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-256109/",
+    "url": "https://cdn.pixabay.com/video/2025/02/03/256109_large.mp4",
+    "dur": 30,
+    "w": 3840,
+    "user": "Kanenori",
+    "tags": "big city, tokyo, evening, night view, tokyo sky tree, radio tower, high rise building, japan",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P16": {
+  "q": "los angeles",
+  "clips": [
+   {
+    "id": 53125,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-53125/",
+    "url": "https://cdn.pixabay.com/video/2020/10/22/53125-472583428_large.mp4",
+    "dur": 14,
+    "w": 3840,
+    "user": "Ronaldbrownjr",
+    "tags": "los angeles, traffic, california, road, cali, freeway, cars, la",
+    "ai_generated": false
+   },
+   {
+    "id": 32858,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-32858/",
+    "url": "https://cdn.pixabay.com/video/2020/02/25/32858-394513919_large.mp4",
+    "dur": 24,
+    "w": 1920,
+    "user": "Preditorcuts",
+    "tags": "los angeles, traffic, homes, houses, south central, leimert park, cali, road, urban, city, la, cars, palm trees, drone, buildings, america, vehicle, street, sunshine",
+    "ai_generated": false
+   },
+   {
+    "id": 129855,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-129855/",
+    "url": "https://cdn.pixabay.com/video/2022/09/01/129855-746780897_large.mp4",
+    "dur": 60,
+    "w": 3840,
+    "user": "rodneyeastman5",
+    "tags": "qatar airways, los angeles valley, san fernando valley, flying, airlines, airplane, jet, flight, over",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P17": {
+  "q": "old photographs",
+  "clips": [
+   {
+    "id": 55903,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-55903/",
+    "url": "https://cdn.pixabay.com/video/2020/11/08/55903-477879826_large.mp4",
+    "dur": 7,
+    "w": 3840,
+    "user": "wisconsinpictures",
+    "tags": "polaroid, camera, photograph, instant, photography, retro, old, analog, vintage, film, lens, flash, bulbs",
+    "ai_generated": false
+   },
+   {
+    "id": 115324,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-115324/",
+    "url": "https://cdn.pixabay.com/video/2022/04/27/115324-704347593_large.mp4",
+    "dur": 12,
+    "w": 3840,
+    "user": "AttilaPergel",
+    "tags": "memories, old photos, photographs, depressed mood, passing, pisa, mockup, resin, candles, paper images, paper photos, people, couple in love",
+    "ai_generated": false
+   },
+   {
+    "id": 96817,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-96817/",
+    "url": "https://cdn.pixabay.com/video/2021/11/13/96817-657132123_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "tommyvideo",
+    "tags": "frame, blank, empty, old, border, vintage, photograph, retro, antique, grunge, design, art, aged, wall, film, album, texture, paper, space, black, instant, wood, square, interior, decoration",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P18": {
+  "q": "digital camera",
+  "clips": [
+   {
+    "id": 24497,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-24497/",
+    "url": "https://cdn.pixabay.com/video/2019/06/17/24497-344562750_large.mp4",
+    "dur": 41,
+    "w": 1920,
+    "user": "ninosouza",
+    "tags": "cam, camera, analog camera, camera equipment, camera man, digital camera, action camera, vintage camera, video recording, videographer, videotape, video production, filmmakers",
+    "ai_generated": false
+   },
+   {
+    "id": 24496,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-24496/",
+    "url": "https://cdn.pixabay.com/video/2019/06/17/24496-344562743_large.mp4",
+    "dur": 19,
+    "w": 1920,
+    "user": "ninosouza",
+    "tags": "camera, the video camera, movie, cinema, photo, photographer, video, lens, shoot, cameraman, video camera, recording, digital",
+    "ai_generated": false
+   },
+   {
+    "id": 154384,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-154384/",
+    "url": "https://cdn.pixabay.com/video/2023/03/12/154384-807362369_large.mp4",
+    "dur": 15,
+    "w": 2160,
+    "user": "IamFOSNA",
+    "tags": "camera, lens, photography, technology, equipment, setup, fujifilm, xpro, digital",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P19": {
+  "q": "laboratory scientist",
+  "clips": [
+   {
+    "id": 192281,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-192281/",
+    "url": "https://cdn.pixabay.com/video/2023/12/06/192281-892475127_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "SciQuestYT",
+    "tags": "scientist, laboratory, research, space, science, technology, discussion",
+    "ai_generated": false
+   },
+   {
+    "id": 262464,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-262464/",
+    "url": "https://cdn.pixabay.com/video/2025/03/04/262464_large.mp4",
+    "dur": 21,
+    "w": 3840,
+    "user": "EqualStock",
+    "tags": "scientist, laboratory, lab, blue-collar",
+    "ai_generated": false
+   },
+   {
+    "id": 40353,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-40353/",
+    "url": "https://cdn.pixabay.com/video/2020/05/27/40353-425442466_large.mp4",
+    "dur": 16,
+    "w": 3840,
+    "user": "AlexKopeykin",
+    "tags": "medicine, doctor, the medicine, hospital, laboratory, medical, healthcare, scientist, clinic, health, disease, technician",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P20": {
+  "q": "shaving razor",
+  "clips": [
+   {
+    "id": 32057,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-32057/",
+    "url": "https://cdn.pixabay.com/video/2020/02/07/32057-390497805_large.mp4",
+    "dur": 8,
+    "w": 1920,
+    "user": "FuriousPhoenixAU",
+    "tags": "shaving, men, hygiene, clean, close, facial hair, routine, bathroom, removal, beard, razor, grooming, man, tufts, rough, cleansing, regular, regime, guy",
+    "ai_generated": false
+   },
+   {
+    "id": 11688,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-11688/",
+    "url": "https://cdn.pixabay.com/video/2017/08/30/11688-231758932_large.mp4",
+    "dur": 26,
+    "w": 1920,
+    "user": "XiaosKitchen",
+    "tags": "razor, clams, seafood, food, fresh, gourmet, shellfish, shell, raw, cuisine, black, mollusk, slate, uncooked, healthy, ensis, siliqua, delicacy, delicious, dish, tasty, bivalbe, foodstuff, ingredient, package, wet, sea, eat, meal, sauce, dinner, plate, green, solenidae, bundle, fish",
+    "ai_generated": false
+   },
+   {
+    "id": 238392,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-238392/",
+    "url": "https://cdn.pixabay.com/video/2024/10/27/238392_large.mp4",
+    "dur": 59,
+    "w": 3840,
+    "user": "Engin_Akyurt",
+    "tags": "fence, thorny, razor blade, sharp, barrier, anger, metal, security, protection, obstacle, wall, sky, prison, prisoner, captivity",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P21": {
+  "q": "film projector",
+  "clips": [
+   {
+    "id": 4050,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-4050/",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4050-176748994_large.mp4",
+    "dur": 20,
+    "w": 1920,
+    "user": "AzamKamolov",
+    "tags": "movie projector, animation, reel, film, retro, nostalgia, theater, wheel, roll, motion, vintage, classic, entertainment, video, old-fashioned, 35mm",
+    "ai_generated": false
+   },
+   {
+    "id": 9597,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-9597/",
+    "url": "https://cdn.pixabay.com/video/2017/06/05/9597-220312405_large.mp4",
+    "dur": 20,
+    "w": 3840,
+    "user": "artista_sk",
+    "tags": "projection, screening, celluloid, film, movie projector, movie, analogue, mechanical, lateral, 16 mm, reel, detail, closeup",
+    "ai_generated": false
+   },
+   {
+    "id": 28014,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-28014/",
+    "url": "https://cdn.pixabay.com/video/2019/10/17/28014-367012799_large.mp4",
+    "dur": 36,
+    "w": 3840,
+    "user": "B_A",
+    "tags": "projector, movie, movie theater, film projector, demonstration, analog, vintage, retro, projection, film screening, old, canvas, film roles",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P22": {
+  "q": "new york state city",
+  "clips": [
+   {
+    "id": 272511,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-272511/",
+    "url": "https://cdn.pixabay.com/video/2025/04/17/272511_large.mp4",
+    "dur": 12,
+    "w": 3840,
+    "user": "TungArt7",
+    "tags": "empire state, skyline, manhattan, new york, urban, cityscape, city, the usa, architecture, skyscraper, landmark, business, building, america, aerial, travel, state, nyc, new york city, midtown, empire, dusk, united states, town, towers",
+    "ai_generated": false
+   },
+   {
+    "id": 47335,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-47335/",
+    "url": "https://cdn.pixabay.com/video/2020/08/16/47335-451297059_large.mp4",
+    "dur": 13,
+    "w": 3840,
+    "user": "mariohagen",
+    "tags": "city, manhattan, midtown, skyscraper, midtown manhattan, bird's eye view, aerial view, empire state building, new york, new york city, usa, office building, center, downtown, town center, america, nyc, architecture, building, landmark, skyline, tower, hudson river",
+    "ai_generated": false
+   },
+   {
+    "id": 1366,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-1366/",
+    "url": "https://cdn.pixabay.com/video/2015/11/25/1366-147055432_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "Activedia",
+    "tags": "statue of liberty, liberty, statue, freedom, america, usa, monument, city, york, new, sky, symbol, torch, blue, independence, travel, island, landmark, tourism, manhattan, copper, architecture, green, nyc, crown, lady, river, democracy, united, us, famous, icon, harbor, national, scenic, immigration, ny",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P23": {
+  "q": "office building",
+  "clips": [
+   {
+    "id": 214888,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-214888/",
+    "url": "https://cdn.pixabay.com/video/2024/06/01/214888_large.mp4",
+    "dur": 21,
+    "w": 3840,
+    "user": "Tbabai",
+    "tags": "buildings, sky, skyscraper, barcelona, business, office building, architecture, city, modern, spain",
+    "ai_generated": false
+   },
+   {
+    "id": 24136,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-24136/",
+    "url": "https://cdn.pixabay.com/video/2019/06/02/24136-340670608_large.mp4",
+    "dur": 24,
+    "w": 3840,
+    "user": "Scrudgerello",
+    "tags": "penthouse, prague, building, office, panorama, night, city",
+    "ai_generated": false
+   },
+   {
+    "id": 30450,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-30450/",
+    "url": "https://cdn.pixabay.com/video/2019/12/22/30450-381526089_large.mp4",
+    "dur": 26,
+    "w": 1920,
+    "user": "Peggy_Marco",
+    "tags": "bangkok, skyscraper, river, architecture, building, skyline, city, office building, panorama, sky, modern",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P24": {
+  "q": "family memories",
+  "clips": [
+   {
+    "id": 216696,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-216696/",
+    "url": "https://cdn.pixabay.com/video/2024/06/14/216696_large.mp4",
+    "dur": 16,
+    "w": 3840,
+    "user": "NickyPe",
+    "tags": "baboons, apes, cub, family, tree trunk, sitting, wildlife",
+    "ai_generated": false
+   },
+   {
+    "id": 16111,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-16111/",
+    "url": "https://cdn.pixabay.com/video/2018/05/10/16111-269128115_large.mp4",
+    "dur": 10,
+    "w": 3840,
+    "user": "adege",
+    "tags": "hawthorn, blossoms, to flourish, roses, pome fruit family, bloom, time lapse, timelapse",
+    "ai_generated": false
+   },
+   {
+    "id": 10685,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-10685/",
+    "url": "https://cdn.pixabay.com/video/2017/07/16/10685-226624850_large.mp4",
+    "dur": 14,
+    "w": 1920,
+    "user": "klimkin",
+    "tags": "rooster, chicken, village, farm, polygamy, country house, family, bird, natural economy, animal husbandry",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P25": {
+  "q": "stadium crowd",
+  "clips": [
+   {
+    "id": 189991,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-189991/",
+    "url": "https://cdn.pixabay.com/video/2023/11/21/189991-887039251_large.mp4",
+    "dur": 10,
+    "w": 3840,
+    "user": "ninosouza",
+    "tags": "event, crowd, stadium, video background, video production, camera, film camera, digital camera, dslr camera, photographic camera, professional camera, camera operator",
+    "ai_generated": false
+   },
+   {
+    "id": 1630,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-1630/",
+    "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "Coverr-Free-Footage",
+    "tags": "concert, light effects, cheering, audience, light beams, people, crowd, happy, party, festival, music, dance, performance, stage, band, group, cheering crowd, event, entertainment, young, happiness, cheerful, fun, festival crowd, crowd of people, rock, concert crowd, live, excitement, rock concert, celebration, applauding, popular, light, concert stage, music festival, sound",
+    "ai_generated": false
+   },
+   {
+    "id": 3627,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-3627/",
+    "url": "https://cdn.pixabay.com/video/2016/06/27/3627-172488393_large.mp4",
+    "dur": 16,
+    "w": 1920,
+    "user": "Coverr-Free-Footage",
+    "tags": "shoes, walking, feet, legs, many, crowd, people, city, town",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P26": {
+  "q": "key lock",
+  "clips": [
+   {
+    "id": 247684,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-247684/",
+    "url": "https://cdn.pixabay.com/video/2024/12/19/247684_large.mp4",
+    "dur": 25,
+    "w": 1920,
+    "user": "Diegoholico",
+    "tags": "fingerprint, finger, security, privacy, technology, key, safety, control, lock, green screen, chroma",
+    "ai_generated": false
+   },
+   {
+    "id": 3174,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-3174/",
+    "url": "https://cdn.pixabay.com/video/2016/05/12/3174-166338976_large.mp4",
+    "dur": 12,
+    "w": 1920,
+    "user": "Coverr-Free-Footage",
+    "tags": "computer keyboard, typing, hands, female, keyboard, computer, technology, business, office, internet, type, key, communication, pc, information, white, working, letter, fingers",
+    "ai_generated": false
+   },
+   {
+    "id": 239788,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-239788/",
+    "url": "https://cdn.pixabay.com/video/2024/11/03/239788_large.mp4",
+    "dur": 8,
+    "w": 3840,
+    "user": "Natures_Embrace",
+    "tags": "e-commerce, to share, key, device, padlock, communication, system, banking, hologram, cyberspace, global, protection, interface, media, social, lock, internet, icon, technology, data, network, digital, company, connection, computer",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P27": {
+  "q": "scrolling social media phone",
+  "clips": [
+   {
+    "id": 169445,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-169445/",
+    "url": "https://cdn.pixabay.com/video/2023/06/30/169445-841382824_large.mp4",
+    "dur": 25,
+    "w": 3840,
+    "user": "magicmore",
+    "tags": "smart phone, mobile phone, scrolling, photos, night, cellphone, phone, online, social media, browsing, internet, app, application, screen, dark room",
+    "ai_generated": false
+   },
+   {
+    "id": 1360,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-1360/",
+    "url": "https://cdn.pixabay.com/video/2015/11/25/1360-147055409_large.mp4",
+    "dur": 20,
+    "w": 1920,
+    "user": "Activedia",
+    "tags": "social media, smart phone, mobile, internet, technology, media, business, network, communication, social, social media icons, telephone, screen, social media icons vector, phone, people, social media business, global, social media background, wireless, design, connection, social media people, web, smart, icon, set, group, symbol, information, messaging, social media icon set, email",
+    "ai_generated": false
+   },
+   {
+    "id": 38084,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-38084/",
+    "url": "https://cdn.pixabay.com/video/2020/05/04/38084-416330724_large.mp4",
+    "dur": 8,
+    "w": 1920,
+    "user": "mephala1980",
+    "tags": "woman, phone, smartphone, technology, mobile, telephone, cellphone, person, female, wireless, device, media, communication, people, holding, business",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P28": {
+  "q": "camera shutter",
+  "clips": [
+   {
+    "id": 325367,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-325367/",
+    "url": "https://cdn.pixabay.com/video/2026/01/01/325367_large.mp4",
+    "dur": 21,
+    "w": 1920,
+    "user": "BlenderTimer",
+    "tags": "camera, shutter, mirror, dslr, mechanism, electronic, device, photography, high speed",
+    "ai_generated": false
+   },
+   {
+    "id": 200127,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-200127/",
+    "url": "https://cdn.pixabay.com/video/2024/02/11/200127-912112411_large.mp4",
+    "dur": 8,
+    "w": 1920,
+    "user": "BlenderTimer",
+    "tags": "shutter, camera, photography, dslr, mirror, sensor, cmos, technology, digital, canon, mechanical",
+    "ai_generated": false
+   },
+   {
+    "id": 22223,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-22223/",
+    "url": "https://cdn.pixabay.com/video/2019/03/22/22223-326050766_large.mp4",
+    "dur": 9,
+    "w": 1920,
+    "user": "Stav_It_Sky",
+    "tags": "camera, photographer, zeiss, focus, zoom, digital, equipment, shutter",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P29": {
+  "q": "abandoned factory",
+  "clips": [
+   {
+    "id": 125254,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-125254/",
+    "url": "https://cdn.pixabay.com/video/2022/07/24/125254-733037590_large.mp4",
+    "dur": 13,
+    "w": 1920,
+    "user": "Matthias_Groeneveld",
+    "tags": "abandoned, gone, destroyed, decay, burned, wasted, mountains, building, factory, refinery, bricks, stone, plants, rubble, empty, madeira, madeira island, portugal",
+    "ai_generated": false
+   },
+   {
+    "id": 125973,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-125973/",
+    "url": "https://cdn.pixabay.com/video/2022/07/29/125973-735666718_large.mp4",
+    "dur": 11,
+    "w": 1920,
+    "user": "Matthias_Groeneveld",
+    "tags": "abandoned, gone, destroyed, decay, burned, wasted, mountains, building, factory, refinery, bricks, stone, plants, rubble, empty, madeira, madeira island, portugal",
+    "ai_generated": false
+   },
+   {
+    "id": 125255,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-125255/",
+    "url": "https://cdn.pixabay.com/video/2022/07/24/125255-733037595_large.mp4",
+    "dur": 29,
+    "w": 1920,
+    "user": "Matthias_Groeneveld",
+    "tags": "abandoned, gone, destroyed, decay, burned, wasted, mountains, building, factory, refinery, bricks, stone, plants, rubble, empty, madeira, madeira island, portugal",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P30": {
+  "q": "judge gavel",
+  "clips": [
+   {
+    "id": 198887,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-198887/",
+    "url": "https://cdn.pixabay.com/video/2024/02/02/198887-909564506_large.mp4",
+    "dur": 6,
+    "w": 3840,
+    "user": "Roque_dg",
+    "tags": "man, authority, attorney, law, judge, face, lawyers, chief, person",
+    "ai_generated": false
+   },
+   {
+    "id": 198901,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-198901/",
+    "url": "https://cdn.pixabay.com/video/2024/02/02/198901-909564558_large.mp4",
+    "dur": 14,
+    "w": 3840,
+    "user": "Roque_dg",
+    "tags": "attorney, law, judge, legal, entrepreneur, sign, warning, contract, agreement, firm, business",
+    "ai_generated": false
+   },
+   {
+    "id": 349087,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-349087/",
+    "url": "https://cdn.pixabay.com/video/2026/04/26/349087_large.mp4",
+    "dur": 17,
+    "w": 3840,
+    "user": "MuhammadAhmad10",
+    "tags": "file, folder, document, cabinet, archive, spreadsheet, paper, law, libra, justice, weigh, judge, paragraph, balance",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P31": {
+  "q": "photographer",
+  "clips": [
+   {
+    "id": 50176,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-50176/",
+    "url": "https://cdn.pixabay.com/video/2020/09/17/50176-460241673_large.mp4",
+    "dur": 10,
+    "w": 1920,
+    "user": "roldavidespin",
+    "tags": "photographer, camera, lens, focus, equipment, photoshoot",
+    "ai_generated": false
+   },
+   {
+    "id": 91,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-91/",
+    "url": "https://cdn.pixabay.com/video/2015/08/08/91-135735330_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "Coverr-Free-Footage",
+    "tags": "photographer, beach, photography, camera, woman, girl, people, coast, sea, ocean, vacation, holidays, tourism, tourist, view, photo, picture, viewpoint, female",
+    "ai_generated": false
+   },
+   {
+    "id": 205468,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-205468/",
+    "url": "https://cdn.pixabay.com/video/2024/03/24/205468-926967226_large.mp4",
+    "dur": 9,
+    "w": 3840,
+    "user": "conte_public",
+    "tags": "photographer, picture, photography, camera, flash",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P32": {
+  "q": "film negative",
+  "clips": [
+   {
+    "id": 55196,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-55196/",
+    "url": "https://cdn.pixabay.com/video/2020/11/07/55196-499488957_large.mp4",
+    "dur": 46,
+    "w": 1920,
+    "user": "tommyvideo",
+    "tags": "film, strip, cinema, movie, stripes, hollywood, media, photography, roll, negative, vintage, filmstrip, retro, entertainment",
+    "ai_generated": false
+   },
+   {
+    "id": 55248,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-55248/",
+    "url": "https://cdn.pixabay.com/video/2020/11/07/55248-499593984_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "tommyvideo",
+    "tags": "film, strip, filmstrip, camera, cinema, movie, frame, media, photography, cinematography, projector, stripes, hollywood, recording, retro, entertainment, analog, negative",
+    "ai_generated": false
+   },
+   {
+    "id": 121693,
+    "type": "animation",
+    "page": "https://pixabay.com/videos/id-121693/",
+    "url": "https://cdn.pixabay.com/video/2022/06/22/121693-724719412_large.mp4",
+    "dur": 15,
+    "w": 3840,
+    "user": "tommyvideo",
+    "tags": "planet, space, galaxy, astronomy, star, cosmos, negative, film, moon, night, fantasy, nebula, stars, universe, sky, clouds, light, photographic paper, science, celestial body",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P33": {
+  "q": "tv static",
+  "clips": [
+   {
+    "id": 58013,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-58013/",
+    "url": "https://cdn.pixabay.com/video/2020/12/01/58013-486853042_large.mp4",
+    "dur": 30,
+    "w": 3840,
+    "user": "padrinan",
+    "tags": "texture, reception, screen, static, technology, signal, noise, vintage, tv, ancient, retro, see, classic, analog, electronics, obsolete, grain, device, lines",
+    "ai_generated": false
+   },
+   {
+    "id": 58011,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-58011/",
+    "url": "https://cdn.pixabay.com/video/2020/12/01/58011-486853033_large.mp4",
+    "dur": 40,
+    "w": 3840,
+    "user": "padrinan",
+    "tags": "texture, reception, screen, static, technology, signal, noise, vintage, tv, ancient, retro, see, classic, analog, electronics, obsolete, grain, device, lines",
+    "ai_generated": false
+   },
+   {
+    "id": 58010,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-58010/",
+    "url": "https://cdn.pixabay.com/video/2020/12/01/58010-486853030_large.mp4",
+    "dur": 30,
+    "w": 3840,
+    "user": "padrinan",
+    "tags": "texture, reception, screen, static, technology, signal, noise, vintage, tv, ancient, retro, see, classic, analog, electronics, obsolete, grain, device, lines",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P34": {
+  "q": "demolition building",
+  "clips": [
+   {
+    "id": 44514,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-44514/",
+    "url": "https://cdn.pixabay.com/video/2020/07/12/44514-439384467_large.mp4",
+    "dur": 14,
+    "w": 1920,
+    "user": "Matthias_Groeneveld",
+    "tags": "abandoned, broken, collapse, daytime, debris, destroyed, empty, ruins, rundown, walls, waste, structure, old, building, garbage, trash, demolition, nobody, pile, stone, brick",
+    "ai_generated": false
+   },
+   {
+    "id": 44536,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-44536/",
+    "url": "https://cdn.pixabay.com/video/2020/07/12/44536-439384637_large.mp4",
+    "dur": 16,
+    "w": 1920,
+    "user": "Matthias_Groeneveld",
+    "tags": "abandoned, broken, collapse, daytime, debris, destroyed, empty, rundown, waste, wall, structure, old, building, garbage, trash, demolition, nobody, pile, stone, brick, ruin",
+    "ai_generated": false
+   },
+   {
+    "id": 44517,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-44517/",
+    "url": "https://cdn.pixabay.com/video/2020/07/12/44517-439384492_large.mp4",
+    "dur": 15,
+    "w": 1920,
+    "user": "Matthias_Groeneveld",
+    "tags": "abandoned, broken, collapse, daytime, debris, destroyed, empty, ruins, rundown, walls, waste, structure, old, building, garbage, trash, demolition, nobody, pile, stone, brick",
+    "ai_generated": false
+   }
+  ]
+ },
+ "P35": {
+  "q": "rain window sad",
+  "clips": [
+   {
+    "id": 11722,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-11722/",
+    "url": "https://cdn.pixabay.com/video/2017/08/30/11722-231759069_large.mp4",
+    "dur": 33,
+    "w": 1920,
+    "user": "Iconikmg",
+    "tags": "rain, water, window, wet, drops, dripping, rainy, night, light, sad",
+    "ai_generated": false
+   },
+   {
+    "id": 32630,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-32630/",
+    "url": "https://cdn.pixabay.com/video/2020/02/20/32630-393990051_large.mp4",
+    "dur": 22,
+    "w": 1920,
+    "user": "sensorycznyTata",
+    "tags": "rain, window, rainy, sad, glass, drops, raining, crying, raindrop, nature, storm, tired, weather, wet, raindrops",
+    "ai_generated": false
+   },
+   {
+    "id": 100279,
+    "type": "film",
+    "page": "https://pixabay.com/videos/id-100279/",
+    "url": "https://cdn.pixabay.com/video/2021/12/11/100279-655565072_large.mp4",
+    "dur": 20,
+    "w": 1920,
+    "user": "egemen_izmirli",
+    "tags": "raindrop, rain drop, rain, drop, water drop, window, winter, cold, sad, loneliness, alone, sorrowful, windows",
+    "ai_generated": false
+   }
+  ]
+ }
+}

@@ -464,16 +464,9 @@ def main():
             "chapter": chap, "type": typ, "asset": asset, "visual": vis, "motion": move,
             "transition_in": trans, "labels": lab, "text": text, "notes": note,
         })
-    # ฟุตเทจเป็นแกน: กราฟิก/การ์ด = overlay พื้นโปร่งใส วางทับ "under" (ฟุตเทจ/ภาพในบทเดียวกันที่ใกล้ที่สุด เบลอ+มืดลง)
-    for s in shots:
-        if s["type"] in ("graphic", "chart", "map", "card"):
-            pool = [o for o in shots if o["chapter"] == s["chapter"] and o["type"] in ("archive", "news")] or \
-                   [o for o in shots if o["type"] in ("archive", "news")]
-            near = min(pool, key=lambda o: abs(o["start"] - s["start"]))
-            ph = [o for o in shots if o["chapter"] == s["chapter"] and o["type"] == "photo"]
-            alt = min(ph, key=lambda o: abs(o["start"] - s["start"]))["asset"] if ph else None
-            s["under"] = {"asset": near["asset"], "how": "ช่วงอื่นของคลิปเดียวกัน (ไม่ซ้ำวินาทีที่ใช้ใน " + near["id"] + ") เบลอ 12-20px มืดลง 40-55% ซูมช้า",
-                          "fallback": alt}
+    # ฟุตเทจเป็นแกน (ห้องวางแผน 2026-12-01): ทุกช็อตมีฟุตเทจเคลื่อนไหวเป็นพื้น + motion v3.8 + SFX ตามจังหวะ
+    import layers
+    layer_stats, sfx = layers.apply(shots, cues)
     # ตรวจ
     assert shots[0]["start"] == 0
     longs = [s for s in shots if s["dur"] > 8.5]
@@ -491,14 +484,14 @@ def main():
         if max(ds) > 8.0:
             print("WARN borrow >8s", a, ds)
     durs = sorted(s["dur"] for s in shots)
-    stats = {"shots": len(shots), "mean": round(sum(durs) / len(durs), 2), "median": durs[len(durs) // 2],
+    stats = {"layers": layer_stats, "shots": len(shots), "mean": round(sum(durs) / len(durs), 2), "median": durs[len(durs) // 2],
              "by_type": {t: sum(1 for s in shots if s["type"] == t) for t in sorted({s["type"] for s in shots})},
              "borrowed_seconds": {a: round(sum(ds), 2) for a, ds in sorted(budget.items())}}
     print(json.dumps(stats, ensure_ascii=False))
     labels = [dict(l, shot=s["id"]) for s in shots for l in s["labels"]]
     json.dump({"source": "voice_clean.wav (12:46.83) — เวลาเป็นวินาทีของไฟล์นี้",
                "video_end": VIDEO_END, "voice_end": VOICE_END, "fps": 30, "size": [1920, 1080],
-               "stats": stats, "shots": shots, "subtitles": cues},
+               "stats": stats, "shots": shots, "subtitles": cues, "sfx": sfx},
               open(os.path.join(HERE, "shots.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(labels, open(os.path.join(HERE, "graphics", "labels.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with open(os.path.join(HERE, "subs.srt"), "w", encoding="utf-8") as f:
@@ -512,7 +505,18 @@ def main():
            "สร้างจาก `make_shots.py` (แก้ที่สคริปต์แล้วรันใหม่ ห้ามแก้ไฟล์นี้ตรงๆ) · เวลา = วินาทีของ `work/voice_clean.wav` (12:46.83) · วิดีโอยาว "
            f"{fmt(VIDEO_END)} (เสียงจบ {fmt(VOICE_END)} + การ์ดคำถาม/end screen 10 วิ)", "",
            f"สรุป: {stats['shots']} ช็อต เฉลี่ย {stats['mean']} วิ (มัธยฐาน {stats['median']}) · ชนิด {stats['by_type']}",
-           f"ฟุตเทจยืม (วิรวมต่อ ID, แต่ละครั้ง ≤8 วิ): {stats['borrowed_seconds']}", "",
+           "", "## สัดส่วนฟุตเทจ (ฟุตเทจเป็นแกน)", "",
+           f"- ทุกช็อตมีฟุตเทจเคลื่อนไหวจริงเป็นพื้น (100%) · **ฟุตเทจเห็นชัด {layer_stats['footage_visible_pct']}%** ของเวลา = เต็มจอ {layer_stats['percent']['footage']}% + การ์ดภาพจริงบนฟุตเทจ {layer_stats['percent']['card']}% + แผงกราฟิกบนฟุตเทจ {layer_stats['percent']['panel']}%",
+           f"- กราฟิกเต็มจอบนฟุตเทจเบลอ (ตัวเลข/ไทม์ไลน์/การ์ดบท/กุญแจ/split) {layer_stats['percent']['full']}% · ไม่มีพื้นสีเรียบเลย",
+           f"- ฟุตเทจยืม (YouTube) + Pixabay video ทุกช่วงอยู่ใน `fetch-list.tsv` (รหัส = รหัสช็อต) · SFX {layer_stats['sfx_count']} จุด",
+           "", "## Motion plan (คลัง v3.8 ปรับ 16:9)", "",
+           "- **ทุกช็อตเคลื่อน:** ฟุตเทจ = ramp-push (rampU ของ fx.js: ดัน 55% ใน 30% แรก ช้ากลาง เร่งเข้าคัต) 100→108%; ภาพนิ่งของจริง = การ์ด parallax 2 ชั้นบนฟุตเทจ; กราฟิกอธิบาย = แผง 62% ชิดขวาบนฟุตเทจ; ตัวเลข/ไทม์ไลน์/การ์ดบท = เต็มจอบนฟุตเทจเบลอ",
+           "- **ทรานซิชันตามความหมาย:** whip = กระโดดปี/สถานที่ (การ์ดบททุกใบ, 1888, 1900, Fuji ญี่ปุ่น) · zoom-through (`compositions/components/zoom-through-transition.html` ของ brainrot-v3) = เจาะรายละเอียด (เข้าไปในจอทีวี, ห้องแล็บ, ชิป, ฟิล์ม, สโลแกน) · flash = หักมุม/เฉลย (กุญแจ 1/2/3, กล้องต้นแบบ, ข่าวล้มละลาย, 2012) · cut ที่เหลือ",
+           "- **impact:** กุญแจ 1/2/3 = shake amp 18 + flash + บูมต่ำ · ข่าวล้มละลาย/2012 = glitch-in (rgb split + bars 0.25 วิ) · ตัวเลขทุกตัว = counter วิ่ง (37 ปี, 22→25%, 5.1/6.75 พันล้าน, 24 ล้าน, 525 ล้าน, 1,000 ล้าน, 13 คน, ~5,000 คน) — ยกเว้น '9 ใน 10' ที่ factcheck ห้ามขึ้นตัวเลข และปี (ป้ายปีนิ่ง ไม่วิ่ง ตาม v3.8)",
+           "- **split screen:** Kodak vs Instagram (8:47-9:20), Kodak vs Fujifilm (10:31-10:44, 12:10), อนาคต vs เงินในมือ (12:27)",
+           "- **จังหวะ:** cold open 0:00-0:44 + ช่วงหักมุม (กุญแจ, 2012) เร็วแน่นแบบ Shorts (cut accent, ช็อต 3-5 วิ, SFX ถี่ได้ 1.5 วิ) · ช่วงเล่าเรื่องผ่อน (ช็อต 4-6 วิ, SFX ≥4.5 วิห่าง) ไม่เหนื่อยตา",
+           "- ป้ายระบบเดียว `.lab` (graphics/label.html) สำหรับปี/สถานที่/ชื่อ · ซับนิ่ง IBM Plex Sans Thai 600 ขาว+เงานุ่ม",
+           "",
            "ชนิด: archive/news = ฟุตเทจยืม (ดู `fetch-list.md`) · photo = ภาพนิ่ง `stills/` (Ken Burns) · graphic/chart/map/card = `graphics/` (HyperFrames, **พื้นโปร่งใส** วางทับฟุตเทจในคอลัมน์ 'พื้นใต้กราฟิก' = ฟุตเทจ / ภาพนิ่งสำรอง เบลอ+มืด — ฟุตเทจเป็นแกน ห้ามพื้นเรียบ >2 วิ)",
 "ฟอนต์: Kanit 800 = หัวข้อ/การ์ดบท/ตัวเลข · IBM Plex Sans Thai 600 = ซับ (ขาว+เงานุ่ม) และป้าย · ฟุตเทจยืมใช้ความยาวตามช็อต (ไม่จำกัด 5-8 วิ ตามคำสั่งห้องวางแผน) · SFX ≤1 ครั้ง/4-6 วิ ช่วงเล่าเรื่อง -10~-14 dB ใต้เสียงพูด",
            "ป้าย = ระบบเดียว (`graphics/label.html`, โทน year/place/name/warn/fuji) อยู่มุมล่างซ้ายเหนือซับ · ซับ = `subs.srt` (นิ่ง ไม่เด้ง ล่างกลาง) · ⚠️ = ให้ผู้ใช้ฟังเช็ก",
@@ -521,9 +525,13 @@ def main():
     for s in shots:
         if s["chapter"] != cur:
             cur = s["chapter"]
-            out += ["", f"## {CH[cur]}", "", "| # | เวลา | วิ | ชนิด | asset | ภาพ | พื้นใต้กราฟิก | การเคลื่อน | เข้า | ป้าย | เสียงพูด | หมายเหตุ |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            out += ["", f"## {CH[cur]}", "", "| # | เวลา | วิ | ชั้น | ชนิด/asset | ภาพ | ฟุตเทจพื้น (แหล่ง · ช่วง) | motion (v3.8) | เข้า | ป้าย | SFX | เสียงพูด | หมายเหตุ |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         lab = "<br>".join(f"{l['text']} ({l['tone']})" for l in s["labels"]) or "—"
-        out.append(f"| {s['id']} | {fmt(s['start'])}-{fmt(s['end'])} | {s['dur']:.1f} | {s['type']} | {s['asset']} | {s['visual']} | {(s['under']['asset'] + (' / ' + s['under']['fallback'] if s['under']['fallback'] else '')) if 'under' in s else '—'} | {s['motion']} | {s['transition_in']} | {lab} | {s['text']} | {s['notes'] or ''} |")
+        b = s["base"]
+        bs = f"{b['code']} · {b['start']:.1f}-{b['end']:.1f}" + (" ~" if b.get("approx") else "") + (f" ×{b['rate']}" if b.get("rate", 1) != 1 else "")
+        sf = "<br>".join(f"{e['t']:.1f} {e['sfx']}" for e in s["sfx"]) or "—"
+        vis = s["visual"] + (f" → แทนด้วยวิดีโอ (เดิม {s['replaced_still']})" if s.get("replaced_still") else "")
+        out.append(f"| {s['id']} | {fmt(s['start'])}-{fmt(s['end'])} | {s['dur']:.1f} | {s['layer']} | {s['type']} {s['asset']} | {vis} | {bs} | {s['fx']}; {s['motion']} | {s['transition_in']} | {lab} | {sf} | {s['text']} | {s['notes'] or ''} |")
     flags = [c for c in cues if c["flag"]]
     out += ["", "## ซับที่ต้องฟังเช็ก", ""] + [f"- {fmt(c['start'])} · แถว {c['row']}: {c['text']}" for c in flags]
     open(os.path.join(HERE, "shots.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")

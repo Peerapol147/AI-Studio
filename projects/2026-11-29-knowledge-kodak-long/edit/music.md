@@ -261,3 +261,37 @@ http://creativecommons.org/licenses/by/4.0/
 | 12:37.7 | ไฟดับ/ฮัมหาย | G-DRAWER end |
 
 ระดับ: SFX ต่ำกว่าเสียงพูด ~6-10 dB ห้ามทับพยางค์สำคัญ (ตัวเลข/ชื่อ); ฟุตเทจยืมทุกช็อตตัดเสียงเดิมทิ้ง
+
+## SFX เพิ่ม (คลิก/ติ๊ก/บูม)
+
+ตรวจหน้า Pixabay เมื่อ 2026-12-01 ทุกรายการใช้ "Free for use under the Pixabay Content License" ไม่ต้องให้เครดิต ไม่มี Mixkit
+
+AI-check = เปิดหน้าเสียงแล้วหาป้าย "AI generated" ทุกรายการในตารางผลคือ **none** ยกเว้นที่ขีดฆ่าไว้
+
+| # | Cue | ตัวเลือก | Title | Uploader | Duration | Page URL | AI-check | หมายเหตุ |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Mouse click (variant A) | A1 | Mouse Click | Universfield | 0:01 | https://pixabay.com/sound-effects/film-special-effects-mouse-click-351398/ | none | "short, crisp" |
+| 1 | Mouse click (variant A) | A2 | Mouse Click | Universfield | 0:01 | https://pixabay.com/sound-effects/technology-mouse-click-117076/ | none | ตัวสำรองของ A |
+| 1 | Mouse click (variant B) | B1 | Computer Mouse Click 02 | Universfield | 0:01 | https://pixabay.com/sound-effects/film-special-effects-computer-mouse-click-02-383961/ | none | สลับ A/B ทุกครั้งที่ใช้ติดกัน |
+| 1 | Mouse click (variant B) | B2 | Sound Of Mouse Click 4 | SoundReality | 0:01 | https://pixabay.com/sound-effects/technology-sound-of-mouse-click-4-478760/ | none | ตัวสำรองของ B คนละผู้อัปโหลด เสียงจึงต่างชัด |
+| 2 | Soft UI / counter tick (นับเลข) | 1 | UI Click Soft | SoundShelfStudio | 0:02 | https://pixabay.com/sound-effects/technology-ui-click-soft-512213/ | none | "minimal, calm digital UI click" ตัดหัวให้สั้นแล้ววางซ้ำทุกเฟรมที่เลขเปลี่ยน ลด gain และ pitch ±1-2 st สลับกันเพื่อไม่ให้ฟังเป็น machine-gun |
+| 2 | Soft UI / counter tick | 2 | UI Checkbox Tick | SoundShelfStudio | 0:02 | https://pixabay.com/sound-effects/film-special-effects-ui-checkbox-tick-517465/ | none | ใช้เป็น "ติ๊ก" สุดท้ายตอนเลขหยุด |
+| 2 | (alt) | 3 | Tick Sound Effect (1) | u_a4gfvwagf1 | 0:03-0:04 | https://pixabay.com/sound-effects/film-special-effects-tick-sound-effect-1-336779/ | none | "short, crisp click... countdowns" |
+| 2 | ~~rejected~~ | – | ~~Soft UI Hover Tick~~ | Turning_Pages | – | https://pixabay.com/sound-effects/film-special-effects-soft-ui-hover-tick-608625/ | **"AI generated"** | ห้ามใช้ |
+| 3 | Film reel / projector rolling 1-2 วิ | 1 | Old School Projector | KevinBrown (Freesound) | 0:09 | https://pixabay.com/sound-effects/technology-old-school-projector-97973/ | none | "mechanical clicks and rolling reels" ตัดช่วงกลาง 1-2 วิ ใส่ fade in/out 80 ms |
+| 3 | Film reel / projector rolling | 2 | FilmProjector_S08TE.641 | kauasilbershlachparodes | 0:05 | https://pixabay.com/sound-effects/technology-filmprojector-s08te641-494032/ | none | ตัด 1-2 วิ |
+| 3 | (alt, ตรวจแล้วรอบก่อน) | – | Cine Projector | James2nd (Freesound) | 1:13 | https://pixabay.com/sound-effects/technology-cine-projector-54477/ | none | ใช้ซ้ำจากตาราง SFX เดิม |
+| 4 | Low cinematic boom / sub hit | 1 | Cinematic Impact Boom 05 | Universfield | 0:02 | https://pixabay.com/sound-effects/film-special-effects-cinematic-impact-boom-05-352465/ | none | **ใช้ซ้ำ** (ตรวจแล้วรอบก่อน) |
+| 4 | Low cinematic boom / sub hit | 2 | Cinematic Low Hit | Universfield | 0:02 | https://pixabay.com/sound-effects/film-special-effects-cinematic-low-hit-291095/ | none | **ใช้ซ้ำ** (ตรวจแล้วรอบก่อน) |
+| 5 | Whoosh (variant A) | A | Fast Whoosh | StudioKolomna | 0:01 | https://pixabay.com/sound-effects/film-special-effects-fast-whoosh-118248/ | none | **ใช้ซ้ำ** สั้นและคม สำหรับ cut เร็ว |
+| 5 | Whoosh (variant B) | B | Whoosh Cinematic | DRAGON-STUDIO | 0:02 | https://pixabay.com/sound-effects/film-special-effects-whoosh-cinematic-376875/ | none | **ใช้ซ้ำ** หนากว่า สำหรับเปลี่ยน section |
+| 6 | Typewriter / keyboard burst ~1 วิ | 1 | Short And Fast Keyboard Typing | Alex_Jauk | 0:01 | https://pixabay.com/sound-effects/film-special-effects-short-and-fast-keyboard-typing-180122/ | none | ความยาวพอดี 1 วิ ใช้กับพาดหัวข่าว |
+| 6 | Typewriter / keyboard burst | 2 | Keyboard typing one short | NCPRIME | 0:01 | https://pixabay.com/sound-effects/film-special-effects-keyboard-typing-one-short-292592/ | none | key-click สั้นกว่า |
+| 6 | (alt, ฟีลพิมพ์ดีดยุคเก่า) | – | Typewriter Typing | escritor1 (Freesound) | 0:28 | https://pixabay.com/sound-effects/film-special-effects-typewriter-typing-68696/ | none | **ใช้ซ้ำ** ตัดให้เหลือ 1 วิ เหมาะกับข่าวยุค 1981-1984 มากกว่าคีย์บอร์ดคอม |
+| 7 | Camera shutter (single) | 1 | Kodak Retinette load and shutter | Juanele96 (Freesound) | 0:03 | https://pixabay.com/sound-effects/technology-kodak-retinette-load-and-shutter-79847/ | none | **ใช้ซ้ำ** ตัดเฉพาะเสียงชัตเตอร์ |
+| 7 | Camera shutter (single) | 2 | Yashica Electro GSN load and shutter | Juanele96 (Freesound) | 0:03 | https://pixabay.com/sound-effects/film-special-effects-yashica-electro-gsn-load-and-shutter-101744/ | none | **ใช้ซ้ำ** |
+
+ระดับเสียงของ beat-level SFX:
+- click และ tick ให้ต่ำกว่าเสียงพูด ~12-15 dB
+- whoosh และ boom ต่ำกว่าเสียงพูด ~6-10 dB ตามกฎเดิม
+- boom ให้ high-pass ที่ ~30 Hz และเช็ก true peak ≤ -1 dBTP

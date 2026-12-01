@@ -15,10 +15,10 @@ FONTS = os.path.join(H, "..", "graphics", "assets", "fonts")
 W, HH = 1280, 720
 
 COVERS = [
-    {"id": "a", "layout": "hero", "hero": "S06", "bg": ["S13"], "grade": "teal-orange",
+    {"id": "a", "layout": "hero", "hero": "S11g", "crop": [700, 120, 1280, 700], "bg": ["S26"], "grade": "teal-orange",
      "draft": "Kodak คิดกล้องดิจิทัลเองแต่กลับล้มละลายเพราะมัน",
-     "lines": ["คิดเองกับมือ", "แต่พังเพราะมัน"], "tag": "1975", "badge": "รู้ไหม?",
-     "hero_box": [610, 70, 640, 600], "arrow": {"from": [470, 420], "to": [640, 360]}},
+     "lines": ["คิดเองกับมือ", "แต่พังเพราะมัน"], "tag": "กล้องดิจิทัล", "badge": "รู้ไหม?",
+     "hero_box": [640, 80, 620, 600], "arrow": {"from": [610, 220], "to": [790, 330]}},
     {"id": "b", "layout": "split", "hero": "S20b", "bg": ["S27", "S26"], "grade": "warm-cold",
      "draft": "ฟิล์มทำให้ Kodak รวยแล้วก็ทำให้ล้ม",
      "lines": ["ม้วนนี้ทำรวย", "แล้วก็พาล้ม"], "tag": "Kodak", "badge": "รู้ไหม?",

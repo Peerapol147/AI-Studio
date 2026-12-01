@@ -47,4 +47,21 @@ with open(os.path.join(H, "news-shots.tsv"), "w", encoding="utf-8") as f:
     f.write(hdr + "".join("\t".join(rows[k]) + "\n" for k in used))
 with open(os.path.join(H, "news-shots-backup.tsv"), "w", encoding="utf-8") as f:
     f.write(hdr + "".join("\t".join(v) + "\n" for k, v in rows.items() if k not in used))
+# ---- fetch-list.tsv (ห้อง Footage fork): ทุกช็อตมีฟุตเทจพื้น, เวลาเป็นวินาที, แถวสำรอง _alt1/_alt2 ----
+import layers
+lines = ["# รหัส\tลิงก์\tเริ่ม\tจบ\tหมายเหตุ  (kodak-long; รหัส=ช็อตใน shots.json; YouTube = เวลาประมาณ ดูก่อนตัด เลื่อนช่วงได้; Pixabay = mp4 ตรง ใช้ได้ทันที ไลเซนส์ Pixabay)"]
+for sh in json.load(open(os.path.join(H, "shots.json"), encoding="utf-8"))["shots"]:
+    b = sh["base"]; d = sh["dur"]
+    lines.append(f"{sh['id']}\t{b['url']}\t{b['start']:.2f}\t{b['end']:.2f}\t{sh['layer']} · {b['code']} · {sh['visual'][:70]}" + (f" · speed ×{b['rate']}" if b.get('rate', 1) != 1 else ""))
+    if b["kind"] == "borrowed":
+        alts = [c for c in (b["src"], b["src"] + "b1", b["src"] + "b2") if c != b["code"] and c in layers.AR]
+        for i, c in enumerate(alts[:2], 1):
+            r = layers.AR[c]
+            lines.append(f"{sh['id']}_alt{i}\t{r['url']}\t{r['in']:.2f}\t{r['in'] + d:.2f}\tสำรอง {c}")
+    else:
+        clips = [c for c in layers.PIX[b["src"]]["clips"] if c["url"] != b["url"]]
+        for i, c in enumerate(clips[:2], 1):
+            lines.append(f"{sh['id']}_alt{i}\t{c['url']}\t0.00\t{min(d, c['dur']):.2f}\tสำรอง Pixabay {c['id']}")
+open(os.path.join(H, "fetch-list.tsv"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+print(len(lines) - 1, "rows in fetch-list.tsv")
 print(len(USE), "shots;", len(used), "tsv rows;", sum(1 for k in rows if k not in used), "backup rows")

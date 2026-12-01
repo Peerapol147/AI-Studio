@@ -6,8 +6,8 @@
 |---|---|
 | `shots.md` / `shots.json` | ทุกช็อตตามเวลา voice_clean: ข้อความ ภาพ ชนิด การเคลื่อน ทรานซิชัน ป้าย (สร้างจาก `make_shots.py`) |
 | `subs.srt` | ซับไทยทั้งคลิป (ข้อความตามที่พูดจริง แก้คำ ASR เพี้ยนแล้ว) ซับนิ่ง ไม่เด้ง ไม่มีสติกเกอร์ |
-| `fetch-list.md` · `news-shots.tsv` · `news-shots-backup.tsv` | ฟุตเทจยืม (ข่าว/สารคดี) ให้ห้องบนเครื่องผู้ใช้โหลดด้วย `tools/fetch-shots.sh` (สร้างจาก `make_fetch.py`) |
-| `stills/` | ภาพนิ่งไลเซนส์เปิด (PD/CC/Pixabay) + `CREDITS.md` · `stills.json` |
+| **`fetch-list.tsv`** (ห้อง Footage) · `fetch-list.md` · `news-shots*.tsv` | ฟุตเทจยืม (ข่าว/สารคดี) `fetch-list.tsv` = ฟุตเทจพื้นของ**ทุกช็อต** (รหัส=ช็อต, วินาที, แถว `_alt1/_alt2`) YouTube ยืม + Pixabay mp4 ตรง โหลดด้วย `tools/fetch-shots.sh` (branch claude/changes) · สร้างจาก `make_shots.py`+`layers.py`+`make_fetch.py` |
+| `stills/` | ภาพนิ่งไลเซนส์เปิด + `CREDITS.md` · `stills.json` · **`get-commons.sh`** (31 ภาพ Commons ที่ตรวจไลเซนส์แล้ว รันบนเครื่องผู้ใช้ — คลาวด์โดน 429) |
 | `graphics/` | กราฟิก HyperFrames: `g/*.html` 1 ไฟล์ต่อช็อต **พื้นโปร่งใส** (`python3 build.py` แล้ว `bash render-all.sh` → `out/*.mov` ProRes 4444) วางทับฟุตเทจตามคอลัมน์ "พื้นใต้กราฟิก" ใน shots.md · ป้าย `label.html` + `labels.batch.json` · ซับ `subtitles.html` หรือ `subs.srt` · `manifest.json` = ช็อต→ไฟล์ |
 | `music.md` | เพลงต่อช่วงอารมณ์ + SFX + เวลาวาง + เครดิต |
 | `covers/` | ปก 1280×720 แบบ A/B (ภาพจริงตัดต่อ ตามระบบปก v3.8) |
@@ -38,3 +38,12 @@
 - เส้นตลาดฟิล์มพีกปี 2000 (G-FILMPEAK) เป็นรูปทรงแนวโน้มเท่านั้น ไม่มีตัวเลขแกน (ติดป้าย "ภาพแสดงแนวโน้ม")
 - คำ "ขายได้ก็จริง แต่ไม่ควรขาย" ขึ้นจอพร้อมป้าย "ตามคำเล่าของ Steve Sasson" (factcheck ข้อ 5)
 - ไม่ใช้โลโก้บริษัท (Kodak/Fuji/Apple/Instagram ฯลฯ) ในกราฟิก ใช้ชื่อเป็นตัวหนังสือธรรมดา; ฟุตเทจข่าวให้ครอปโลโก้สถานี
+
+## อัปเดต 2026-12-01 (ห้องวางแผน: ฟุตเทจเป็นแกน / motion v3.8 / SFX / ฟอนต์)
+- **ฟุตเทจเป็นแกน:** ทุกช็อตมีฟุตเทจเคลื่อนไหวจริงเป็นพื้น · ฟุตเทจเห็นชัด **71.7%** (เต็มจอ 27.8% + การ์ดภาพจริง 13.6% + แผงกราฟิก 30.3%) · กราฟิกเต็มจอบนฟุตเทจเบลอ 28.3% · ไม่มีพื้นสีเรียบ
+- กราฟิกอธิบาย = แผง 62% ชิดขวาบนฟุตเทจ (`layers.PANEL`) · ตัวเลข/ไทม์ไลน์/การ์ดบท/กุญแจ/split = เต็มจอ · ตัวเลขทุกตัว count-up (`.cnt`)
+- **motion plan** อยู่ต้น `shots.md` + คอลัมน์ motion ต่อช็อต (คลัง fx.js ของ brainrot-v3: ramp-push, parallax, split, focus ring, shake/glitch impact, counter, zoom-through)
+- **SFX** 59 จุดใน `shots.json` → `sfx` (คลิก A/B, swoosh A/B, ชัตเตอร์, ติ๊ก, พิมพ์ดีด, บูม, ฟิล์มหมุน; ห่าง ≥4.5 วิช่วงเล่า/1.5 วิช่วงเปิด-หักมุม; ไม่ทับซับที่มีตัวเลข) แหล่ง = `music.md` หัวข้อ "SFX เพิ่ม"
+- **ฟอนต์ 2 ตระกูล:** Kanit 800 (หัวข้อ/การ์ด/ตัวเลข) + IBM Plex Sans Thai 600 (ซับ ขาว+เงานุ่ม, ป้าย) / 400 (แหล่งที่มา) · ตัวอย่าง `graphics/type-sample.png` (บนฟุตเทจ Pixabay) · ปกใช้ Mitr 700 ตามระบบปก v3.8
+- `pixabay-videos.json` = คลิป Pixabay ที่ใช้ (ตรวจ isAiGenerated=false ทุกตัว, ≥1920 px)
+- ภาพที่ยังขาด: S06 กล้องต้นแบบ 1975 (Commons "Kodak Sasson BL.jpg" ใน get-commons.sh — ตรวจภาพก่อนใช้), S13 Kodak Tower, S08 แบบสิทธิบัตร (ไม่มีบน Commons → กราฟิกแสดงกล่อง "รอภาพ" ให้แทนด้วยภาพแคปจาก Google Patents หรือฟุตเทจ) · ปก A ใช้กล้องคอมแพกต์ทั่วไป (ยี่ห้อ Rekam) ถ้าได้ S06 แล้วเปลี่ยนตัวเด่นได้
