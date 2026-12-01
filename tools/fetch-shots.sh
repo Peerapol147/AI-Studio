@@ -44,6 +44,10 @@ if [ "$dry" = 0 ]; then
 fi
 mkdir -p "$out"
 src="$out/SOURCES.tsv"; fail="$out/FAILED.txt"; cache="$out/.cache"
+# Windows ไม่แยกตัวพิมพ์: ตาราง input ชื่อ sources.tsv/failed.txt ในโฟลเดอร์เดียวกับ out จะโดนเขียนทับ/ต่อท้าย (เจอจริง 2026-12-01)
+case "$(cd "$(dirname "$tsv")" && pwd)/$(basename "$tsv" | tr 'A-Z' 'a-z')" in
+  "$(cd "$out" && pwd)/sources.tsv"|"$(cd "$out" && pwd)/failed.txt") echo "ตั้งชื่อตาราง input อื่น (ชนกับ SOURCES.tsv/FAILED.txt ใน $out)" >&2; exit 2 ;;
+esac
 [ -f "$src" ] || printf 'id\turl\tstart\tend\ttitle\tchannel\tupload_date\tnote\n' > "$src"
 : > "$fail"
 
