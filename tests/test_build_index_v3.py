@@ -186,7 +186,7 @@ def test_title_min_size_every_look_and_refuse_too_long(tmp_path):
         for cv in opts('cover'):
             i += 1
             proj, video = project(tmp_path / f'p{i}', {**LOOK_A, 'opening': op, 'cover': cv},
-                                  episode={'title': ['*ท้องร้อง*', 'ทั้งที่เพิ่งกินข้าว?'], 'kicker': '70%' if op == 'number' else 'มุมคุณ: ก'})
+                                  episode={'title': ['*ท้องร้อง*', 'ทั้งที่เพิ่งกินข้าว?'], 'kicker': '70%' if op == 'number' else 'ถ้าเป็นคุณ: ก'})
             r = build(video)
             assert r.returncode == 0, (op, cv, r.stderr)
             sizes = [int(x) for x in re.findall(r'class="tl" style="font-size:(\d+)px"', (video / 'index.html').read_text())]
@@ -218,7 +218,7 @@ def test_frame0_title_every_opening_cover_itch_regression(tmp_path):
         for cv in opts('cover'):
             i += 1
             proj, video = project(tmp_path / f'p{i}', {**LOOK_A, 'font': 'sarabun', 'opening': op, 'cover': cv},
-                                  episode={'title': itch, 'kicker': '70%' if op == 'number' else 'มุมคุณ: โดนยุงกัด'})
+                                  episode={'title': itch, 'kicker': '70%' if op == 'number' else 'ถ้าเป็นคุณ: โดนยุงกัด'})
             r = build(video)
             assert r.returncode == 0, (op, cv, r.stderr)
             got[op, cv] = [int(x) for x in re.findall(r'class="tl" style="font-size:(\d+)px"', (video / 'index.html').read_text())]
@@ -412,7 +412,7 @@ def test_transitions_by_meaning_and_zoom_in_every_clip(tmp_path):
     assert k['twist'] == 'flash' and k['cta'] == 'whip' and 'transitions:' in r.stdout
     tpl_rot = [s['k'] for s in sc[1:-1] if s['id'] not in ('twist', 'cta')]
     assert 'wipe' in tpl_rot or 'zoom' in tpl_rot
-    assert "nx.k==='zoom'){ sc=1+0.7" in page                              # zoom-through on the outgoing shot
+    assert "nx.k==='zoom'){ sc=1+0.8" in page                              # zoom-through on the outgoing shot
     src = (V3 / 'build_index.py').read_text()
     assert "(['zoom'] if LOOK['transition'] != 'zoom' else [])" in src     # zoom always in the rotation
     proj, video = project(tmp_path / 'b', look, shots=sj, episode={'enter': {'twist': 'explode'}})
@@ -463,3 +463,26 @@ def test_one_label_system_thai_no_repeat_in_frame(tmp_path):
     proj, video = project(tmp_path / 'c', LOOK_A, episode={'kicker': 'POV: ทดสอบ'})
     r = build(video)
     assert r.returncode != 0 and 'kicker' in r.stderr
+
+
+def test_polish_abbreviations_units_bounce_zoom(tmp_path):
+    """review round 5: one whitelist of science abbreviations (looks.json label_abbr) for labels, counter prefix/suffix;
+    °F and Latin units refused; bounce stays in the caption box; zoom keeps the old shot rushing in (no fade)."""
+    cat = json.loads((ROOT / 'templates' / 'looks' / 'looks.json').read_text())
+    assert 'DNA' in cat['label_abbr']['ok'] and 'km' not in cat['label_abbr']['ok']
+    good = {'fx': [{'at': 'ช่วงอธิบาย', 'do': 'sticker', 'icon': 'dna', 'label': 'DNA ของลิง'},
+                   {'at': '*หักมุม*เร็ว', 'do': 'counter', 'to': 33, 'suffix': '°C', 'label': 'องศาตอนบ่าย'}]}
+    proj, video = project(tmp_path / 'a', LOOK_A, episode=good)
+    r = build(video)
+    assert r.returncode == 0, r.stderr
+    for bad, msg in (({'at': 'ช่วงอธิบาย', 'do': 'counter', 'to': 92, 'suffix': '°F'}, "suffix '°F'"),
+                     ({'at': 'ช่วงอธิบาย', 'do': 'counter', 'to': 5, 'suffix': ' km'}, "suffix ' km'"),
+                     ({'at': 'ช่วงอธิบาย', 'do': 'sticker', 'icon': 'dna', 'label': 'Cell'}, "'Cell'")):
+        proj, video = project(tmp_path / f'b{len(msg)}', LOOK_A, episode={'fx': [bad]})
+        r = build(video)
+        assert r.returncode != 0 and msg in r.stderr, r.stderr
+    js = (V3 / 'fx.js').read_text()
+    assert "translateY(${f2(-22*(1-a))}px)" in js and '-110*(1-a)' not in js
+    tpl = (V3 / 'index.html.tpl').read_text()
+    assert "nx.k==='zoom'){ sc=1+0.8*eio((t-end)/ZXF); }" in tpl and 'o=eio(u/0.24)' in tpl
+    assert 'ถ้าเป็นคุณ:' in (V3 / 'build_index.py').read_text()
