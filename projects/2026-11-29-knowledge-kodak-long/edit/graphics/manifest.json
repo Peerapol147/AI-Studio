@@ -832,447 +832,447 @@
   "g-timer23.html": {
    "graphic": "G-TIMER23",
    "dur": 6.07,
-   "alpha": false
+   "alpha": true
   },
   "g-crt.html": {
    "graphic": "G-CRT",
    "dur": 3.7,
-   "alpha": false
+   "alpha": true
   },
   "g-37y.html": {
    "graphic": "G-37Y",
    "dur": 4.95,
-   "alpha": false
+   "alpha": true
   },
   "g-hook.html": {
    "graphic": "G-HOOK",
    "dur": 5.83,
-   "alpha": false
+   "alpha": true
   },
   "g-title.html": {
    "graphic": "G-TITLE",
    "dur": 2.75,
-   "alpha": false
+   "alpha": true
   },
   "g-ch01.html": {
    "graphic": "G-CH01",
    "dur": 2.42,
-   "alpha": false
+   "alpha": true
   },
   "g-map-roc.html": {
    "graphic": "G-MAP-ROC",
    "dur": 3.3,
-   "alpha": false
+   "alpha": true
   },
   "g-kodakword.html": {
    "graphic": "G-KODAKWORD",
    "dur": 4.35,
-   "alpha": false
+   "alpha": true
   },
   "g-loop1888.html": {
    "graphic": "G-LOOP1888",
    "dur": 7.93,
-   "alpha": false
+   "alpha": true
   },
   "g-slogan.html": {
    "graphic": "G-SLOGAN",
    "dur": 3.63,
-   "alpha": false
+   "alpha": true
   },
   "g-price.html": {
    "graphic": "G-PRICE",
    "dur": 3.96,
-   "alpha": false
+   "alpha": true
   },
   "g-timeline-focus19002012.html": {
    "graphic": "G-TIMELINE",
    "dur": 3.96,
-   "alpha": false
+   "alpha": true
   },
   "g-ch02.html": {
    "graphic": "G-CH02",
    "dur": 2.54,
-   "alpha": false
+   "alpha": true
   },
   "g-money-step1.html": {
    "graphic": "G-MONEY",
    "dur": 4.26,
-   "alpha": false
+   "alpha": true
   },
   "g-money-step2.html": {
    "graphic": "G-MONEY",
    "dur": 6.51,
-   "alpha": false
+   "alpha": true
   },
   "g-razor-step1.html": {
    "graphic": "G-RAZOR",
    "dur": 5.21,
-   "alpha": false
+   "alpha": true
   },
   "g-razor-step2.html": {
    "graphic": "G-RAZOR",
    "dur": 6.67,
-   "alpha": false
+   "alpha": true
   },
   "g-money-step3.html": {
    "graphic": "G-MONEY",
    "dur": 4.83,
-   "alpha": false
+   "alpha": true
   },
   "g-money-step4.html": {
    "graphic": "G-MONEY",
    "dur": 3.44,
-   "alpha": false
+   "alpha": true
   },
   "g-ch03.html": {
    "graphic": "G-CH03",
    "dur": 3.35,
-   "alpha": false
+   "alpha": true
   },
   "g-ccd.html": {
    "graphic": "G-CCD",
    "dur": 5.9,
-   "alpha": false
+   "alpha": true
   },
   "g-spec-step1.html": {
    "graphic": "G-SPEC",
    "dur": 5.44,
-   "alpha": false
+   "alpha": true
   },
   "g-pixel-step1.html": {
    "graphic": "G-PIXEL",
    "dur": 5.78,
-   "alpha": false
+   "alpha": true
   },
   "g-pixel-step2.html": {
    "graphic": "G-PIXEL",
    "dur": 4.52,
-   "alpha": false
+   "alpha": true
   },
   "g-crt-modewire.html": {
    "graphic": "G-CRT",
    "dur": 3.72,
-   "alpha": false
+   "alpha": true
   },
   "g-quote-sasson.html": {
    "graphic": "G-QUOTE-SASSON",
    "dur": 4.93,
-   "alpha": false
+   "alpha": true
   },
   "g-patent.html": {
    "graphic": "G-PATENT",
    "dur": 6.65,
-   "alpha": false
+   "alpha": true
   },
   "g-key1.html": {
    "graphic": "G-KEY1",
    "dur": 3.44,
-   "alpha": false
+   "alpha": true
   },
   "g-drawer.html": {
    "graphic": "G-DRAWER",
    "dur": 8.34,
-   "alpha": false
+   "alpha": true
   },
   "g-ch04.html": {
    "graphic": "G-CH04",
    "dur": 2.78,
-   "alpha": false
+   "alpha": true
   },
   "g-report-step1.html": {
    "graphic": "G-REPORT",
    "dur": 8.42,
-   "alpha": false
+   "alpha": true
   },
   "g-report-step2.html": {
    "graphic": "G-REPORT",
    "dur": 7.21,
-   "alpha": false
+   "alpha": true
   },
   "g-report-step3.html": {
    "graphic": "G-REPORT",
    "dur": 4.77,
-   "alpha": false
+   "alpha": true
   },
   "g-report-step4.html": {
    "graphic": "G-REPORT",
    "dur": 3.85,
-   "alpha": false
+   "alpha": true
   },
   "g-timeline-focus1981.html": {
    "graphic": "G-TIMELINE",
    "dur": 3.68,
-   "alpha": false
+   "alpha": true
   },
   "g-key2.html": {
    "graphic": "G-KEY2",
    "dur": 3.93,
-   "alpha": false
+   "alpha": true
   },
   "g-ch05.html": {
    "graphic": "G-CH05",
    "dur": 4.0,
-   "alpha": false
+   "alpha": true
   },
   "g-olympic-step1.html": {
    "graphic": "G-OLYMPIC",
    "dur": 4.56,
-   "alpha": false
+   "alpha": true
   },
   "g-olympic-step2.html": {
    "graphic": "G-OLYMPIC",
    "dur": 5.87,
-   "alpha": false
+   "alpha": true
   },
   "g-map-us.html": {
    "graphic": "G-MAP-US",
    "dur": 3.59,
-   "alpha": false
+   "alpha": true
   },
   "g-key3.html": {
    "graphic": "G-KEY3",
    "dur": 3.38,
-   "alpha": false
+   "alpha": true
   },
   "g-ch06.html": {
    "graphic": "G-CH06",
    "dur": 2.73,
-   "alpha": false
+   "alpha": true
   },
   "g-timeline-focus2000.html": {
    "graphic": "G-TIMELINE",
    "dur": 4.03,
-   "alpha": false
+   "alpha": true
   },
   "g-ofoto.html": {
    "graphic": "G-OFOTO",
    "dur": 5.66,
-   "alpha": false
+   "alpha": true
   },
   "g-share-year2004.html": {
    "graphic": "G-SHARE",
    "dur": 8.71,
-   "alpha": false
+   "alpha": true
   },
   "g-share-year2005.html": {
    "graphic": "G-SHARE",
    "dur": 6.12,
-   "alpha": false
+   "alpha": true
   },
   "g-share-yearfade.html": {
    "graphic": "G-SHARE",
    "dur": 4.65,
-   "alpha": false
+   "alpha": true
   },
   "g-nofilm.html": {
    "graphic": "G-NOFILM",
    "dur": 3.3,
-   "alpha": false
+   "alpha": true
   },
   "g-razor-step3.html": {
    "graphic": "G-RAZOR",
    "dur": 7.27,
-   "alpha": false
+   "alpha": true
   },
   "g-razor-step4.html": {
    "graphic": "G-RAZOR",
    "dur": 4.35,
-   "alpha": false
+   "alpha": true
   },
   "g-ch07.html": {
    "graphic": "G-CH07",
    "dur": 2.64,
-   "alpha": false
+   "alpha": true
   },
   "g-squeeze.html": {
    "graphic": "G-SQUEEZE",
    "dur": 8.38,
-   "alpha": false
+   "alpha": true
   },
   "g-ch08.html": {
    "graphic": "G-CH08",
    "dur": 3.26,
-   "alpha": false
+   "alpha": true
   },
   "g-chapter11.html": {
    "graphic": "G-CHAPTER11",
    "dur": 5.62,
-   "alpha": false
+   "alpha": true
   },
   "g-debt.html": {
    "graphic": "G-DEBT",
    "dur": 8.84,
-   "alpha": false
+   "alpha": true
   },
   "g-sale-step1.html": {
    "graphic": "G-SALE",
    "dur": 5.39,
-   "alpha": false
+   "alpha": true
   },
   "g-sale-step2.html": {
    "graphic": "G-SALE",
    "dur": 3.43,
-   "alpha": false
+   "alpha": true
   },
   "g-sale-step3.html": {
    "graphic": "G-SALE",
    "dur": 7.15,
-   "alpha": false
+   "alpha": true
   },
   "g-sale-step4.html": {
    "graphic": "G-SALE",
    "dur": 6.86,
-   "alpha": false
+   "alpha": true
   },
   "g-2012.html": {
    "graphic": "G-2012",
    "dur": 6.16,
-   "alpha": false
+   "alpha": true
   },
   "g-insta.html": {
    "graphic": "G-INSTA",
    "dur": 6.33,
-   "alpha": false
+   "alpha": true
   },
   "g-vs2012-step1.html": {
    "graphic": "G-VS2012",
    "dur": 7.46,
-   "alpha": false
+   "alpha": true
   },
   "g-vs2012-step2.html": {
    "graphic": "G-VS2012",
    "dur": 6.05,
-   "alpha": false
+   "alpha": true
   },
   "g-ch09.html": {
    "graphic": "G-CH09",
    "dur": 3.19,
-   "alpha": false
+   "alpha": true
   },
   "g-filmpeak.html": {
    "graphic": "G-FILMPEAK",
    "dur": 4.67,
-   "alpha": false
+   "alpha": true
   },
   "g-fuji-tl-step1.html": {
    "graphic": "G-FUJI-TL",
    "dur": 6.75,
-   "alpha": false
+   "alpha": true
   },
   "g-5000.html": {
    "graphic": "G-5000",
    "dur": 7.38,
-   "alpha": false
+   "alpha": true
   },
   "g-collagen-step1.html": {
    "graphic": "G-COLLAGEN",
    "dur": 4.33,
-   "alpha": false
+   "alpha": true
   },
   "g-collagen-step2.html": {
    "graphic": "G-COLLAGEN",
    "dur": 5.54,
-   "alpha": false
+   "alpha": true
   },
   "g-collagen-step3.html": {
    "graphic": "G-COLLAGEN",
    "dur": 4.12,
-   "alpha": false
+   "alpha": true
   },
   "g-fuji-tl-step2.html": {
    "graphic": "G-FUJI-TL",
    "dur": 2.49,
-   "alpha": false
+   "alpha": true
   },
   "g-fuji-vs-step1.html": {
    "graphic": "G-FUJI-VS",
    "dur": 4.64,
-   "alpha": false
+   "alpha": true
   },
   "g-fuji-vs-step2.html": {
    "graphic": "G-FUJI-VS",
    "dur": 3.26,
-   "alpha": false
+   "alpha": true
   },
   "g-fuji-vs-step3.html": {
    "graphic": "G-FUJI-VS",
    "dur": 5.84,
-   "alpha": false
+   "alpha": true
   },
   "g-ch10.html": {
    "graphic": "G-CH10",
    "dur": 3.5,
-   "alpha": false
+   "alpha": true
   },
   "g-debate-step1.html": {
    "graphic": "G-DEBATE",
    "dur": 2.96,
-   "alpha": false
+   "alpha": true
   },
   "g-debate-step2.html": {
    "graphic": "G-DEBATE",
    "dur": 3.92,
-   "alpha": false
+   "alpha": true
   },
   "g-crt-modeblur.html": {
    "graphic": "G-CRT",
    "dur": 5.87,
-   "alpha": false
+   "alpha": true
   },
   "g-pixel-step3.html": {
    "graphic": "G-PIXEL",
    "dur": 4.18,
-   "alpha": false
+   "alpha": true
   },
   "g-debate-step3.html": {
    "graphic": "G-DEBATE",
    "dur": 5.23,
-   "alpha": false
+   "alpha": true
   },
   "g-ecosys.html": {
    "graphic": "G-ECOSYS",
    "dur": 5.14,
-   "alpha": false
+   "alpha": true
   },
   "g-summary-step1.html": {
    "graphic": "G-SUMMARY",
    "dur": 5.47,
-   "alpha": false
+   "alpha": true
   },
   "g-summary-step2.html": {
    "graphic": "G-SUMMARY",
    "dur": 5.21,
-   "alpha": false
+   "alpha": true
   },
   "g-summary-step3.html": {
    "graphic": "G-SUMMARY",
    "dur": 3.03,
-   "alpha": false
+   "alpha": true
   },
   "g-ch11.html": {
    "graphic": "G-CH11",
    "dur": 2.51,
-   "alpha": false
+   "alpha": true
   },
   "g-37y-gap50y-to.html": {
    "graphic": "G-37Y",
    "dur": 4.33,
-   "alpha": false
+   "alpha": true
   },
   "g-diptych.html": {
    "graphic": "G-DIPTYCH",
    "dur": 5.87,
-   "alpha": false
+   "alpha": true
   },
   "g-drawer-modeend.html": {
    "graphic": "G-DRAWER",
    "dur": 3.11,
-   "alpha": false
+   "alpha": true
   },
   "g-endq.html": {
    "graphic": "G-ENDQ",
    "dur": 16.0,
-   "alpha": false
+   "alpha": true
   }
  },
  "labels": "labels.batch.json (render: --format mov --batch)",

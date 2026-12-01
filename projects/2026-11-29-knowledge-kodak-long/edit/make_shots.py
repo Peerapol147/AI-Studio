@@ -464,6 +464,16 @@ def main():
             "chapter": chap, "type": typ, "asset": asset, "visual": vis, "motion": move,
             "transition_in": trans, "labels": lab, "text": text, "notes": note,
         })
+    # ฟุตเทจเป็นแกน: กราฟิก/การ์ด = overlay พื้นโปร่งใส วางทับ "under" (ฟุตเทจ/ภาพในบทเดียวกันที่ใกล้ที่สุด เบลอ+มืดลง)
+    for s in shots:
+        if s["type"] in ("graphic", "chart", "map", "card"):
+            pool = [o for o in shots if o["chapter"] == s["chapter"] and o["type"] in ("archive", "news")] or \
+                   [o for o in shots if o["type"] in ("archive", "news")]
+            near = min(pool, key=lambda o: abs(o["start"] - s["start"]))
+            ph = [o for o in shots if o["chapter"] == s["chapter"] and o["type"] == "photo"]
+            alt = min(ph, key=lambda o: abs(o["start"] - s["start"]))["asset"] if ph else None
+            s["under"] = {"asset": near["asset"], "how": "ช่วงอื่นของคลิปเดียวกัน (ไม่ซ้ำวินาทีที่ใช้ใน " + near["id"] + ") เบลอ 12-20px มืดลง 40-55% ซูมช้า",
+                          "fallback": alt}
     # ตรวจ
     assert shots[0]["start"] == 0
     longs = [s for s in shots if s["dur"] > 8.5]
@@ -503,16 +513,17 @@ def main():
            f"{fmt(VIDEO_END)} (เสียงจบ {fmt(VOICE_END)} + การ์ดคำถาม/end screen 10 วิ)", "",
            f"สรุป: {stats['shots']} ช็อต เฉลี่ย {stats['mean']} วิ (มัธยฐาน {stats['median']}) · ชนิด {stats['by_type']}",
            f"ฟุตเทจยืม (วิรวมต่อ ID, แต่ละครั้ง ≤8 วิ): {stats['borrowed_seconds']}", "",
-           "ชนิด: archive/news = ฟุตเทจยืม (ดู `fetch-list.md`) · photo = ภาพนิ่ง `stills/` (Ken Burns) · graphic/chart/map/card = `graphics/` (HyperFrames)",
+           "ชนิด: archive/news = ฟุตเทจยืม (ดู `fetch-list.md`) · photo = ภาพนิ่ง `stills/` (Ken Burns) · graphic/chart/map/card = `graphics/` (HyperFrames, **พื้นโปร่งใส** วางทับฟุตเทจในคอลัมน์ 'พื้นใต้กราฟิก' = ฟุตเทจ / ภาพนิ่งสำรอง เบลอ+มืด — ฟุตเทจเป็นแกน ห้ามพื้นเรียบ >2 วิ)",
+"ฟอนต์: Kanit 800 = หัวข้อ/การ์ดบท/ตัวเลข · IBM Plex Sans Thai 600 = ซับ (ขาว+เงานุ่ม) และป้าย · ฟุตเทจยืมใช้ความยาวตามช็อต (ไม่จำกัด 5-8 วิ ตามคำสั่งห้องวางแผน) · SFX ≤1 ครั้ง/4-6 วิ ช่วงเล่าเรื่อง -10~-14 dB ใต้เสียงพูด",
            "ป้าย = ระบบเดียว (`graphics/label.html`, โทน year/place/name/warn/fuji) อยู่มุมล่างซ้ายเหนือซับ · ซับ = `subs.srt` (นิ่ง ไม่เด้ง ล่างกลาง) · ⚠️ = ให้ผู้ใช้ฟังเช็ก",
            "ทรานซิชัน: cut ค่าเริ่มต้น · whip = เปลี่ยนเวลา/สถานที่ · zoom = พาเข้าใกล้/เข้าข้างใน · flash = เฉลย/กุญแจ · fade เฉพาะต้น/ท้ายคลิป", ""]
     cur = None
     for s in shots:
         if s["chapter"] != cur:
             cur = s["chapter"]
-            out += ["", f"## {CH[cur]}", "", "| # | เวลา | วิ | ชนิด | asset | ภาพ | การเคลื่อน | เข้า | ป้าย | เสียงพูด | หมายเหตุ |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+            out += ["", f"## {CH[cur]}", "", "| # | เวลา | วิ | ชนิด | asset | ภาพ | พื้นใต้กราฟิก | การเคลื่อน | เข้า | ป้าย | เสียงพูด | หมายเหตุ |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         lab = "<br>".join(f"{l['text']} ({l['tone']})" for l in s["labels"]) or "—"
-        out.append(f"| {s['id']} | {fmt(s['start'])}-{fmt(s['end'])} | {s['dur']:.1f} | {s['type']} | {s['asset']} | {s['visual']} | {s['motion']} | {s['transition_in']} | {lab} | {s['text']} | {s['notes'] or ''} |")
+        out.append(f"| {s['id']} | {fmt(s['start'])}-{fmt(s['end'])} | {s['dur']:.1f} | {s['type']} | {s['asset']} | {s['visual']} | {(s['under']['asset'] + (' / ' + s['under']['fallback'] if s['under']['fallback'] else '')) if 'under' in s else '—'} | {s['motion']} | {s['transition_in']} | {lab} | {s['text']} | {s['notes'] or ''} |")
     flags = [c for c in cues if c["flag"]]
     out += ["", "## ซับที่ต้องฟังเช็ก", ""] + [f"- {fmt(c['start'])} · แถว {c['row']}: {c['text']}" for c in flags]
     open(os.path.join(HERE, "shots.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")

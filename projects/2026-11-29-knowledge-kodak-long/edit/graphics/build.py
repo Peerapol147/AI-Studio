@@ -22,7 +22,7 @@ GOLD, RED, CREAM, TEAL, MUTED, INK = "#F5B700", "#E0352B", "#F4EBDD", "#1FA88F",
 
 FONTS = "".join(
     f"@font-face{{font-family:'{fam}';src:url('assets/fonts/{fn}-{sc}-{w}-normal.woff2') format('woff2');font-weight:{w};unicode-range:{ur};}}"
-    for fam, fn, ws in (("Prompt", "prompt", (400, 700, 900)), ("Mitr", "mitr", (500, 700)))
+    for fam, fn, ws in (("Kanit", "kanit", (800,)), ("Plex", "ibm-plex-sans-thai", (600,)), ("Mitr", "mitr", (500, 700)))
     for w in ws
     for sc, ur in (("thai", "U+0E01-0E5B,U+200C-200D,U+25CC"), ("latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"))
 )
@@ -30,20 +30,21 @@ FONTS = "".join(
 BASE_CSS = FONTS + f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:1920px;height:1080px;overflow:hidden;background:transparent}}
-body{{font-family:'Prompt',sans-serif;color:{CREAM}}}
+body{{font-family:Plex,sans-serif;color:{CREAM}}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden}}
 .full{{position:absolute;inset:0}}
-.bgk{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#2a2320 0%,#171311 55%,#0b0909 100%)}}
+.scrim{{position:absolute;inset:0;background:rgba(12,10,9,.58)}}
+.scrim2{{position:absolute;inset:0;background:rgba(12,10,9,.74)}}
 .grain{{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}}
 .vig{{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}}
 .abs{{position:absolute}}
-.t-h{{font-weight:900;letter-spacing:-.01em;line-height:1.15}}
-.t-b{{font-weight:700;line-height:1.3}}
-.t-s{{font-weight:400;line-height:1.35;color:#CFC4B2}}
+.t-h{{font-family:Kanit;font-weight:800;letter-spacing:0;line-height:1.25;padding-top:.04em}}
+.t-b{{font-family:Plex;font-weight:600;line-height:1.4}}
+.t-s{{font-family:Plex;font-weight:600;line-height:1.4;color:#CFC4B2}}
 .gold{{color:{GOLD}}}.red{{color:{RED}}}.teal{{color:{TEAL}}}.muted{{color:{MUTED}}}
 .card{{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}}
-.src{{position:absolute;right:110px;bottom:70px;font:400 24px 'Prompt';color:#9C9182}}
-.tag{{display:inline-block;padding:10px 26px;border-radius:12px;font:700 40px 'Prompt'}}
+.src{{position:absolute;right:110px;bottom:70px;font:600 24px Plex;color:#9C9182}}
+.tag{{display:inline-block;padding:10px 26px;border-radius:12px;font:600 40px Plex}}
 """
 
 
@@ -83,16 +84,17 @@ def img(sid, cls="", style="", alt=""):
         return f'<img class="{cls}" src="{p}" style="object-fit:cover;{style}" alt="{esc(alt or sid)}">'
     # ยังไม่มีภาพ: กล่องสำรอง (build เตือน)
     MISSING.add(sid)
-    return f'<div class="{cls}" style="background:#3a322c;display:flex;align-items:center;justify-content:center;font:700 34px Prompt;color:#9c9182;{style}">[{esc(sid)}]</div>'
+    return f'<div class="{cls}" style="background:#3a322c;display:flex;align-items:center;justify-content:center;font:600 34px Plex;color:#9c9182;{style}">[{esc(sid)}]</div>'
 
 
 MISSING = set()
 
 
-def bg_layers(photo=None, dark=0.42):
+def bg_layers(photo=None, dark=0.42, strong=False):
+    """พื้นโปร่งใส: ฟุตเทจ (shots.json "under") วิ่งอยู่ข้างใต้ กราฟิกมีแค่ม่านมืด+grain+vignette ให้อ่านออก"""
     b = blurred_bg(photo, dark) if photo else None
-    lay = f'<img class="full" src="{b}" style="object-fit:cover" alt="">' if b else '<div class="bgk"></div>'
-    return lay + '<div class="grain"></div><div class="vig"></div>'
+    lay = f'<img class="full" src="{b}" style="object-fit:cover;opacity:.55" alt="">' if b else ''
+    return lay + f'<div class="{"scrim2" if strong else "scrim"}"></div><div class="grain"></div><div class="vig"></div>'
 
 
 class TL:
@@ -130,7 +132,7 @@ def KBURNS(tl, sel, dur, a=1.0, b=1.08, x0=0, x1=0, y0=0, y1=0):
 
 
 def page(name, dur, body, tl, css="", alpha=False, title=""):
-    bgcss = "" if alpha else f"#root{{background:{INK}}}"
+    bgcss = ""  # ทุกไฟล์พื้นโปร่งใส (เรนเดอร์ --format mov) วางทับฟุตเทจ
     doc = f"""<!doctype html>
 <html lang="th">
 <head>
@@ -202,17 +204,17 @@ CHAPTERS = {  # FACT: ช่วงปีตาม research/factcheck
 
 def chapter(gid, dur, p):
     n, title, years, col = CHAPTERS[gid]
-    body = bg_layers() + filmstrip("fs1") + filmstrip("fs2") + f"""
-<div class="abs" id="num" style="right:150px;top:250px;font:900 520px/1 'Prompt';color:{col};opacity:.14">{n:02d}</div>
-<div class="abs" id="lab" style="left:170px;top:400px;font:700 44px 'Prompt';color:{col};letter-spacing:.06em">บทที่ {n}</div>
+    body = bg_layers(strong=True) + filmstrip("fs1") + filmstrip("fs2") + f"""
+<div class="abs" id="num" style="right:150px;top:250px;font:800 520px/1 Kanit;color:{col};opacity:.10">{n:02d}</div>
+<div class="abs" id="lab" style="left:170px;top:400px;font:600 44px Plex;color:{col};letter-spacing:.06em">บทที่ {n}</div>
 <div class="abs t-h" id="ttl" style="left:166px;top:460px;font-size:150px;color:{CREAM}">{esc(title)}</div>
 <div class="abs" id="bar" style="left:170px;top:680px;width:520px;height:8px;background:{col};transform-origin:left"></div>
-<div class="abs" id="yrs" style="left:170px;top:712px;font:700 52px 'Prompt';color:#D9CDB8">{esc(years)}</div>"""
+<div class="abs" id="yrs" style="left:170px;top:712px;font:600 52px Plex;color:#D9CDB8">{esc(years)}</div>"""
     css = ".fs1{left:0;top:58px}.fs2{left:0;bottom:58px}"
     tl = TL()
     tl.ft(".fs1", {"x": 0}, {"x": -640, "duration": dur, "ease": "none"}, 0)
     tl.ft(".fs2", {"x": -640}, {"x": 0, "duration": dur, "ease": "none"}, 0)
-    tl.ft("#num", {"opacity": 0, "x": 120}, {"opacity": .14, "x": 0, "duration": .7, "ease": "power3.out"}, 0)
+    tl.ft("#num", {"opacity": 0, "x": 120}, {"opacity": .10, "x": 0, "duration": .7, "ease": "power3.out"}, 0)
     tl.ft("#ttl", {"opacity": 0, "x": 180, "skewX": -12}, {"opacity": 1, "x": 0, "skewX": 0, "duration": .45, "ease": "expo.out"}, .08)
     IN(tl, "#lab", .05, y=20, d=.35)
     tl.ft("#bar", {"scaleX": 0}, {"scaleX": 1, "duration": .6, "ease": "power3.inOut"}, .25)
@@ -254,7 +256,7 @@ for _n in (1, 2, 3):
 @reg("G-TITLE")
 def title(gid, dur, p):
     body = bg_layers("S06", .3) + filmstrip("fs1") + f"""
-<div class="abs" id="kick" style="left:0;width:1920px;top:300px;text-align:center;font:700 46px 'Prompt';color:{GOLD};letter-spacing:.08em">ไล่ทีละช่วง</div>
+<div class="abs" id="kick" style="left:0;width:1920px;top:300px;text-align:center;font:600 46px Plex;color:{GOLD};letter-spacing:.08em">ไล่ทีละช่วง</div>
 <div class="abs t-h" id="t1" style="left:0;width:1920px;top:370px;text-align:center;font-size:120px">ทำไม Kodak ล้มละลาย</div>
 <div class="abs t-h" id="t2" style="left:0;width:1920px;top:520px;text-align:center;font-size:84px;color:{GOLD}">ทั้งที่คิดกล้องดิจิทัลเอง</div>
 <div class="abs t-b" id="t3" style="left:0;width:1920px;top:690px;text-align:center;font-size:40px;color:#CFC4B2">+ อีกบริษัทที่โดนแบบเดียวกัน แต่รอด (ดูตอนท้าย)</div>"""
@@ -466,7 +468,7 @@ def loop1888(gid, dur, p):
 @reg("G-SLOGAN")
 def slogan(gid, dur, p):
     body = bg_layers("S03", .3) + f"""
-<div class="abs" style="left:240px;top:250px;font:900 260px/1 'Prompt';color:{GOLD};opacity:.5">“</div>
+<div class="abs" style="left:240px;top:250px;font:800 260px/1 Kanit;color:{GOLD};opacity:.5">“</div>
 <div class="abs t-h" id="q1" style="left:0;width:1920px;top:360px;text-align:center;font-size:110px">คุณแค่กดปุ่ม</div>
 <div class="abs t-h" id="q2" style="left:0;width:1920px;top:500px;text-align:center;font-size:110px;color:{GOLD}">ที่เหลือเราจัดการเอง</div>
 <div class="abs t-s" id="en" style="left:0;width:1920px;top:690px;text-align:center;font-size:40px;font-style:italic">“You press the button, we do the rest.”</div>
@@ -485,10 +487,10 @@ def price(gid, dur, p):
 <div class="abs card" id="ad" style="left:250px;top:120px;width:720px;height:840px">{img('S05', 'full', 'width:100%;height:100%')}</div>
 <div class="abs" id="tag1" style="left:1080px;top:230px;transform-origin:50% 0">
  <div style="width:520px;height:240px;border-radius:26px;background:{GOLD};color:{INK};text-align:center;padding-top:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
- <div style="font:700 40px 'Prompt'">กล้อง Brownie</div><div style="font:900 120px/1.05 'Prompt'">$1</div></div></div>
+ <div style="font:600 40px Plex">กล้อง Brownie</div><div style="font:800 120px/1.05 Kanit">$1</div></div></div>
 <div class="abs" id="tag2" style="left:1150px;top:560px;transform-origin:50% 0">
  <div style="width:440px;height:220px;border-radius:26px;background:{CREAM};color:{INK};text-align:center;padding-top:20px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
- <div style="font:700 38px 'Prompt'">ฟิล์มม้วนละ</div><div style="font:900 104px/1.05 'Prompt'">15¢</div></div></div>
+ <div style="font:600 38px Plex">ฟิล์มม้วนละ</div><div style="font:800 104px/1.05 Kanit">15¢</div></div></div>
 <div class="src">ปี 1900</div>"""
     tl = TL()
     tl.ft("#ad", {"scale": 1}, {"scale": 1.05, "duration": dur, "ease": "none"}, 0)
@@ -514,8 +516,8 @@ def timeline(gid, dur, p):
         hot = y in focus
         col = RED if (hot and y == 2012) else (GOLD if hot else "#8a7d6e")
         pts += (f'<div class="abs pt{" hot" if hot else ""}" style="left:{X(y)-12:.0f}px;top:528px;width:24px;height:24px;border-radius:50%;background:{col}"></div>'
-                f'<div class="abs" style="left:{X(y)-160:.0f}px;width:320px;top:{430 if hot else 455}px;text-align:center;font:900 {64 if hot else 40}px Prompt;color:{col}">{y}</div>'
-                f'<div class="abs" style="left:{X(y)-160:.0f}px;width:320px;top:580px;text-align:center;font:{700 if hot else 400} {34 if hot else 26}px Prompt;color:{CREAM if hot else "#9c9182"}">{t}</div>')
+                f'<div class="abs" style="left:{X(y)-160:.0f}px;width:320px;top:{430 if hot else 455}px;text-align:center;font:800 {64 if hot else 40}px Kanit;color:{col}">{y}</div>'
+                f'<div class="abs" style="left:{X(y)-160:.0f}px;width:320px;top:580px;text-align:center;font:600 {34 if hot else 26}px Plex;color:{CREAM if hot else "#9c9182"}">{t}</div>')
     body = bg_layers() + f"""
 <div class="abs" id="track" style="left:0;top:0;width:{x0*2+span}px;height:1080px">
 <div class="abs" style="left:{x0}px;top:537px;width:{span}px;height:6px;background:#4d4239"></div>{pts}</div>"""
@@ -542,12 +544,12 @@ def money(gid, dur, p):
         for i, (n, x) in enumerate(items):
             body += f'<div class="abs card it" id="it{i}" style="left:{x-140}px;top:300px;width:280px;height:200px;background:#3a2f22;border:3px solid {GOLD};text-align:center;padding-top:60px"><div class="t-b" style="font-size:40px">{n}</div></div>'
             body += f'<div class="abs arr" id="ar{i}" style="left:{x-4}px;top:510px;width:8px;height:170px;background:{GOLD};transform-origin:top"></div>'
-        body += f'<div class="abs card" id="k" style="left:560px;top:690px;width:800px;height:170px;background:{GOLD};color:{INK};text-align:center;padding-top:28px"><div style="font:900 84px Prompt">Kodak</div></div>'
+        body += f'<div class="abs card" id="k" style="left:560px;top:690px;width:800px;height:170px;background:{GOLD};color:{INK};text-align:center;padding-top:28px"><div style="font:800 84px Kanit">Kodak</div></div>'
         body += f'<div class="abs t-b" id="ks" style="left:560px;top:880px;width:800px;text-align:center;font-size:36px;color:{GOLD}">ขายเองทั้งหมด</div>'
     if st >= 3:
         body += f'<svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="loop" d="M1360 780 C1760 780 1760 250 1440 250" fill="none" stroke="{GOLD}" stroke-width="6" stroke-dasharray="16 12"/></svg>'
         for i in range(6):
-            body += f'<div class="abs coin" id="c{i}" style="left:0;top:0;width:54px;height:54px;border-radius:50%;background:{GOLD};border:4px solid #ffdf6e;color:{INK};font:900 30px/46px Prompt;text-align:center">$</div>'
+            body += f'<div class="abs coin" id="c{i}" style="left:0;top:0;width:54px;height:54px;border-radius:50%;background:{GOLD};border:4px solid #ffdf6e;color:{INK};font:800 30px/46px Kanit;text-align:center">$</div>'
     if st >= 4:
         body += f'<svg class="abs" id="crack" style="left:560px;top:690px" width="800" height="170"><path d="M380 0 L350 50 L420 80 L370 130 L400 170" fill="none" stroke="{INK}" stroke-width="10"/></svg>'
         body += f'<div class="abs t-h" id="qm" style="left:1500px;top:640px;font-size:220px;color:{RED}">?</div>'
@@ -642,7 +644,7 @@ def spec(gid, dur, p):
 <div class="abs card" id="toa" style="left:1060px;top:300px;width:620px;height:440px">{img('S23', 'full', 'width:100%;height:100%')}</div>
 <div class="abs t-b" style="left:200px;top:760px;width:760px;text-align:center;font-size:40px" id="l1">กล้องต้นแบบ 1975</div>
 <div class="abs t-b" style="left:1060px;top:760px;width:620px;text-align:center;font-size:40px;color:#b8ab97" id="l2">เครื่องปิ้งขนมปัง</div>
-<div class="abs" id="kg" style="left:760px;top:830px;width:400px;height:150px;border-radius:24px;background:{GOLD};color:{INK};text-align:center;font:900 96px/150px Prompt">3.6 กก.</div>"""
+<div class="abs" id="kg" style="left:760px;top:830px;width:400px;height:150px;border-radius:24px;background:{GOLD};color:{INK};text-align:center;font:800 96px/150px Kanit">3.6 กก.</div>"""
     tl = TL()
     tl.ft("#cam", {"x": -300, "opacity": 0}, {"x": 0, "opacity": 1, "duration": .5, "ease": "power3.out"}, 0)
     tl.ft("#toa", {"x": 300, "opacity": 0}, {"x": 0, "opacity": 1, "duration": .5, "ease": "power3.out"}, 2.6)
@@ -695,7 +697,7 @@ def pixel(gid, dur, p):
 def quote_sasson(gid, dur, p):
     # FACT: คำเล่าของ Sasson ภายหลัง (NYT 2015, BI/AOL 2015) ไม่ใช่บันทึกการประชุม — factcheck ข้อ 5
     body = bg_layers("S07", .28) + f"""
-<div class="abs" style="left:260px;top:260px;font:900 240px/1 'Prompt';color:{GOLD};opacity:.5">“</div>
+<div class="abs" style="left:260px;top:260px;font:800 240px/1 Kanit;color:{GOLD};opacity:.5">“</div>
 <div class="abs t-h" id="q1" style="left:0;width:1920px;top:380px;text-align:center;font-size:104px">ขายได้ก็จริง</div>
 <div class="abs t-h" id="q2" style="left:0;width:1920px;top:520px;text-align:center;font-size:104px;color:{RED}">แต่ไม่ควรขาย</div>
 <div class="abs t-b" id="who" style="left:0;width:1920px;top:700px;text-align:center;font-size:40px;color:#CFC4B2">ท่าทีผู้บริหาร · ตามคำเล่าของ Steve Sasson</div>"""
@@ -712,7 +714,7 @@ def patent(gid, dur, p):
     body = bg_layers() + f"""
 <div class="abs card" id="doc" style="left:560px;top:90px;width:800px;height:900px;background:#efe6d2">{img('S08', 'full', 'width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply')}</div>
 <div class="abs t-b" id="no" style="left:120px;top:200px;width:420px;font-size:44px">US Patent<br><span class="gold" style="font-size:60px">4,131,919</span><br><span class="t-s" style="font-size:32px">“Electronic still camera”<br>26 ธ.ค. 1978</span></div>
-<div class="abs" id="stamp" style="left:1180px;top:640px;padding:18px 34px;border:10px solid {RED};border-radius:18px;color:{RED};font:900 76px Prompt;transform:rotate(-12deg)">ไม่ได้วางขาย</div>"""
+<div class="abs" id="stamp" style="left:1180px;top:640px;padding:18px 34px;border:10px solid {RED};border-radius:18px;color:{RED};font:800 76px Kanit;transform:rotate(-12deg)">ไม่ได้วางขาย</div>"""
     tl = TL()
     tl.ft("#doc", {"scale": 1, "y": 40, "opacity": 0}, {"scale": 1.06, "y": 0, "opacity": 1, "duration": dur, "ease": "power1.out"}, 0)
     IN(tl, "#no", .4, x=-40, y=0, d=.4)
@@ -750,16 +752,16 @@ def report(gid, dur, p):
     # FACT: รายงาน Barabba 1981: ดิจิทัลแทนฟิล์มได้ แต่ช่วงแรกจำกัด (Mui/Forbes 2012; HBS D3)
     body = bg_layers()
     body += f"""<div class="abs card" id="fold" style="left:310px;top:110px;width:1300px;height:860px;background:#e9dfc8;color:{INK}">
-<div style="position:absolute;left:60px;top:40px;font:700 34px Prompt;color:#7c6d5a">รายงานลับภายใน · 1981</div>
-<div style="position:absolute;left:60px;top:90px;font:900 64px Prompt">ฝ่ายวิจัยตลาด: อนาคตของดิจิทัล</div>
+<div style="position:absolute;left:60px;top:40px;font:600 34px Plex;color:#7c6d5a">รายงานลับภายใน · 1981</div>
+<div style="position:absolute;left:60px;top:90px;font:800 64px Kanit">ฝ่ายวิจัยตลาด: อนาคตของดิจิทัล</div>
 <div style="position:absolute;left:60px;top:190px;width:1180px;height:4px;background:#b9ab92"></div>"""
     if st >= 2:
         body += f"""<div id="bad" style="position:absolute;left:60px;top:240px;width:560px;height:420px;border-radius:20px;background:#f6d9d5;border:5px solid {RED};padding:30px">
-<div style="font:900 56px Prompt;color:{RED}">ข่าวร้าย</div><div style="font:700 40px/1.35 Prompt;margin-top:16px">สักวันดิจิทัล<br>จะแทนฟิล์มได้จริง</div></div>
+<div style="font:800 56px Kanit;color:{RED}">ข่าวร้าย</div><div style="font:600 40px/1.35 Plex;margin-top:16px">สักวันดิจิทัล<br>จะแทนฟิล์มได้จริง</div></div>
 <div id="good" style="position:absolute;left:680px;top:240px;width:560px;height:420px;border-radius:20px;background:#dff0ea;border:5px solid {TEAL};padding:30px">
-<div style="font:900 56px Prompt;color:{TEAL}">ข่าวดี</div><div style="font:700 40px/1.35 Prompt;margin-top:16px">ช่วงแรกคนยังใช้น้อย<br>ยังไม่ใช่ภัยใกล้ตัว</div></div>"""
+<div style="font:800 56px Kanit;color:{TEAL}">ข่าวดี</div><div style="font:600 40px/1.35 Plex;margin-top:16px">ช่วงแรกคนยังใช้น้อย<br>ยังไม่ใช่ภัยใกล้ตัว</div></div>"""
     if st >= 4:
-        body += f'<div id="stamp" style="position:absolute;left:380px;top:690px;padding:10px 40px;border:10px solid {RED};border-radius:16px;color:{RED};font:900 84px Prompt;transform:rotate(-6deg)">“ยังมีเวลา”</div>'
+        body += f'<div id="stamp" style="position:absolute;left:380px;top:690px;padding:10px 40px;border:10px solid {RED};border-radius:16px;color:{RED};font:800 84px Kanit;transform:rotate(-6deg)">“ยังมีเวลา”</div>'
     body += "</div>"
     if st >= 4:
         body += f'<svg class="abs" id="hg" style="left:1650px;top:560px" width="160" height="240" viewBox="0 0 160 240"><path d="M20 10 H140 M20 230 H140 M30 10 C30 90 130 110 130 120 C130 130 30 150 30 230 M130 10 C130 90 30 110 30 120 C30 130 130 150 130 230" fill="none" stroke="{GOLD}" stroke-width="10"/><path d="M60 200 L100 200 L80 160 Z" fill="{GOLD}"/></svg>'
@@ -816,10 +818,10 @@ def ofoto(gid, dur, p):
     body = bg_layers() + f"""
 <div class="abs card" id="win" style="left:310px;top:170px;width:1300px;height:760px;background:#f1ece3;color:{INK}">
  <div style="height:70px;background:#d5cdbf;display:flex;align-items:center;padding-left:30px;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#e0352b"></span><span style="width:22px;height:22px;border-radius:50%;background:#f5b700"></span><span style="width:22px;height:22px;border-radius:50%;background:#1fa88f"></span>
- <div id="url" style="margin-left:40px;width:800px;height:44px;border-radius:22px;background:#fff;font:400 28px/44px Prompt;padding-left:24px;color:#555">เว็บฝากรูปออนไลน์</div></div>
- <div id="n1" style="position:absolute;left:0;width:1300px;top:250px;text-align:center;font:900 130px Prompt">Ofoto</div>
- <div id="n2" style="position:absolute;left:0;width:1300px;top:250px;text-align:center;font:900 130px Prompt;color:#b8860b">Kodak Gallery</div>
- <div id="yr" style="position:absolute;left:0;width:1300px;top:460px;text-align:center;font:700 44px Prompt;color:#6b5e52">ซื้อปี 2001 → เปลี่ยนชื่อภายหลัง</div>
+ <div id="url" style="margin-left:40px;width:800px;height:44px;border-radius:22px;background:#fff;font:600 28px/44px Plex;padding-left:24px;color:#555">เว็บฝากรูปออนไลน์</div></div>
+ <div id="n1" style="position:absolute;left:0;width:1300px;top:250px;text-align:center;font:800 130px Kanit">Ofoto</div>
+ <div id="n2" style="position:absolute;left:0;width:1300px;top:250px;text-align:center;font:800 130px Kanit;color:#b8860b">Kodak Gallery</div>
+ <div id="yr" style="position:absolute;left:0;width:1300px;top:460px;text-align:center;font:600 44px Plex;color:#6b5e52">ซื้อปี 2001 → เปลี่ยนชื่อภายหลัง</div>
  <div style="position:absolute;left:150px;top:560px;display:flex;gap:30px">""" + "".join(f'<div style="width:220px;height:150px;border-radius:12px;background:#c9bfae"></div>' for _ in range(4)) + """</div>
 </div>
 <div class="src">หน้าเว็บจำลอง</div>"""
@@ -890,7 +892,7 @@ def nofilm(gid, dur, p):
 @reg("G-SQUEEZE")
 def squeeze(gid, dur, p):
     body = bg_layers() + f"""
-<div class="abs card" id="kod" style="left:760px;top:330px;width:400px;height:400px;background:{GOLD};color:{INK};text-align:center;padding-top:140px;font:900 90px Prompt">Kodak</div>
+<div class="abs card" id="kod" style="left:760px;top:330px;width:400px;height:400px;background:{GOLD};color:{INK};text-align:center;padding-top:140px;font:800 90px Kanit">Kodak</div>
 <div class="abs card" id="film" style="left:150px;top:300px;width:460px;height:460px;background:#2d2621;border:4px solid #6b5e52;text-align:center;padding-top:30px">{img('S20', '', 'width:400px;height:320px;border-radius:14px')}<div class="t-b" style="font-size:44px;margin-top:20px">ธุรกิจฟิล์ม</div></div>
 <div class="abs card" id="dig" style="left:1310px;top:300px;width:460px;height:460px;background:#2d2621;border:4px solid #6b5e52;text-align:center;padding-top:30px">{img('S11', '', 'width:400px;height:320px;border-radius:14px')}<div class="t-b" style="font-size:44px;margin-top:20px">กล้องดิจิทัล</div></div>
 <div class="abs card" id="ph" style="left:1830px;top:330px;width:300px;height:400px">{img('S29', 'full', 'width:100%;height:100%')}</div>
@@ -962,11 +964,11 @@ def sale(gid, dur, p):
     body = bg_layers()
     tl = TL()
     if st in (1, 2):
-        body += f"""<div class="abs card" id="w" style="left:260px;top:220px;width:900px;height:560px;background:#f1ece3;color:{INK};text-align:center;padding-top:190px;font:900 100px Prompt">Kodak Gallery</div>
+        body += f"""<div class="abs card" id="w" style="left:260px;top:220px;width:900px;height:560px;background:#f1ece3;color:{INK};text-align:center;padding-top:190px;font:800 100px Kanit">Kodak Gallery</div>
 <div class="abs t-b" id="to" style="left:1200px;top:430px;font-size:56px">→ Shutterfly</div>
-<div class="abs" id="st" style="left:420px;top:520px;padding:10px 40px;border:10px solid {RED};border-radius:16px;color:{RED};font:900 84px Prompt;transform:rotate(-8deg)">ขายแล้ว</div>"""
+<div class="abs" id="st" style="left:420px;top:520px;padding:10px 40px;border:10px solid {RED};border-radius:16px;color:{RED};font:800 84px Kanit;transform:rotate(-8deg)">ขายแล้ว</div>"""
         if st == 2:
-            body += f'<div class="abs" id="pt" style="left:1200px;top:560px;width:520px;height:220px;border-radius:26px;background:{GOLD};color:{INK};text-align:center;padding-top:30px;transform-origin:50% 0"><div style="font:700 36px Prompt">ราคาแค่ราว</div><div style="font:900 100px/1.1 Prompt">24 ล้าน$</div></div>'
+            body += f'<div class="abs" id="pt" style="left:1200px;top:560px;width:520px;height:220px;border-radius:26px;background:{GOLD};color:{INK};text-align:center;padding-top:30px;transform-origin:50% 0"><div style="font:600 36px Plex">ราคาแค่ราว</div><div style="font:800 100px/1.1 Kanit">24 ล้าน$</div></div>'
         if st == 1:
             IN(tl, "#w", 0, d=.4)
             IN(tl, "#to", .9, x=-40, y=0, d=.4)
@@ -976,7 +978,7 @@ def sale(gid, dur, p):
     elif st == 3:
         pages = "".join(f'<div class="abs pg" style="left:{300+i*14}px;top:{640-i*26}px;width:560px;height:180px;border-radius:10px;background:#efe6d2;border:2px solid #b9ab92"></div>' for i in range(14))
         body += pages + f"""<div class="abs t-h" id="cnt" style="left:1180px;top:260px;font-size:84px">สิทธิบัตร<br><span class="gold">พันกว่าฉบับ</span></div>
-<div class="abs" id="pt" style="left:1180px;top:600px;width:600px;height:220px;border-radius:26px;background:{GOLD};color:{INK};text-align:center;padding-top:30px"><div style="font:700 36px Prompt">ได้เงินมาแค่ราว</div><div style="font:900 100px/1.1 Prompt">525 ล้าน$</div></div>"""
+<div class="abs" id="pt" style="left:1180px;top:600px;width:600px;height:220px;border-radius:26px;background:{GOLD};color:{INK};text-align:center;padding-top:30px"><div style="font:600 36px Plex">ได้เงินมาแค่ราว</div><div style="font:800 100px/1.1 Kanit">525 ล้าน$</div></div>"""
         tl.js("tl.fromTo('.pg',{y:-600,opacity:0},{y:0,opacity:1,duration:.3,stagger:.08,ease:'power2.in'},0.1);")
         IN(tl, "#cnt", .6, d=.4)
         IN(tl, "#pt", 3.6, d=.4, s=.8)
@@ -1193,11 +1195,11 @@ def debate(gid, dur, p):
 def ecosys(gid, dur, p):
     # FACT: Shih/SMR 2016 — ร้านค้าปลีกพึ่งกำไรจากล้างอัด, โรงงานเคมี
     nodes = [("โรงงานเคมี", 420, 260, 0.6), ("ร้านล้างรูป", 1500, 260, 1.6), ("ร้านค้าที่พึ่งยอดอัดรูป", 960, 860, 2.8)]
-    body = bg_layers() + f'<div class="abs card" id="c" style="left:760px;top:420px;width:400px;height:240px;background:{GOLD};color:{INK};text-align:center;padding-top:70px;font:900 70px Prompt">ฟิล์ม</div>'
+    body = bg_layers() + f'<div class="abs card" id="c" style="left:760px;top:420px;width:400px;height:240px;background:{GOLD};color:{INK};text-align:center;padding-top:70px;font:800 70px Kanit">ฟิล์ม</div>'
     svg = '<svg class="abs" style="left:0;top:0" width="1920" height="1080">'
     for i, (t, x, y, at) in enumerate(nodes):
         svg += f'<line class="ln" id="l{i}" x1="960" y1="540" x2="{x}" y2="{y}" stroke="{GOLD}" stroke-width="6"/>'
-        body += f'<div class="abs card nd" id="n{i}" style="left:{x-240}px;top:{y-70}px;width:480px;height:140px;background:#2d2621;border:3px solid {GOLD};text-align:center;font:700 40px/134px Prompt">{t}</div>'
+        body += f'<div class="abs card nd" id="n{i}" style="left:{x-240}px;top:{y-70}px;width:480px;height:140px;background:#2d2621;border:3px solid {GOLD};text-align:center;font:600 40px/134px Plex">{t}</div>'
     body = body.replace('<div class="abs card" id="c"', svg + '</svg><div class="abs card" id="c"', 1)
     tl = TL()
     IN(tl, "#c", 0, d=.4, s=.8)
@@ -1260,7 +1262,7 @@ TONES = {"year": GOLD, "place": CREAM, "name": CREAM, "warn": RED, "fuji": TEAL}
 
 
 def build_label():
-    """ป้ายระบบเดียว: กล่องเข้ม + แถบสีซ้าย, Prompt 700, มุมล่างซ้ายเหนือซับ (พื้นโปร่งใส → --format mov)"""
+    """ป้ายระบบเดียว: กล่องเข้ม + แถบสีซ้าย, IBM Plex Sans Thai 600, มุมล่างซ้ายเหนือซับ (พื้นโปร่งใส → --format mov)"""
     vars_ = [{"id": "text", "type": "string", "label": "ข้อความ", "default": "ธันวาคม 1975"},
              {"id": "tone", "type": "enum", "label": "โทน", "default": "year", "options": [{"value": k, "label": k} for k in TONES]},
              {"id": "dur", "type": "number", "label": "ยาว (วิ)", "default": 3}]
@@ -1271,7 +1273,7 @@ def build_label():
 <style>{BASE_CSS}
 #lab{{position:absolute;left:192px;bottom:230px;display:flex;align-items:stretch;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}}
 #bar{{width:12px;background:var(--tone,{GOLD})}}
-#txt{{padding:14px 30px 16px 24px;background:rgba(20,17,16,.86);font:700 46px/1.2 'Prompt';color:{CREAM}}}
+#txt{{padding:12px 30px 14px 24px;background:rgba(20,17,16,.86);font:600 46px/1.45 Plex;color:{CREAM}}}
 </style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080">
 <div id="lab" class="clip" data-start="0" data-duration="3" data-track-index="0"><div id="bar"></div><div id="txt" data-var-text="text">ธันวาคม 1975</div></div>
@@ -1298,7 +1300,7 @@ window.__timelines["main"]=tl;
 
 
 def build_subs():
-    """ซับนิ่ง ไม่เด้ง: Prompt 700 48px ครีม ขอบดำ กล่องเข้มโปร่ง ล่างกลาง (พื้นโปร่งใส ทั้งคลิป)"""
+    """ซับนิ่ง ไม่เด้ง: IBM Plex Sans Thai 600 50px ขาว + เงานุ่ม ล่างกลาง (พื้นโปร่งใส ทั้งคลิป)"""
     cues = SHOTS["subtitles"]
     end = SHOTS["video_end"]
     items = "\n".join(
@@ -1309,7 +1311,7 @@ def build_subs():
 <script src="assets/vendor/gsap.min.js"></script>
 <style>{BASE_CSS}
 .cue{{position:absolute;left:192px;right:192px;bottom:96px;text-align:center}}
-.cue span{{display:inline-block;padding:8px 26px 12px;border-radius:10px;background:rgba(12,10,9,.62);font:700 48px/1.3 'Prompt';color:{CREAM};text-shadow:0 2px 6px rgba(0,0,0,.8)}}
+.cue span{{display:inline-block;padding:10px 26px 14px;font:600 50px/1.5 Plex;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.7)}}
 </style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-duration="{end:.2f}" data-width="1920" data-height="1080" data-track-kind="captions">
 {items}
@@ -1357,13 +1359,13 @@ def main():
         page(name, round(dur + 0.04, 2), body, tl, css, alpha, title=gid)
     rows = build_label()
     build_subs()
-    json.dump({"graphics": manifest, "files": {n: {"graphic": g, "dur": d, "alpha": False} for n, (g, _, d) in files.items()},
+    json.dump({"graphics": manifest, "files": {n: {"graphic": g, "dur": d, "alpha": True} for n, (g, _, d) in files.items()},
                "labels": "labels.batch.json (render: --format mov --batch)", "subtitles": "subtitles.html (alpha, ทั้งคลิป) หรือ ../subs.srt"},
               open(os.path.join(HERE, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with open(os.path.join(HERE, "render-all.sh"), "w") as f:
         f.write("#!/usr/bin/env bash\n# เรนเดอร์กราฟิกทั้งหมดลง out/ (รันในโฟลเดอร์นี้: bash render-all.sh)\nset -e\ncd \"$(dirname \"$0\")\"\nmkdir -p out\n")
         for n in sorted(files):
-            f.write(f"npx --yes hyperframes@0.10.4 render -c {n} -o out/{n[:-5]}.mp4 -q delivery\n")
+            f.write(f"npx --yes hyperframes@0.10.4 render -c {n} --format mov -o out/{n[:-5]}.mov\n")
         f.write("# ป้าย (พื้นโปร่งใส ProRes 4444): 1 ไฟล์ต่อแถวใน labels.batch.json\n")
         f.write("npx --yes hyperframes@0.10.4 render -c label.html --format mov --batch labels.batch.json -o out/label.mov\n")
         f.write("# ซับทั้งคลิป (พื้นโปร่งใส) — หรือเบิร์น ../subs.srt ด้วย ffmpeg แทน\n# npx --yes hyperframes@0.10.4 render -c subtitles.html --format mov -o out/subtitles.mov\n")
