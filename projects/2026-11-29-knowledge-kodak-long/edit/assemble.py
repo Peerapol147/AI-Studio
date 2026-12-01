@@ -629,8 +629,9 @@ def build(tag, jobs=3):
         cd = f"{R}/cold"
         nm = COLD["montage_frames"]
         subprocess.run([FF, "-v", "error", "-y", "-i", f"{cd}/montage.mp4", "-i", f"{cd}/title.mp4", "-i", f"{cd}/rewind.mp4",
-                        "-c:v", "libvpx-vp9", "-ss", f"{SPAN[0]:.4f}", "-i", subs, "-filter_complex",
-                        f"[3:v]format=yuva420p,trim=end_frame={nm - COLD['pre_frames']},setpts=PTS-STARTPTS+{COLD['pre_frames']}/{FPS}/TB[sb];[0:v][sb]overlay=eof_action=pass:format=auto,format=yuv420p,setsar=1[m];"
+                        "-c:v", "libvpx-vp9", "-t", f"{SPAN[1] + 1:.4f}", "-i", subs, "-filter_complex",
+                        # ไม่ใช้ -ss กับ webm ซับ (seek VP9 alpha พลาดไปไกล → ซับประโยคหลังโผล่ในมอนทาจ) → trim ตามเวลาแทน
+                        f"[3:v]format=yuva420p,trim=start={F(SPAN[0]) / FPS:.4f}:end={F(SPAN[1]) / FPS:.4f},setpts=PTS-STARTPTS+{COLD['pre_frames']}/{FPS}/TB[sb];[0:v][sb]overlay=eof_action=pass:format=auto,format=yuv420p,setsar=1[m];"
                         "[1:v]setsar=1[t];[2:v]setsar=1[r];[m][t][r]concat=n=3:v=1:a=0,format=yuv420p[v]",
                         "-map", "[v]", "-frames:v", str(COLD["frames"]), "-r", str(FPS), "-c:v", "libx264", "-crf", "18", "-preset", "medium",
                         "-profile:v", "high", "-pix_fmt", "yuv420p", cp], check=True)

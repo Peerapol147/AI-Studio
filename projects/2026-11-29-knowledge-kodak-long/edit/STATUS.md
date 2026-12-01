@@ -86,3 +86,9 @@
 - ผล `edit/review/qa-RC11.md` **ผ่านทุกข้อ** (WARN: B6 ภาพเบลอจากแหล่ง, C6 ฟังด้วยหูไม่ได้ → **ผู้ใช้ต้องฟังก่อนอัป**) · contact sheet `review/RC11/` · upload.md เวลาบท v2
 - **ถัดไป:** ห้อง Footage ตรวจอิสระ → ผ่านแล้วคัดลอกเป็น `kodak-long-final-v2.mp4` (เก็บ final.mp4 = v1)
 - RC12 (cold open) กำลังทำ: `coldopen.py` เรนเดอร์แล้ว 16.97 วิ (จิงเกิล 1976 4.4 วิ → มอนทาจ 16 คัต → การ์ดชื่อ → กรอย้อน 2012→1975), qa.py มีโหมด V3 + G1/G2
+
+## DONE v2 — 2026-12-02 02:25
+- QA อิสระ RC11 (ห้อง Footage, qa-independent.md @b20fa68): **ผ่าน**
+- **ไฟล์: `C:\Users\PC\Desktop\Godak\kodak-long-final-v2.mp4`** (= RC11 ทุกไบต์ cmp ตรง, 1.61 GB, 12:16) · `kodak-long-final.mp4` = v1 เก็บไว้ตามเดิม
+- ⚠ ผู้ใช้ต้องฟังก่อนอัป · upload.md = เวลาบท v2
+- ถัดไป: RC12 cold open → final-v3
