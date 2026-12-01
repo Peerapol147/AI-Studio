@@ -12,7 +12,7 @@
 
 ## ขั้นตอน (editor)
 1. `cp -r templates/brainrot-v3 projects/<x>/video`
-2. ทำ plate ทุกช็อตลง `video/assets/` ด้วย ffmpeg (1080x1920 30fps) เกรดสีทั้งคลิปชุดเดียวตาม `grade` ของ palette ใน looks.json
+2. (v3.8 r3) จด plate ทุกช็อตใน `video/plates.json` (ไฟล์ footage ไหน ตัดวินาทีไหน ยาวเท่าไร) แล้ว `python3 ../../../tools/plates.py <project>` ทำให้ (ห้องตรวจทำซ้ำได้; footage เดียวกัน >2 plate = WARN) — หรือแบบเดิม: ทำ plate ทุกช็อตลง `video/assets/` ด้วย ffmpeg (1080x1920 30fps) เกรดสีทั้งคลิปชุดเดียวตาม `grade` ของ palette ใน looks.json
    (`hyperframes media-use resolve --type grade --intent "<grade>"`) ดูตัวอย่างคำสั่ง ffmpeg ใน `templates/brainrot-v2/prep_assets.sh`
    คัดลอก vo + เพลง (`look.json` `music_file`) ไป `video/assets/`
 3. เขียน `episode.json` แล้ว `python3 build_index.py`
