@@ -62,6 +62,7 @@ Commons API and upload.wikimedia.org returned HTTP 429 to this container. Fetch 
 |---|---|---|---|---|
 | S04p | S04p-kodak-brownie-box.jpg | กล้อง Kodak Brownie box | StockSnap | https://pixabay.com/photos/kodak-camera-brownie-box-2627941/ |
 | S25p | S25p-old-family-photographs.jpg | มือถือภาพครอบครัวเก่า | jarmoluk | https://pixabay.com/photos/photos-hands-hold-old-256887/ |
+| S33 | S33-kodak-instamatic.jpg | กล้อง Kodak Instamatic (ของ Kodak จริง) — ตัวเด่นปก A | fotoblend | https://pixabay.com/photos/camera-photography-old-camera-3024732/ |
 | S11g | S11g-old-compact-digital-camera.jpg | กล้องดิจิทัลคอมแพกต์ยุค 2000 (ยี่ห้อ Rekam ไม่ใช่ Kodak) — ตัวเด่นปก A | hayabuzo | https://pixabay.com/photos/digital-camera-rekam-x4-compact-1503147/ |
 
 ภาพ Commons ที่ตรวจไลเซนส์แล้วแต่ยังไม่ได้โหลด: รัน `bash get-commons.sh` บนเครื่องผู้ใช้ (ไฟล์ชื่อ S04-/S25- จะถูกเลือกก่อน S04p/S25p อัตโนมัติ) แล้ว `python3 ../graphics/build.py` ใหม่
