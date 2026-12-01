@@ -323,7 +323,8 @@ def plan_kinds():
         later_chosen = [x['start'] for x in SHOTS[i + 1:] if kinds[x['id']] == 'zoom' and x['id'] not in auto
                         and x['start'] - s['start'] < ZOOM_GAP]
         if sid in auto and (near_enter or s['start'] - last_zoom < ZOOM_GAP or later_chosen):
-            kinds[sid] = next((k for k in TRANS_CYCLE if k != 'zoom'), 'cut') if auto[sid] == 'rot' else 'cut'
+            alt = [k for k in TRANS_CYCLE if k != 'zoom'] or ['cut']           # alternate, not the same fallback each time
+            kinds[sid] = alt[i % len(alt)] if auto[sid] == 'rot' else 'cut'
             continue
         last_zoom = s['start']
     return kinds

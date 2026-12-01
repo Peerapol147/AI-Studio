@@ -2,7 +2,7 @@
  {
   "t": 2.16,
   "type": "movement",
-  "desc": "zoom into puff",
+  "desc": "slide into puff",
   "gain": -24
  },
  {
@@ -74,7 +74,7 @@
  {
   "t": 13.78,
   "type": "appear",
-  "desc": "sticker ร่องรอยบรรพบุรุษ",
+  "desc": "sticker dna",
   "gain": -18
  },
  {
@@ -92,7 +92,7 @@
  {
   "t": 16.64,
   "type": "movement",
-  "desc": "zoom into harvard",
+  "desc": "slide into harvard",
   "gain": -24
  },
  {
@@ -122,7 +122,7 @@
  {
   "t": 19.64,
   "type": "movement",
-  "desc": "zoom into newhair",
+  "desc": "wipe into newhair",
   "gain": -24
  },
  {

@@ -32,7 +32,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .op-midstory #title em{color:var(--text);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
 /* pov: kicker + question centred like every other opening (itch 2026-11-27: left-aligned 65 px read as a small corner note) */
 .kick{font-weight:var(--tw);white-space:nowrap;line-height:1}
-.kick.pov{font-size:64px;color:var(--ink);background:var(--accent);padding:10px 28px;border-radius:999px;margin-bottom:10px}
+.kick.pov{margin-bottom:10px}   /* its look = .lab (fx.css): the same box as the captions */
 /* frame-0 title layouts (look.json "cover" axis; the uploaded A/B covers are cover.html, separate) */
 .cv-card #title{background:var(--panel);border-radius:44px;box-shadow:0 0 0 9px var(--ink),0 26px 60px rgba(0,0,0,.5);padding:34px 40px 40px}
 .cv-card #title .tl{-webkit-text-stroke:0;color:var(--paneltext);text-shadow:none}
@@ -55,7 +55,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .cap-stroke .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
 .cap-stroke .cap em{color:var(--accent)}
 .cap-box .cap>span{left:50%;width:auto;transform-origin:50% 80%;padding:6px 30px 12px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--ink);color:var(--paneltext)}
-.cap-box .cap em{color:var(--ink);background:var(--accent);padding:0 12px;border-radius:12px}
+.cap-box .cap em{color:var(--accent);background:none}   /* one box colour per line (review round 4: 27.0 s) */
 .cap-pop .cap>span{-webkit-text-stroke:10px #000;paint-order:stroke fill}
 .cap-pop .cap em{display:inline-block;color:var(--ink);-webkit-text-stroke:0;background:var(--accent);padding:0 18px;border-radius:16px;transform:rotate(-2deg)}
 .cap-underline .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
@@ -110,7 +110,7 @@ const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
   return 1-Math.exp(-z*w*tau)*(Math.cos(wd*tau)+z*w/wd*Math.sin(wd*tau));} return 1-Math.exp(-w*tau)*(1+w*tau);};
 const $=id=>document.getElementById(id), f2=v=>v.toFixed(2);
 const FASTB={hook:1,twist:1};
-const XF=0.12, MASK=0.24;
+const XF=0.12, MASK=0.24, ZXF=0.3;   // ZXF: a zoom reads as a zoom, not a flicker (review round 4)
 // entry of shot s = s.k from build_index.py cut_kind(): the look's transition inside hook/twist and wherever the beat
 // changes, a HARD cut inside one beat (v3.7, brainrot-v2 feel; was a 0.1 s crossfade), a 0.1 s match into the loop seam
 SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1);});
@@ -118,15 +118,15 @@ function sceneState(s,t){
   if(t<s.a) return null;
   const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1,clip='';
   if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
-  else if(s.k==='zoom'){o=eio(u/0.1); sc=1+0.3*(1-S(u,18,0.9));} else if(s.k==='match') o=eio(u/0.1);
+  else if(s.k==='zoom'){o=eio(u/0.12); sc=1+0.3*(1-eo(u/ZXF));} else if(s.k==='match') o=eio(u/0.1);
   // v3.8 mask reveals: diagonal wipe / iris circle from the middle (the outgoing shot stays under it until covered)
   else if(s.k==='wipe'&&u<MASK){const x=f2(-500+2080*eo(u/MASK)); clip=`polygon(0px 0px,${x}px 0px,${f2(+x-500)}px 1920px,0px 1920px)`;}
   else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
   if(nx){ if(nx.k==='flash'||nx.k==='cut'){ if(t>=end) return null; }
-    else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:XF)) return null;
+    else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:nx.k==='zoom'?ZXF:XF)) return null;
       if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16);
       // v3.8 zoom-through: the outgoing shot rushes into the screen while the next one lands from 1.3x
-      if(t>=end&&nx.k==='zoom'){ sc=1+0.7*eio((t-end)/XF); o=1-eio((t-end)/XF); } } }
+      if(t>=end&&nx.k==='zoom'){ sc=1+0.7*eio((t-end)/ZXF); o=1-eio((t-end)/ZXF); } } }
   return {o,tx,ty,sc,clip};
 }
 function scenes(t){
@@ -170,7 +170,7 @@ function captions(t){
   let i=-1; for(let k=0;k<CAPT.length;k++) if(t>=CAPT[k]) i=k;
   if(i<0) return; const a=S(t-CAPT[i],30,0.6), fade=i===CAPT.length-1?1-clamp((t-(DUR-0.17))/0.1):1;
   capEls[i].style.opacity=f2(fade);
-  const tr=`translateY(${f2(22*(1-a))}px) scale(${(0.78+0.22*a).toFixed(4)})`;
+  const tr=`translateY(${f2(16*(1-a))}px) scale(${(0.94+0.06*a).toFixed(4)})`;   // near-constant size (review round 4)
   capEls[i].style.transform=BOX?`translateX(-50%) ${tr}`:tr;
   capWords(i,t);
 }

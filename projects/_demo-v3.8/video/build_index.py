@@ -20,7 +20,7 @@ most one per PUNCH_GAP s (episode.json "punch": "off" | ["caption text", ...] ov
 episode.json:
 {
   "title":  ["บรรทัด 1", "บรรทัด *2*"],      # hook question on screen = the spoken hook word for word; *x* = accent
-  "kicker": "POV: ..." | "71%" | null,       # opening pov: the POV line; opening number: the big number (from research.md)
+  "kicker": "มุมคุณ: ..." | "71%" | null,     # opening pov: the POV line IN THAI (labels are Thai only); number: research number
   "caps":   ["ซับ", "*คำสำคัญ*", ...],         # 1-3 words per chunk, in speech order, found in words.json
   "plates": {"<shot id>": "assets/x.mp4" | "assets/x.jpg" | "graphic"},   # one per shot; graphic = empty slot #g-<id>
   "vo": "assets/vo-th.mp3"
@@ -281,13 +281,53 @@ def cut_kind(i, s, prev):
         return 'none'
     if s['beat'] == 'loop':
         return 'match'
-    if s['id'] in ENTER:
-        return ENTER[s['id']]
-    if s['beat'] in FAST or s['beat'] != prev['beat']:
-        return TRANS_CYCLE[i % len(TRANS_CYCLE)]
-    if not ENTER and (i + FX['_seed']) % 3 == 0:     # the director's "enter" replaces the automatic in-beat zooms
-        return 'zoom'
-    return 'cut'
+    return KINDS[s['id']]
+
+
+ZOOM_GAP, ENTER_GAP = 3.0, 2      # review round 4: no automatic zoom < 3 s from another zoom or < 2 shots from an enter
+
+
+def plan_kinds():
+    """Entrance of every shot. Director's enter first; automatic choices (rotation at beat changes, a zoom on every
+    3rd cut inside a beat) then drop a zoom that lands < ZOOM_GAP s after another zoom or < ENTER_GAP shots from a
+    shot the director set (16.6-19.6 s of demo had 3 zooms: one chosen, two automatic)."""
+    ids = [x['id'] for x in SHOTS]
+    for sid, k in ENTER.items():
+        if sid not in ids:
+            raise SystemExit(f'episode.json enter: no shot {sid!r} in shots.json (typo? shots: {", ".join(ids)})')
+        if sid in (ids[0], ids[-1]):
+            print(f'WARN episode.json enter {sid}: the first (hook) and loop shots keep their own entrance; ignored',
+                  file=sys.stderr)
+    kinds, auto = {}, {}
+    for i, s in enumerate(SHOTS):
+        prev = SHOTS[i - 1] if i else None
+        if i == 0:
+            kinds[s['id']] = 'none'
+        elif s['beat'] == 'loop':
+            kinds[s['id']] = 'match'
+        elif s['id'] in ENTER:
+            kinds[s['id']] = ENTER[s['id']]
+        elif s['beat'] in FAST or s['beat'] != prev['beat']:
+            kinds[s['id']] = TRANS_CYCLE[i % len(TRANS_CYCLE)]; auto[s['id']] = 'rot'
+        elif (i + FX['_seed']) % 3 == 0:
+            kinds[s['id']] = 'zoom'; auto[s['id']] = 'beat'
+        else:
+            kinds[s['id']] = 'cut'
+    enter_idx = [ids.index(k) for k in ENTER if k in ids[1:-1]]
+    last_zoom = -99.0
+    for i, s in enumerate(SHOTS):
+        sid = s['id']
+        if kinds[sid] != 'zoom':
+            continue
+        near_enter = sid in auto and any(0 < abs(i - j) < ENTER_GAP for j in enter_idx)
+        later_chosen = [x['start'] for x in SHOTS[i + 1:] if kinds[x['id']] == 'zoom' and x['id'] not in auto
+                        and x['start'] - s['start'] < ZOOM_GAP]
+        if sid in auto and (near_enter or s['start'] - last_zoom < ZOOM_GAP or later_chosen):
+            alt = [k for k in TRANS_CYCLE if k != 'zoom'] or ['cut']           # alternate, not the same fallback each time
+            kinds[sid] = alt[i % len(alt)] if auto[sid] == 'rot' else 'cut'
+            continue
+        last_zoom = s['start']
+    return kinds
 
 
 # v3.8: the look's transition + zoom + another, rotated over the clip's beat changes (user 2026-12-01: "ใส่ transition
@@ -297,6 +337,7 @@ TRANS_CYCLE = [LOOK['transition']] + (['zoom'] if LOOK['transition'] != 'zoom' e
     sorted(_tr, key=lambda k: hashlib.sha256(f"{LOOK.get('cover_text')}|{k}".encode()).hexdigest())[:1 if LOOK['transition'] != 'zoom' else 2]
 TRANS_OK = [k for k in CAT['transition'] if not k.startswith('_')] + ['cut']
 ENTER = EP.get('enter') or {}
+KINDS = None                      # filled by plan_kinds() once SHOTS / FX are known (below)
 for _sid, _k in ENTER.items():
     if _k not in TRANS_OK:
         raise SystemExit(f'episode.json enter {_sid}: {_k!r} not one of {", ".join(TRANS_OK)} (zoom = in/closer, whip = '
@@ -486,7 +527,7 @@ def scenes():
                     raise SystemExit(f'split plate of {sid}: a half cannot be "graphic"')
                 m = media(src, f'v-{sid}-{k}', a, end, s.get('media_start') or 0, 3 + (i + k) % 2, 'vid half-m')
                 lab = pl['labels'][k] if k < len(pl['labels']) else ''
-                lab = f'<div class="half-lab">{html.escape(lab)}</div>' if lab else ''
+                lab = f'<div class="half-lab lab">{html.escape(lab)}</div>' if lab else ''
                 halves.append(f'<div class="half h{k}" id="half-{sid}-{k}">{m}{lab}</div>')
             inner = ''.join(halves) + '<div class="half-div"></div>'
         elif plate == 'graphic':
@@ -591,7 +632,7 @@ def title():
     rows = []
     kick = EP.get('kicker')
     if LOOK['opening'] == 'pov':
-        rows.append(f'<div class="kick pov">{html.escape(kick or "POV:")}</div>')
+        rows.append(f'<div class="kick pov lab acc">{html.escape(kick or "มุมคุณ:")}</div>')
     if LOOK['opening'] == 'number':
         if not kick:
             raise SystemExit('opening "number" needs episode.json kicker = the number (from research.md)')
@@ -636,6 +677,7 @@ def icons():
     return '\n'.join(out)
 
 
+KINDS = plan_kinds()
 FRAMED = frame_plan()
 SCENES, SC = scenes()
 ICONS_USED = list(EP.get('icons', []))
@@ -727,6 +769,56 @@ def hits_face(box, faces):
     return any(not (box[2] < f[0] or box[0] > f[2] or box[3] < f[1] or box[1] > f[3]) for f in faces)
 
 
+LAB_PX, LAB_PAD = 58, 64           # label font size / box padding (fx.css .lab)
+
+
+def lab_width(text):
+    return line_ems(text) * LAB_PX + LAB_PAD
+
+
+def check_labels():
+    """One label system (review round 4, user: "ฟอนต์บางช็อตไม่เข้า"): every on-screen label is Thai (no "Cell" /
+    "POV:"), says something the caption on screen at the same time does not, and fits the frame. ERROR (build stops)."""
+    errs = []
+    latin = lambda x: re.search(r'[A-Za-z]', re.sub(r'°C', '', x or ''))
+    caps_at = lambda a, b: [c for c, t0, t1 in zip(CAPS, capt, capt[1:] + [DUR]) if t0 < b and t1 > a]
+
+    def dup(lab, caps):
+        pl = _plain(lab)
+        for c in caps:
+            pc = _plain(c)
+            if len(pl) >= 3 and (pl in pc or (len(pc) >= 3 and pc in pl)):
+                return c
+        return None
+    kick = EP.get('kicker')
+    if LOOK['opening'] == 'pov' and kick and latin(kick):
+        errs.append(f'kicker {kick!r}: write it in Thai (labels are Thai only, e.g. "มุมคุณ: ...")')
+    for e in EVENTS:
+        lab = e.get('label')
+        if not lab:
+            continue
+        if latin(lab):
+            errs.append(f'{e["do"]} label {lab!r} at {e["t"]:.2f} s: Thai only (no English words like "Cell")')
+        c = dup(lab, caps_at(e['t'] - 0.3, e['t'] + e['dur']))
+        if c:
+            errs.append(f'{e["do"]} label {lab!r} at {e["t"]:.2f} s repeats the caption {c!r}: say something the caption '
+                        'does not (or drop the label, icon only)')
+        if lab_width(lab) > 1000:
+            errs.append(f'{e["do"]} label {lab!r} is ~{lab_width(lab):.0f} px wide (> 1000): shorten it')
+    for s in SC:
+        pl = plate_of(hook_plate if s['beat'] == 'loop' else PLATES[s['id']])
+        for lab in pl['labels']:
+            if latin(lab):
+                errs.append(f'split label {lab!r} ({s["id"]}): Thai only')
+            if lab_width(lab) > 860:
+                errs.append(f'split label {lab!r} ({s["id"]}) is ~{lab_width(lab):.0f} px wide (> 860): shorten it')
+            c = dup(lab, caps_at(s['a'], s['b']))
+            if c:
+                errs.append(f'split label {lab!r} ({s["id"]}) repeats the caption {c!r}: say something the caption does not')
+    if errs:
+        raise SystemExit('labels:\n  ' + '\n  '.join(errs))
+
+
 def fx_html():
     """Overlay layer above the picture, below title/captions: focus dim + ring, counters, stickers, glitch bars."""
     out = ['<div id="fxl" data-layout-allow-overflow data-layout-allow-overlap>',
@@ -741,7 +833,7 @@ def fx_html():
                        f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" pathLength="100"/></svg>')
         elif e['do'] == 'counter':
             y = float(e.get('y', 0.2)) * 1920
-            lab = f'<div class="ctr-lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
+            lab = f'<div class="ctr-lab lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
             out.append(f'<div class="ctr" id="fx{i}" style="top:{y:.0f}px"><div class="ctr-num"><b id="cn{i}">'
                        f'{html.escape(str(e.get("from", 0)))}</b><small>{html.escape(e.get("suffix", ""))}</small></div>{lab}</div>')
         elif e['do'] == 'sticker':
@@ -764,7 +856,9 @@ def fx_html():
                 body = f'<div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-{html.escape(e["icon"])}"/></svg></div>'
             else:
                 body = f'<div class="stk-photo"><img src="{html.escape(e["src"])}" alt=""/></div>'
-            lab = f'<div class="stk-lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
+            lab = f'<div class="stk-lab lab">{html.escape(e["label"])}</div>' if e.get('label') else ''
+            half = max(150, lab_width(e['label']) / 2) if e.get('label') else 150    # badge or label, whichever is wider
+            x = min(max(x, 30 + half), 1050 - half)                                  # inside the frame (demo 14.0 s overflow)
             sty = e.get('style') or FX['sticker'][n_stk % len(FX['sticker'])]     # shapes rotate inside the clip
             n_stk += 1
             out.append(f'<div class="stk sty-{sty}" id="fx{i}" style="left:{x:.0f}px;top:{y:.0f}px">{body}{lab}</div>')
@@ -780,6 +874,7 @@ def asset(name):
     raise SystemExit(f'{name} missing (templates/brainrot-v3/{name})')
 
 
+check_labels()
 rep = {'%%DUR%%': str(DUR), '%%FXHTML%%': fx_html(), '%%FXCSS%%': asset('fx.css'), '%%FXJS%%': asset('fx.js'), '%%VARS%%': ';'.join(f'{k}:{v}' for k, v in VARS.items()),
        '%%SCENES%%': SCENES, '%%CAPS%%': caps(), '%%TITLE%%': title(), '%%ICONS%%': icons(),
        '%%CAPSTYLE%%': 'cap-' + LOOK['caption'], '%%OPENING%%': f"op-{LOOK['opening']} cv-{LOOK['cover']}",

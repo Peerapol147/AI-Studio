@@ -75,11 +75,11 @@ function overlays(t){
 const capWordEls=CAPT.map((_,i)=>[...$('c'+i).querySelectorAll('.w')].map(el=>({el,t:+el.dataset.t,hit:el.classList.contains('hit')})));
 function wordMotion(mode,u){
   switch(mode){
-    case 'pop': {const a=S(u,26,0.42); return {o:clamp(u/0.04),tf:`scale(${(0.35+0.65*a).toFixed(4)})`};}
+    case 'pop': {const a=S(u,26,0.42); return {o:clamp(u/0.04),tf:`scale(${(0.88+0.12*a).toFixed(4)})`};}   // near full size, small overshoot
     case 'bounce': {const a=S(u,24,0.32); return {o:clamp(u/0.05),tf:`translateY(${f2(-110*(1-a))}px)`};}
     case 'typewriter': {const p=clamp(u/0.16); return {o:p>0?1:0,clip:`inset(-60% ${f2(100*(1-p))}% -60% -8%)`};}
-    case 'slam': {const k=1+1.5*Math.exp(-u*17); return {o:clamp(u/0.03),tf:`scale(${k.toFixed(4)}) translateY(${f2(8*Math.exp(-u*12)*Math.sin(u*60))}px)`};}
-    case 'scalein': {const a=eo(u/0.2); return {o:clamp(u/0.06),tf:`scale(${(0.15+0.85*a).toFixed(4)})`,blur:9*(1-a)};}
+    case 'slam': {const k=1+0.3*Math.exp(-u*17); return {o:clamp(u/0.03),tf:`scale(${k.toFixed(4)}) translateY(${f2(8*Math.exp(-u*12)*Math.sin(u*60))}px)`};}
+    case 'scalein': {const a=eo(u/0.2); return {o:clamp(u/0.06),tf:`scale(${(0.9+0.1*a).toFixed(4)})`,blur:6*(1-a)};}
   }
   return {o:1};
 }
