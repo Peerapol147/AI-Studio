@@ -26,7 +26,7 @@
   "id": "s002",
   "layer": "panel",
   "type": "graphic",
-  "dur": 6.07,
+  "dur": 5.92,
   "trans": [
    "cut",
    0
@@ -52,7 +52,7 @@
   "id": "s003",
   "layer": "panel",
   "type": "graphic",
-  "dur": 3.61,
+  "dur": 3.33,
   "trans": [
    "zoom",
    0.4
@@ -78,7 +78,7 @@
   "id": "s004",
   "layer": "card",
   "type": "photo",
-  "dur": 3.5,
+  "dur": 3.22,
   "trans": [
    "flash",
    0.3
@@ -102,7 +102,7 @@
   "id": "s005",
   "layer": "card",
   "type": "photo",
-  "dur": 5.87,
+  "dur": 5.37,
   "trans": [
    "whip",
    0.3
@@ -126,7 +126,7 @@
   "id": "s006",
   "layer": "full",
   "type": "graphic",
-  "dur": 4.95,
+  "dur": 4.67,
   "trans": [
    "whip",
    0.3
@@ -157,7 +157,7 @@
   "id": "s007",
   "layer": "footage",
   "type": "news",
-  "dur": 4.7,
+  "dur": 4.55,
   "trans": [
    "flash",
    0.3
@@ -185,14 +185,14 @@
   "id": "s008",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.83,
+  "dur": 5.53,
   "trans": [
    "cut",
    0
   ],
   "file": "A01.mp4",
   "src": "A01",
-  "start": 19.6,
+  "start": 19.32,
   "rate": 1.0,
   "res": [
    1280,
@@ -211,7 +211,7 @@
   "id": "s009",
   "layer": "full",
   "type": "card",
-  "dur": 2.75,
+  "dur": 2.48,
   "trans": [
    "zoom",
    0.4
@@ -237,7 +237,7 @@
   "id": "s010",
   "layer": "full",
   "type": "card",
-  "dur": 2.42,
+  "dur": 2.14,
   "trans": [
    "whip",
    0.3
@@ -274,7 +274,7 @@
   "id": "s011",
   "layer": "card",
   "type": "photo",
-  "dur": 2.53,
+  "dur": 2.38,
   "trans": [
    "cut",
    0
@@ -303,7 +303,7 @@
   "id": "s012",
   "layer": "footage",
   "type": "archive",
-  "dur": 2.68,
+  "dur": 2.54,
   "trans": [
    "cut",
    0
@@ -337,7 +337,7 @@
   "id": "s013",
   "layer": "panel",
   "type": "map",
-  "dur": 3.3,
+  "dur": 3.03,
   "trans": [
    "zoom",
    0.4
@@ -409,7 +409,7 @@
   "id": "s016",
   "layer": "card",
   "type": "photo",
-  "dur": 4.43,
+  "dur": 4.16,
   "trans": [
    "whip",
    0.3
@@ -433,7 +433,7 @@
   "id": "s017",
   "layer": "panel",
   "type": "graphic",
-  "dur": 4.35,
+  "dur": 4.21,
   "trans": [
    "cut",
    0
@@ -470,7 +470,7 @@
   "id": "s018",
   "layer": "card",
   "type": "photo",
-  "dur": 6.38,
+  "dur": 5.55,
   "trans": [
    "cut",
    0
@@ -494,7 +494,7 @@
   "id": "s019",
   "layer": "panel",
   "type": "graphic",
-  "dur": 7.93,
+  "dur": 7.5,
   "trans": [
    "cut",
    0
@@ -525,7 +525,7 @@
   "id": "s020",
   "layer": "card",
   "type": "photo",
-  "dur": 4.52,
+  "dur": 4.01,
   "trans": [
    "zoom",
    0.4
@@ -549,7 +549,7 @@
   "id": "s021",
   "layer": "panel",
   "type": "card",
-  "dur": 3.63,
+  "dur": 3.39,
   "trans": [
    "cut",
    0
@@ -580,7 +580,7 @@
   "id": "s022",
   "layer": "card",
   "type": "photo",
-  "dur": 5.4,
+  "dur": 4.95,
   "trans": [
    "whip",
    0.3
@@ -604,14 +604,14 @@
   "id": "s023",
   "layer": "full",
   "type": "graphic",
-  "dur": 3.96,
+  "dur": 3.49,
   "trans": [
    "cut",
    0
   ],
   "file": "lib/L54_brownie_cameras.mp4",
   "src": "lib/L54_brownie_cameras",
-  "start": 11.5,
+  "start": 11.05,
   "rate": 1.0,
   "res": [
    1280,
@@ -630,7 +630,7 @@
   "id": "s024",
   "layer": "footage",
   "type": "archive",
-  "dur": 4.98,
+  "dur": 4.63,
   "trans": [
    "cut",
    0
@@ -659,7 +659,7 @@
   "id": "s025",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.54,
+  "dur": 4.32,
   "trans": [
    "cut",
    0
@@ -682,7 +682,7 @@
   "id": "s026",
   "layer": "footage",
   "type": "photo",
-  "dur": 5.71,
+  "dur": 5.42,
   "trans": [
    "cut",
    0
@@ -710,14 +710,14 @@
   "id": "s027",
   "layer": "card",
   "type": "photo",
-  "dur": 4.65,
+  "dur": 4.24,
   "trans": [
    "zoom",
    0.4
   ],
   "file": "lib/L54_brownie_cameras.mp4",
   "src": "lib/L54_brownie_cameras",
-  "start": 16.56,
+  "start": 15.64,
   "rate": 1.0,
   "res": [
    1280,
@@ -734,7 +734,7 @@
   "id": "s028",
   "layer": "full",
   "type": "graphic",
-  "dur": 3.96,
+  "dur": 3.84,
   "trans": [
    "whip",
    0.3
@@ -760,7 +760,7 @@
   "id": "s029",
   "layer": "full",
   "type": "card",
-  "dur": 2.54,
+  "dur": 2.26,
   "trans": [
    "whip",
    0.3
@@ -786,7 +786,7 @@
   "id": "s030",
   "layer": "panel",
   "type": "graphic",
-  "dur": 4.26,
+  "dur": 4.05,
   "trans": [
    "cut",
    0
@@ -823,7 +823,7 @@
   "id": "s031",
   "layer": "footage",
   "type": "archive",
-  "dur": 5.38,
+  "dur": 5.24,
   "trans": [
    "cut",
    0
@@ -872,7 +872,7 @@
   "id": "s033",
   "layer": "footage",
   "type": "photo",
-  "dur": 3.21,
+  "dur": 2.94,
   "trans": [
    "cut",
    0
@@ -895,7 +895,7 @@
   "id": "s034",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.21,
+  "dur": 4.72,
   "trans": [
    "cut",
    0
@@ -921,7 +921,7 @@
   "id": "s035",
   "layer": "panel",
   "type": "graphic",
-  "dur": 6.67,
+  "dur": 6.06,
   "trans": [
    "cut",
    0
@@ -948,7 +948,7 @@
   "id": "s036",
   "layer": "card",
   "type": "photo",
-  "dur": 6.6,
+  "dur": 6.11,
   "trans": [
    "whip",
    0.3
@@ -972,7 +972,7 @@
   "id": "s037",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.07,
+  "dur": 3.86,
   "trans": [
    "cut",
    0
@@ -1006,7 +1006,7 @@
   "id": "s038",
   "layer": "footage",
   "type": "photo",
-  "dur": 5.82,
+  "dur": 5.36,
   "trans": [
    "cut",
    0
@@ -1034,7 +1034,7 @@
   "id": "s039",
   "layer": "footage",
   "type": "archive",
-  "dur": 5.84,
+  "dur": 5.32,
   "trans": [
    "cut",
    0
@@ -1063,7 +1063,7 @@
   "id": "s040",
   "layer": "panel",
   "type": "graphic",
-  "dur": 4.83,
+  "dur": 4.38,
   "trans": [
    "cut",
    0
@@ -1113,7 +1113,7 @@
   "id": "s042",
   "layer": "panel",
   "type": "graphic",
-  "dur": 3.44,
+  "dur": 3.19,
   "trans": [
    "cut",
    0
@@ -1139,14 +1139,14 @@
   "id": "s043",
   "layer": "card",
   "type": "photo",
-  "dur": 3.69,
+  "dur": 3.41,
   "trans": [
    "zoom",
    0.4
   ],
   "file": "A01.mp4",
   "src": "A01",
-  "start": 26.53,
+  "start": 25.95,
   "rate": 1.0,
   "res": [
    1280,
@@ -1163,14 +1163,14 @@
   "id": "s044",
   "layer": "full",
   "type": "card",
-  "dur": 3.35,
+  "dur": 3.06,
   "trans": [
    "whip",
    0.3
   ],
   "file": "A01.mp4",
   "src": "A01",
-  "start": 31.32,
+  "start": 30.46,
   "rate": 1.0,
   "res": [
    1280,
@@ -1189,14 +1189,14 @@
   "id": "s045",
   "layer": "card",
   "type": "photo",
-  "dur": 2.64,
+  "dur": 2.52,
   "trans": [
    "cut",
    0
   ],
   "file": "A01.mp4",
   "src": "A01",
-  "start": 35.77,
+  "start": 34.62,
   "rate": 1.0,
   "res": [
    1280,
@@ -1213,7 +1213,7 @@
   "id": "s046",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.9,
+  "dur": 5.65,
   "trans": [
    "zoom",
    0.4
@@ -1239,7 +1239,7 @@
   "id": "s047",
   "layer": "footage",
   "type": "archive",
-  "dur": 6.37,
+  "dur": 6.08,
   "trans": [
    "cut",
    0
@@ -1262,14 +1262,14 @@
   "id": "s048",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.44,
+  "dur": 5.31,
   "trans": [
    "cut",
    0
   ],
   "file": "A01.mp4",
   "src": "A01",
-  "start": 39.51,
+  "start": 38.24,
   "rate": 1.0,
   "res": [
    1280,
@@ -1288,7 +1288,7 @@
   "id": "s049",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.78,
+  "dur": 5.22,
   "trans": [
    "cut",
    0
@@ -1314,7 +1314,7 @@
   "id": "s050",
   "layer": "panel",
   "type": "graphic",
-  "dur": 4.52,
+  "dur": 4.39,
   "trans": [
    "zoom",
    0.4
@@ -1340,7 +1340,7 @@
   "id": "s051",
   "layer": "card",
   "type": "photo",
-  "dur": 6.37,
+  "dur": 5.85,
   "trans": [
    "cut",
    0
@@ -1364,7 +1364,7 @@
   "id": "s052",
   "layer": "panel",
   "type": "graphic",
-  "dur": 3.72,
+  "dur": 3.47,
   "trans": [
    "cut",
    0
@@ -1390,7 +1390,7 @@
   "id": "s053",
   "layer": "footage",
   "type": "archive",
-  "dur": 4.24,
+  "dur": 3.97,
   "trans": [
    "cut",
    0
@@ -1413,7 +1413,7 @@
   "id": "s054",
   "layer": "panel",
   "type": "card",
-  "dur": 4.93,
+  "dur": 4.53,
   "trans": [
    "cut",
    0
@@ -1439,7 +1439,7 @@
   "id": "s055",
   "layer": "footage",
   "type": "photo",
-  "dur": 3.77,
+  "dur": 3.63,
   "trans": [
    "cut",
    0
@@ -1467,7 +1467,7 @@
   "id": "s056",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.29,
+  "dur": 4.06,
   "trans": [
    "cut",
    0
@@ -1490,7 +1490,7 @@
   "id": "s057",
   "layer": "panel",
   "type": "graphic",
-  "dur": 6.65,
+  "dur": 6.305,
   "trans": [
    "cut",
    0
@@ -1516,7 +1516,7 @@
   "id": "s058",
   "layer": "full",
   "type": "card",
-  "dur": 3.44,
+  "dur": 3.065,
   "trans": [
    "flash",
    0.3
@@ -1542,7 +1542,7 @@
   "id": "s059",
   "layer": "panel",
   "type": "graphic",
-  "dur": 8.34,
+  "dur": 8.19,
   "trans": [
    "cut",
    0
@@ -1568,7 +1568,7 @@
   "id": "s060",
   "layer": "full",
   "type": "card",
-  "dur": 2.78,
+  "dur": 2.49,
   "trans": [
    "whip",
    0.3
@@ -1617,7 +1617,7 @@
   "id": "s062",
   "layer": "footage",
   "type": "graphic",
-  "dur": 8.42,
+  "dur": 7.39,
   "trans": [
    "cut",
    0
@@ -1640,7 +1640,7 @@
   "id": "s063",
   "layer": "card",
   "type": "photo",
-  "dur": 3.48,
+  "dur": 3.33,
   "trans": [
    "whip",
    0.3
@@ -1669,7 +1669,7 @@
   "id": "s064",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.71,
+  "dur": 4.58,
   "trans": [
    "cut",
    0
@@ -1698,7 +1698,7 @@
   "id": "s065",
   "layer": "panel",
   "type": "graphic",
-  "dur": 7.21,
+  "dur": 6.58,
   "trans": [
    "cut",
    0
@@ -1750,7 +1750,7 @@
   "id": "s067",
   "layer": "panel",
   "type": "graphic",
-  "dur": 3.85,
+  "dur": 3.71,
   "trans": [
    "cut",
    0
@@ -1776,7 +1776,7 @@
   "id": "s068",
   "layer": "full",
   "type": "graphic",
-  "dur": 3.68,
+  "dur": 3.55,
   "trans": [
    "cut",
    0
@@ -1808,7 +1808,7 @@
   "id": "s069",
   "layer": "full",
   "type": "card",
-  "dur": 3.93,
+  "dur": 3.69,
   "trans": [
    "flash",
    0.3
@@ -1834,7 +1834,7 @@
   "id": "s070",
   "layer": "full",
   "type": "card",
-  "dur": 4.0,
+  "dur": 3.7,
   "trans": [
    "whip",
    0.3
@@ -1865,7 +1865,7 @@
   "id": "s071",
   "layer": "footage",
   "type": "archive",
-  "dur": 4.73,
+  "dur": 4.42,
   "trans": [
    "cut",
    0
@@ -1893,7 +1893,7 @@
   "id": "s072",
   "layer": "footage",
   "type": "photo",
-  "dur": 6.32,
+  "dur": 6.15,
   "trans": [
    "cut",
    0
@@ -1916,14 +1916,14 @@
   "id": "s073",
   "layer": "full",
   "type": "chart",
-  "dur": 4.56,
+  "dur": 4.43,
   "trans": [
    "cut",
    0
   ],
   "file": "A07.mp4",
   "src": "A07",
-  "start": 16.1,
+  "start": 15.8,
   "rate": 1.0,
   "res": [
    1440,
@@ -1947,7 +1947,7 @@
   "id": "s074",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.18,
+  "dur": 3.96,
   "trans": [
    "whip",
    0.3
@@ -1970,14 +1970,14 @@
   "id": "s075",
   "layer": "full",
   "type": "chart",
-  "dur": 5.87,
+  "dur": 5.5,
   "trans": [
    "cut",
    0
   ],
   "file": "A07.mp4",
   "src": "A07",
-  "start": 21.76,
+  "start": 21.33,
   "rate": 1.0,
   "res": [
    1440,
@@ -2001,7 +2001,7 @@
   "id": "s076",
   "layer": "footage",
   "type": "archive",
-  "dur": 4.31,
+  "dur": 4.17,
   "trans": [
    "cut",
    0
@@ -2050,7 +2050,7 @@
   "id": "s078",
   "layer": "full",
   "type": "card",
-  "dur": 3.38,
+  "dur": 3.22,
   "trans": [
    "flash",
    0.3
@@ -2076,7 +2076,7 @@
   "id": "s079",
   "layer": "full",
   "type": "card",
-  "dur": 2.73,
+  "dur": 2.29,
   "trans": [
    "whip",
    0.3
@@ -2139,7 +2139,7 @@
   "id": "s081",
   "layer": "card",
   "type": "photo",
-  "dur": 3.68,
+  "dur": 3.53,
   "trans": [
    "cut",
    0
@@ -2163,7 +2163,7 @@
   "id": "s082",
   "layer": "card",
   "type": "photo",
-  "dur": 4.36,
+  "dur": 4.25,
   "trans": [
    "cut",
    0
@@ -2187,7 +2187,7 @@
   "id": "s083",
   "layer": "card",
   "type": "photo",
-  "dur": 6.57,
+  "dur": 6.38,
   "trans": [
    "cut",
    0
@@ -2211,7 +2211,7 @@
   "id": "s084",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.66,
+  "dur": 5.44,
   "trans": [
    "cut",
    0
@@ -2271,7 +2271,7 @@
   "id": "s086",
   "layer": "card",
   "type": "photo",
-  "dur": 2.06,
+  "dur": 1.78,
   "trans": [
    "cut",
    0
@@ -2306,7 +2306,7 @@
   "id": "s087",
   "layer": "full",
   "type": "chart",
-  "dur": 8.71,
+  "dur": 8.41,
   "trans": [
    "cut",
    0
@@ -2343,14 +2343,14 @@
   "id": "s088",
   "layer": "full",
   "type": "chart",
-  "dur": 6.12,
+  "dur": 5.98,
   "trans": [
    "cut",
    0
   ],
   "file": "lib/L29_ad_instamatic.mp4",
   "src": "lib/L29_ad_instamatic",
-  "start": 10.81,
+  "start": 10.51,
   "rate": 1.0,
   "res": [
    1920,
@@ -2380,7 +2380,7 @@
   "id": "s089",
   "layer": "footage",
   "type": "archive",
-  "dur": 4.43,
+  "dur": 4.14,
   "trans": [
    "cut",
    0
@@ -2414,14 +2414,14 @@
   "id": "s090",
   "layer": "full",
   "type": "chart",
-  "dur": 4.65,
+  "dur": 4.5,
   "trans": [
    "cut",
    0
   ],
   "file": "lib/L29_ad_instamatic.mp4",
   "src": "lib/L29_ad_instamatic",
-  "start": 18.03,
+  "start": 17.59,
   "rate": 1.0,
   "res": [
    1920,
@@ -2451,7 +2451,7 @@
   "id": "s091",
   "layer": "footage",
   "type": "photo",
-  "dur": 5.04,
+  "dur": 4.94,
   "trans": [
    "cut",
    0
@@ -2474,7 +2474,7 @@
   "id": "s092",
   "layer": "panel",
   "type": "graphic",
-  "dur": 3.3,
+  "dur": 3.02,
   "trans": [
    "cut",
    0
@@ -2500,7 +2500,7 @@
   "id": "s093",
   "layer": "panel",
   "type": "graphic",
-  "dur": 7.27,
+  "dur": 7.0,
   "trans": [
    "cut",
    0
@@ -2526,7 +2526,7 @@
   "id": "s094",
   "layer": "panel",
   "type": "graphic",
-  "dur": 4.35,
+  "dur": 4.26,
   "trans": [
    "cut",
    0
@@ -2553,7 +2553,7 @@
   "id": "s095",
   "layer": "full",
   "type": "card",
-  "dur": 2.64,
+  "dur": 2.35,
   "trans": [
    "whip",
    0.3
@@ -2579,7 +2579,7 @@
   "id": "s096",
   "layer": "footage",
   "type": "archive",
-  "dur": 4.01,
+  "dur": 3.94,
   "trans": [
    "cut",
    0
@@ -2602,14 +2602,14 @@
   "id": "s097",
   "layer": "card",
   "type": "photo",
-  "dur": 5.83,
+  "dur": 5.51,
   "trans": [
    "cut",
    0
   ],
   "file": "A09.mp4",
   "src": "A09",
-  "start": 33.74,
+  "start": 33.45,
   "rate": 1.0,
   "res": [
    640,
@@ -2626,7 +2626,7 @@
   "id": "s098",
   "layer": "footage",
   "type": "photo",
-  "dur": 5.0,
+  "dur": 4.71,
   "trans": [
    "cut",
    0
@@ -2649,7 +2649,7 @@
   "id": "s099",
   "layer": "panel",
   "type": "graphic",
-  "dur": 8.38,
+  "dur": 7.97,
   "trans": [
    "cut",
    0
@@ -2675,7 +2675,7 @@
   "id": "s100",
   "layer": "footage",
   "type": "archive",
-  "dur": 3.32,
+  "dur": 3.17,
   "trans": [
    "cut",
    0
@@ -2703,14 +2703,14 @@
   "id": "s101",
   "layer": "full",
   "type": "card",
-  "dur": 3.26,
+  "dur": 2.97,
   "trans": [
    "whip",
    0.3
   ],
   "file": "A10.mp4",
   "src": "A10",
-  "start": 8.05,
+  "start": 7.77,
   "rate": 1.0,
   "res": [
    854,
@@ -2734,7 +2734,7 @@
   "id": "s102",
   "layer": "footage",
   "type": "news",
-  "dur": 5.39,
+  "dur": 4.8,
   "trans": [
    "flash",
    0.3
@@ -2788,7 +2788,7 @@
   "id": "s104",
   "layer": "full",
   "type": "chart",
-  "dur": 8.84,
+  "dur": 8.41,
   "trans": [
    "cut",
    0
@@ -2814,7 +2814,7 @@
   "id": "s105",
   "layer": "full",
   "type": "graphic",
-  "dur": 5.39,
+  "dur": 5.2,
   "trans": [
    "cut",
    0
@@ -2840,7 +2840,7 @@
   "id": "s106",
   "layer": "full",
   "type": "graphic",
-  "dur": 3.43,
+  "dur": 3.29,
   "trans": [
    "cut",
    0
@@ -2866,7 +2866,7 @@
   "id": "s107",
   "layer": "full",
   "type": "graphic",
-  "dur": 7.15,
+  "dur": 6.87,
   "trans": [
    "cut",
    0
@@ -2892,7 +2892,7 @@
   "id": "s108",
   "layer": "full",
   "type": "graphic",
-  "dur": 6.86,
+  "dur": 6.55,
   "trans": [
    "cut",
    0
@@ -2918,7 +2918,7 @@
   "id": "s109",
   "layer": "card",
   "type": "photo",
-  "dur": 4.92,
+  "dur": 4.77,
   "trans": [
    "cut",
    0
@@ -2970,7 +2970,7 @@
   "id": "s111",
   "layer": "full",
   "type": "graphic",
-  "dur": 6.16,
+  "dur": 5.6,
   "trans": [
    "flash",
    0.3
@@ -2996,7 +2996,7 @@
   "id": "s112",
   "layer": "footage",
   "type": "news",
-  "dur": 4.97,
+  "dur": 4.62,
   "trans": [
    "cut",
    0
@@ -3019,7 +3019,7 @@
   "id": "s113",
   "layer": "full",
   "type": "graphic",
-  "dur": 6.33,
+  "dur": 6.04,
   "trans": [
    "cut",
    0
@@ -3045,7 +3045,7 @@
   "id": "s114",
   "layer": "full",
   "type": "graphic",
-  "dur": 7.46,
+  "dur": 7.23,
   "trans": [
    "cut",
    0
@@ -3076,7 +3076,7 @@
   "id": "s115",
   "layer": "full",
   "type": "graphic",
-  "dur": 6.05,
+  "dur": 5.9,
   "trans": [
    "cut",
    0
@@ -3107,7 +3107,7 @@
   "id": "s116",
   "layer": "full",
   "type": "card",
-  "dur": 3.19,
+  "dur": 2.91,
   "trans": [
    "whip",
    0.3
@@ -3133,7 +3133,7 @@
   "id": "s117",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.27,
+  "dur": 3.83,
   "trans": [
    "cut",
    0
@@ -3184,7 +3184,7 @@
   "id": "s119",
   "layer": "card",
   "type": "photo",
-  "dur": 4.88,
+  "dur": 4.62,
   "trans": [
    "cut",
    0
@@ -3213,7 +3213,7 @@
   "id": "s120",
   "layer": "panel",
   "type": "chart",
-  "dur": 4.67,
+  "dur": 4.35,
   "trans": [
    "cut",
    0
@@ -3244,7 +3244,7 @@
   "id": "s121",
   "layer": "panel",
   "type": "graphic",
-  "dur": 6.75,
+  "dur": 6.47,
   "trans": [
    "cut",
    0
@@ -3270,7 +3270,7 @@
   "id": "s122",
   "layer": "full",
   "type": "graphic",
-  "dur": 7.38,
+  "dur": 7.03,
   "trans": [
    "cut",
    0
@@ -3301,7 +3301,7 @@
   "id": "s123",
   "layer": "footage",
   "type": "archive",
-  "dur": 3.93,
+  "dur": 3.65,
   "trans": [
    "cut",
    0
@@ -3329,7 +3329,7 @@
   "id": "s124",
   "layer": "panel",
   "type": "graphic",
-  "dur": 4.33,
+  "dur": 4.08,
   "trans": [
    "zoom",
    0.4
@@ -3355,7 +3355,7 @@
   "id": "s125",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.54,
+  "dur": 5.06,
   "trans": [
    "cut",
    0
@@ -3381,7 +3381,7 @@
   "id": "s126",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.58,
+  "dur": 4.3,
   "trans": [
    "cut",
    0
@@ -3430,7 +3430,7 @@
   "id": "s128",
   "layer": "footage",
   "type": "archive",
-  "dur": 5.38,
+  "dur": 5.29,
   "trans": [
    "cut",
    0
@@ -3484,7 +3484,7 @@
   "id": "s130",
   "layer": "footage",
   "type": "photo",
-  "dur": 5.31,
+  "dur": 5.16,
   "trans": [
    "cut",
    0
@@ -3512,7 +3512,7 @@
   "id": "s131",
   "layer": "full",
   "type": "graphic",
-  "dur": 4.64,
+  "dur": 4.34,
   "trans": [
    "cut",
    0
@@ -3538,7 +3538,7 @@
   "id": "s132",
   "layer": "full",
   "type": "graphic",
-  "dur": 3.26,
+  "dur": 3.23,
   "trans": [
    "cut",
    0
@@ -3590,7 +3590,7 @@
   "id": "s134",
   "layer": "full",
   "type": "card",
-  "dur": 3.5,
+  "dur": 2.93,
   "trans": [
    "whip",
    0.3
@@ -3616,7 +3616,7 @@
   "id": "s135",
   "layer": "panel",
   "type": "graphic",
-  "dur": 2.96,
+  "dur": 2.9,
   "trans": [
    "cut",
    0
@@ -3668,7 +3668,7 @@
   "id": "s137",
   "layer": "footage",
   "type": "photo",
-  "dur": 5.15,
+  "dur": 4.96,
   "trans": [
    "cut",
    0
@@ -3702,7 +3702,7 @@
   "id": "s138",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.87,
+  "dur": 5.65,
   "trans": [
    "cut",
    0
@@ -3728,7 +3728,7 @@
   "id": "s139",
   "layer": "panel",
   "type": "graphic",
-  "dur": 4.18,
+  "dur": 4.03,
   "trans": [
    "cut",
    0
@@ -3754,7 +3754,7 @@
   "id": "s140",
   "layer": "card",
   "type": "photo",
-  "dur": 4.58,
+  "dur": 4.4,
   "trans": [
    "cut",
    0
@@ -3778,7 +3778,7 @@
   "id": "s141",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.23,
+  "dur": 5.08,
   "trans": [
    "zoom",
    0.4
@@ -3811,7 +3811,7 @@
   ],
   "file": "lib/L29_ad_instamatic.mp4",
   "src": "lib/L29_ad_instamatic",
-  "start": 23.78,
+  "start": 23.19,
   "rate": 1.0,
   "res": [
    1920,
@@ -3839,7 +3839,7 @@
   "id": "s143",
   "layer": "panel",
   "type": "graphic",
-  "dur": 5.14,
+  "dur": 5.08,
   "trans": [
    "cut",
    0
@@ -3865,7 +3865,7 @@
   "id": "s144",
   "layer": "footage",
   "type": "photo",
-  "dur": 5.53,
+  "dur": 5.47,
   "trans": [
    "cut",
    0
@@ -3888,7 +3888,7 @@
   "id": "s145",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.11,
+  "dur": 3.99,
   "trans": [
    "cut",
    0
@@ -3911,7 +3911,7 @@
   "id": "s146",
   "layer": "full",
   "type": "card",
-  "dur": 5.47,
+  "dur": 5.34,
   "trans": [
    "cut",
    0
@@ -3942,7 +3942,7 @@
   "id": "s147",
   "layer": "full",
   "type": "card",
-  "dur": 5.21,
+  "dur": 4.79,
   "trans": [
    "cut",
    0
@@ -3973,7 +3973,7 @@
   "id": "s148",
   "layer": "full",
   "type": "card",
-  "dur": 3.03,
+  "dur": 2.76,
   "trans": [
    "cut",
    0
@@ -4004,7 +4004,7 @@
   "id": "s149",
   "layer": "full",
   "type": "card",
-  "dur": 2.51,
+  "dur": 2.24,
   "trans": [
    "whip",
    0.3
@@ -4056,14 +4056,14 @@
   "id": "s151",
   "layer": "card",
   "type": "photo",
-  "dur": 3.46,
+  "dur": 3.4,
   "trans": [
    "cut",
    0
   ],
   "file": "A01.mp4",
   "src": "A01",
-  "start": 126.02,
+  "start": 125.87,
   "rate": 1.0,
   "res": [
    1280,
@@ -4080,7 +4080,7 @@
   "id": "s152",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.24,
+  "dur": 4.09,
   "trans": [
    "cut",
    0
@@ -4108,7 +4108,7 @@
   "id": "s153",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.72,
+  "dur": 4.55,
   "trans": [
    "cut",
    0
@@ -4131,7 +4131,7 @@
   "id": "s154",
   "layer": "full",
   "type": "graphic",
-  "dur": 3.9,
+  "dur": 3.76,
   "trans": [
    "cut",
    0
@@ -4157,7 +4157,7 @@
   "id": "s155",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.78,
+  "dur": 4.39,
   "trans": [
    "cut",
    0
@@ -4180,14 +4180,14 @@
   "id": "s156",
   "layer": "full",
   "type": "graphic",
-  "dur": 4.33,
+  "dur": 4.23,
   "trans": [
    "cut",
    0
   ],
   "file": "lib/L33_wroc_kodak_signs.mp4",
   "src": "lib/L33_wroc_kodak_signs",
-  "start": 8.15,
+  "start": 8.0,
   "rate": 1.0,
   "res": [
    640,
@@ -4211,14 +4211,14 @@
   "id": "s157",
   "layer": "card",
   "type": "photo",
-  "dur": 3.63,
+  "dur": 3.49,
   "trans": [
    "cut",
    0
   ],
   "file": "A09.mp4",
   "src": "A09",
-  "start": 40.67,
+  "start": 40.06,
   "rate": 1.0,
   "res": [
    640,
@@ -4235,7 +4235,7 @@
   "id": "s158",
   "layer": "full",
   "type": "graphic",
-  "dur": 5.87,
+  "dur": 5.74,
   "trans": [
    "cut",
    0
@@ -4266,7 +4266,7 @@
   "id": "s159",
   "layer": "footage",
   "type": "photo",
-  "dur": 4.49,
+  "dur": 4.22,
   "trans": [
    "cut",
    0
@@ -4289,7 +4289,7 @@
   "id": "s160",
   "layer": "panel",
   "type": "graphic",
-  "dur": 3.11,
+  "dur": 3.01,
   "trans": [
    "cut",
    0
@@ -4315,7 +4315,7 @@
   "id": "s161",
   "layer": "full",
   "type": "card",
-  "dur": 16.0,
+  "dur": 12.665,
   "trans": [
    "fade",
    0.6

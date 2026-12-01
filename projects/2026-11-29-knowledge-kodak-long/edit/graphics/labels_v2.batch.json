@@ -1,0 +1,226 @@
+[
+ {
+  "text": "ธันวาคม 1975",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-01.webm",
+  "_at": 0.3,
+  "_shot": "s001"
+ },
+ {
+  "text": "ตัวต้นแบบ ไม่เคยวางขาย",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-02.webm",
+  "_at": 15.87,
+  "_shot": "s004"
+ },
+ {
+  "text": "Rochester, นิวยอร์ก",
+  "tone": "place",
+  "dur": 2.9,
+  "_out": "out/label-03.webm",
+  "_at": 19.18,
+  "_shot": "s005"
+ },
+ {
+  "text": "19 ม.ค. 2012",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-04.webm",
+  "_at": 29.16,
+  "_shot": "s007"
+ },
+ {
+  "text": "George Eastman",
+  "tone": "name",
+  "dur": 2.23,
+  "_out": "out/label-05.webm",
+  "_at": 43.81,
+  "_shot": "s011"
+ },
+ {
+  "text": "1881",
+  "tone": "year",
+  "dur": 2.23,
+  "_out": "out/label-06.webm",
+  "_at": 43.81,
+  "_shot": "s011"
+ },
+ {
+  "text": "ยุคนั้น ถ่ายรูปทีเหนื่อยแทบตาย",
+  "tone": "warn",
+  "dur": 2.9,
+  "_out": "out/label-07.webm",
+  "_at": 56.35,
+  "_shot": "s015"
+ },
+ {
+  "text": "1888",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-08.webm",
+  "_at": 61.13,
+  "_shot": "s016"
+ },
+ {
+  "text": "1900",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-09.webm",
+  "_at": 89.95,
+  "_shot": "s022"
+ },
+ {
+  "text": "Brownie",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-10.webm",
+  "_at": 91.705,
+  "_shot": "s022"
+ },
+ {
+  "text": "เคสที่ฮาร์วาร์ดใช้สอน",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-11.webm",
+  "_at": 152.575,
+  "_shot": "s036"
+ },
+ {
+  "text": "ร้านประจำปากซอยสมัยก่อน",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-12.webm",
+  "_at": 162.545,
+  "_shot": "s038"
+ },
+ {
+  "text": "Steve Sasson",
+  "tone": "name",
+  "dur": 2.24,
+  "_out": "out/label-13.webm",
+  "_at": 192.07,
+  "_shot": "s045"
+ },
+ {
+  "text": "ชิปตัวนี้ = ตาของกล้อง",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-14.webm",
+  "_at": 194.88,
+  "_shot": "s046"
+ },
+ {
+  "text": "สิทธิบัตรเลขที่ 4,131,919",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-15.webm",
+  "_at": 246.695,
+  "_shot": "s057"
+ },
+ {
+  "text": "Vince Barabba",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-16.webm",
+  "_at": 271.72,
+  "_shot": "s062"
+ },
+ {
+  "text": "Sony Mavica · 1981",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-17.webm",
+  "_at": 276.99,
+  "_shot": "s063"
+ },
+ {
+  "text": "1984 · Los Angeles",
+  "tone": "place",
+  "dur": 2.9,
+  "_out": "out/label-18.webm",
+  "_at": 310.87,
+  "_shot": "s071"
+ },
+ {
+  "text": "คู่แข่งจากญี่ปุ่น",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-19.webm",
+  "_at": 325.76,
+  "_shot": "s074"
+ },
+ {
+  "text": "Kodak DCS-100 · 1991",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-20.webm",
+  "_at": 356.18,
+  "_shot": "s082"
+ },
+ {
+  "text": "9 ม.ค. 2007",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-21.webm",
+  "_at": 423.17,
+  "_shot": "s096"
+ },
+ {
+  "text": "เม.ย. 2012",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-22.webm",
+  "_at": 506.875,
+  "_shot": "s112"
+ },
+ {
+  "text": "Fujifilm",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-23.webm",
+  "_at": 533.535,
+  "_shot": "s117"
+ },
+ {
+  "text": "โคโมริ · คนพลิกเกม Fujifilm",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-24.webm",
+  "_at": 541.205,
+  "_shot": "s119"
+ },
+ {
+  "text": "Astalift · 2007",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-25.webm",
+  "_at": 585.08,
+  "_shot": "s128"
+ },
+ {
+  "text": "Willy Shih",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-26.webm",
+  "_at": 635.77,
+  "_shot": "s140"
+ },
+ {
+  "text": "เก่งเคมี ≠ เก่งชิป",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-27.webm",
+  "_at": 659.29,
+  "_shot": "s145"
+ },
+ {
+  "text": "ธันวาคม 1975",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-28.webm",
+  "_at": 678.33,
+  "_shot": "s150"
+ }
+]

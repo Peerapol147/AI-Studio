@@ -22,7 +22,26 @@ FPS = 30
 W, HH = 1920, 1080
 FF = "ffmpeg"
 
-D = json.load(open(os.path.join(H, "shots.json"), encoding="utf-8"))
+V3 = os.environ.get("KODAK_V3") == "1"  # RC12: cold open (coldopen.py) + ตัด s006/s007 (ประโยค 37 ปี ย้ายไปเปิด)
+V2 = os.environ.get("KODAK_V2") == "1" or V3  # RC10: voice_v2 (ตัด air) + shots_v2/subs_v2/labels_v2 (retime.py)
+SHOTS_FILE = "shots_v2.json" if V2 else "shots.json"
+D = json.load(open(os.path.join(H, SHOTS_FILE), encoding="utf-8"))
+COLD = json.load(open("C:/Users/PC/Downloads/footage/kodak/render/cold/cold.json")) if V3 else None
+SPAN = (24.24, 33.46)  # เวลา voice_v2 ของ s006+s007 ที่ย้ายไปเปิด
+SKIP = {"s006", "s007"} if V3 else set()
+INTRO = 0.0 if V3 else (1.0 if V2 else 0.0)  # RC11 ผู้ใช้: "เริ่มคลิปมาโต้งๆ ไม่มีลูกเล่น" → intro 1 วิ (มืด + แฟลชฟิล์ม + riser/ชัตเตอร์) ทุกอย่างเลื่อน +1 วิ
+TMAP = json.load(open(os.path.join(H, "timemap.json"), encoding="utf-8"))["cuts"] if V2 else []
+
+
+def tm(t):
+    """เวลาเก่า (voice_clean) → เวลาใหม่ (voice_v2)"""
+    s_ = 0.0
+    for c in TMAP:
+        if t >= c["t"] + c["len"]:
+            s_ += c["len"]
+        elif t > c["t"]:
+            return c["t"] - s_
+    return t - s_
 SH = D["shots"]
 GMAN = {g["shot"]: g["file"] for g in json.load(open(os.path.join(H, "graphics/manifest.json"), encoding="utf-8"))["graphics"]}
 
@@ -515,8 +534,8 @@ def build(tag, jobs=3):
     if stale:
         raise SystemExit(f"seg ไม่ตรงแฮช/ไม่มี (ต้อง segs ก่อน): {stale}")
     gdir = os.path.join(H, "graphics")
-    labels = json.load(open(os.path.join(gdir, "labels.batch.json"), encoding="utf-8"))
-    subs = os.path.join(gdir, "out/subtitles.webm")
+    labels = json.load(open(os.path.join(gdir, "labels_v2.batch.json" if V2 else "labels.batch.json"), encoding="utf-8"))
+    subs = os.path.join(gdir, "out/subtitles_v2.webm" if V2 else "out/subtitles.webm")
     od = f"{R}/build-{tag}"
     os.makedirs(od, exist_ok=True)
     work, f0 = [], 0
@@ -526,6 +545,9 @@ def build(tag, jobs=3):
         Tf = segs[i - 1][2] if (i > 0 and k not in ("cut", "fadein")) else 0
         src = f"{R}/seg/{p['id']}.mp4"
         parts = []
+        if p["id"] in SKIP:  # RC12: ย้ายไป cold open — ข้ามชิ้น แต่นับเฟรมต่อ (เวลาซับ/ป้ายของชิ้นหลังยังเป็นเวลา v2 → ใช้ชิ้นจากแคชได้)
+            f0 += n
+            continue
         if Tf:
             a = f"{R}/seg/{segs[i - 1][0]['id']}.mp4"
             na = segs[i - 1][1]
@@ -601,25 +623,54 @@ def build(tag, jobs=3):
     work = [(f"{R}/build-cache/{os.path.basename(w[0])}",) + tuple(w[1:]) for w in work]
     if errs:
         raise SystemExit(f"ERR {errs[:3]}")
+    if V3:
+        span = (F(SPAN[1]) - F(SPAN[0]))
+        cp = f"{R}/build-cache/cold.mp4"
+        cd = f"{R}/cold"
+        nm = COLD["montage_frames"]
+        subprocess.run([FF, "-v", "error", "-y", "-i", f"{cd}/montage.mp4", "-i", f"{cd}/title.mp4", "-i", f"{cd}/rewind.mp4",
+                        "-c:v", "libvpx-vp9", "-ss", f"{SPAN[0]:.4f}", "-i", subs, "-filter_complex",
+                        f"[3:v]format=yuva420p,trim=end_frame={nm - COLD['pre_frames']},setpts=PTS-STARTPTS+{COLD['pre_frames']}/{FPS}/TB[sb];[0:v][sb]overlay=eof_action=pass:format=auto,format=yuv420p,setsar=1[m];"
+                        "[1:v]setsar=1[t];[2:v]setsar=1[r];[m][t][r]concat=n=3:v=1:a=0,format=yuv420p[v]",
+                        "-map", "[v]", "-frames:v", str(COLD["frames"]), "-r", str(FPS), "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                        "-profile:v", "high", "-pix_fmt", "yuv420p", cp], check=True)
+        nv = []
+        for w in work:
+            sf_ = w[2] if w[2] < F(SPAN[0]) else w[2] - span
+            nv.append((w[0], w[1], sf_, w[3]))
+        work = [(cp, "cold", -COLD["frames"], COLD["frames"])] + nv
+    if INTRO:
+        nI = F(INTRO)
+        ip = f"{R}/build-cache/intro.mp4"
+        # มืด → แฟลชแสงฟิล์มอุ่น (ยอด 0.55 วิ ตรงเสียงชัตเตอร์) → มืด แล้ว s001 เฟดเข้าเอง
+        subprocess.run([FF, "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s={W}x{HH}:r={FPS}:d={INTRO}",
+                        "-f", "lavfi", "-i", f"color=c=0xFFD9A0:s={W}x{HH}:r={FPS}:d={INTRO}", "-filter_complex",
+                        "[0:v][1:v]blend=all_expr='A+(B-A)*max(0,1-abs(T-0.55)/0.18)*0.85',vignette=PI/3.5,noise=alls=10:allf=t,format=yuv420p[v]",
+                        "-map", "[v]", "-frames:v", str(nI), "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-profile:v", "high",
+                        "-pix_fmt", "yuv420p", "-r", str(FPS), ip], check=True)
+        work = [(ip, "intro", -nI, nI)] + work
     lst = f"{od}/list.txt"
     open(lst, "w").write("".join("file '" + w[0] + "'" + chr(10) for w in work))
     json.dump([{"file": w[0], "shot": w[1], "start_frame": w[2], "frames": w[3]} for w in work],
               open(f"{od}/list.json", "w"), indent=0)
     out = f"{OUTDIR}/kodak-long-{tag}.mp4"
     subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", f"{R}/mix.wav", "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
-    print("→", out, f0, "frames")
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{(VEND + INTRO) if not V3 else (COLD['frames'] / FPS + VEND - (F(SPAN[1]) - F(SPAN[0])) / FPS):.3f}", out], check=True)
+    print("→", out, f0, "frames + intro", F(INTRO))
 
 
 # ---------------------------------------------------------------- audio
 MUS = FOOT + "/music"
 VEND = D["video_end"]
 # ช่วงเพลง (music.md "จุดเปลี่ยนเพลงตามเวลาจริง") : (เริ่ม, จบ, ไฟล์, จุดเริ่มในเพลง, ปรับ dB)
-SECTIONS = [(0.0, 43.68, "m1-documentary-suspense", 0.0, 0), (43.68, 201.27, "m2-vintage-transport", 0.0, -2),
+SECTIONS = [(0.0, 43.68, "m1dc-documentary-suspense", 0.0, 0),  # m1 ต้นทางยอดแตก 76 จุด → adeclip (FLAC)
+            (43.68, 201.27, "m2-vintage-transport", 0.0, -2),
             (201.27, 367.47, "m3-investigation", 0.0, 0), (367.47, 420.35, "m4a-innovation-atlas", 0.0, 0),
             (420.35, 474.14, "m4b-tension", 0.0, 0), (474.14, 560.44, "m5-dark-ambient", 0.0, 1),
-            (560.44, 644.84, "m6-innovation-mountain", 0.0, 0), (644.84, VEND, "m7-light-and-shade", 0.0, 0)]
-BED_LUFS = -28.5  # ก่อน duck (duck มองล่วงหน้า): ช่วงไม่มีเสียงพูดเพลงอยู่ ~20 LU ใต้เสียงพูด, ใต้เสียงพูดลงอีก
+            (560.44, 644.84, "m6c-hopeful-atlas", 0.0, 0), (644.84, 776.83, "m7-light-and-shade", 0.0, 0)]
+# m6-innovation-mountain แตกจากต้นทาง (flat-top 7,508 จุด, ห้อง Footage วัด 4,839 คู่) → Hopeful (AtlasAudio 590152) peak -3 dBFS flat 2
+SECTIONS = [(tm(a), (VEND if b >= 776.83 else tm(b)), f, o, g) for a, b, f, o, g in SECTIONS]
+BED_LUFS = -20.0  # ก่อน duck (duck มองล่วงหน้า): ช่วงไม่มีเสียงพูดเพลงอยู่ ~20 LU ใต้เสียงพูด, ใต้เสียงพูดลงอีก
 # sfx ใน shots.json → ไฟล์ (สลับ A/B ไม่ให้เสียงเดิมติดกัน) + วิธีตัด: ("peak", ก่อน, หลัง) | ("head", ยาว) | ("mid", ยาว)
 SFXF = {"shutter": [("x-shutter", ("peak", .05, .55)), ("x-flash", ("peak", .05, .7))],
         "swoosh-A": [("x-whoosh", ("head", 1.2))], "swoosh-B": [("y-whooshB", ("head", 1.6))],
@@ -669,17 +720,46 @@ def sfx_clip(name, how, out):
     return -1.0 - mx
 
 
+def voice_smooth():
+    """สำเนา voice_clean → voice_smooth.wav: เฟด 8 ms ที่ขอบช่วงเงียบสนิท (ค่าศูนย์จากรอยตัดเดิม) กันเสียงแทรก/คลิก (ไม่แก้ต้นฉบับ)"""
+    import numpy as np, soundfile as sf
+    out = f"{R}/a/voice_smooth.wav"
+    x, sr = sf.read(VOICE, dtype="float32", always_2d=True)
+    z = (np.abs(x).max(1) < 1e-6)
+    f = int(0.008 * sr)
+    ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, f))
+    i, n, edges = 0, len(z), 0
+    while i < n:
+        if z[i]:
+            j = i
+            while j < n and z[j]:
+                j += 1
+            if j - i >= int(0.005 * sr):
+                a = max(0, i - f)
+                x[a:i] *= ramp[::-1][-(i - a):, None] if i - a else 1
+                b = min(n, j + f)
+                x[j:b] *= ramp[:b - j, None]
+                edges += 1
+            i = j
+        else:
+            i += 1
+    sf.write(out, x, sr, subtype="PCM_24")
+    print("voice_smooth: เฟดขอบช่วงเงียบสนิท", edges, "จุด")
+    return out
+
+
 def audio(dips=None):
     """dips = [(เริ่ม, จบ)] ช่วงที่เพลงยังใกล้เสียงพูด <13 dB หลัง duck → ลดเพลงอีก 6 dB เฉพาะช่วง (รอบ 2 อัตโนมัติ)"""
     os.makedirs(R + "/a", exist_ok=True)
-    vl = loud(VOICE)
+    vsrc = f"{R}/a/voice_v2.wav" if V2 else voice_smooth()
+    vl = loud(vsrc)
     print(f"voice {vl:.1f} LUFS")
-    inp = ["-i", VOICE]
+    inp = ["-i", vsrc]
     fc = [f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={-16 - vl:.2f}dB,apad=whole_dur={VEND}[vo]",
           "[vo]asplit=3[voice][sc][voS]"]
     mus = []
     for i, (a, z, f, off, adj) in enumerate(SECTIONS):
-        src = f"{MUS}/{f}.mp3"
+        src = f"{MUS}/{f}.flac" if os.path.exists(f"{MUS}/{f}.flac") else f"{MUS}/{f}.mp3"
         xa = 1.0 if i > 0 else 0.0  # ครอสเฟด 2 วิ คร่อมจุดเปลี่ยน
         xz = 1.0 if i < len(SECTIONS) - 1 else 0.0
         st, du = a - xa, (z - a) + xa + xz
@@ -705,8 +785,9 @@ def audio(dips=None):
         dip = f",volume='if({cond},0.5,1)':eval=frame"
     fc.append(f"{''.join(mus)}amix=inputs={len(mus)}:normalize=0{dip},apad=whole_dur={VEND}[bed]")
     # duck มองล่วงหน้า 0.2 วิ (sidechain = เสียงพูดที่เลื่อนมาก่อน) + ปล่อยช้า 650 ms ไม่ให้เพลงโผล่ระหว่างเว้นหายใจ
-    fc.append("[sc]atrim=start=0.2,asetpts=PTS-STARTPTS,apad=whole_dur=%s[scl]" % VEND)
-    fc.append("[bed][scl]sidechaincompress=threshold=0.012:ratio=6:attack=40:release=650:makeup=1[duck]")
+    # ผู้ใช้ 2026-12-02: "เราพูด bgm หาย ควรไปควบคู่กัน" + ช่วงหยุดพูดเงียบเป็นแอร์ → duck เบา (~3-5 dB) นุ่ม ไม่ปั๊ม
+    fc.append("[sc]atrim=start=0.15,asetpts=PTS-STARTPTS,apad=whole_dur=%s[scl]" % VEND)
+    fc.append("[bed][scl]sidechaincompress=threshold=0.04:ratio=3:attack=60:release=350:knee=4:makeup=1[duck]")
     # sfx: ถ้าตรงกับช่วงที่พูด (±0.3 วิ) ลดอีก 5 dB ไม่ให้ทับคำ
     import numpy as np, soundfile as sf
     vv, vsr = sf.read(VOICE, dtype="float32")
@@ -742,17 +823,16 @@ def audio(dips=None):
     script = f"{R}/audio.ffscript"
     open(script, "w").write(";\n".join(fc))
     raw = f"{R}/mix-raw.wav"
-    subprocess.run([FF, "-v", "error", "-y", *inp, "-filter_complex_script", script, "-map", "[mix]", "-c:a", "pcm_s24le", raw,
-                    "-map", "[voS]", "-c:a", "pcm_s16le", f"{R}/stem-voice.wav", "-map", "[duckS]", "-c:a", "pcm_s16le", f"{R}/stem-bed.wav",
-                    "-map", "[fxS]", "-c:a", "pcm_s16le", f"{R}/stem-fx.wav"], check=True)
-    # loudnorm 2 รอบ (linear) → -15 LUFS, TP -1.5
-    o = subprocess.run([FF, "-hide_banner", "-i", raw, "-af", "loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                       capture_output=True, text=True).stderr
-    j = json.loads(o[o.rindex("{"):o.rindex("}") + 1])
-    ln = (f"loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
-          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-    subprocess.run([FF, "-v", "error", "-y", "-i", raw, "-af", ln + ",aresample=48000", "-c:a", "pcm_s24le", f"{R}/mix.wav"], check=True)
-    print("mix →", f"{R}/mix.wav", "in", j["input_i"], "LUFS")
+    subprocess.run([FF, "-v", "error", "-y", *inp, "-filter_complex_script", script, "-map", "[mix]", "-c:a", "pcm_f32le", raw,
+                    "-map", "[voS]", "-c:a", "pcm_f32le", f"{R}/stem-voice.wav", "-map", "[duckS]", "-c:a", "pcm_f32le", f"{R}/stem-bed.wav",
+                    "-map", "[fxS]", "-c:a", "pcm_f32le", f"{R}/stem-fx.wav"], check=True)
+    # ระดับสุดท้าย: gain คงที่ (float) ให้ได้ -15 LUFS + limiter เบา (ไม่ใช้ loudnorm: โหมด dynamic ทำปั๊ม/แตก)
+    I = loud(raw)
+    g = -15.0 - I
+    subprocess.run([FF, "-v", "error", "-y", "-i", raw, "-af",
+                    f"aformat=sample_fmts=flt,volume={g:.2f}dB,alimiter=limit=0.79:attack=5:release=60:level=disabled,aresample=48000",
+                    "-c:a", "pcm_f32le", f"{R}/mix.wav"], check=True)
+    print("mix →", f"{R}/mix.wav", "raw", round(I, 2), "LUFS gain", round(g, 2))
 
 
 # ---------------------------------------------------------------- final
@@ -823,17 +903,87 @@ if __name__ == "__main__":
         join2()
     elif a == "audio":
         audio()
+        # รอบ 2 (numpy, ไม่สร้างกราฟ ffmpeg ยาว): ช่วงที่เพลงใกล้เสียงพูด <9 dB → ลดเพลง 6 dB เฉพาะช่วง (ramp 150 ms) แล้วรวมใหม่
         import numpy as np, soundfile as sf
         vs, sr = sf.read(f"{R}/stem-voice.wav", dtype="float32")
         bs, _ = sf.read(f"{R}/stem-bed.wav", dtype="float32")
+        fx, _ = sf.read(f"{R}/stem-fx.wav", dtype="float32")
+        n = min(len(vs), len(bs), len(fx))
+        vs, bs, fx = vs[:n], bs[:n], fx[:n]
         w = int(0.4 * sr)
-        n = min(len(vs), len(bs)) // w
-        rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x[:n * w, 0].reshape(n, w) ** 2, axis=1)) + 1e-9)
+        k = n // w
+        rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x[:k * w, 0].reshape(k, w) ** 2, axis=1)) + 1e-9)
         vr, br = rms(vs), rms(bs)
-        bad = [i * 0.4 for i in np.where((vr > -30) & ((vr - br) < 13))[0]]
-        if bad:
-            print("รอบ 2: ลดเพลงเฉพาะช่วง", bad)
-            audio([(t - 0.6, t + 1.0) for t in bad])
+        bad = np.where((vr > -30) & ((vr - br) < 8))[0]
+        env = np.ones(n, np.float32)
+        bnd = [a_ for a_, *_ in SECTIONS[1:]]
+        for i in bad:
+            if any(abs(i * 0.4 + 0.2 - b_) < 1.8 for b_ in bnd):  # รอยต่อครอสเฟด: เพลงลดเองแล้ว ไม่กดซ้ำ (C10 ไม่ขาด)
+                continue
+            env[max(0, int((i * 0.4 - 0.4) * sr)):min(n, int((i * 0.4 + 0.8) * sr))] = 0.22  # -13 dB
+        ker = np.hanning(int(0.15 * sr)).astype(np.float32)
+        env = np.convolve(env, ker / ker.sum(), "same").astype(np.float32)
+        # กุญแจพลาด 1/2/3: เพลงดรอปเกือบเงียบ 0.4 วิ ตรงบูม แล้วกลับ (build-drop)
+        drop = np.ones(n, np.float32)
+        for s_ in SH:
+            if s_["asset"] in ("G-KEY1", "G-KEY2", "G-KEY3"):
+                a_ = int((s_["start"] - 0.05) * sr)
+                drop[a_:a_ + int(0.45 * sr)] = 0.06
+        kd = np.hanning(int(0.06 * sr)).astype(np.float32)
+        drop = np.convolve(drop, kd / kd.sum(), "same").astype(np.float32)
+        bs = bs * (env * drop)[:, None]
+        # พื้นเพลง (ผู้ใช้: BGM ไม่หาย, ช่วงหยุด ≥ -35 dB): หน้าต่าง 0.2 วิที่มิกซ์ < -31 dB → ยกเฉพาะเพลง ≤ +15 dB
+        # (ช่วงเพลงเบาเอง เช่นเปียโน m2 / หัว-ท้ายเพลงที่รอยต่อครอสเฟด) เว้นดรอปกุญแจ + 1.5 วิแรก + 5 วิท้าย (เฟดออก)
+        w2 = int(0.2 * sr)
+        k2 = n // w2
+        mx = 20 * np.log10(np.sqrt(np.mean((vs + bs + fx)[:k2 * w2, 0].reshape(k2, w2) ** 2, axis=1)) + 1e-9)
+        bb = 20 * np.log10(np.sqrt(np.mean(bs[:k2 * w2, 0].reshape(k2, w2) ** 2, axis=1)) + 1e-9)
+        dk = drop[:k2 * w2].reshape(k2, w2).min(1)
+        tt = np.arange(k2) * 0.2
+        need = np.where((mx < -31) & (dk > 0.9) & (tt > 1.5) & (tt < n / sr - 5) & (bb > -75), np.minimum(-30 - mx, 15), 0)
+        need = np.maximum(need, np.concatenate([[0], need[:-1]]))  # ขยาย 1 หน้าต่างกันขอบ
+        need = np.maximum(need, np.concatenate([need[1:], [0]]))
+        fl = np.repeat(10 ** (need / 20), w2).astype(np.float32)
+        fl = np.concatenate([fl, np.ones(n - len(fl), np.float32)])
+        kf = np.hanning(int(0.4 * sr)).astype(np.float32)
+        fl = np.convolve(fl, kf / kf.sum(), "same").astype(np.float32)
+        bs = bs * fl[:, None]
+        print("พื้นเพลง: ยก", int((need > 0).sum()), "หน้าต่าง 0.2 วิ")
+        if INTRO:  # intro: เลื่อนทุก stem +INTRO, riser (whoosh กลับหัว) 0–0.55 วิ + ชัตเตอร์ที่ 0.52 วิ (ตรงแฟลช)
+            pad = np.zeros((int(INTRO * sr), 2), np.float32)
+            vs, bs, fx = (np.concatenate([pad, a_]) for a_ in (vs, bs, fx))
+            for nm, t0, gdb, rev in (("y-whooshB", 0.0, -16, True), ("x-shutter", 0.52, -14, False)):
+                wv, wsr = sf.read(f"{R}/a/{nm}.wav", dtype="float32", always_2d=True)
+                if rev:
+                    wv = wv[::-1][-int(0.6 * wsr):]
+                g0 = float(open(f"{R}/a/{nm}.wav.gain").read())
+                wv = wv * (10 ** ((g0 + gdb) / 20))
+                a_ = int(t0 * sr)
+                fx[a_:a_ + len(wv)] += wv[:len(fx) - a_]
+        if V3:  # ตัดช่วงประโยคที่ย้ายไปเปิด (ครอสเฟด: เสียงพูด 15 ms · เพลง 400 ms · sfx 15 ms) แล้วต่อ cold open ไว้หน้า
+            a_, b_ = int(F(SPAN[0]) / FPS * sr), int(F(SPAN[1]) / FPS * sr)  # ขอบเฟรมเดียวกับวิดีโอ (ไม่ดริฟต์)
+
+            def cut(x, xf):
+                k_ = int(xf * sr)
+                r_ = np.linspace(1, 0, k_, dtype=np.float32)[:, None]
+                mid = x[a_ - k_:a_] * r_ + x[b_ - k_:b_] * (1 - r_)
+                return np.concatenate([x[:a_ - k_], mid, x[b_:]])
+            vs, bs, fx = cut(vs, 0.015), cut(bs, 0.4), cut(fx, 0.015)
+            sf.write(f"{R}/a/voice_v3.wav", vs, sr, subtype="FLOAT")  # เสียงพูดส่วนหลัก (ไม่รวม cold open) ใช้ตรวจ C3/C7
+            cv, _ = sf.read(f"{R}/cold/stem-voice.wav", dtype="float32", always_2d=True)
+            cb, _ = sf.read(f"{R}/cold/stem-bed.wav", dtype="float32", always_2d=True)
+            cfx, _ = sf.read(f"{R}/cold/stem-fx.wav", dtype="float32", always_2d=True)
+            vs, bs, fx = np.concatenate([cv, vs]), np.concatenate([cb, bs]), np.concatenate([cfx, fx])
+        sf.write(f"{R}/stem-voice.wav", vs, sr, subtype="FLOAT")
+        sf.write(f"{R}/stem-fx.wav", fx, sr, subtype="FLOAT")
+        sf.write(f"{R}/stem-bed.wav", bs, sr, subtype="FLOAT")
+        sf.write(f"{R}/mix-raw.wav", vs + bs + fx, sr, subtype="FLOAT")
+        I = loud(f"{R}/mix-raw.wav")
+        g = -15.0 - I
+        subprocess.run([FF, "-v", "error", "-y", "-i", f"{R}/mix-raw.wav", "-af",
+                        f"aformat=sample_fmts=flt,volume={g:.2f}dB,alimiter=limit=0.79:attack=5:release=60:level=disabled",
+                        "-c:a", "pcm_f32le", f"{R}/mix.wav"], check=True)
+        print("รอบ 2: ลดเพลงเฉพาะ", len(bad), "หน้าต่าง · mix gain", round(g, 2))
     elif a == "final":
         final(sys.argv[2])
     elif a == "build":

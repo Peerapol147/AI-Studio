@@ -1,0 +1,8356 @@
+{
+ "source": "voice_v2.wav (voice_clean ตัด air, timemap.json)",
+ "video_end": 735.275,
+ "voice_end": 725.275,
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "stats": {
+  "layers": {
+   "seconds": {
+    "footage": 216.2,
+    "card": 105.77,
+    "panel": 235.35,
+    "full": 219.51
+   },
+   "percent": {
+    "footage": 27.8,
+    "card": 13.6,
+    "panel": 30.3,
+    "full": 28.3
+   },
+   "footage_visible_pct": 71.7,
+   "footage_fullscreen_pct": 27.8,
+   "moving_base_pct": 100.0,
+   "sfx_count": 56
+  },
+  "shots": 161,
+  "mean": 4.83,
+  "median": 4.58,
+  "by_type": {
+   "archive": 16,
+   "card": 21,
+   "chart": 7,
+   "graphic": 61,
+   "map": 2,
+   "news": 3,
+   "photo": 51
+  },
+  "borrowed_seconds": {
+   "A01": 17.01,
+   "A02": 2.68,
+   "A03": 4.98,
+   "A04": 5.38,
+   "A05": 5.84,
+   "A07": 9.04,
+   "A08": 8.96,
+   "A09": 4.01,
+   "A10": 10.09,
+   "A11": 4.97,
+   "A13": 5.38,
+   "A14": 3.93,
+   "A15": 7.79
+  }
+ },
+ "shots": [
+  {
+   "id": "s001",
+   "start": 0.0,
+   "end": 6.4,
+   "dur": 6.4,
+   "chapter": 1,
+   "type": "archive",
+   "asset": "A01",
+   "visual": "Sasson กับกล้องต้นแบบ 1975 (ช่วงเห็นตัวกล้อง/มือกดชัตเตอร์) เกรดมืดอุ่น การ์ดขอบมน",
+   "motion": "ซูมเข้าช้า 100→106%",
+   "transition_in": "fade จากดำ 0.6 วิ",
+   "labels": [
+    {
+     "text": "ธันวาคม 1975",
+     "tone": "year",
+     "start": 0.3,
+     "end": 3.2
+    }
+   ],
+   "text": "ธันวาคม ปี 1975 ในห้องแล็บแห่งหนึ่งในอเมริกา วิศวกรหนุ่มคนหนึ่ง กดชัตเตอร์",
+   "notes": "ห้ามเผยชื่อ Kodak ก่อน 0:20; sfx ชัตเตอร์ตรง 'กดชัตเตอร์' (~0:05.5)",
+   "layer": "footage",
+   "base": {
+    "src": "A01",
+    "code": "A01",
+    "url": "https://www.youtube.com/watch?v=nU9dXqjdRNI",
+    "start": 40.0,
+    "end": 46.4,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Sasson with 1975 prototype (PBS InventorSeries) APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก) · จังหวะเร็ว (cut accent)",
+   "sfx": []
+  },
+  {
+   "id": "s002",
+   "start": 6.4,
+   "end": 12.32,
+   "dur": 5.92,
+   "chapter": 1,
+   "type": "graphic",
+   "asset": "G-TIMER23",
+   "visual": "เทปคาสเซ็ตหมุน + ตัวนับ 00→23 วิ (เร่งให้จบที่ 12.4)",
+   "motion": "เทปหมุน, ตัวเลขนับ",
+   "transition_in": "cut ตรงชัตเตอร์",
+   "labels": [],
+   "text": "วิศวกรหนุ่มคนหนึ่ง กดชัตเตอร์ แล้วก็นั่งรอ 23 วินาที กว่ารูปแค่รูปเดียวจะบันทึกลงเทปเสร็จ",
+   "notes": "sfx เทปหมุน/ติ๊ก; ตัวนับวินาทีไม่ใช่ตัวนับปี",
+   "layer": "panel",
+   "base": {
+    "src": "P04",
+    "code": "P04-4942",
+    "url": "https://cdn.pixabay.com/video/2016/09/05/4942-181472383_large.mp4",
+    "page": "https://pixabay.com/videos/id-4942/",
+    "start": 0.0,
+    "end": 6.07,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 4942 (motion5) cassette tape"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ + ตัวนับเลขวิ่ง (counter) · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 6.8,
+     "sfx": "counter-tick",
+     "shot": "s002",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "start": 12.32,
+   "end": 15.65,
+   "dur": 3.33,
+   "chapter": 1,
+   "type": "graphic",
+   "asset": "G-CRT",
+   "visual": "จอทีวีหลอด ภาพขาวดำ 100×100 จุดค่อยๆ ขึ้นทีละแถว (ภาพจำลอง)",
+   "motion": "ซูมเข้าจอ 100→112%",
+   "transition_in": "zoom (เข้าไปในจอ)",
+   "labels": [],
+   "text": "แล้วภาพขาวดำเบลอๆ ก็ค่อยๆ ขึ้นบนจอทีวี",
+   "notes": "มุมจอเขียน 'ภาพจำลอง'; sfx CRT hum",
+   "layer": "panel",
+   "base": {
+    "src": "P33",
+    "code": "P33-58013",
+    "url": "https://cdn.pixabay.com/video/2020/12/01/58013-486853042_large.mp4",
+    "page": "https://pixabay.com/videos/id-58013/",
+    "start": 0.0,
+    "end": 3.61,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 58013 (padrinan) tv static"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through · จังหวะเร็ว (cut accent)",
+   "sfx": []
+  },
+  {
+   "id": "s004",
+   "start": 15.65,
+   "end": 18.87,
+   "dur": 3.22,
+   "chapter": 1,
+   "type": "photo",
+   "asset": "S06",
+   "visual": "กล้องต้นแบบ 1975 ของ Sasson",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "flash (เฉลย)",
+   "labels": [
+    {
+     "text": "ตัวต้นแบบ ไม่เคยวางขาย",
+     "tone": "name",
+     "start": 15.87,
+     "end": 18.77
+    }
+   ],
+   "text": "นี่คือสิ่งที่คนยกให้เป็นกล้องดิจิทัลตัวแรกของโลก",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A01",
+    "code": "A01b1",
+    "url": "https://www.youtube.com/watch?v=wfnpVRiiwnM",
+    "start": 60.0,
+    "end": 63.5,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Kodak official Sasson video APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 15.775,
+     "sfx": "shutter",
+     "shot": "s004",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s005",
+   "start": 18.87,
+   "end": 24.24,
+   "dur": 5.37,
+   "chapter": 1,
+   "type": "photo",
+   "asset": "S13",
+   "visual": "Kodak Tower, Rochester",
+   "motion": "ทิลต์ล่าง→บน 6% + ซูม 104%",
+   "transition_in": "whip",
+   "labels": [
+    {
+     "text": "Rochester, นิวยอร์ก",
+     "tone": "place",
+     "start": 19.18,
+     "end": 21.87
+    }
+   ],
+   "text": "วิศวกรคนนี้ทำงานอยู่ที่ Kodak บริษัทกล้องกับฟิล์มที่ใหญ่ที่สุดในโลกตอนนั้น",
+   "notes": "เผยชื่อ Kodak ครั้งแรก",
+   "layer": "card",
+   "base": {
+    "src": "P23",
+    "code": "P23-214888",
+    "url": "https://cdn.pixabay.com/video/2024/06/01/214888_large.mp4",
+    "page": "https://pixabay.com/videos/id-214888/",
+    "start": 0.0,
+    "end": 5.87,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 214888 (Tbabai) office building"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 18.89,
+     "sfx": "swoosh-A",
+     "shot": "s005",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "start": 24.24,
+   "end": 28.91,
+   "dur": 4.67,
+   "chapter": 1,
+   "type": "graphic",
+   "asset": "G-37Y",
+   "visual": "1975 ——— 37 ปี ———> 2012 (ปีนิ่ง ไม่วิ่ง เส้นวิ่ง)",
+   "motion": "เส้นไทม์ไลน์ลากซ้าย→ขวา",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "แต่อีก 37 ปีต่อมา Kodak กลับต้องยื่นล้มละลาย",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "A10",
+    "code": "A10",
+    "url": "https://www.youtube.com/watch?v=FdlwRJcyYkE",
+    "start": 3.0,
+    "end": 7.95,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY AP Kodak Ch.11; crop AP bug APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter) · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 24.26,
+     "sfx": "swoosh-B",
+     "shot": "s006",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s007",
+   "start": 28.91,
+   "end": 33.46,
+   "dur": 4.55,
+   "chapter": 1,
+   "type": "news",
+   "asset": "A10",
+   "visual": "ข่าวทีวี Kodak ยื่น Chapter 11 (ม.ค. 2012) ครอปโลโก้สถานี การ์ดขอบมน",
+   "motion": "ซูมเข้าพาดหัว 100→115%",
+   "transition_in": "flash",
+   "labels": [
+    {
+     "text": "19 ม.ค. 2012",
+     "tone": "year",
+     "start": 29.16,
+     "end": 32.06
+    }
+   ],
+   "text": "แล้วสิ่งที่ทำให้ Kodak ล้มละลาย ก็คือกล้องดิจิทัลนี่แหละครับ",
+   "notes": "ตัดเสียงเดิม; ≤5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A10",
+    "code": "A10b1",
+    "url": "https://www.youtube.com/watch?v=FlDOWwdAdTs",
+    "start": 5.0,
+    "end": 9.7,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP AP Kodak Ch.11 APPROX"
+   },
+   "fx": "glitch-in 0.25 วิ + focus ring ซูมพาดหัว/ตัววิ่ง 100→118% · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 29.06,
+     "sfx": "typewriter-burst",
+     "shot": "s007",
+     "why": "พาดหัวข่าว",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s008",
+   "start": 33.46,
+   "end": 38.99,
+   "dur": 5.53,
+   "chapter": 1,
+   "type": "graphic",
+   "asset": "G-HOOK",
+   "visual": "ภาพกล้องต้นแบบ (S06) ในกรอบมืด + เครื่องหมายคำถามวาดมือสีเหลือง",
+   "motion": "ดันเข้า 100→110%",
+   "transition_in": "cut ตรงเพลงกระแทก",
+   "labels": [],
+   "text": "บริษัทที่ถือของที่จะเปลี่ยนโลกไว้ในมือก่อนใคร ทำไมถึงแพ้ของที่ตัวเองคิดขึ้นมาเอง",
+   "notes": "เพลง cold open กระแทกที่ ~0:35.6",
+   "layer": "panel",
+   "base": {
+    "src": "A01",
+    "code": "A01b2",
+    "url": "https://www.youtube.com/watch?v=2yDLEBsThvk",
+    "start": 796.0,
+    "end": 801.83,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Eastman Museum lecture chapter \"Conclusion and unveiling\" VERIFIED-chapter"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 33.51,
+     "sfx": "low-boom",
+     "shot": "s008",
+     "why": "หักมุม",
+     "gain_db": -10
+    }
+   ]
+  },
+  {
+   "id": "s009",
+   "start": 38.99,
+   "end": 41.47,
+   "dur": 2.48,
+   "chapter": 1,
+   "type": "card",
+   "asset": "G-TITLE",
+   "visual": "การ์ดชื่อเรื่อง 'ทำไม Kodak ล้มละลาย ทั้งที่คิดกล้องดิจิทัลเอง' + บรรทัดรอง 'และอีกบริษัทที่โดนแบบเดียวกัน แต่รอด'",
+   "motion": "ตัวอักษรขึ้น + ไทม์ไลน์วิ่งผ่านหลัง",
+   "transition_in": "zoom ออก",
+   "labels": [],
+   "text": "วันนี้เราจะไล่ไปทีละช่วงกันนะครับ",
+   "notes": "บรรทัดรองแทนประโยค teaser ที่ไม่ได้อัด (บท 10 พูดว่า 'บริษัทที่บอกไว้ตอนต้น')",
+   "layer": "full",
+   "base": {
+    "src": "P21",
+    "code": "P21-4050",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4050-176748994_large.mp4",
+    "page": "https://pixabay.com/videos/id-4050/",
+    "start": 0.0,
+    "end": 2.75,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 4050 (AzamKamolov) film projector"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ · เข้าด้วย zoom-through · จังหวะเร็ว (cut accent)",
+   "sfx": []
+  },
+  {
+   "id": "s010",
+   "start": 41.47,
+   "end": 43.61,
+   "dur": 2.14,
+   "chapter": 2,
+   "type": "card",
+   "asset": "G-CH01",
+   "visual": "การ์ดคั่นบท 1 'คุณแค่กดปุ่ม' 1881–1900",
+   "motion": "ตามเทมเพลตการ์ดบท",
+   "transition_in": "whip (ย้อนเวลา)",
+   "labels": [],
+   "text": "ย้อนกลับไปปี 1881",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "A02",
+    "code": "A02",
+    "url": "https://www.youtube.com/watch?v=PeS4D8En6jw",
+    "start": 5.0,
+    "end": 7.42,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY 1920s George Eastman film; check watermark"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 41.52,
+     "sfx": "film-reel-1s",
+     "shot": "s010",
+     "why": "การ์ดบท",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s011",
+   "start": 43.61,
+   "end": 45.99,
+   "dur": 2.38,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S01",
+   "visual": "George Eastman ภาพถ่ายเก่า",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "George Eastman",
+     "tone": "name",
+     "start": 43.81,
+     "end": 45.905
+    },
+    {
+     "text": "1881",
+     "tone": "year",
+     "start": 43.81,
+     "end": 45.905
+    }
+   ],
+   "text": "ผู้ชายชื่อ George Eastman",
+   "notes": "ปี 1881 ฟังเช็ก (whisper ได้ยิน 1811/1871)",
+   "layer": "card",
+   "base": {
+    "src": "P06",
+    "code": "P06-3451",
+    "url": "https://cdn.pixabay.com/video/2016/06/11/3451-170348491_large.mp4",
+    "page": "https://pixabay.com/videos/id-3451/",
+    "start": 0.0,
+    "end": 2.53,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 3451 (Nova_27) old photos"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": []
+  },
+  {
+   "id": "s012",
+   "start": 45.99,
+   "end": 48.53,
+   "dur": 2.54,
+   "chapter": 2,
+   "type": "archive",
+   "asset": "A02",
+   "visual": "ฟุตเทจเก่ายุคแรกของ Eastman/Kodak (โรงงาน/แผ่นกระจกรับภาพ)",
+   "motion": "ตามต้นฉบับ + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เปิดบริษัททำแผ่นรับภาพสำหรับถ่ายรูป",
+   "notes": "≤3 วิ; ถ้าไม่มีใช้ S03",
+   "layer": "footage",
+   "base": {
+    "src": "A02",
+    "code": "A02b1",
+    "url": "https://www.youtube.com/watch?v=1i78MPxT0oU",
+    "start": 120.0,
+    "end": 122.68,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Eastman documentary pt1 APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s013",
+   "start": 48.53,
+   "end": 51.56,
+   "dur": 3.03,
+   "chapter": 2,
+   "type": "map",
+   "asset": "G-MAP-ROC",
+   "visual": "แผนที่สหรัฐ หมุดที่ Rochester นิวยอร์ก",
+   "motion": "ซูมจากทั้งประเทศ→รัฐนิวยอร์ก",
+   "transition_in": "zoom",
+   "labels": [],
+   "text": "ที่เมือง Rochester ในสหรัฐอเมริกา",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "P22",
+    "code": "P22-272511",
+    "url": "https://cdn.pixabay.com/video/2025/04/17/272511_large.mp4",
+    "page": "https://pixabay.com/videos/id-272511/",
+    "start": 0.0,
+    "end": 3.3,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 272511 (TungArt7) new york state city"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s014",
+   "start": 51.56,
+   "end": 55.55,
+   "dur": 3.99,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S31",
+   "visual": "ช่างภาพยุค 1880s กับกล้องใหญ่บนขาตั้ง (ภาพ PD)",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "สมัยนั้น ถ่ายรูปไม่ใช่เรื่องของคนทั่วไปเลย กล้องใหญ่ อุปกรณ์เยอะ",
+   "notes": "ถ้าไม่มี ใช้ S02 ครอปแน่น",
+   "replaced_still": "S31",
+   "layer": "footage",
+   "base": {
+    "src": "P03",
+    "code": "P03-24497",
+    "url": "https://cdn.pixabay.com/video/2019/06/17/24497-344562750_large.mp4",
+    "page": "https://pixabay.com/videos/id-24497/",
+    "start": 0.0,
+    "end": 3.99,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24497 (ninosouza) vintage camera"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s015",
+   "start": 55.55,
+   "end": 60.97,
+   "dur": 5.42,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S26",
+   "visual": "ห้องมืด/ถาดน้ำยาล้างรูป",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "ยุคนั้น ถ่ายรูปทีเหนื่อยแทบตาย",
+     "tone": "warn",
+     "start": 56.35,
+     "end": 59.25
+    }
+   ],
+   "text": "กล้องใหญ่ อุปกรณ์เยอะ แล้วยังต้องรู้เรื่องเคมีด้วย ถึงจะล้างรูปเองได้",
+   "notes": "",
+   "replaced_still": "S26",
+   "layer": "footage",
+   "base": {
+    "src": "P06",
+    "code": "P06-115324",
+    "url": "https://cdn.pixabay.com/video/2022/04/27/115324-704347593_large.mp4",
+    "page": "https://pixabay.com/videos/id-115324/",
+    "start": 0.0,
+    "end": 5.42,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 115324 (AttilaPergel) old photos"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": [
+    {
+     "t": 56.4,
+     "sfx": "mouse-click-A",
+     "shot": "s015",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "start": 60.97,
+   "end": 65.13,
+   "dur": 4.16,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S02",
+   "visual": "กล้อง Kodak รุ่นแรก ปี 1888",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "whip",
+   "labels": [
+    {
+     "text": "1888",
+     "tone": "year",
+     "start": 61.13,
+     "end": 63.9
+    }
+   ],
+   "text": "ปี 1888 Eastman ออกกล้องชื่อ Kodak",
+   "notes": "sfx ชัตเตอร์เก่า",
+   "layer": "card",
+   "base": {
+    "src": "P03",
+    "code": "P03-30852",
+    "url": "https://cdn.pixabay.com/video/2020/01/03/30852-382770816_large.mp4",
+    "page": "https://pixabay.com/videos/id-30852/",
+    "start": 0.0,
+    "end": 4.43,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 30852 (SamuelFJohanns) vintage camera"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 60.99,
+     "sfx": "swoosh-A",
+     "shot": "s016",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "start": 65.13,
+   "end": 69.34,
+   "dur": 4.21,
+   "chapter": 2,
+   "type": "graphic",
+   "asset": "G-KODAKWORD",
+   "visual": "ตัวอักษร K-O-D-A-K หล่นทีละตัว (ฟอนต์ธรรมดา ไม่ใช่โลโก้) + 'คำที่คิดขึ้นเอง'",
+   "motion": "ตัวอักษรเด้งลงทีละตัว",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ชื่อนี้เขาคิดขึ้นมาเอง มันไม่มีความหมายอะไรเป็นพิเศษ",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "A02",
+    "code": "A02b2",
+    "url": "https://www.youtube.com/watch?v=88mhQWme0tk",
+    "start": 10.0,
+    "end": 14.35,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP 1960 Eastman House newsreel APPROX"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s018",
+   "start": 69.34,
+   "end": 74.89,
+   "dur": 5.55,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S03",
+   "visual": "โฆษณา Kodak ยุคแรก 'You press the button'",
+   "motion": "ทิลต์ล่าง→บน 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ไอเดียของกล้องตัวนี้มันง่ายมาก แค่ซื้อ กดชัตเตอร์ ถ่ายจนฟิล์มหมด",
+   "notes": "sfx ชัตเตอร์ตรง 'กดชัตเตอร์' (~1:16.5)",
+   "layer": "card",
+   "base": {
+    "src": "P17",
+    "code": "P17-55903",
+    "url": "https://cdn.pixabay.com/video/2020/11/08/55903-477879826_large.mp4",
+    "page": "https://pixabay.com/videos/id-55903/",
+    "start": 0.0,
+    "end": 6.38,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 55903 (wisconsinpictures) old photographs"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 69.455,
+     "sfx": "shutter",
+     "shot": "s018",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s019",
+   "start": 74.89,
+   "end": 82.39,
+   "dur": 7.5,
+   "chapter": 2,
+   "type": "graphic",
+   "asset": "G-LOOP1888",
+   "visual": "วงจร 4 ขั้น: ซื้อ → ถ่ายจนหมด → ส่งกล้องกลับ → บริษัทล้าง/อัด/ใส่ฟิล์มใหม่ → ส่งคืน",
+   "motion": "ลูกศรวิ่งตามเสียง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วส่งกล้องทั้งตัวกลับไปที่บริษัท บริษัทจะล้างรูป อัดรูป ใส่ฟิล์มม้วนใหม่ แล้วส่งกล้องกลับมาให้",
+   "notes": "จังหวะ: ส่งกลับ 79.7, ล้าง 82.1, ส่งคืน 85.0",
+   "layer": "panel",
+   "base": {
+    "src": "A02",
+    "code": "A02",
+    "url": "https://www.youtube.com/watch?v=PeS4D8En6jw",
+    "start": 7.92,
+    "end": 15.85,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY 1920s George Eastman film; check watermark"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s020",
+   "start": 82.39,
+   "end": 86.4,
+   "dur": 4.01,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S03",
+   "visual": "โฆษณาเดิม ซูมเข้าคำสโลแกน",
+   "motion": "ซูมเข้าข้อความ 100→140%",
+   "transition_in": "zoom (เข้าไปที่สโลแกน)",
+   "labels": [],
+   "text": "สโลแกนยุคแรกของ Kodak มีการพูดเอาไว้ประมาณว่า",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "P17",
+    "code": "P17-115324",
+    "url": "https://cdn.pixabay.com/video/2022/04/27/115324-704347593_large.mp4",
+    "page": "https://pixabay.com/videos/id-115324/",
+    "start": 0.0,
+    "end": 4.52,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 115324 (AttilaPergel) old photographs"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด · เข้าด้วย zoom-through",
+   "sfx": [
+    {
+     "t": 82.54,
+     "sfx": "shutter",
+     "shot": "s020",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s021",
+   "start": 86.4,
+   "end": 89.79,
+   "dur": 3.39,
+   "chapter": 2,
+   "type": "card",
+   "asset": "G-SLOGAN",
+   "visual": "การ์ดคำพูด “คุณแค่กดปุ่ม ที่เหลือเราจัดการเอง” + อังกฤษตัวเล็ก",
+   "motion": "ตัวหนังสือขึ้นนิ่ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "“คุณแค่กดปุ่ม ที่เหลือเราจัดการเอง”",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "P17",
+    "code": "P17-96817",
+    "url": "https://cdn.pixabay.com/video/2021/11/13/96817-657132123_large.mp4",
+    "page": "https://pixabay.com/videos/id-96817/",
+    "start": 0.0,
+    "end": 3.63,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 96817 (tommyvideo) old photographs"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s022",
+   "start": 89.79,
+   "end": 94.74,
+   "dur": 4.95,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S04",
+   "visual": "กล้อง Brownie ปี 1900",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "whip",
+   "labels": [
+    {
+     "text": "1900",
+     "tone": "year",
+     "start": 89.95,
+     "end": 92.54
+    },
+    {
+     "text": "Brownie",
+     "tone": "name",
+     "start": 91.705,
+     "end": 94.54
+    }
+   ],
+   "text": "แล้วปี 1900 ก็มีกล้องที่เปลี่ยนเกมจริงๆ ชื่อ Brownie",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A03",
+    "code": "A03",
+    "url": "https://www.youtube.com/watch?v=qmspSKv9oU8",
+    "start": 10.0,
+    "end": 15.4,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY 1950s Brownie Starmatic TV ad APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 89.81,
+     "sfx": "swoosh-A",
+     "shot": "s022",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s023",
+   "start": 94.74,
+   "end": 98.23,
+   "dur": 3.49,
+   "chapter": 2,
+   "type": "graphic",
+   "asset": "G-PRICE",
+   "visual": "ป้ายราคา: กล้อง $1 / ฟิล์มม้วนละ 15¢ บนภาพโฆษณา Brownie (S05)",
+   "motion": "ป้ายราคาห้อยแกว่งเบาๆ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ขายแค่ 1 ดอลลาร์ และฟิล์มม้วนละ 15 เซนต์ ",
+   "notes": "15 เซนต์ ฟังเช็ก ~1:43; sfx เครื่องคิดเงิน",
+   "layer": "full",
+   "base": {
+    "src": "A03",
+    "code": "A03b1",
+    "url": "https://www.youtube.com/watch?v=U4qXLLb9yi0",
+    "start": 30.0,
+    "end": 33.96,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Oshawa Museum Brownie history APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 94.89,
+     "sfx": "counter-tick",
+     "shot": "s023",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s024",
+   "start": 98.23,
+   "end": 102.86,
+   "dur": 4.63,
+   "chapter": 2,
+   "type": "archive",
+   "asset": "A03",
+   "visual": "ฟุตเทจคนยุคเก่าถ่ายรูปด้วย Brownie",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "พอราคาถูกขนาดนี้ เด็ก แม่บ้าน คนธรรมดาทั่วไป ก็สามารถถ่ายรูปกันได้หมดแล้ว",
+   "notes": "≤5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A03",
+    "code": "A03b2",
+    "url": "https://www.youtube.com/watch?v=ZEYYdX5rRyA",
+    "start": 15.0,
+    "end": 19.98,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP 1960s Brownie Starmite ad APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s025",
+   "start": 102.86,
+   "end": 107.18,
+   "dur": 4.32,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S25",
+   "visual": "ภาพครอบครัวยุคฟิล์ม (snapshot)",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ก็สามารถถ่ายรูปกันได้หมดแล้ว ไม่จำเป็นจะต้องเป็นคนรวย",
+   "notes": "",
+   "replaced_still": "S25",
+   "layer": "footage",
+   "base": {
+    "src": "P17",
+    "code": "P17-55903",
+    "url": "https://cdn.pixabay.com/video/2020/11/08/55903-477879826_large.mp4",
+    "page": "https://pixabay.com/videos/id-55903/",
+    "start": 0.0,
+    "end": 4.54,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 55903 (wisconsinpictures) old photographs"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s026",
+   "start": 107.18,
+   "end": 112.6,
+   "dur": 5.42,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S27",
+   "visual": "อัลบั้มรูปเก่า",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ทั้งรูปครอบครัว รูปเที่ยว รูปวันเกิด เริ่มกลายเป็นของที่ทุกบ้านจะต้องมี",
+   "notes": "",
+   "replaced_still": "S27",
+   "layer": "footage",
+   "base": {
+    "src": "P06",
+    "code": "P06-57307",
+    "url": "https://cdn.pixabay.com/video/2020/11/25/57307-484331149_large.mp4",
+    "page": "https://pixabay.com/videos/id-57307/",
+    "start": 0.0,
+    "end": 5.71,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 57307 (padrinan) old photos"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s027",
+   "start": 112.6,
+   "end": 116.84,
+   "dur": 4.24,
+   "chapter": 2,
+   "type": "photo",
+   "asset": "S04",
+   "visual": "Brownie อีกครั้ง + วงวาดมือสีเหลืองรอบกล้อง",
+   "motion": "ซูมเข้า 100→112%",
+   "transition_in": "zoom",
+   "labels": [],
+   "text": "อยากให้ทุกคนจำ Brownie ไว้นะครับ เพราะวิธีขายของแบบนี้แหละครับ ที่ทั้งทำให้",
+   "notes": "motif: จำ Brownie",
+   "layer": "card",
+   "base": {
+    "src": "A03",
+    "code": "A03",
+    "url": "https://www.youtube.com/watch?v=qmspSKv9oU8",
+    "start": 15.9,
+    "end": 20.55,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY 1950s Brownie Starmatic TV ad APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด · เข้าด้วย zoom-through",
+   "sfx": [
+    {
+     "t": 112.735,
+     "sfx": "shutter",
+     "shot": "s027",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s028",
+   "start": 116.84,
+   "end": 120.68,
+   "dur": 3.84,
+   "chapter": 2,
+   "type": "graphic",
+   "asset": "G-TIMELINE",
+   "visual": "ไทม์ไลน์หลัก โฟกัส 1900 → 2012 'รวย → ล้ม'",
+   "motion": "กล้องเลื่อนตามเส้นเวลา",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "เพราะวิธีขายของแบบนี้แหละครับ ที่ทั้งทำให้ Kodak รวย และก็ทำให้ล้มละลายในอีกร้อยกว่าปีต่อมา",
+   "notes": "variables: focus=1900,2012",
+   "layer": "full",
+   "base": {
+    "src": "P21",
+    "code": "P21-9597",
+    "url": "https://cdn.pixabay.com/video/2017/06/05/9597-220312405_large.mp4",
+    "page": "https://pixabay.com/videos/id-9597/",
+    "start": 0.0,
+    "end": 3.96,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 9597 (artista_sk) film projector"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ",
+   "sfx": [
+    {
+     "t": 116.86,
+     "sfx": "swoosh-A",
+     "shot": "s028",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s029",
+   "start": 120.68,
+   "end": 122.94,
+   "dur": 2.26,
+   "chapter": 3,
+   "type": "card",
+   "asset": "G-CH02",
+   "visual": "การ์ดคั่นบท 2 'เครื่องผลิตเงิน'",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "ทีนี้เรามาดูกันว่า Kodak นั้นหาเงินยังไง",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "A04",
+    "code": "A04",
+    "url": "https://www.youtube.com/watch?v=DtFwLNBTjBA",
+    "start": 20.0,
+    "end": 22.54,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Kodak Xmas 1976 Times of Your Life APPROX mute"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": []
+  },
+  {
+   "id": "s030",
+   "start": 122.94,
+   "end": 126.99,
+   "dur": 4.05,
+   "chapter": 3,
+   "type": "graphic",
+   "asset": "G-MONEY",
+   "visual": "แผนภาพเครื่องผลิตเงิน ขั้น 1: กล้อง = กำไรน้อย",
+   "motion": "ไอคอนขึ้นทีละชิ้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ทีนี้เรามาดูกันว่า Kodak นั้นหาเงินยังไง กล้องก็ขายถูก ได้กำไรไม่เท่าไหร่",
+   "notes": "variables: step=1",
+   "layer": "panel",
+   "base": {
+    "src": "P12",
+    "code": "P12-12564",
+    "url": "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4",
+    "page": "https://pixabay.com/videos/id-12564/",
+    "start": 0.0,
+    "end": 4.26,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 12564 (ARTXROOM) coins money"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s031",
+   "start": 126.99,
+   "end": 132.23,
+   "dur": 5.24,
+   "chapter": 3,
+   "type": "archive",
+   "asset": "A04",
+   "visual": "โฆษณาฟิล์ม Kodak ทางทีวียุค 60s-80s (ครอบครัวถ่ายรูป)",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่ทุกครั้งที่มีคนถ่ายรูป ต้องซื้อฟิล์ม ต้องล้าง ต้องอัดรูป",
+   "notes": "≤5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A04",
+    "code": "A04b1",
+    "url": "https://www.youtube.com/watch?v=H7gkl5A52wI",
+    "start": 30.0,
+    "end": 35.38,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Kodak film 1975 ad APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s032",
+   "start": 132.23,
+   "end": 138.74,
+   "dur": 6.51,
+   "chapter": 3,
+   "type": "graphic",
+   "asset": "G-MONEY",
+   "visual": "ขั้น 2: ฟิล์ม · น้ำยา · กระดาษอัดรูป → ลูกศรเข้า Kodak ทั้งหมด",
+   "motion": "ลูกศรวิ่ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วพวกอุปกรณ์ ฟิล์ม น้ำยา กับกระดาษอัดรูปพวกนี้ Kodak ก็เป็นผู้จัดจำหน่ายเองทั้งหมด",
+   "notes": "variables: step=2",
+   "layer": "panel",
+   "base": {
+    "src": "P12",
+    "code": "P12-119",
+    "url": "https://cdn.pixabay.com/video/2015/08/08/119-135736472_large.mp4",
+    "page": "https://pixabay.com/videos/id-119/",
+    "start": 0.0,
+    "end": 6.51,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 119 (Coverr-Free-Footage) coins money"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s033",
+   "start": 138.74,
+   "end": 141.68,
+   "dur": 2.94,
+   "chapter": 3,
+   "type": "photo",
+   "asset": "S24",
+   "visual": "มีดโกนและใบมีดยุคเก่า (โฆษณา PD)",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "คิดภาพเหมือนมีดโกนครับ ด้ามมีด",
+   "notes": "",
+   "replaced_still": "S24",
+   "layer": "footage",
+   "base": {
+    "src": "P20",
+    "code": "P20-32057",
+    "url": "https://cdn.pixabay.com/video/2020/02/07/32057-390497805_large.mp4",
+    "page": "https://pixabay.com/videos/id-32057/",
+    "start": 0.0,
+    "end": 3.21,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 32057 (FuriousPhoenixAU) shaving razor"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s034",
+   "start": 141.68,
+   "end": 146.4,
+   "dur": 4.72,
+   "chapter": 3,
+   "type": "graphic",
+   "asset": "G-RAZOR",
+   "visual": "ด้ามมีดโกน 'แทบแจกฟรี' + ใบมีดไหลมาไม่หยุด 'ซื้อตลอดชีวิต'",
+   "motion": "ใบมีดเลื่อนเข้าทีละใบ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ขายถูกจนแทบจะแจกฟรี แต่ใบมีดกลับต้องซื้อไปเรื่อยๆ ตลอดชีวิต",
+   "notes": "variables: step=1",
+   "layer": "panel",
+   "base": {
+    "src": "P20",
+    "code": "P20-11688",
+    "url": "https://cdn.pixabay.com/video/2017/08/30/11688-231758932_large.mp4",
+    "page": "https://pixabay.com/videos/id-11688/",
+    "start": 0.0,
+    "end": 5.21,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 11688 (XiaosKitchen) shaving razor"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s035",
+   "start": 146.4,
+   "end": 152.46,
+   "dur": 6.06,
+   "chapter": 3,
+   "type": "graphic",
+   "asset": "G-RAZOR",
+   "visual": "ใบมีดกลายเป็นม้วนฟิล์ม ด้าม = กล้อง Kodak + ป้าย 'กำไรสูง'",
+   "motion": "morph ใบมีด→ฟิล์ม",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เปรียบเทียบให้เห็นภาพง่ายๆ ก็คือใบมีดของ Kodak และเป็นใบมีดที่กำไรสูงมากด้วย",
+   "notes": "variables: step=2",
+   "layer": "panel",
+   "base": {
+    "src": "P20",
+    "code": "P20-238392",
+    "url": "https://cdn.pixabay.com/video/2024/10/27/238392_large.mp4",
+    "page": "https://pixabay.com/videos/id-238392/",
+    "start": 0.0,
+    "end": 6.67,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 238392 (Engin_Akyurt) shaving razor"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s036",
+   "start": 152.46,
+   "end": 158.57,
+   "dur": 6.11,
+   "chapter": 3,
+   "type": "photo",
+   "asset": "S30",
+   "visual": "Baker Library, Harvard Business School",
+   "motion": "ทิลต์ล่าง→บน 6% + ซูม 104%",
+   "transition_in": "whip",
+   "labels": [
+    {
+     "text": "เคสที่ฮาร์วาร์ดใช้สอน",
+     "tone": "name",
+     "start": 152.575,
+     "end": 155.46
+    }
+   ],
+   "text": "มีกรณีศึกษาหนึ่งของ Harvard Business School บอกไว้ว่า ช่วงปี 1976",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "P23",
+    "code": "P23-24136",
+    "url": "https://cdn.pixabay.com/video/2019/06/02/24136-340670608_large.mp4",
+    "page": "https://pixabay.com/videos/id-24136/",
+    "start": 0.0,
+    "end": 6.6,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24136 (Scrudgerello) office building"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 152.48,
+     "sfx": "swoosh-B",
+     "shot": "s036",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s037",
+   "start": 158.57,
+   "end": 162.43,
+   "dur": 3.86,
+   "chapter": 3,
+   "type": "photo",
+   "asset": "S20",
+   "visual": "ม้วนฟิล์ม/กล่องฟิล์มสีเหลือง",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ฟิล์มที่ขายในอเมริกา ราว 9 ใน 10 ม้วน จะเป็นของ Kodak",
+   "notes": "factcheck: '9 ใน 10' ห้ามขึ้นกราฟิกตัวเลข (แหล่งเดียว) ให้เสียงพูดอย่างเดียว",
+   "replaced_still": "S20",
+   "layer": "footage",
+   "base": {
+    "src": "P01",
+    "code": "P01-4050",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4050-176748994_large.mp4",
+    "page": "https://pixabay.com/videos/id-4050/",
+    "start": 0.0,
+    "end": 4.07,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 4050 (AzamKamolov) film roll"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s038",
+   "start": 162.43,
+   "end": 167.79,
+   "dur": 5.36,
+   "chapter": 3,
+   "type": "photo",
+   "asset": "S14",
+   "visual": "หน้าร้าน Kodak Express ป้ายเหลืองแดง",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "ร้านประจำปากซอยสมัยก่อน",
+     "tone": "name",
+     "start": 162.545,
+     "end": 165.43
+    }
+   ],
+   "text": "คนไทยหลายคนน่าจะยังทันร้านล้างรูป Kodak Express นะครับ ที่จะมีป้ายสีเหลืองแดง",
+   "notes": "",
+   "replaced_still": "S14",
+   "layer": "footage",
+   "base": {
+    "src": "A05",
+    "code": "A05",
+    "url": "https://www.youtube.com/watch?v=B5IUIKLPJNA",
+    "start": 4.0,
+    "end": 9.82,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Thai Kodak Express ad 2536; crop TV logo APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": [
+    {
+     "t": 162.58,
+     "sfx": "mouse-click-A",
+     "shot": "s038",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s039",
+   "start": 167.79,
+   "end": 173.11,
+   "dur": 5.32,
+   "chapter": 3,
+   "type": "archive",
+   "asset": "A05",
+   "visual": "ร้านล้างรูป/มินิแล็บยุค 90 (ถ้ามีโฆษณาไทยยิ่งดี)",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ถ่ายเสร็จแล้วก็จะต้องเอาฟิล์มไปส่ง รอวันสองวัน แล้วค่อยไปรับรูป",
+   "notes": "≤6 วิ; สำรอง S26",
+   "layer": "footage",
+   "base": {
+    "src": "A05",
+    "code": "A05b1",
+    "url": "https://www.youtube.com/watch?v=_rczD232o5g",
+    "start": 8.0,
+    "end": 13.84,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Thai Kodak Express ad 2543 APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s040",
+   "start": 173.11,
+   "end": 177.49,
+   "dur": 4.38,
+   "chapter": 3,
+   "type": "graphic",
+   "asset": "G-MONEY",
+   "visual": "ขั้น 3: วงจรครบ เหรียญไหลกลับเข้า Kodak วนไม่หยุด",
+   "motion": "เหรียญวิ่งวน",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ทุกม้วนที่ไปล้างร้าน Kodak คือเงินที่ไหลกลับไปหา Kodak ทั้งนั้นครับ",
+   "notes": "variables: step=3; sfx เครื่องคิดเงิน",
+   "layer": "panel",
+   "base": {
+    "src": "P12",
+    "code": "P12-34616",
+    "url": "https://cdn.pixabay.com/video/2020/03/30/34616-402679736_large.mp4",
+    "page": "https://pixabay.com/videos/id-34616/",
+    "start": 0.0,
+    "end": 4.83,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 34616 (Monoar_CGI_Artist) coins money"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s041",
+   "start": 177.49,
+   "end": 182.23,
+   "dur": 4.74,
+   "chapter": 3,
+   "type": "photo",
+   "asset": "S13",
+   "visual": "Kodak Tower ยามเย็น ครอปต่างจากเดิม",
+   "motion": "Ken Burns ซูมออก 110→100%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "คือเงินที่ไหลกลับไปหา Kodak ทั้งนั้นครับ ระบบนี้ทำเงินได้ดีมาก จนแทบไม่มีใครในบริษัทอยากให้มันเปลี่ยน",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "P23",
+    "code": "P23-30450",
+    "url": "https://cdn.pixabay.com/video/2019/12/22/30450-381526089_large.mp4",
+    "page": "https://pixabay.com/videos/id-30450/",
+    "start": 0.0,
+    "end": 4.74,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 30450 (Peggy_Marco) office building"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 177.64,
+     "sfx": "shutter",
+     "shot": "s041",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s042",
+   "start": 182.23,
+   "end": 185.42,
+   "dur": 3.19,
+   "chapter": 3,
+   "type": "graphic",
+   "asset": "G-MONEY",
+   "visual": "ขั้น 4: เครื่องเดิม มีรอยร้าว + '?'",
+   "motion": "สั่นเบาๆ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วเครื่องผลิตเงินที่ดีขนาดนี้ มันจะพังได้ยังไง",
+   "notes": "variables: step=4",
+   "layer": "panel",
+   "base": {
+    "src": "P12",
+    "code": "P12-12564",
+    "url": "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4",
+    "page": "https://pixabay.com/videos/id-12564/",
+    "start": 4.26,
+    "end": 7.7,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 12564 (ARTXROOM) coins money"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s043",
+   "start": 185.42,
+   "end": 188.83,
+   "dur": 3.41,
+   "chapter": 3,
+   "type": "photo",
+   "asset": "S06",
+   "visual": "กล้องต้นแบบ ในเงามืด (ห้องแล็บ)",
+   "motion": "ดันเข้า 100→115%",
+   "transition_in": "zoom (เข้าไปในห้องแล็บ)",
+   "labels": [],
+   "text": "คำตอบนั้น มันเริ่มที่ห้องแล็บของ Kodak เองนั่นแหละครับ",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A01",
+    "code": "A01",
+    "url": "https://www.youtube.com/watch?v=nU9dXqjdRNI",
+    "start": 46.9,
+    "end": 50.59,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Sasson with 1975 prototype (PBS InventorSeries) APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s044",
+   "start": 188.83,
+   "end": 191.89,
+   "dur": 3.06,
+   "chapter": 4,
+   "type": "card",
+   "asset": "G-CH03",
+   "visual": "การ์ดคั่นบท 3 'กล้องในลิ้นชัก' 1975",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "ทีนี้เรากลับมาที่ปี 1975",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "A01",
+    "code": "A01b1",
+    "url": "https://www.youtube.com/watch?v=wfnpVRiiwnM",
+    "start": 64.0,
+    "end": 67.35,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Kodak official Sasson video APPROX"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": [
+    {
+     "t": 188.88,
+     "sfx": "film-reel-1s",
+     "shot": "s044",
+     "why": "การ์ดบท",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s045",
+   "start": 191.89,
+   "end": 194.41,
+   "dur": 2.52,
+   "chapter": 4,
+   "type": "photo",
+   "asset": "S07",
+   "visual": "Steve Sasson",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "Steve Sasson",
+     "tone": "name",
+     "start": 192.07,
+     "end": 194.31
+    }
+   ],
+   "text": "วิศวกรคนนั้นชื่อ Steve Sasson",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A01",
+    "code": "A01b2",
+    "url": "https://www.youtube.com/watch?v=2yDLEBsThvk",
+    "start": 802.33,
+    "end": 804.97,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Eastman Museum lecture chapter \"Conclusion and unveiling\" VERIFIED-chapter"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": []
+  },
+  {
+   "id": "s046",
+   "start": 194.41,
+   "end": 200.06,
+   "dur": 5.65,
+   "chapter": 4,
+   "type": "graphic",
+   "asset": "G-CCD",
+   "visual": "แสง → ชิปรับแสง (ตาราง) → สัญญาณไฟฟ้าเป็นคลื่น",
+   "motion": "แสงวิ่งเข้า, คลื่นวิ่งออก",
+   "transition_in": "zoom (เข้าไปในชิป)",
+   "labels": [
+    {
+     "text": "ชิปตัวนี้ = ตาของกล้อง",
+     "tone": "name",
+     "start": 194.88,
+     "end": 197.765
+    }
+   ],
+   "text": "เขาได้โจทย์ ให้ลองเล่นกับชิปรับแสงแบบใหม่ ที่เปลี่ยนแสงเป็นสัญญาณไฟฟ้าได้",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "P19",
+    "code": "P19-192281",
+    "url": "https://cdn.pixabay.com/video/2023/12/06/192281-892475127_large.mp4",
+    "page": "https://pixabay.com/videos/id-192281/",
+    "start": 0.0,
+    "end": 5.9,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 192281 (SciQuestYT) laboratory scientist"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": [
+    {
+     "t": 194.93,
+     "sfx": "mouse-click-A",
+     "shot": "s046",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s047",
+   "start": 200.06,
+   "end": 206.14,
+   "dur": 6.08,
+   "chapter": 4,
+   "type": "archive",
+   "asset": "A01",
+   "visual": "Sasson โชว์กล้องต้นแบบ (ช่วงเห็นชิ้นส่วน/ด้านข้าง)",
+   "motion": "ตามต้นฉบับ + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เขาเอาชิ้นส่วนหลายอย่างมาประกอบกัน จนได้กล้องที่ถ่ายรูปได้ โดยที่ไม่ต้องใช้ฟิล์มเลยด้วยซ้ำ",
+   "notes": "≤6 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A01",
+    "code": "A01",
+    "url": "https://www.youtube.com/watch?v=nU9dXqjdRNI",
+    "start": 51.09,
+    "end": 57.46,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Sasson with 1975 prototype (PBS InventorSeries) APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s048",
+   "start": 206.14,
+   "end": 211.45,
+   "dur": 5.31,
+   "chapter": 4,
+   "type": "graphic",
+   "asset": "G-SPEC",
+   "visual": "กล้องต้นแบบ (S06) ข้างเครื่องปิ้งขนมปัง (S23) + ตาชั่ง '3.6 กก.'",
+   "motion": "ของสองชิ้นเลื่อนเข้าเทียบ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วกล้องตัวนี้หนักประมาณ 3.6 กิโลกรัม มีขนาดพอๆ กับเครื่องปิ้งขนมปังเลยทีเดียว",
+   "notes": "variables: step=1",
+   "layer": "panel",
+   "base": {
+    "src": "A01",
+    "code": "A01b1",
+    "url": "https://www.youtube.com/watch?v=wfnpVRiiwnM",
+    "start": 67.85,
+    "end": 73.29,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Kodak official Sasson video APPROX"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s049",
+   "start": 211.45,
+   "end": 216.67,
+   "dur": 5.22,
+   "chapter": 4,
+   "type": "graphic",
+   "asset": "G-PIXEL",
+   "visual": "ตาราง 100×100 = 10,000 พิกเซล ขาวดำ",
+   "motion": "ตารางขึ้นทีละแถบ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "รูปที่ได้ละเอียดแค่ 100 คูณ 100 จุด หรือประมาณหนึ่งหมื่นพิกเซล ขาวดำ",
+   "notes": "variables: step=1",
+   "layer": "panel",
+   "base": {
+    "src": "P07",
+    "code": "P07-179",
+    "url": "https://cdn.pixabay.com/video/2015/08/09/179-135788583_large.mp4",
+    "page": "https://pixabay.com/videos/id-179/",
+    "start": 0.0,
+    "end": 5.78,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 179 (Republica) smartphone taking photo"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s050",
+   "start": 216.67,
+   "end": 221.06,
+   "dur": 4.39,
+   "chapter": 4,
+   "type": "graphic",
+   "asset": "G-PIXEL",
+   "visual": "ซูมออก: สี่เหลี่ยม 100×100 จิ๋วเทียบจอมือถือ (ไม่ใส่ตัวเลข MP)",
+   "motion": "ซูมออก",
+   "transition_in": "zoom ออก",
+   "labels": [],
+   "text": "ถ้าเทียบกับมือถือทุกวันนี้ มันเล็กจนแทบมองไม่ออกเลยครับว่าเป็นรูปอะไร",
+   "notes": "variables: step=2",
+   "layer": "panel",
+   "base": {
+    "src": "P07",
+    "code": "P07-202987",
+    "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+    "page": "https://pixabay.com/videos/id-202987/",
+    "start": 0.0,
+    "end": 4.52,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 202987 (Natures_Embrace) smartphone taking photo"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s051",
+   "start": 221.06,
+   "end": 226.91,
+   "dur": 5.85,
+   "chapter": 4,
+   "type": "photo",
+   "asset": "S21",
+   "visual": "เทปคาสเซ็ต",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วรูปไม่ได้เก็บในเมมโมรี่การ์ดนะครับ แต่จะบันทึกลงเทปคาสเซ็ต แบบเทปเพลงสมัยก่อน",
+   "notes": "sfx ใส่เทป",
+   "replaced_still": "S21",
+   "layer": "footage",
+   "base": {
+    "src": "P04",
+    "code": "P04-13916",
+    "url": "https://cdn.pixabay.com/video/2018/01/24/13916-252799100_large.mp4",
+    "page": "https://pixabay.com/videos/id-13916/",
+    "start": 0.0,
+    "end": 5.99,
+    "rate": 0.94,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 13916 (TheArkow) cassette tape"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s052",
+   "start": 226.91,
+   "end": 230.38,
+   "dur": 3.47,
+   "chapter": 4,
+   "type": "graphic",
+   "asset": "G-CRT",
+   "visual": "เครื่องเล่นเทป → สาย → จอทีวี ภาพขึ้น",
+   "motion": "ภาพขึ้นทีละแถว",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ถ้าจะดูรูป ก็ต้องต่อเครื่องอ่านเข้ากับจอทีวี",
+   "notes": "variables: mode=wire",
+   "layer": "panel",
+   "base": {
+    "src": "P33",
+    "code": "P33-58011",
+    "url": "https://cdn.pixabay.com/video/2020/12/01/58011-486853033_large.mp4",
+    "page": "https://pixabay.com/videos/id-58011/",
+    "start": 0.0,
+    "end": 3.72,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 58011 (padrinan) tv static"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s053",
+   "start": 230.38,
+   "end": 234.35,
+   "dur": 3.97,
+   "chapter": 4,
+   "type": "archive",
+   "asset": "A01",
+   "visual": "Sasson ให้สัมภาษณ์ (ช่วงพูดถึงผู้บริหาร)",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "Sasson เล่าทีหลังว่า พอเอาไปโชว์ผู้บริหาร",
+   "notes": "≤4 วิ (รวม A01 ทั้งคลิป ≤ ~16 วิ จาก 3 ช่วง)",
+   "layer": "footage",
+   "base": {
+    "src": "A01",
+    "code": "A01b2",
+    "url": "https://www.youtube.com/watch?v=2yDLEBsThvk",
+    "start": 805.47,
+    "end": 809.71,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Eastman Museum lecture chapter \"Conclusion and unveiling\" VERIFIED-chapter"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s054",
+   "start": 234.35,
+   "end": 238.88,
+   "dur": 4.53,
+   "chapter": 4,
+   "type": "card",
+   "asset": "G-QUOTE-SASSON",
+   "visual": "การ์ดคำเล่า 'ขายได้ก็จริง แต่ไม่ควรขาย' + ป้ายที่มา 'คำเล่าของ Sasson'",
+   "motion": "ตัวหนังสือขึ้นนิ่ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ท่าทีที่ได้คือ กล้องดิจิทัลขายได้ก็จริง แต่ไม่ควรขาย",
+   "notes": "factcheck ข้อ 5: ต้องบอกว่าเป็นคำเล่า",
+   "layer": "panel",
+   "base": {
+    "src": "A01",
+    "code": "A01",
+    "url": "https://www.youtube.com/watch?v=nU9dXqjdRNI",
+    "start": 57.96,
+    "end": 62.89,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Sasson with 1975 prototype (PBS InventorSeries) APPROX"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s055",
+   "start": 238.88,
+   "end": 242.51,
+   "dur": 3.63,
+   "chapter": 4,
+   "type": "photo",
+   "asset": "S20",
+   "visual": "ม้วนฟิล์ม ครอปแน่น โทนเย็นลง",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เพราะถ้าคนถ่ายรูปไม่ใช้ฟิล์ม แล้วใครจะซื้อฟิล์มของ Kodak",
+   "notes": "",
+   "replaced_still": "S20",
+   "layer": "footage",
+   "base": {
+    "src": "P01",
+    "code": "P01-23083",
+    "url": "https://cdn.pixabay.com/video/2019/04/26/23083-334223964_large.mp4",
+    "page": "https://pixabay.com/videos/id-23083/",
+    "start": 0.0,
+    "end": 3.77,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 23083 (MilanWulf) film roll"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s056",
+   "start": 242.51,
+   "end": 246.57,
+   "dur": 4.06,
+   "chapter": 4,
+   "type": "photo",
+   "asset": "S22",
+   "visual": "ทีวีจอหลอดเก่า",
+   "motion": "ดันเข้า 100→110%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "บางคนก็ถามเขาว่า ใครมันจะอยากดูรูปบนจอทีวีกัน",
+   "notes": "",
+   "replaced_still": "S22",
+   "layer": "footage",
+   "base": {
+    "src": "P05",
+    "code": "P05-88738",
+    "url": "https://cdn.pixabay.com/video/2021/09/15/88738-608445717_large.mp4",
+    "page": "https://pixabay.com/videos/id-88738/",
+    "start": 0.0,
+    "end": 4.29,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 88738 (E_S_Mayorga) old television"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s057",
+   "start": 246.57,
+   "end": 252.875,
+   "dur": 6.305,
+   "chapter": 4,
+   "type": "graphic",
+   "asset": "G-PATENT",
+   "visual": "แบบสิทธิบัตร US 4,131,919 (S08) + ตราประทับ 'ไม่ได้วางขาย'",
+   "motion": "ดันเข้าแบบ + ตราปั๊ม",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "สิทธิบัตรเลขที่ 4,131,919",
+     "tone": "year",
+     "start": 246.695,
+     "end": 249.58
+    }
+   ],
+   "text": "ปี 1978 Kodak ได้สิทธิบัตรกล้องดิจิทัลตัวนี้ แต่เขาก็ไม่ได้เอาออกมาขายกันนะครับ",
+   "notes": "sfx ตราปั๊ม",
+   "layer": "panel",
+   "base": {
+    "src": "P13",
+    "code": "P13-24527",
+    "url": "https://cdn.pixabay.com/video/2019/06/18/24527-343454446_large.mp4",
+    "page": "https://pixabay.com/videos/id-24527/",
+    "start": 0.0,
+    "end": 6.65,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24527 (arthurreeder) newspaper"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": [
+    {
+     "t": 246.73,
+     "sfx": "mouse-click-B",
+     "shot": "s057",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s058",
+   "start": 252.875,
+   "end": 255.94,
+   "dur": 3.065,
+   "chapter": 4,
+   "type": "card",
+   "asset": "G-KEY1",
+   "visual": "กุญแจแห่งความผิดพลาด ครั้งที่ 1",
+   "motion": "กุญแจหมุนเข้า + เลข 1",
+   "transition_in": "flash",
+   "labels": [],
+   "text": "และนี่คือกุญแจแห่งความผิดพลาดครั้งแรก",
+   "notes": "sfx กุญแจ",
+   "layer": "full",
+   "base": {
+    "src": "P26",
+    "code": "P26-247684",
+    "url": "https://cdn.pixabay.com/video/2024/12/19/247684_large.mp4",
+    "page": "https://pixabay.com/videos/id-247684/",
+    "start": 0.0,
+    "end": 3.44,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 247684 (Diegoholico) key lock"
+   },
+   "fx": "impact shake (amp 18) + flash + glow · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 252.875,
+     "sfx": "low-boom",
+     "shot": "s058",
+     "why": "หักมุม",
+     "gain_db": -10
+    }
+   ]
+  },
+  {
+   "id": "s059",
+   "start": 255.94,
+   "end": 264.13,
+   "dur": 8.19,
+   "chapter": 4,
+   "type": "graphic",
+   "asset": "G-DRAWER",
+   "visual": "กุญแจลอยในมือ → ถูกเก็บใส่ลิ้นชัก ลิ้นชักปิด",
+   "motion": "ลิ้นชักเลื่อนปิดที่ ~279.5",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "Kodak ที่ถือกุญแจของอนาคตไว้ในมือ แต่ว่ากลับเก็บกุญแจที่สำคัญในการเปลี่ยนเกมนี้ เอาไว้ในลิ้นชักตัวเองซะงั้น",
+   "notes": "sfx ลิ้นชักปิด",
+   "layer": "panel",
+   "base": {
+    "src": "P29",
+    "code": "P29-125254",
+    "url": "https://cdn.pixabay.com/video/2022/07/24/125254-733037590_large.mp4",
+    "page": "https://pixabay.com/videos/id-125254/",
+    "start": 0.0,
+    "end": 8.34,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 125254 (Matthias_Groeneveld) abandoned factory"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s060",
+   "start": 264.13,
+   "end": 266.62,
+   "dur": 2.49,
+   "chapter": 5,
+   "type": "card",
+   "asset": "G-CH04",
+   "visual": "การ์ดคั่นบท 4 'ยังมีเวลา' 1981",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "แต่ช้าก่อนนะครับ อย่าเพิ่งคิดว่า Kodak มองไม่เห็นอนาคต หรือ",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P23",
+    "code": "P23-214888",
+    "url": "https://cdn.pixabay.com/video/2024/06/01/214888_large.mp4",
+    "page": "https://pixabay.com/videos/id-214888/",
+    "start": 5.87,
+    "end": 8.65,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 214888 (Tbabai) office building"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": [
+    {
+     "t": 264.18,
+     "sfx": "film-reel-1s",
+     "shot": "s060",
+     "why": "การ์ดบท",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s061",
+   "start": 266.62,
+   "end": 269.3,
+   "dur": 2.68,
+   "chapter": 5,
+   "type": "photo",
+   "asset": "S28",
+   "visual": "เมือง Rochester",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "อย่าเพิ่งคิดว่า Kodak มองไม่เห็นอนาคต หรือ lack vision นะ",
+   "notes": "",
+   "replaced_still": "S28",
+   "layer": "footage",
+   "base": {
+    "src": "P22",
+    "code": "P22-47335",
+    "url": "https://cdn.pixabay.com/video/2020/08/16/47335-451297059_large.mp4",
+    "page": "https://pixabay.com/videos/id-47335/",
+    "start": 0.0,
+    "end": 2.68,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 47335 (mariohagen) new york state city"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s062",
+   "start": 269.3,
+   "end": 276.69,
+   "dur": 7.39,
+   "chapter": 5,
+   "type": "graphic",
+   "asset": "G-REPORT",
+   "visual": "แฟ้มรายงานปี 1981 'ฝ่ายวิจัยตลาด' เปิดออก",
+   "motion": "แฟ้มเปิด",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "Vince Barabba",
+     "tone": "name",
+     "start": 271.72,
+     "end": 274.24
+    }
+   ],
+   "text": "ปี 1981 Kodak ให้ Kodak หัวหน้าฝ่ายวิจัยตลาด ชื่อ Vince Barabba ศึกษาเรื่องดิจิทัลอย่างจริงจัง",
+   "notes": "variables: step=1; แถว 66-67 ASR ไม่ชัด ฟังเช็ก",
+   "layer": "panel",
+   "base": {
+    "src": "P23",
+    "code": "P23-24136",
+    "url": "https://cdn.pixabay.com/video/2019/06/02/24136-340670608_large.mp4",
+    "page": "https://pixabay.com/videos/id-24136/",
+    "start": 6.6,
+    "end": 15.02,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24136 (Scrudgerello) office building"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": [
+    {
+     "t": 271.735,
+     "sfx": "mouse-click-A",
+     "shot": "s062",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s063",
+   "start": 276.69,
+   "end": 280.02,
+   "dur": 3.33,
+   "chapter": 5,
+   "type": "photo",
+   "asset": "S09",
+   "visual": "Sony Mavica ต้นแบบ 1981 (หรือ A06 ฟุตเทจเปิดตัว)",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "whip",
+   "labels": [
+    {
+     "text": "Sony Mavica · 1981",
+     "tone": "name",
+     "start": 276.99,
+     "end": 279.74
+    }
+   ],
+   "text": "ศึกษาเรื่องดิจิทัลอย่างจริงจัง เพราะตอนนั้น Sony เพิ่งโชว์กล้องอิเล็กทรอนิกส์ไป",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A06",
+    "code": "A06",
+    "url": "https://www.youtube.com/watch?v=3t7svq2kXGI",
+    "start": 10.0,
+    "end": 13.48,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Morita unveils Mavica 1981; check authenticity APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 276.71,
+     "sfx": "swoosh-A",
+     "shot": "s063",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s064",
+   "start": 280.02,
+   "end": 284.6,
+   "dur": 4.58,
+   "chapter": 5,
+   "type": "photo",
+   "asset": "S26",
+   "visual": "มินิแล็บ/ร้านล้างรูป",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วร้านล้างรูปใหญ่ๆ ก็เริ่มมาถามแล้วว่า ตกลงอนาคตจะเป็นยังไง",
+   "notes": "",
+   "replaced_still": "S26",
+   "layer": "footage",
+   "base": {
+    "src": "P06",
+    "code": "P06-3451",
+    "url": "https://cdn.pixabay.com/video/2016/06/11/3451-170348491_large.mp4",
+    "page": "https://pixabay.com/videos/id-3451/",
+    "start": 2.53,
+    "end": 7.24,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 3451 (Nova_27) old photos"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s065",
+   "start": 284.6,
+   "end": 291.18,
+   "dur": 6.58,
+   "chapter": 5,
+   "type": "graphic",
+   "asset": "G-REPORT",
+   "visual": "รายงาน: 'ข่าวร้าย' (แดง) ขึ้นก่อน แล้ว 'ข่าวดี'",
+   "motion": "การ์ดพลิก",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ผลการศึกษามีทั้งข่าวร้ายกับข่าวดีครับ ข่าวร้ายคือ สักวันดิจิทัลนั้นจะมาแทนฟิล์มได้จริง ส่วนข่าวดีก็คือ ช่วงแรกคนจะยังใช้ไม่ค่อยเป็น",
+   "notes": "variables: step=2; ข่าวร้าย 306.3, ข่าวดี 310.3",
+   "layer": "panel",
+   "base": {
+    "src": "P23",
+    "code": "P23-30450",
+    "url": "https://cdn.pixabay.com/video/2019/12/22/30450-381526089_large.mp4",
+    "page": "https://pixabay.com/videos/id-30450/",
+    "start": 4.74,
+    "end": 11.95,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 30450 (Peggy_Marco) office building"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s066",
+   "start": 291.18,
+   "end": 295.95,
+   "dur": 4.77,
+   "chapter": 5,
+   "type": "graphic",
+   "asset": "G-REPORT",
+   "visual": "ซูมเข้าฝั่ง 'ข่าวดี'",
+   "motion": "ซูมเข้า",
+   "transition_in": "zoom",
+   "labels": [],
+   "text": "ส่วนข่าวดีก็คือ ช่วงแรกคนจะยังใช้ไม่ค่อยเป็น เลยยังไม่ใช่ภัยใกล้ตัว",
+   "notes": "variables: step=3",
+   "layer": "panel",
+   "base": {
+    "src": "P23",
+    "code": "P23-214888",
+    "url": "https://cdn.pixabay.com/video/2024/06/01/214888_large.mp4",
+    "page": "https://pixabay.com/videos/id-214888/",
+    "start": 8.65,
+    "end": 13.42,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 214888 (Tbabai) office building"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s067",
+   "start": 295.95,
+   "end": 299.66,
+   "dur": 3.71,
+   "chapter": 5,
+   "type": "graphic",
+   "asset": "G-REPORT",
+   "visual": "ตราปั๊ม 'ยังมีเวลา' + นาฬิกาทราย",
+   "motion": "ตราปั๊ม, ทรายไหล",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แปลง่ายๆ ก็คือ ทาง Kodak เนี่ยจะยังพอมีเวลาเหลือ",
+   "notes": "variables: step=4; sfx ตราปั๊ม",
+   "layer": "panel",
+   "base": {
+    "src": "P23",
+    "code": "P23-24136",
+    "url": "https://cdn.pixabay.com/video/2019/06/02/24136-340670608_large.mp4",
+    "page": "https://pixabay.com/videos/id-24136/",
+    "start": 15.02,
+    "end": 18.87,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24136 (Scrudgerello) office building"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s068",
+   "start": 299.66,
+   "end": 303.21,
+   "dur": 3.55,
+   "chapter": 5,
+   "type": "graphic",
+   "asset": "G-TIMELINE",
+   "visual": "ไทม์ไลน์ 1981 → 1991 ทรายในนาฬิกาไหลหมด",
+   "motion": "กล้องเลื่อนตามเส้นเวลา",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วหลายคนก็มองว่า Kodak ใช้เวลานั้นได้ไม่คุ้มสักเท่าไหร่",
+   "notes": "variables: focus=1981",
+   "layer": "full",
+   "base": {
+    "src": "P21",
+    "code": "P21-28014",
+    "url": "https://cdn.pixabay.com/video/2019/10/17/28014-367012799_large.mp4",
+    "page": "https://pixabay.com/videos/id-28014/",
+    "start": 0.0,
+    "end": 3.68,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 28014 (B_A) film projector"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ",
+   "sfx": []
+  },
+  {
+   "id": "s069",
+   "start": 303.21,
+   "end": 306.9,
+   "dur": 3.69,
+   "chapter": 5,
+   "type": "card",
+   "asset": "G-KEY2",
+   "visual": "กุญแจแห่งความผิดพลาด ครั้งที่ 2",
+   "motion": "กุญแจหมุน + เลข 2",
+   "transition_in": "flash",
+   "labels": [],
+   "text": "ใช้เวลานั้นได้ไม่คุ้มสักเท่าไหร่ และนี่คือกุญแจแห่งความผิดพลาดครั้งที่ 2 ของทาง Kodak",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P26",
+    "code": "P26-3174",
+    "url": "https://cdn.pixabay.com/video/2016/05/12/3174-166338976_large.mp4",
+    "page": "https://pixabay.com/videos/id-3174/",
+    "start": 0.0,
+    "end": 3.93,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 3174 (Coverr-Free-Footage) key lock"
+   },
+   "fx": "impact shake (amp 18) + flash + glow · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 303.26,
+     "sfx": "low-boom",
+     "shot": "s069",
+     "why": "หักมุม",
+     "gain_db": -10
+    }
+   ]
+  },
+  {
+   "id": "s070",
+   "start": 306.9,
+   "end": 310.6,
+   "dur": 3.7,
+   "chapter": 6,
+   "type": "card",
+   "asset": "G-CH05",
+   "visual": "การ์ดคั่นบท 5 'บ้านของ Kodak' 1984",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "แล้วก็มีตัวละครตัวใหม่โผล่เข้ามาอีกครั้ง",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "A07",
+    "code": "A07",
+    "url": "https://www.youtube.com/watch?v=QcWF96wSjGM",
+    "start": 5.0,
+    "end": 9.0,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY LA84 opening ceremony (Olympic official); crop logo APPROX"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": []
+  },
+  {
+   "id": "s071",
+   "start": 310.6,
+   "end": 315.02,
+   "dur": 4.42,
+   "chapter": 6,
+   "type": "archive",
+   "asset": "A07",
+   "visual": "พิธีเปิดโอลิมปิก LA 1984",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "1984 · Los Angeles",
+     "tone": "place",
+     "start": 310.87,
+     "end": 313.77
+    }
+   ],
+   "text": "ปี 1984 มีการจัดงานโอลิมปิกที่ Los Angeles",
+   "notes": "≤4 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A07",
+    "code": "A07b1",
+    "url": "https://www.youtube.com/watch?v=KwRntVMOZRQ",
+    "start": 20.0,
+    "end": 24.73,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Fujicolor HR 1984 Olympic torch ad APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": [
+    {
+     "t": 310.92,
+     "sfx": "mouse-click-A",
+     "shot": "s071",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s072",
+   "start": 315.02,
+   "end": 321.17,
+   "dur": 6.15,
+   "chapter": 6,
+   "type": "photo",
+   "asset": "S15",
+   "visual": "LA Memorial Coliseum",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ฝั่งผู้จัดคิดว่า เพราะเป็นแบรนด์อเมริกันที่ใหญ่ที่สุด",
+   "notes": "แถว 77 ASR ไม่ครบ ฟังเช็ก",
+   "replaced_still": "S15",
+   "layer": "footage",
+   "base": {
+    "src": "P25",
+    "code": "P25-189991",
+    "url": "https://cdn.pixabay.com/video/2023/11/21/189991-887039251_large.mp4",
+    "page": "https://pixabay.com/videos/id-189991/",
+    "start": 0.0,
+    "end": 6.32,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 189991 (ninosouza) stadium crowd"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s073",
+   "start": 321.17,
+   "end": 325.6,
+   "dur": 4.43,
+   "chapter": 6,
+   "type": "chart",
+   "asset": "G-OLYMPIC",
+   "visual": "แท่ง: ผู้จัดขอขั้นต่ำ ~4 ล้าน$ vs Kodak ยอมจ่ายแค่ครึ่ง",
+   "motion": "แท่งโต",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่ Kodak กลับต่อราคา ยอมจ่ายแค่ครึ่งเดียวของที่ผู้จัดขอ",
+   "notes": "variables: step=1; factcheck ข้อ 3",
+   "layer": "full",
+   "base": {
+    "src": "A07",
+    "code": "A07b2",
+    "url": "https://www.youtube.com/watch?v=fub_s58gmWg",
+    "start": 20.0,
+    "end": 24.56,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Fuji Film 1984 ad APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": []
+  },
+  {
+   "id": "s074",
+   "start": 325.6,
+   "end": 329.56,
+   "dur": 3.96,
+   "chapter": 6,
+   "type": "photo",
+   "asset": "S16",
+   "visual": "อาคาร Fujifilm โตเกียว",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "whip (ข้ามไปญี่ปุ่น)",
+   "labels": [
+    {
+     "text": "คู่แข่งจากญี่ปุ่น",
+     "tone": "fuji",
+     "start": 325.76,
+     "end": 328.58
+    }
+   ],
+   "text": "ผู้จัดเลยหันไปหา Fuji บริษัทฟิล์มจากญี่ปุ่น",
+   "notes": "",
+   "replaced_still": "S16",
+   "layer": "footage",
+   "base": {
+    "src": "P15",
+    "code": "P15-243075",
+    "url": "https://cdn.pixabay.com/video/2024/11/24/243075_large.mp4",
+    "page": "https://pixabay.com/videos/id-243075/",
+    "start": 0.0,
+    "end": 4.18,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 243075 (Natures_Embrace) tokyo city"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": [
+    {
+     "t": 325.62,
+     "sfx": "swoosh-A",
+     "shot": "s074",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s075",
+   "start": 329.56,
+   "end": 335.06,
+   "dur": 5.5,
+   "chapter": 6,
+   "type": "chart",
+   "asset": "G-OLYMPIC",
+   "visual": "นาฬิกา 72 ชม. + แท่ง Fuji ~7 ล้าน$ พุ่งเกินเส้นที่ขอ",
+   "motion": "นาฬิกาหมุน, แท่งพุ่ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ให้เวลาตัดสินใจแค่ 72 ชั่วโมง และ Fuji ก็ยอมจ่ายเกินราคาที่ขอซะอีก",
+   "notes": "variables: step=2; sfx ติ๊ก",
+   "layer": "full",
+   "base": {
+    "src": "A07",
+    "code": "A07",
+    "url": "https://www.youtube.com/watch?v=QcWF96wSjGM",
+    "start": 9.5,
+    "end": 15.37,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY LA84 opening ceremony (Olympic official); crop logo APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 329.675,
+     "sfx": "counter-tick",
+     "shot": "s075",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s076",
+   "start": 335.06,
+   "end": 339.23,
+   "dur": 4.17,
+   "chapter": 6,
+   "type": "archive",
+   "asset": "A07",
+   "visual": "โฆษณา/บอลลูน Fuji ในโอลิมปิก 1984",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "โลโก้ของ Fuji เลยไปอยู่ในงานกีฬาที่คนทั้งอเมริกาดูซะงั้น",
+   "notes": "≤4 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A07",
+    "code": "A07b1",
+    "url": "https://www.youtube.com/watch?v=KwRntVMOZRQ",
+    "start": 25.23,
+    "end": 29.54,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Fujicolor HR 1984 Olympic torch ad APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s077",
+   "start": 339.23,
+   "end": 342.82,
+   "dur": 3.59,
+   "chapter": 6,
+   "type": "map",
+   "asset": "G-MAP-US",
+   "visual": "แผนที่สหรัฐ: Rochester 'บ้าน Kodak' ↔ Los Angeles ธงสี Fuji",
+   "motion": "หมุด 2 จุด เส้นโค้ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เลยไปอยู่ในงานกีฬาที่คนทั้งอเมริกาดูซะงั้น ทั้งๆ ที่อเมริกาเป็นบ้านของ Kodak แท้ๆ เลยนะครับ",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "P16",
+    "code": "P16-53125",
+    "url": "https://cdn.pixabay.com/video/2020/10/22/53125-472583428_large.mp4",
+    "page": "https://pixabay.com/videos/id-53125/",
+    "start": 0.0,
+    "end": 3.59,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 53125 (Ronaldbrownjr) los angeles"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s078",
+   "start": 342.82,
+   "end": 346.04,
+   "dur": 3.22,
+   "chapter": 6,
+   "type": "card",
+   "asset": "G-KEY3",
+   "visual": "กุญแจแห่งความผิดพลาด ครั้งที่ 3",
+   "motion": "กุญแจหมุน + เลข 3",
+   "transition_in": "flash",
+   "labels": [],
+   "text": "นี่คือกุญแจแห่งความผิดพลาดครั้งที่สามของทาง Kodak",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P26",
+    "code": "P26-239788",
+    "url": "https://cdn.pixabay.com/video/2024/11/03/239788_large.mp4",
+    "page": "https://pixabay.com/videos/id-239788/",
+    "start": 0.0,
+    "end": 3.38,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 239788 (Natures_Embrace) key lock"
+   },
+   "fx": "impact shake (amp 18) + flash + glow · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 342.87,
+     "sfx": "low-boom",
+     "shot": "s078",
+     "why": "หักมุม",
+     "gain_db": -10
+    }
+   ]
+  },
+  {
+   "id": "s079",
+   "start": 346.04,
+   "end": 348.33,
+   "dur": 2.29,
+   "chapter": 7,
+   "type": "card",
+   "asset": "G-CH06",
+   "visual": "การ์ดคั่นบท 6 'เบอร์ 1 ที่ไม่ทำเงิน' 2000s",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "ข้ามมาช่วงปี 2000",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "A08",
+    "code": "A08",
+    "url": "https://www.youtube.com/watch?v=aErkioNmz68",
+    "start": 10.0,
+    "end": 12.73,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY EasyShare camera + printer dock 2005 APPROX"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": []
+  },
+  {
+   "id": "s080",
+   "start": 348.33,
+   "end": 352.36,
+   "dur": 4.03,
+   "chapter": 7,
+   "type": "graphic",
+   "asset": "G-TIMELINE",
+   "visual": "ไทม์ไลน์ กระโดดไปปี 2000",
+   "motion": "เลื่อนเร็ว",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "ตอนนี้กล้องดิจิทัลมาแล้วจริงๆ ครับ แล้วก็มาเร็วกว่าที่หลายคนคิดด้วย",
+   "notes": "variables: focus=2000",
+   "layer": "full",
+   "base": {
+    "src": "P21",
+    "code": "P21-4050",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4050-176748994_large.mp4",
+    "page": "https://pixabay.com/videos/id-4050/",
+    "start": 2.75,
+    "end": 6.78,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 4050 (AzamKamolov) film projector"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ",
+   "sfx": [
+    {
+     "t": 348.35,
+     "sfx": "swoosh-A",
+     "shot": "s080",
+     "why": "whip",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s081",
+   "start": 352.36,
+   "end": 355.89,
+   "dur": 3.53,
+   "chapter": 7,
+   "type": "photo",
+   "asset": "S13",
+   "visual": "Kodak Tower ครอปใหม่ (กลางวัน)",
+   "motion": "ทิลต์ล่าง→บน 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ประเด็นที่คนส่วนใหญ่ยังไม่รู้คือ Kodak ก็ไม่ได้นิ่งนอนใจนะครับ",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "P23",
+    "code": "P23-30450",
+    "url": "https://cdn.pixabay.com/video/2019/12/22/30450-381526089_large.mp4",
+    "page": "https://pixabay.com/videos/id-30450/",
+    "start": 11.95,
+    "end": 15.63,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 30450 (Peggy_Marco) office building"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": []
+  },
+  {
+   "id": "s082",
+   "start": 355.89,
+   "end": 360.14,
+   "dur": 4.25,
+   "chapter": 7,
+   "type": "photo",
+   "asset": "S10",
+   "visual": "Kodak DCS-100 (1991)",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "Kodak DCS-100 · 1991",
+     "tone": "name",
+     "start": 356.18,
+     "end": 359.08
+    }
+   ],
+   "text": "จริงๆ Kodak ขายกล้องดิจิทัลตั้งแต่ปี 1991 ด้วยซ้ำ",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "P18",
+    "code": "P18-24497",
+    "url": "https://cdn.pixabay.com/video/2019/06/17/24497-344562750_large.mp4",
+    "page": "https://pixabay.com/videos/id-24497/",
+    "start": 0.0,
+    "end": 4.36,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24497 (ninosouza) digital camera"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 356.005,
+     "sfx": "shutter",
+     "shot": "s082",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s083",
+   "start": 360.14,
+   "end": 366.52,
+   "dur": 6.38,
+   "chapter": 7,
+   "type": "photo",
+   "asset": "S10",
+   "visual": "DCS-100 ครอปใกล้",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่เป็นกล้องเพื่อมืออาชีพ ซึ่งราคาแพงมาก คนทั่วไปแทบไม่มีโอกาสจะได้ใช้มันเลยครับ",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "P18",
+    "code": "P18-24496",
+    "url": "https://cdn.pixabay.com/video/2019/06/17/24496-344562743_large.mp4",
+    "page": "https://pixabay.com/videos/id-24496/",
+    "start": 0.0,
+    "end": 6.57,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24496 (ninosouza) digital camera"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": []
+  },
+  {
+   "id": "s084",
+   "start": 366.52,
+   "end": 371.96,
+   "dur": 5.44,
+   "chapter": 7,
+   "type": "graphic",
+   "asset": "G-OFOTO",
+   "visual": "หน้าต่างเว็บจำลอง 'Ofoto' (2001) → ชื่อเปลี่ยนเป็น 'Kodak Gallery' (ตัวหนังสือ ไม่ใช้โลโก้)",
+   "motion": "ชื่อพลิก",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ปี 2001 Kodak ซื้อเว็บฝากรูปออนไลน์ชื่อ Ofoto ไว้ ต่อมาเปลี่ยนชื่อเป็น Kodak Gallery",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "P27",
+    "code": "P27-169445",
+    "url": "https://cdn.pixabay.com/video/2023/06/30/169445-841382824_large.mp4",
+    "page": "https://pixabay.com/videos/id-169445/",
+    "start": 0.0,
+    "end": 5.66,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 169445 (magicmore) scrolling social media phone"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s085",
+   "start": 371.96,
+   "end": 376.49,
+   "dur": 4.53,
+   "chapter": 7,
+   "type": "archive",
+   "asset": "A08",
+   "visual": "โฆษณาทีวี Kodak EasyShare",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ต่อมาเปลี่ยนชื่อเป็น Kodak Gallery แล้วก็ลงมาทำกล้องดิจิทัลสำหรับคนทั่วไปเต็มตัว",
+   "notes": "≤4.5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A08",
+    "code": "A08b1",
+    "url": "https://www.youtube.com/watch?v=ROaXDvyyum0",
+    "start": 5.0,
+    "end": 9.53,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP EasyShare 2004 APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s086",
+   "start": 376.49,
+   "end": 378.27,
+   "dur": 1.78,
+   "chapter": 7,
+   "type": "photo",
+   "asset": "S11",
+   "visual": "กล้อง Kodak EasyShare",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ผลออกมาดีมากด้วยครับ",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A08",
+    "code": "A08b2",
+    "url": "https://www.youtube.com/watch?v=31tWNsBQR-s",
+    "start": 20.0,
+    "end": 22.06,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP EasyShare UK 2003 APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 376.615,
+     "sfx": "shutter",
+     "shot": "s086",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s087",
+   "start": 378.27,
+   "end": 386.68,
+   "dur": 8.41,
+   "chapter": 7,
+   "type": "chart",
+   "asset": "G-SHARE",
+   "visual": "แท่งส่วนแบ่งตลาดกล้องดิจิทัลสหรัฐ 2004: Kodak 21.9% / Sony 19.4%",
+   "motion": "แท่งโต + Kodak แซง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ในปี 2004 Kodak ขึ้นเป็นเบอร์หนึ่งของยอดขายกล้องดิจิทัลในอเมริกา แซง Sony ได้ ได้ส่วนแบ่งไปประมาณ 22%",
+   "notes": "variables: year=2004; ที่มา IDC",
+   "layer": "full",
+   "base": {
+    "src": "A08",
+    "code": "A08",
+    "url": "https://www.youtube.com/watch?v=aErkioNmz68",
+    "start": 13.23,
+    "end": 21.94,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY EasyShare camera + printer dock 2005 APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": []
+  },
+  {
+   "id": "s088",
+   "start": 386.68,
+   "end": 392.66,
+   "dur": 5.98,
+   "chapter": 7,
+   "type": "chart",
+   "asset": "G-SHARE",
+   "visual": "2005: Kodak 24.9%",
+   "motion": "แท่งขยับขึ้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ต่อมาในปี 2005 Kodak ก็ยังคงเป็นนัมเบอร์วันอยู่นะครับ ขยับขึ้นไปเกือบ 25%",
+   "notes": "variables: year=2005",
+   "layer": "full",
+   "base": {
+    "src": "A08",
+    "code": "A08b1",
+    "url": "https://www.youtube.com/watch?v=ROaXDvyyum0",
+    "start": 10.03,
+    "end": 16.15,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP EasyShare 2004 APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 386.94,
+     "sfx": "counter-tick",
+     "shot": "s088",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s089",
+   "start": 392.66,
+   "end": 396.8,
+   "dur": 4.14,
+   "chapter": 7,
+   "type": "archive",
+   "asset": "A08",
+   "visual": "EasyShare โฆษณา ช่วงสดใส",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ฟังทุกอย่างแล้วเนี่ย เหมือนมันจะจบแบบแฮปปี้เอ็นดิ้งใช่ไหมครับ",
+   "notes": "≤4 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A08",
+    "code": "A08b2",
+    "url": "https://www.youtube.com/watch?v=31tWNsBQR-s",
+    "start": 22.56,
+    "end": 26.99,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP EasyShare UK 2003 APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s090",
+   "start": 396.8,
+   "end": 401.3,
+   "dur": 4.5,
+   "chapter": 7,
+   "type": "chart",
+   "asset": "G-SHARE",
+   "visual": "แท่งเดิมหมดสี กลายเป็นเทา + เหรียญหาย",
+   "motion": "สีจางลง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่ปัญหาก็คือ การเป็นเบอร์ 1 กล้องดิจิทัล ไม่ได้ทำเงินแบบที่ฟิล์มเคยทำให้",
+   "notes": "variables: year=fade",
+   "layer": "full",
+   "base": {
+    "src": "A08",
+    "code": "A08",
+    "url": "https://www.youtube.com/watch?v=aErkioNmz68",
+    "start": 22.44,
+    "end": 27.09,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY EasyShare camera + printer dock 2005 APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 397.05,
+     "sfx": "counter-tick",
+     "shot": "s090",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s091",
+   "start": 401.3,
+   "end": 406.24,
+   "dur": 4.94,
+   "chapter": 7,
+   "type": "photo",
+   "asset": "S32",
+   "visual": "จอหลังกล้องดิจิทัลกำลังดูรูป/ลบรูป",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ไม่ได้ทำเงินแบบที่ฟิล์มเคยทำให้ เพราะกล้องดิจิทัล ถ่ายเสร็จก็ดูได้เลย ลบได้ ถ่ายใหม่ได้",
+   "notes": "",
+   "replaced_still": "S32",
+   "layer": "footage",
+   "base": {
+    "src": "P18",
+    "code": "P18-154384",
+    "url": "https://cdn.pixabay.com/video/2023/03/12/154384-807362369_large.mp4",
+    "page": "https://pixabay.com/videos/id-154384/",
+    "start": 0.0,
+    "end": 5.04,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 154384 (IamFOSNA) digital camera"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s092",
+   "start": 406.24,
+   "end": 409.26,
+   "dur": 3.02,
+   "chapter": 7,
+   "type": "graphic",
+   "asset": "G-NOFILM",
+   "visual": "ไอคอนฟิล์ม + ร้านล้างรูป ถูกขีดฆ่า",
+   "motion": "ขีดฆ่าทีละอัน",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ทำให้ไม่ต้องไปซื้อฟิล์ม ไม่ต้องไปที่ร้าน",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "P06",
+    "code": "P06-115324",
+    "url": "https://cdn.pixabay.com/video/2022/04/27/115324-704347593_large.mp4",
+    "page": "https://pixabay.com/videos/id-115324/",
+    "start": 5.42,
+    "end": 8.72,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 115324 (AttilaPergel) old photos"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s093",
+   "start": 409.26,
+   "end": 416.26,
+   "dur": 7.0,
+   "chapter": 7,
+   "type": "graphic",
+   "asset": "G-RAZOR",
+   "visual": "ใบมีด (ฟิล์ม) สลายหาย เหลือแต่ด้าม",
+   "motion": "ใบมีดสลาย",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ใบมีดที่เคยซื้อไปตลอดชีวิตนั้นได้หายไปแล้วครับ เหลือแต่ด้ามมีดโกน ที่ไม่จำเป็นต้องมีใบมีดเสริมด้วยซ้ำ",
+   "notes": "variables: step=3",
+   "layer": "panel",
+   "base": {
+    "src": "P20",
+    "code": "P20-32057",
+    "url": "https://cdn.pixabay.com/video/2020/02/07/32057-390497805_large.mp4",
+    "page": "https://pixabay.com/videos/id-32057/",
+    "start": 0.0,
+    "end": 7.27,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 32057 (FuriousPhoenixAU) shaving razor"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s094",
+   "start": 416.26,
+   "end": 420.52,
+   "dur": 4.26,
+   "chapter": 7,
+   "type": "graphic",
+   "asset": "G-RAZOR",
+   "visual": "ด้ามมีดถูกก๊อปเป็น 10 ด้ามสีเทา (คู่แข่งเป็นสิบเจ้า)",
+   "motion": "ด้ามคูณ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "พร้อมกับคู่แข่งอีกเป็นสิบเจ้า ที่สามารถทำโปรดักต์นี้ได้เหมือนกัน",
+   "notes": "variables: step=4",
+   "layer": "panel",
+   "base": {
+    "src": "P20",
+    "code": "P20-11688",
+    "url": "https://cdn.pixabay.com/video/2017/08/30/11688-231758932_large.mp4",
+    "page": "https://pixabay.com/videos/id-11688/",
+    "start": 5.21,
+    "end": 9.56,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 11688 (XiaosKitchen) shaving razor"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s095",
+   "start": 420.52,
+   "end": 422.87,
+   "dur": 2.35,
+   "chapter": 8,
+   "type": "card",
+   "asset": "G-CH07",
+   "visual": "การ์ดคั่นบท 7 'ตีสองทาง' 2007",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "ในปี 2007 Apple เปิดตัว iPhone",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "A09",
+    "code": "A09",
+    "url": "https://www.youtube.com/watch?v=MnrJzXM7a6o",
+    "start": 145.0,
+    "end": 147.64,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Jobs iPhone 2007 \"iPod phone internet communicator\" APPROX"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": [
+    {
+     "t": 420.57,
+     "sfx": "swoosh-A",
+     "shot": "s095",
+     "why": "การ์ดบท",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s096",
+   "start": 422.87,
+   "end": 426.81,
+   "dur": 3.94,
+   "chapter": 8,
+   "type": "archive",
+   "asset": "A09",
+   "visual": "Steve Jobs เปิดตัว iPhone (Macworld 2007)",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "9 ม.ค. 2007",
+     "tone": "year",
+     "start": 423.17,
+     "end": 426.0
+    }
+   ],
+   "text": "ในปี 2007 Apple เปิดตัว iPhone จริงๆ มือถือมีกล้องมาตั้งแต่ราวปี 2000 แล้วนะครับ",
+   "notes": "≤4 วิ; factcheck ข้อ 7",
+   "layer": "footage",
+   "base": {
+    "src": "A09",
+    "code": "A09b1",
+    "url": "https://www.youtube.com/watch?v=VQKMoT-6XSg",
+    "start": 145.0,
+    "end": 149.01,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP full keynote mirror APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s097",
+   "start": 426.81,
+   "end": 432.32,
+   "dur": 5.51,
+   "chapter": 8,
+   "type": "photo",
+   "asset": "S12",
+   "visual": "iPhone รุ่นแรก",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่พอเข้ายุคสมาร์ตโฟน กล้องมือถือก็ดีพอ จนคนเลิกพกกล้องแยกกันแล้ว",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A09",
+    "code": "A09b2",
+    "url": "https://www.youtube.com/watch?v=2MlSJLPxGYs",
+    "start": 145.0,
+    "end": 150.83,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP full keynote mirror Techgarage APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 426.925,
+     "sfx": "shutter",
+     "shot": "s097",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s098",
+   "start": 432.32,
+   "end": 437.03,
+   "dur": 4.71,
+   "chapter": 8,
+   "type": "photo",
+   "asset": "S29",
+   "visual": "คนถ่ายรูปด้วยสมาร์ตโฟน",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ถ่ายเสร็จก็โพสต์ลงเน็ตเลย ไม่ได้อัดรูปเก็บใส่อัลบั้มเหมือนเดิมครับ",
+   "notes": "",
+   "replaced_still": "S29",
+   "layer": "footage",
+   "base": {
+    "src": "P07",
+    "code": "P07-38084",
+    "url": "https://cdn.pixabay.com/video/2020/05/04/38084-416330724_large.mp4",
+    "page": "https://pixabay.com/videos/id-38084/",
+    "start": 0.0,
+    "end": 5.0,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 38084 (mephala1980) smartphone taking photo"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s099",
+   "start": 437.03,
+   "end": 445.0,
+   "dur": 7.97,
+   "chapter": 8,
+   "type": "graphic",
+   "asset": "G-SQUEEZE",
+   "visual": "ฟิล์มหดลง (ซ้าย) / มือถือกินกล้องดิจิทัล (ขวา) / ลูกศรสองทางบีบ Kodak กลาง",
+   "motion": "ทีละฝั่งตามเสียง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เท่ากับว่าธุรกิจเก่าอย่างฟิล์มก็หดลงไปอีกนะครับ ส่วนธุรกิจใหม่อย่างกล้องดิจิทัล ก็โดนมือถือกินอีกที เป็นงูกินหางเลยครับ",
+   "notes": "จังหวะ: ฟิล์มหด 463, มือถือกิน 466.2",
+   "layer": "panel",
+   "base": {
+    "src": "P07",
+    "code": "P07-179",
+    "url": "https://cdn.pixabay.com/video/2015/08/09/179-135788583_large.mp4",
+    "page": "https://pixabay.com/videos/id-179/",
+    "start": 0.0,
+    "end": 6,
+    "rate": 0.72,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 179 (Republica) smartphone taking photo"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s100",
+   "start": 445.0,
+   "end": 448.17,
+   "dur": 3.17,
+   "chapter": 8,
+   "type": "archive",
+   "asset": "A15",
+   "visual": "ตึกใน Kodak Park ถูกระเบิดรื้อถอน",
+   "motion": "ตามต้นฉบับ (ภาพช้าลง 0.8x ได้)",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "Kodak ก็เลยโดนโจมตีทั้ง 2 ทาง ในเวลาไล่เลี่ยกัน",
+   "notes": "≤4 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A15",
+    "code": "A15",
+    "url": "https://www.youtube.com/watch?v=GKGz52xmtx8",
+    "start": 60.0,
+    "end": 63.32,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Kodak Building 23 implosion 2007; find blast APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s101",
+   "start": 448.17,
+   "end": 451.14,
+   "dur": 2.97,
+   "chapter": 9,
+   "type": "card",
+   "asset": "G-CH08",
+   "visual": "การ์ดคั่นบท 8 '19 มกราคม 2012'",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "วันที่ 19 มกราคม ปี 2012",
+   "notes": "sfx ข่าวด่วน",
+   "layer": "full",
+   "base": {
+    "src": "A10",
+    "code": "A10b2",
+    "url": "https://www.youtube.com/watch?v=mHUorihuyd8",
+    "start": 10.0,
+    "end": 13.26,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP ABC Australia APPROX"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": []
+  },
+  {
+   "id": "s102",
+   "start": 451.14,
+   "end": 455.94,
+   "dur": 4.8,
+   "chapter": 9,
+   "type": "news",
+   "asset": "A10",
+   "visual": "ข่าวทีวี Kodak ยื่นล้มละลาย ซูมพาดหัว/ตัววิ่ง",
+   "motion": "ซูมเข้าพาดหัว 100→120%",
+   "transition_in": "flash",
+   "labels": [],
+   "text": "Kodak ยื่นขอล้มละลาย แบบที่อเมริกาเรียกว่า Chapter 11",
+   "notes": "ตัดเสียงเดิม; ≤5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A10",
+    "code": "A10",
+    "url": "https://www.youtube.com/watch?v=FdlwRJcyYkE",
+    "start": 8.45,
+    "end": 13.84,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY AP Kodak Ch.11; crop AP bug APPROX"
+   },
+   "fx": "glitch-in 0.25 วิ + focus ring ซูมพาดหัว/ตัววิ่ง 100→118%",
+   "sfx": [
+    {
+     "t": 451.255,
+     "sfx": "typewriter-burst",
+     "shot": "s102",
+     "why": "พาดหัวข่าว",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s103",
+   "start": 455.94,
+   "end": 461.56,
+   "dur": 5.62,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-CHAPTER11",
+   "visual": "ค้อนศาล + โล่คุ้มครองบังตึก + 'Chapter 11'",
+   "motion": "ค้อนเคาะ, โล่ขึ้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "พูดง่ายๆ ก็คือ ขอให้ศาลช่วยคุ้มครองไว้ก่อน ระหว่างที่บริษัทหาทางจ่ายหนี้",
+   "notes": "sfx ค้อนศาล",
+   "layer": "panel",
+   "base": {
+    "src": "P30",
+    "code": "P30-198887",
+    "url": "https://cdn.pixabay.com/video/2024/02/02/198887-909564506_large.mp4",
+    "page": "https://pixabay.com/videos/id-198887/",
+    "start": 0.0,
+    "end": 5.62,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 198887 (Roque_dg) judge gavel"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s104",
+   "start": 461.56,
+   "end": 469.97,
+   "dur": 8.41,
+   "chapter": 9,
+   "type": "chart",
+   "asset": "G-DEBT",
+   "visual": "ทรัพย์สิน ~5.1 พันล้าน$ vs หนี้ ~6.75 พันล้าน$ (30 ก.ย. 2011) ตาชั่งเอียงไปฝั่งหนี้",
+   "motion": "แท่ง/ตาชั่งเอียง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ตอนกันยายนปี 2011 Kodak มีทรัพย์สินราว 5,000 ล้านดอลลาร์ แต่มีหนี้เกือบเจ็ดพันล้าน หนี้เนี่ย มากกว่าทรัพย์สินที่มีอยู่",
+   "notes": "หนี้ขึ้น 493.1, 'มากกว่า' 495.1",
+   "layer": "full",
+   "base": {
+    "src": "P14",
+    "code": "P14-349089",
+    "url": "https://cdn.pixabay.com/video/2026/04/26/349089_large.mp4",
+    "page": "https://pixabay.com/videos/id-349089/",
+    "start": 0.0,
+    "end": 8.84,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 349089 (MuhammadAhmad10) stock market chart"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 461.8,
+     "sfx": "counter-tick",
+     "shot": "s104",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s105",
+   "start": 469.97,
+   "end": 475.17,
+   "dur": 5.2,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-SALE",
+   "visual": "Kodak Gallery → Shutterfly ป้าย 'ขายแล้ว'",
+   "motion": "ตราปั๊ม",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ปีเดียวกันนั้น Kodak ขายเว็บ Kodak Gallery ที่เคยซื้อไว้ ให้กับบริษัท Shutterfly",
+   "notes": "variables: step=1 (หรือ A12 ข่าว ถ้ามี)",
+   "layer": "full",
+   "base": {
+    "src": "P14",
+    "code": "P14-349091",
+    "url": "https://cdn.pixabay.com/video/2026/04/26/349091_large.mp4",
+    "page": "https://pixabay.com/videos/id-349091/",
+    "start": 0.0,
+    "end": 5.39,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 349091 (MuhammadAhmad10) stock market chart"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 470.25,
+     "sfx": "counter-tick",
+     "shot": "s105",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s106",
+   "start": 475.17,
+   "end": 478.46,
+   "dur": 3.29,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-SALE",
+   "visual": "ป้ายราคา ~24 ล้าน$",
+   "motion": "ป้ายราคาตก",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ไปในราคาแค่ราว 24 ล้านดอลลาร์เท่านั้น",
+   "notes": "variables: step=2",
+   "layer": "full",
+   "base": {
+    "src": "P14",
+    "code": "P14-166289",
+    "url": "https://cdn.pixabay.com/video/2023/06/08/166289-834580739_large.mp4",
+    "page": "https://pixabay.com/videos/id-166289/",
+    "start": 0.0,
+    "end": 3.43,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 166289 (Dimitri_K) stock market chart"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 475.43,
+     "sfx": "counter-tick",
+     "shot": "s106",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s107",
+   "start": 478.46,
+   "end": 485.33,
+   "dur": 6.87,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-SALE",
+   "visual": "กองสิทธิบัตร 'พันกว่าฉบับ' → ~525 ล้าน$",
+   "motion": "กองกระดาษ + ราคา",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วปลายปีก็ต้องขายสิทธิบัตรด้านภาพดิจิทัลอีกพันกว่าฉบับ กลับได้เงินมาแค่ราวๆ 525 ล้านดอลลาร์",
+   "notes": "variables: step=3",
+   "layer": "full",
+   "base": {
+    "src": "P14",
+    "code": "P14-349089",
+    "url": "https://cdn.pixabay.com/video/2026/04/26/349089_large.mp4",
+    "page": "https://pixabay.com/videos/id-349089/",
+    "start": 0.0,
+    "end": 7.15,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 349089 (MuhammadAhmad10) stock market chart"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": []
+  },
+  {
+   "id": "s108",
+   "start": 485.33,
+   "end": 491.88,
+   "dur": 6.55,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-SALE",
+   "visual": "รายชื่อผู้ได้สิทธิ์ใช้ ไฮไลต์ Apple, Google (ตัวหนังสือ ไม่ใช้โลโก้)",
+   "motion": "ไฮไลต์วิ่ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่ที่เจ็บที่สุดก็คือ ในกลุ่มบริษัทที่ได้ใช้สิทธิบัตรพวกนี้ มีชื่อ Apple กับ Google อยู่ด้วย",
+   "notes": "variables: step=4",
+   "layer": "full",
+   "base": {
+    "src": "P14",
+    "code": "P14-349091",
+    "url": "https://cdn.pixabay.com/video/2026/04/26/349091_large.mp4",
+    "page": "https://pixabay.com/videos/id-349091/",
+    "start": 5.39,
+    "end": 12.25,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 349091 (MuhammadAhmad10) stock market chart"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 485.59,
+     "sfx": "counter-tick",
+     "shot": "s108",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s109",
+   "start": 491.88,
+   "end": 496.65,
+   "dur": 4.77,
+   "chapter": 9,
+   "type": "photo",
+   "asset": "S06",
+   "visual": "กล้องต้นแบบ + กุญแจลอย (ความคิดของตัวเอง)",
+   "motion": "ดันเข้า",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "พูดอีกแบบก็คือ Kodak เนี่ย ต้องยอมให้บริษัทที่ทำให้ตัวเองแพ้ ได้ใช้ความคิดของตัวเอง",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A01",
+    "code": "A01b1",
+    "url": "https://www.youtube.com/watch?v=wfnpVRiiwnM",
+    "start": 73.79,
+    "end": 78.71,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Kodak official Sasson video APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 491.995,
+     "sfx": "shutter",
+     "shot": "s109",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s110",
+   "start": 496.65,
+   "end": 501.12,
+   "dur": 4.47,
+   "chapter": 9,
+   "type": "archive",
+   "asset": "A15",
+   "visual": "Kodak Park รื้อถอน อีกช่วง",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ได้ใช้ความคิดของตัวเอง เพื่อแลกกับเงินก้อนเดียวที่มันไม่คุ้มค่าเอาซะเลย",
+   "notes": "≤4.5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A15",
+    "code": "A15b1",
+    "url": "https://www.youtube.com/watch?v=daT7id6021w",
+    "start": 8.0,
+    "end": 12.47,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP WIVB Kodak implosion APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s111",
+   "start": 501.12,
+   "end": 506.72,
+   "dur": 5.6,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-2012",
+   "visual": "ตัวเลข 2012 ใหญ่กลางจอ แยกเป็นสองฝั่ง",
+   "motion": "แสงแฟลช",
+   "transition_in": "flash",
+   "labels": [],
+   "text": "และมีเรื่องบังเอิญที่โหดมากอยู่เรื่องหนึ่งครับ ปี 2012 เป็นปีเดียวกับที่ Kodak ล้มละลาย",
+   "notes": "sfx กระแทก",
+   "layer": "full",
+   "base": {
+    "src": "P11",
+    "code": "P11-107336",
+    "url": "https://cdn.pixabay.com/video/2022/02/10/107336-676158829_large.mp4",
+    "page": "https://pixabay.com/videos/id-107336/",
+    "start": 0.0,
+    "end": 6.16,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 107336 (adege) storm clouds timelapse"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 501.17,
+     "sfx": "low-boom",
+     "shot": "s111",
+     "why": "หักมุม",
+     "gain_db": -10
+    }
+   ]
+  },
+  {
+   "id": "s112",
+   "start": 506.72,
+   "end": 511.34,
+   "dur": 4.62,
+   "chapter": 9,
+   "type": "news",
+   "asset": "A11",
+   "visual": "ข่าวทีวี Facebook ซื้อ Instagram",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "เม.ย. 2012",
+     "tone": "year",
+     "start": 506.875,
+     "end": 509.57
+    }
+   ],
+   "text": "Facebook ประกาศซื้อแอปแต่งรูปกับแชร์รูป ที่ชื่อว่า Instagram ในราคาราว 1,000 ล้านดอลลาร์",
+   "notes": "≤5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A11",
+    "code": "A11",
+    "url": "https://www.youtube.com/watch?v=rcGgPoGDTOY",
+    "start": 3.0,
+    "end": 7.97,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY AP Facebook buys Instagram APPROX"
+   },
+   "fx": "glitch-in 0.25 วิ + focus ring ซูมพาดหัว/ตัววิ่ง 100→118% · จังหวะเร็ว (cut accent)",
+   "sfx": [
+    {
+     "t": 506.875,
+     "sfx": "typewriter-burst",
+     "shot": "s112",
+     "why": "พาดหัวข่าว",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s113",
+   "start": 511.34,
+   "end": 517.38,
+   "dur": 6.04,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-INSTA",
+   "visual": "~1,000 ล้าน$ + ไอคอนคน 13 คน",
+   "motion": "คนขึ้นทีละตัว",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ในราคาราว 1,000 ล้านดอลลาร์ ซึ่งตอนนั้น Instagram มีพนักงานเพียงแค่ 13 คนเท่านั้นครับ",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P27",
+    "code": "P27-1360",
+    "url": "https://cdn.pixabay.com/video/2015/11/25/1360-147055409_large.mp4",
+    "page": "https://pixabay.com/videos/id-1360/",
+    "start": 0.0,
+    "end": 6.33,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 1360 (Activedia) scrolling social media phone"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter) · จังหวะเร็ว (cut accent)",
+   "sfx": []
+  },
+  {
+   "id": "s114",
+   "start": 517.38,
+   "end": 524.61,
+   "dur": 7.23,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-VS2012",
+   "visual": "จอแบ่ง: ซ้าย Kodak (S13 เทาหม่น) 'ยื่นล้มละลาย' / ขวา 13 คน ~1,000 ล้าน$",
+   "motion": "ฝั่งซ้ายก่อน",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ลองนึกภาพตามนะครับ บริษัทที่ทำให้คนทั้งโลกได้ถ่ายรูป กลับต้องมาล้มละลาย แต่กลับกันในปีเดียวกันนั้น",
+   "notes": "variables: step=1",
+   "layer": "full",
+   "base": {
+    "src": "A10",
+    "code": "A10b1",
+    "url": "https://www.youtube.com/watch?v=FlDOWwdAdTs",
+    "start": 10.2,
+    "end": 17.66,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP AP Kodak Ch.11 APPROX"
+   },
+   "fx": "split screen (ซ้าย/ขวา) + เส้นแบ่งทอง · จังหวะเร็ว (cut accent)",
+   "sfx": []
+  },
+  {
+   "id": "s115",
+   "start": 524.61,
+   "end": 530.51,
+   "dur": 5.9,
+   "chapter": 9,
+   "type": "graphic",
+   "asset": "G-VS2012",
+   "visual": "ฝั่งขวาสว่างขึ้น",
+   "motion": "ซูมเข้าขวา",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แอปแชร์รูปที่มีพนักงานเพียง 13 คน โดนซื้อไปเป็นมูลค่าพันล้านดอลลาร์",
+   "notes": "variables: step=2",
+   "layer": "full",
+   "base": {
+    "src": "A10",
+    "code": "A10b2",
+    "url": "https://www.youtube.com/watch?v=mHUorihuyd8",
+    "start": 13.76,
+    "end": 19.81,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP ABC Australia APPROX"
+   },
+   "fx": "split screen (ซ้าย/ขวา) + เส้นแบ่งทอง",
+   "sfx": []
+  },
+  {
+   "id": "s116",
+   "start": 530.51,
+   "end": 533.42,
+   "dur": 2.91,
+   "chapter": 10,
+   "type": "card",
+   "asset": "G-CH09",
+   "visual": "การ์ดคั่นบท 9 'อีกเจ้าที่รอด'",
+   "motion": "เทมเพลตการ์ดบท (โทน Fuji)",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "ทีนี้มาที่บริษัทที่บอกไว้ตอนต้นครับ",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P15",
+    "code": "P15-167404",
+    "url": "https://cdn.pixabay.com/video/2023/06/15/167404-836755033_large.mp4",
+    "page": "https://pixabay.com/videos/id-167404/",
+    "start": 0.0,
+    "end": 3.19,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 167404 (u_33gaolzbk3) tokyo city"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": [
+    {
+     "t": 530.56,
+     "sfx": "swoosh-A",
+     "shot": "s116",
+     "why": "การ์ดบท",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s117",
+   "start": 533.42,
+   "end": 537.25,
+   "dur": 3.83,
+   "chapter": 10,
+   "type": "photo",
+   "asset": "S16",
+   "visual": "อาคาร Fujifilm",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "Fujifilm",
+     "tone": "fuji",
+     "start": 533.535,
+     "end": 536.34
+    }
+   ],
+   "text": "Fujifilm เนี่ยเจอปัญหาเดียวกับ Kodak ทุกอย่างเลย ธุรกิจหลักก็เป็นฟิล์มเหมือนกัน",
+   "notes": "",
+   "replaced_still": "S16",
+   "layer": "footage",
+   "base": {
+    "src": "P15",
+    "code": "P15-256109",
+    "url": "https://cdn.pixabay.com/video/2025/02/03/256109_large.mp4",
+    "page": "https://pixabay.com/videos/id-256109/",
+    "start": 0.0,
+    "end": 4.27,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 256109 (Kanenori) tokyo city"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s118",
+   "start": 537.25,
+   "end": 541.09,
+   "dur": 3.84,
+   "chapter": 10,
+   "type": "photo",
+   "asset": "S20",
+   "visual": "ม้วนฟิล์ม (คนละภาพกับ Kodak ถ้ามี)",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ธุรกิจหลักก็เป็นฟิล์มเหมือนกัน แล้วก็โดนดิจิทัลกับมือถือกินเรียบไปเหมือนกัน",
+   "notes": "",
+   "replaced_still": "S20",
+   "layer": "footage",
+   "base": {
+    "src": "P01",
+    "code": "P01-55196",
+    "url": "https://cdn.pixabay.com/video/2020/11/07/55196-499488957_large.mp4",
+    "page": "https://pixabay.com/videos/id-55196/",
+    "start": 0.0,
+    "end": 3.84,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 55196 (tommyvideo) film roll"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s119",
+   "start": 541.09,
+   "end": 545.71,
+   "dur": 4.62,
+   "chapter": 10,
+   "type": "photo",
+   "asset": "S17",
+   "visual": "Shigetaka Komori",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "โคโมริ · คนพลิกเกม Fujifilm",
+     "tone": "fuji",
+     "start": 541.205,
+     "end": 544.03
+    }
+   ],
+   "text": "โดยในปี 2000 Shigetaka Komori ขึ้นมาคุมบริษัท",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A14",
+    "code": "A14",
+    "url": "https://www.youtube.com/watch?v=6sE1Oe_9Tv0",
+    "start": 5.0,
+    "end": 9.88,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY TV Tokyo Komori retirement 2021; crop logo APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 541.205,
+     "sfx": "shutter",
+     "shot": "s119",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s120",
+   "start": 545.71,
+   "end": 550.06,
+   "dur": 4.35,
+   "chapter": 10,
+   "type": "chart",
+   "asset": "G-FILMPEAK",
+   "visual": "เส้นแนวโน้มตลาดฟิล์มขึ้นถึงยอดปี 2000 แล้วดิ่ง (รูปทรงอย่างเดียว ไม่มีตัวเลขแกน)",
+   "motion": "เส้นวาด",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ตรงกับปีที่ตลาดฟิล์มถ่ายรูปขึ้นไปถึงจุดสูงสุด แล้วก็เริ่มดิ่งลงครับ",
+   "notes": "ป้ายมุม 'ภาพแสดงแนวโน้ม'",
+   "layer": "panel",
+   "base": {
+    "src": "P01",
+    "code": "P01-4050",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4050-176748994_large.mp4",
+    "page": "https://pixabay.com/videos/id-4050/",
+    "start": 4.07,
+    "end": 8.74,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 4050 (AzamKamolov) film roll"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s121",
+   "start": 550.06,
+   "end": 556.53,
+   "dur": 6.47,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-FUJI-TL",
+   "visual": "ไทม์ไลน์ Fujifilm: 2000 Komori → 2004 แผนปรับบริษัท",
+   "motion": "จุดขึ้นทีละจุด",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "Komori นั้นไม่รอให้ฟิล์มฟื้นครับ โดยในปี 2004 เขาเริ่มแผนปรับบริษัทครั้งใหญ่",
+   "notes": "variables: step=1",
+   "layer": "panel",
+   "base": {
+    "src": "P15",
+    "code": "P15-243075",
+    "url": "https://cdn.pixabay.com/video/2024/11/24/243075_large.mp4",
+    "page": "https://pixabay.com/videos/id-243075/",
+    "start": 4.18,
+    "end": 10.93,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 243075 (Natures_Embrace) tokyo city"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s122",
+   "start": 556.53,
+   "end": 563.56,
+   "dur": 7.03,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-5000",
+   "visual": "ไอคอนคน ~5,000 (1 ไอคอน = 50 คน) หายไปส่วนหนึ่ง + '2006'",
+   "motion": "ไอคอนจาง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วอีก 2 ปีต่อมา ก็ประกาศลดคนในฝ่ายฟิล์มลงราว 5,000 คนครับ แล้วหันไปหาธุรกิจใหม่",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P08",
+    "code": "P08-135851",
+    "url": "https://cdn.pixabay.com/video/2022/10/21/135851-764362075_large.mp4",
+    "page": "https://pixabay.com/videos/id-135851/",
+    "start": 0.0,
+    "end": 7.38,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 135851 (messden) factory machine"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": [
+    {
+     "t": 556.78,
+     "sfx": "counter-tick",
+     "shot": "s122",
+     "why": "ตัวเลขวิ่ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s123",
+   "start": 563.56,
+   "end": 567.21,
+   "dur": 3.65,
+   "chapter": 10,
+   "type": "archive",
+   "asset": "A14",
+   "visual": "Komori/Fujifilm สารคดีหรือสัมภาษณ์",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "คำถามที่เขาถามคือ ที่ผ่านมาเนี่ย เราเก่งอะไรจริงๆ",
+   "notes": "≤4 วิ; สำรอง S17",
+   "layer": "footage",
+   "base": {
+    "src": "A14",
+    "code": "A14b1",
+    "url": "https://www.youtube.com/watch?v=od_758MEEQo",
+    "start": 10.0,
+    "end": 13.93,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP TBS Komori APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s124",
+   "start": 567.21,
+   "end": 571.29,
+   "dur": 4.08,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-COLLAGEN",
+   "visual": "ซูมเข้าภาพตัดขวางฟิล์ม",
+   "motion": "ซูมเข้า",
+   "transition_in": "zoom (เข้าไปในฟิล์ม)",
+   "labels": [],
+   "text": "คำตอบก็คือ ไม่ใช่ทำฟิล์มครับ แต่เป็นความรู้ที่อยู่ข้างในฟิล์ม",
+   "notes": "variables: step=1",
+   "layer": "panel",
+   "base": {
+    "src": "P19",
+    "code": "P19-262464",
+    "url": "https://cdn.pixabay.com/video/2025/03/04/262464_large.mp4",
+    "page": "https://pixabay.com/videos/id-262464/",
+    "start": 0.0,
+    "end": 4.33,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 262464 (EqualStock) laboratory scientist"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s125",
+   "start": 571.29,
+   "end": 576.35,
+   "dur": 5.06,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-COLLAGEN",
+   "visual": "ชั้นฟิล์ม: 'คอลลาเจน' + 'กันภาพซีดจาง'",
+   "motion": "ป้ายชี้ชั้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ฟิล์มถ่ายรูปมีส่วนผสมของคอลลาเจน และต้องกันไม่ให้ภาพซีดจางไปตามกาลเวลา",
+   "notes": "variables: step=2",
+   "layer": "panel",
+   "base": {
+    "src": "P19",
+    "code": "P19-40353",
+    "url": "https://cdn.pixabay.com/video/2020/05/27/40353-425442466_large.mp4",
+    "page": "https://pixabay.com/videos/id-40353/",
+    "start": 0.0,
+    "end": 5.54,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 40353 (AlexKopeykin) laboratory scientist"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s126",
+   "start": 576.35,
+   "end": 580.65,
+   "dur": 4.3,
+   "chapter": 10,
+   "type": "photo",
+   "asset": "S18",
+   "visual": "ห้องแล็บ/อุปกรณ์ของ Fujifilm",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เรื่องพวกนี้เนี่ย Fujifilm ศึกษามาหลายสิบปีแล้ว แล้ว Fujifilm ก็มองว่า ผิวคนก็มีคอลลาเจน",
+   "notes": "",
+   "replaced_still": "S18",
+   "layer": "footage",
+   "base": {
+    "src": "P10",
+    "code": "P10-6015",
+    "url": "https://cdn.pixabay.com/video/2016/10/18/6015-187893769_large.mp4",
+    "page": "https://pixabay.com/videos/id-6015/",
+    "start": 0.0,
+    "end": 4.58,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 6015 (AleksAndrC) medical equipment hospital"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s127",
+   "start": 580.65,
+   "end": 584.77,
+   "dur": 4.12,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-COLLAGEN",
+   "visual": "ลูกศรจากฟิล์ม → ผิวคน: คอลลาเจนเหมือนกัน แก่/ซีดจากออกซิเดชันคล้ายกัน",
+   "motion": "ลูกศรวิ่ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้ว Fujifilm ก็มองว่า ผิวคนก็มีคอลลาเจน แล้วก็แก่ลงเพราะเรื่องคล้ายๆ กัน",
+   "notes": "variables: step=3",
+   "layer": "panel",
+   "base": {
+    "src": "P19",
+    "code": "P19-192281",
+    "url": "https://cdn.pixabay.com/video/2023/12/06/192281-892475127_large.mp4",
+    "page": "https://pixabay.com/videos/id-192281/",
+    "start": 5.9,
+    "end": 10.02,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 192281 (SciQuestYT) laboratory scientist"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s128",
+   "start": 584.77,
+   "end": 590.06,
+   "dur": 5.29,
+   "chapter": 10,
+   "type": "archive",
+   "asset": "A13",
+   "visual": "โฆษณา Astalift",
+   "motion": "ตามต้นฉบับ",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "Astalift · 2007",
+     "tone": "fuji",
+     "start": 585.08,
+     "end": 587.98
+    }
+   ],
+   "text": "ปี 2007 Fujifilm เลยออกเครื่องสำอางบำรุงผิว ชื่อ Astalift โดยใช้ความรู้ที่มาจากการทำฟิล์มนั่นแหละครับ",
+   "notes": "≤5 วิ",
+   "layer": "footage",
+   "base": {
+    "src": "A13",
+    "code": "A13",
+    "url": "https://www.youtube.com/watch?v=u0QkR4snxzA",
+    "start": 4.0,
+    "end": 9.38,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Astalift official CM (FUJIFILMjapan 2024) APPROX"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": [
+    {
+     "t": 585.13,
+     "sfx": "mouse-click-A",
+     "shot": "s128",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s129",
+   "start": 590.06,
+   "end": 592.55,
+   "dur": 2.49,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-FUJI-TL",
+   "visual": "ไทม์ไลน์ Fujifilm เพิ่ม 2006 ลดคน, 2007 Astalift",
+   "motion": "จุดเพิ่ม",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "โดยใช้ความรู้ที่มาจากการทำฟิล์มนั่นแหละครับ",
+   "notes": "variables: step=2",
+   "layer": "panel",
+   "base": {
+    "src": "P15",
+    "code": "P15-167404",
+    "url": "https://cdn.pixabay.com/video/2023/06/15/167404-836755033_large.mp4",
+    "page": "https://pixabay.com/videos/id-167404/",
+    "start": 3.19,
+    "end": 5.68,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 167404 (u_33gaolzbk3) tokyo city"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s130",
+   "start": 592.55,
+   "end": 597.71,
+   "dur": 5.16,
+   "chapter": 10,
+   "type": "photo",
+   "asset": "S18",
+   "visual": "อุปกรณ์การแพทย์ Fujifilm (หรือ A17)",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แถมยังขยายไปทำธุรกิจด้านการแพทย์ จนกลายเป็นธุรกิจใหญ่ของบริษัทในทุกวันนี้",
+   "notes": "",
+   "replaced_still": "S18",
+   "layer": "footage",
+   "base": {
+    "src": "P10",
+    "code": "P10-4039",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4039-176748894_large.mp4",
+    "page": "https://pixabay.com/videos/id-4039/",
+    "start": 0.0,
+    "end": 5.31,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 4039 (F1Digitals) medical equipment hospital"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s131",
+   "start": 597.71,
+   "end": 602.05,
+   "dur": 4.34,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-FUJI-VS",
+   "visual": "พายุลูกเดียว ฟ้าผ่า 2 บริษัท",
+   "motion": "เมฆเคลื่อน",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "บริษัทฟิล์มสองเจ้า โดนพายุลูกเดียวกัน",
+   "notes": "variables: step=1",
+   "layer": "full",
+   "base": {
+    "src": "P11",
+    "code": "P11-199856",
+    "url": "https://cdn.pixabay.com/video/2024/02/08/199856-911423242_large.mp4",
+    "page": "https://pixabay.com/videos/id-199856/",
+    "start": 0.0,
+    "end": 4.64,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 199856 (DancingSky) storm clouds timelapse"
+   },
+   "fx": "split screen (ซ้าย/ขวา) + เส้นแบ่งทอง",
+   "sfx": []
+  },
+  {
+   "id": "s132",
+   "start": 602.05,
+   "end": 605.28,
+   "dur": 3.23,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-FUJI-VS",
+   "visual": "ฝั่ง Kodak ล้ม (เทา)",
+   "motion": "ฝั่งซ้ายทรุด",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เจ้าหนึ่งกลับล้มละลาย แต่อีกเจ้าหนึ่ง เปลี่ยนตัวเอง",
+   "notes": "variables: step=2",
+   "layer": "full",
+   "base": {
+    "src": "P11",
+    "code": "P11-30218",
+    "url": "https://cdn.pixabay.com/video/2019/12/15/30218-380473786_large.mp4",
+    "page": "https://pixabay.com/videos/id-30218/",
+    "start": 0.0,
+    "end": 3.26,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 30218 (adege) storm clouds timelapse"
+   },
+   "fx": "split screen (ซ้าย/ขวา) + เส้นแบ่งทอง",
+   "sfx": []
+  },
+  {
+   "id": "s133",
+   "start": 605.28,
+   "end": 611.12,
+   "dur": 5.84,
+   "chapter": 10,
+   "type": "graphic",
+   "asset": "G-FUJI-VS",
+   "visual": "ฝั่ง Fujifilm ไอคอนการแพทย์/เครื่องสำอาง โผล่ 'รอด'",
+   "motion": "ไอคอนขึ้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่อีกเจ้าหนึ่ง เปลี่ยนตัวเอง ไปทำตั้งแต่เครื่องมือแพทย์ ยันครีมบำรุงผิว แล้วก็นำพาบริษัทรอดจากวิกฤตครั้งนั้นมาได้",
+   "notes": "variables: step=3",
+   "layer": "full",
+   "base": {
+    "src": "P11",
+    "code": "P11-107336",
+    "url": "https://cdn.pixabay.com/video/2022/02/10/107336-676158829_large.mp4",
+    "page": "https://pixabay.com/videos/id-107336/",
+    "start": 6.16,
+    "end": 12.0,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 107336 (adege) storm clouds timelapse"
+   },
+   "fx": "split screen (ซ้าย/ขวา) + เส้นแบ่งทอง",
+   "sfx": []
+  },
+  {
+   "id": "s134",
+   "start": 611.12,
+   "end": 614.05,
+   "dur": 2.93,
+   "chapter": 11,
+   "type": "card",
+   "asset": "G-CH10",
+   "visual": "การ์ดคั่นบท 10 'พลาดตรงไหน'",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip",
+   "labels": [],
+   "text": "แล้วตกลงเนี่ย Kodak พลาดตรงไหนครับ",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P29",
+    "code": "P29-125973",
+    "url": "https://cdn.pixabay.com/video/2022/07/29/125973-735666718_large.mp4",
+    "page": "https://pixabay.com/videos/id-125973/",
+    "start": 0.0,
+    "end": 3.5,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 125973 (Matthias_Groeneveld) abandoned factory"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": [
+    {
+     "t": 611.17,
+     "sfx": "swoosh-A",
+     "shot": "s134",
+     "why": "การ์ดบท",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s135",
+   "start": 614.05,
+   "end": 616.95,
+   "dur": 2.9,
+   "chapter": 11,
+   "type": "graphic",
+   "asset": "G-DEBATE",
+   "visual": "สองฝั่งถกกัน (ซ้าย/ขวา)",
+   "motion": "สองการ์ดเลื่อนเข้า",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เรื่องนี้ผู้เชี่ยวชาญเองก็ยังเถียงกันอยู่เลยนะครับ",
+   "notes": "variables: step=1",
+   "layer": "panel",
+   "base": {
+    "src": "P23",
+    "code": "P23-214888",
+    "url": "https://cdn.pixabay.com/video/2024/06/01/214888_large.mp4",
+    "page": "https://pixabay.com/videos/id-214888/",
+    "start": 13.42,
+    "end": 16.38,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 214888 (Tbabai) office building"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s136",
+   "start": 616.95,
+   "end": 620.87,
+   "dur": 3.92,
+   "chapter": 11,
+   "type": "graphic",
+   "asset": "G-DEBATE",
+   "visual": "ฝั่งแรก: 'กับดักของผู้ชนะ'",
+   "motion": "ซูมฝั่งซ้าย",
+   "transition_in": "zoom",
+   "labels": [],
+   "text": "เรื่องนี้ผู้เชี่ยวชาญเองก็ยังเถียงกันอยู่เลยนะครับ โดยฝั่งแรกเนี่ยบอกว่า Kodak ติดอยู่กับกับดักของผู้ชนะ",
+   "notes": "variables: step=2",
+   "layer": "panel",
+   "base": {
+    "src": "P23",
+    "code": "P23-24136",
+    "url": "https://cdn.pixabay.com/video/2019/06/02/24136-340670608_large.mp4",
+    "page": "https://pixabay.com/videos/id-24136/",
+    "start": 18.87,
+    "end": 22.79,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 24136 (Scrudgerello) office building"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s137",
+   "start": 620.87,
+   "end": 625.83,
+   "dur": 4.96,
+   "chapter": 11,
+   "type": "photo",
+   "asset": "S20",
+   "visual": "ม้วนฟิล์ม แสงทองสุดท้าย",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ฟิล์มทำเงินดีเกินไป จนไม่มีใครกล้าฆ่ามันทิ้งด้วยมือของตัวเอง",
+   "notes": "",
+   "replaced_still": "S20",
+   "layer": "footage",
+   "base": {
+    "src": "P01",
+    "code": "P01-23083",
+    "url": "https://cdn.pixabay.com/video/2019/04/26/23083-334223964_large.mp4",
+    "page": "https://pixabay.com/videos/id-23083/",
+    "start": 3.77,
+    "end": 8.92,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 23083 (MilanWulf) film roll"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s138",
+   "start": 625.83,
+   "end": 631.48,
+   "dur": 5.65,
+   "chapter": 11,
+   "type": "graphic",
+   "asset": "G-CRT",
+   "visual": "ภาพเบลอบนจอ (ของที่ดูห่วย)",
+   "motion": "นิ่ง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แล้วกล้องดิจิทัลยุคแรกก็ดูห่วยมาก จนคนในบริษัทเนี่ย คิดว่ายังไงก็แทนฟิล์มไม่ได้",
+   "notes": "variables: mode=blur",
+   "layer": "panel",
+   "base": {
+    "src": "P33",
+    "code": "P33-58010",
+    "url": "https://cdn.pixabay.com/video/2020/12/01/58010-486853030_large.mp4",
+    "page": "https://pixabay.com/videos/id-58010/",
+    "start": 0.0,
+    "end": 5.87,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 58010 (padrinan) tv static"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s139",
+   "start": 631.48,
+   "end": 635.51,
+   "dur": 4.03,
+   "chapter": 11,
+   "type": "graphic",
+   "asset": "G-PIXEL",
+   "visual": "พิกเซลคมขึ้นเร็วๆ จนเป็นภาพชัด",
+   "motion": "ความละเอียดเพิ่ม",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่ของที่ดูห่วยในวันนี้ มันพัฒนาเร็วกว่าที่คิดเสมอ",
+   "notes": "variables: step=3",
+   "layer": "panel",
+   "base": {
+    "src": "P07",
+    "code": "P07-202987",
+    "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+    "page": "https://pixabay.com/videos/id-202987/",
+    "start": 4.52,
+    "end": 8.7,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 202987 (Natures_Embrace) smartphone taking photo"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s140",
+   "start": 635.51,
+   "end": 639.91,
+   "dur": 4.4,
+   "chapter": 11,
+   "type": "photo",
+   "asset": "S30",
+   "visual": "Harvard Business School (หรือ A16 Willy Shih)",
+   "motion": "ทิลต์ล่าง→บน 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "Willy Shih",
+     "tone": "name",
+     "start": 635.77,
+     "end": 638.67
+    }
+   ],
+   "text": "โดยอีกฝั่งหนึ่ง อย่างอาจารย์ Willy Shih จาก Harvard Business School",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "P23",
+    "code": "P23-30450",
+    "url": "https://cdn.pixabay.com/video/2019/12/22/30450-381526089_large.mp4",
+    "page": "https://pixabay.com/videos/id-30450/",
+    "start": 15.63,
+    "end": 20.21,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 30450 (Peggy_Marco) office building"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 635.625,
+     "sfx": "shutter",
+     "shot": "s140",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s141",
+   "start": 639.91,
+   "end": 644.99,
+   "dur": 5.08,
+   "chapter": 11,
+   "type": "graphic",
+   "asset": "G-DEBATE",
+   "visual": "ฝั่งสอง: 'เห็นแล้ว ลงทุนจริง'",
+   "motion": "ซูมฝั่งขวา",
+   "transition_in": "zoom",
+   "labels": [],
+   "text": "Harvard Business School เขาได้บอกไว้ว่า เรื่องที่ว่า Kodak มองไม่เห็นดิจิทัล มันเล่าไม่ครบ",
+   "notes": "variables: step=3",
+   "layer": "panel",
+   "base": {
+    "src": "P23",
+    "code": "P23-214888",
+    "url": "https://cdn.pixabay.com/video/2024/06/01/214888_large.mp4",
+    "page": "https://pixabay.com/videos/id-214888/",
+    "start": 0.0,
+    "end": 5.23,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 214888 (Tbabai) office building"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s142",
+   "start": 644.99,
+   "end": 648.36,
+   "dur": 3.37,
+   "chapter": 11,
+   "type": "photo",
+   "asset": "S11",
+   "visual": "กล้อง EasyShare (หลักฐานว่าลงทุนจริง)",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "เพราะ Kodak เห็นแล้ว แล้วก็ลงทุนจริงด้วย ปัญหาคือธุรกิจทั้งระบบที่ผูกอยู่กับฟิล์ม",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A08",
+    "code": "A08b1",
+    "url": "https://www.youtube.com/watch?v=ROaXDvyyum0",
+    "start": 16.65,
+    "end": 20.02,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP EasyShare 2004 APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 645.14,
+     "sfx": "shutter",
+     "shot": "s142",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s143",
+   "start": 648.36,
+   "end": 653.44,
+   "dur": 5.08,
+   "chapter": 11,
+   "type": "graphic",
+   "asset": "G-ECOSYS",
+   "visual": "ใยแมงมุม: ฟิล์มตรงกลาง โยงไป โรงงานเคมี / ร้านล้างรูป / ร้านค้าที่พึ่งยอดอัดรูป",
+   "motion": "เส้นโยงขึ้นตามเสียง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ปัญหาคือธุรกิจทั้งระบบที่ผูกอยู่กับฟิล์ม ทั้งโรงงานเคมี ร้านล้างรูป ร้านค้าที่พึ่งยอดอัดรูป",
+   "notes": "",
+   "layer": "panel",
+   "base": {
+    "src": "P08",
+    "code": "P08-12543",
+    "url": "https://cdn.pixabay.com/video/2017/10/21/12543-239934681_large.mp4",
+    "page": "https://pixabay.com/videos/id-12543/",
+    "start": 0.0,
+    "end": 5.14,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 12543 (wastedgeneration) factory machine"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s144",
+   "start": 653.44,
+   "end": 658.91,
+   "dur": 5.47,
+   "chapter": 11,
+   "type": "photo",
+   "asset": "S19",
+   "visual": "Kodak Park รื้อถอน (ภาพนิ่ง)",
+   "motion": "Ken Burns ซูมออก 110→100%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "มันใหญ่เกินกว่าจะหมุนตัวทันในเวลาไม่กี่ปี",
+   "notes": "",
+   "replaced_still": "S19",
+   "layer": "footage",
+   "base": {
+    "src": "P34",
+    "code": "P34-44514",
+    "url": "https://cdn.pixabay.com/video/2020/07/12/44514-439384467_large.mp4",
+    "page": "https://pixabay.com/videos/id-44514/",
+    "start": 0.0,
+    "end": 5.53,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 44514 (Matthias_Groeneveld) demolition building"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s145",
+   "start": 658.91,
+   "end": 662.9,
+   "dur": 3.99,
+   "chapter": 11,
+   "type": "photo",
+   "asset": "S26",
+   "visual": "ถาดน้ำยาเคมี/ห้องมืด",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [
+    {
+     "text": "เก่งเคมี ≠ เก่งชิป",
+     "tone": "name",
+     "start": 659.29,
+     "end": 662.19
+    }
+   ],
+   "text": "แล้วความเก่งด้านเคมีของ Kodak ก็ใช้กับโลกดิจิทัลไม่ได้ด้วยครับ",
+   "notes": "",
+   "replaced_still": "S26",
+   "layer": "footage",
+   "base": {
+    "src": "P06",
+    "code": "P06-57307",
+    "url": "https://cdn.pixabay.com/video/2020/11/25/57307-484331149_large.mp4",
+    "page": "https://pixabay.com/videos/id-57307/",
+    "start": 5.71,
+    "end": 9.82,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 57307 (padrinan) old photos"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": [
+    {
+     "t": 659.34,
+     "sfx": "mouse-click-A",
+     "shot": "s145",
+     "why": "ป้ายเด้ง",
+     "gain_db": -14
+    }
+   ]
+  },
+  {
+   "id": "s146",
+   "start": 662.9,
+   "end": 668.24,
+   "dur": 5.34,
+   "chapter": 11,
+   "type": "card",
+   "asset": "G-SUMMARY",
+   "visual": "สรุป 1: 'รู้ว่าดิจิทัลมาแน่'",
+   "motion": "บรรทัดขึ้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "สรุปก็คือ Kodak เนี่ย เขารู้นะครับ ว่าการมาของดิจิทัลเนี่ย มันจะต้องดีแน่ๆ",
+   "notes": "variables: step=1",
+   "layer": "full",
+   "base": {
+    "src": "P35",
+    "code": "P35-11722",
+    "url": "https://cdn.pixabay.com/video/2017/08/30/11722-231759069_large.mp4",
+    "page": "https://pixabay.com/videos/id-11722/",
+    "start": 0.0,
+    "end": 5.47,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 11722 (Iconikmg) rain window sad"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ",
+   "sfx": []
+  },
+  {
+   "id": "s147",
+   "start": 668.24,
+   "end": 673.03,
+   "dur": 4.79,
+   "chapter": 11,
+   "type": "card",
+   "asset": "G-SUMMARY",
+   "visual": "สรุป 2: 'ฟิล์มทำเงินมหาศาล → ตัดใจไม่ลง'",
+   "motion": "บรรทัดขึ้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่ฟิล์มเนี่ย มันทำเงินให้กับพวกเขาแบบมหาศาล ยังตัดใจทิ้งมันไม่ลงครับ",
+   "notes": "variables: step=2",
+   "layer": "full",
+   "base": {
+    "src": "P35",
+    "code": "P35-32630",
+    "url": "https://cdn.pixabay.com/video/2020/02/20/32630-393990051_large.mp4",
+    "page": "https://pixabay.com/videos/id-32630/",
+    "start": 0.0,
+    "end": 5.21,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 32630 (sensorycznyTata) rain window sad"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ",
+   "sfx": []
+  },
+  {
+   "id": "s148",
+   "start": 673.03,
+   "end": 675.79,
+   "dur": 2.76,
+   "chapter": 11,
+   "type": "card",
+   "asset": "G-SUMMARY",
+   "visual": "สรุป 3: 'กว่าจะเปลี่ยน ก็สายไปแล้ว'",
+   "motion": "บรรทัดขึ้น สีแดง",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "กว่าเขาจะยอมเปลี่ยนแปลงเนี่ย มันก็สายไปเสียแล้ว",
+   "notes": "variables: step=3",
+   "layer": "full",
+   "base": {
+    "src": "P35",
+    "code": "P35-100279",
+    "url": "https://cdn.pixabay.com/video/2021/12/11/100279-655565072_large.mp4",
+    "page": "https://pixabay.com/videos/id-100279/",
+    "start": 0.0,
+    "end": 3.03,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 100279 (egemen_izmirli) rain window sad"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ",
+   "sfx": []
+  },
+  {
+   "id": "s149",
+   "start": 675.79,
+   "end": 678.03,
+   "dur": 2.24,
+   "chapter": 13,
+   "type": "card",
+   "asset": "G-CH11",
+   "visual": "การ์ดคั่นบท 11 'บทส่งท้าย'",
+   "motion": "เทมเพลตการ์ดบท",
+   "transition_in": "whip (ย้อนเวลา)",
+   "labels": [],
+   "text": "ย้อนกลับไปที่ห้องแล็บปี 1975 อีกที",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P21",
+    "code": "P21-9597",
+    "url": "https://cdn.pixabay.com/video/2017/06/05/9597-220312405_large.mp4",
+    "page": "https://pixabay.com/videos/id-9597/",
+    "start": 3.96,
+    "end": 6.47,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 9597 (artista_sk) film projector"
+   },
+   "fx": "whip-in + แถบฟิล์ม drift + ฟุตเทจเบลอมืด",
+   "sfx": [
+    {
+     "t": 675.84,
+     "sfx": "swoosh-A",
+     "shot": "s149",
+     "why": "การ์ดบท",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s150",
+   "start": 678.03,
+   "end": 681.73,
+   "dur": 3.7,
+   "chapter": 13,
+   "type": "graphic",
+   "asset": "G-CRT",
+   "visual": "ภาพขาวดำเบลอขึ้นบนจอทีวีอีกครั้ง (ภาพจำลอง)",
+   "motion": "ซูมเข้า",
+   "transition_in": "zoom",
+   "labels": [
+    {
+     "text": "ธันวาคม 1975",
+     "tone": "year",
+     "start": 678.33,
+     "end": 681.23
+    }
+   ],
+   "text": "ย้อนกลับไปที่ห้องแล็บปี 1975 อีกที ตอนที่รูปขาวดำเบลอๆ รูปนั้นขึ้นบนจอทีวี",
+   "notes": "callback cold open",
+   "layer": "panel",
+   "base": {
+    "src": "P33",
+    "code": "P33-58013",
+    "url": "https://cdn.pixabay.com/video/2020/12/01/58013-486853042_large.mp4",
+    "page": "https://pixabay.com/videos/id-58013/",
+    "start": 3.61,
+    "end": 7.31,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 58013 (padrinan) tv static"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ · เข้าด้วย zoom-through",
+   "sfx": []
+  },
+  {
+   "id": "s151",
+   "start": 681.73,
+   "end": 685.13,
+   "dur": 3.4,
+   "chapter": 13,
+   "type": "photo",
+   "asset": "S06",
+   "visual": "กล้องต้นแบบ แสงอุ่น",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ตอนที่รูปขาวดำเบลอๆ รูปนั้นขึ้นบนจอทีวี Kodak มีอนาคตของการถ่ายรูปอยู่ในมือแล้ว",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A01",
+    "code": "A01b2",
+    "url": "https://www.youtube.com/watch?v=2yDLEBsThvk",
+    "start": 810.21,
+    "end": 813.67,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "BACKUP Eastman Museum lecture chapter \"Conclusion and unveiling\" VERIFIED-chapter"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 681.88,
+     "sfx": "shutter",
+     "shot": "s151",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s152",
+   "start": 685.13,
+   "end": 689.22,
+   "dur": 4.09,
+   "chapter": 13,
+   "type": "photo",
+   "asset": "S20",
+   "visual": "ม้วนฟิล์ม",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่สิ่งที่ Kodak ห่วงตอนนั้นคือ แล้วฟิล์มจะขายให้ใคร ส่วน Fujifilm พอถึงวันที่ฟิล์มเริ่มขายไม่ออก",
+   "notes": "",
+   "replaced_still": "S20",
+   "layer": "footage",
+   "base": {
+    "src": "P01",
+    "code": "P01-55196",
+    "url": "https://cdn.pixabay.com/video/2020/11/07/55196-499488957_large.mp4",
+    "page": "https://pixabay.com/videos/id-55196/",
+    "start": 3.84,
+    "end": 8.08,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 55196 (tommyvideo) film roll"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s153",
+   "start": 689.22,
+   "end": 693.77,
+   "dur": 4.55,
+   "chapter": 13,
+   "type": "photo",
+   "asset": "S16",
+   "visual": "Fujifilm",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ส่วน Fujifilm พอถึงวันที่ฟิล์มเริ่มขายไม่ออก เขาไม่ได้ตั้งคำถามแบบเดียวกัน",
+   "notes": "",
+   "replaced_still": "S16",
+   "layer": "footage",
+   "base": {
+    "src": "P15",
+    "code": "P15-256109",
+    "url": "https://cdn.pixabay.com/video/2025/02/03/256109_large.mp4",
+    "page": "https://pixabay.com/videos/id-256109/",
+    "start": 4.27,
+    "end": 8.99,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 256109 (Kanenori) tokyo city"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s154",
+   "start": 693.77,
+   "end": 697.53,
+   "dur": 3.76,
+   "chapter": 13,
+   "type": "graphic",
+   "asset": "G-FUJI-VS",
+   "visual": "ฝั่ง Fujifilm ไอคอนความสามารถใหม่",
+   "motion": "ไอคอนขึ้น",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่กลับถามว่า นอกจากฟิล์มแล้ว เรายังมีความสามารถอะไรอีก",
+   "notes": "variables: step=3",
+   "layer": "full",
+   "base": {
+    "src": "P11",
+    "code": "P11-199856",
+    "url": "https://cdn.pixabay.com/video/2024/02/08/199856-911423242_large.mp4",
+    "page": "https://pixabay.com/videos/id-199856/",
+    "start": 4.64,
+    "end": 8.54,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 199856 (DancingSky) storm clouds timelapse"
+   },
+   "fx": "split screen (ซ้าย/ขวา) + เส้นแบ่งทอง",
+   "sfx": []
+  },
+  {
+   "id": "s155",
+   "start": 697.53,
+   "end": 701.92,
+   "dur": 4.39,
+   "chapter": 13,
+   "type": "photo",
+   "asset": "S29",
+   "visual": "คนถ่ายรูปด้วยมือถือ (คนละภาพกับบท 8 ถ้ามี)",
+   "motion": "แพนซ้าย→ขวา 6% + ซูม 104%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "ลองคิดดูว่าทุกวันนี้ เราถ่ายรูปกันวันละเป็นสิบรูป โดยไม่ต้องคิดอะไรเลย",
+   "notes": "",
+   "replaced_still": "S29",
+   "layer": "footage",
+   "base": {
+    "src": "P07",
+    "code": "P07-38084",
+    "url": "https://cdn.pixabay.com/video/2020/05/04/38084-416330724_large.mp4",
+    "page": "https://pixabay.com/videos/id-38084/",
+    "start": 0.0,
+    "end": 4.78,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 38084 (mephala1980) smartphone taking photo"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s156",
+   "start": 701.92,
+   "end": 706.15,
+   "dur": 4.23,
+   "chapter": 13,
+   "type": "graphic",
+   "asset": "G-37Y",
+   "visual": "1975 ——— 50 กว่าปี ———> วันนี้",
+   "motion": "เส้นลาก",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "โดยไม่ต้องคิดอะไรเลย ด้วยไอเดียที่วิศวกรของ Kodak ทำได้ตั้งแต่ 50 กว่าปีก่อน",
+   "notes": "variables: to=วันนี้, gap=50 กว่าปี",
+   "layer": "full",
+   "base": {
+    "src": "A10",
+    "code": "A10",
+    "url": "https://www.youtube.com/watch?v=FdlwRJcyYkE",
+    "start": 14.34,
+    "end": 18.67,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY AP Kodak Ch.11; crop AP bug APPROX"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ + ตัวนับเลขวิ่ง (counter)",
+   "sfx": []
+  },
+  {
+   "id": "s157",
+   "start": 706.15,
+   "end": 709.64,
+   "dur": 3.49,
+   "chapter": 13,
+   "type": "photo",
+   "asset": "S12",
+   "visual": "iPhone",
+   "motion": "Ken Burns ซูมเข้า 100→108%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "แต่คนที่ได้ประโยชน์จากมัน กลับไม่ใช่ Kodak เองซะงั้น",
+   "notes": "",
+   "layer": "card",
+   "base": {
+    "src": "A09",
+    "code": "A09",
+    "url": "https://www.youtube.com/watch?v=MnrJzXM7a6o",
+    "start": 148.14,
+    "end": 151.77,
+    "approx": true,
+    "kind": "borrowed",
+    "note": "PRIMARY Jobs iPhone 2007 \"iPod phone internet communicator\" APPROX"
+   },
+   "fx": "parallax 2 ชั้น (การ์ดภาพนิ่ง +4% / ฟุตเทจหลัง ramp-push) + เงาการ์ด",
+   "sfx": [
+    {
+     "t": 706.265,
+     "sfx": "shutter",
+     "shot": "s157",
+     "why": "ภาพถ่ายขึ้น",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "id": "s158",
+   "start": 709.64,
+   "end": 715.38,
+   "dur": 5.74,
+   "chapter": 13,
+   "type": "graphic",
+   "asset": "G-DIPTYCH",
+   "visual": "สองภาพคู่: กล้องต้นแบบ (อนาคต) | ม้วนฟิล์ม (เงินในมือ)",
+   "motion": "สองฝั่งเลื่อนเข้า",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "Kodak ที่มองเห็นอนาคตก่อนใคร แต่ดันมัวห่วงของที่ทำเงินอยู่ในมือ",
+   "notes": "",
+   "layer": "full",
+   "base": {
+    "src": "P01",
+    "code": "P01-4050",
+    "url": "https://cdn.pixabay.com/video/2016/07/27/4050-176748994_large.mp4",
+    "page": "https://pixabay.com/videos/id-4050/",
+    "start": 8.74,
+    "end": 14.61,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 4050 (AzamKamolov) film roll"
+   },
+   "fx": "split screen (ซ้าย/ขวา) + เส้นแบ่งทอง",
+   "sfx": []
+  },
+  {
+   "id": "s159",
+   "start": 715.38,
+   "end": 719.6,
+   "dur": 4.22,
+   "chapter": 13,
+   "type": "photo",
+   "asset": "S19",
+   "visual": "Kodak Park รื้อถอน (นิ่ง ครอปอื่น)",
+   "motion": "Ken Burns ซูมออก 110→100%",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "กว่าเขาจะยอมเปลี่ยนแปลงจริงๆ โลกก็เปลี่ยนจนเขาตามไม่ทันแล้ว",
+   "notes": "",
+   "replaced_still": "S19",
+   "layer": "footage",
+   "base": {
+    "src": "P34",
+    "code": "P34-44536",
+    "url": "https://cdn.pixabay.com/video/2020/07/12/44536-439384637_large.mp4",
+    "page": "https://pixabay.com/videos/id-44536/",
+    "start": 0.0,
+    "end": 4.49,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 44536 (Matthias_Groeneveld) demolition building"
+   },
+   "fx": "ramp-push 100→108% (55% แรงใน 30% แรก)",
+   "sfx": []
+  },
+  {
+   "id": "s160",
+   "start": 719.6,
+   "end": 722.61,
+   "dur": 3.01,
+   "chapter": 13,
+   "type": "graphic",
+   "asset": "G-DRAWER",
+   "visual": "ลิ้นชักปิดสนิท ฝุ่นจับ ไฟดับ",
+   "motion": "ไฟค่อยๆ หรี่",
+   "transition_in": "cut",
+   "labels": [],
+   "text": "และสำหรับ Kodak นั้น มันก็สายเกินไปแล้วจริงๆ ครับ",
+   "notes": "variables: mode=end",
+   "layer": "panel",
+   "base": {
+    "src": "P29",
+    "code": "P29-125255",
+    "url": "https://cdn.pixabay.com/video/2022/07/24/125255-733037595_large.mp4",
+    "page": "https://pixabay.com/videos/id-125255/",
+    "start": 0.0,
+    "end": 3.11,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 125255 (Matthias_Groeneveld) abandoned factory"
+   },
+   "fx": "ฟุตเทจ ramp-push + แผงกราฟิกสไลด์เข้าขวา 0.35 วิ",
+   "sfx": []
+  },
+  {
+   "id": "s161",
+   "start": 722.61,
+   "end": 735.275,
+   "dur": 12.665,
+   "chapter": 13,
+   "type": "card",
+   "asset": "G-ENDQ",
+   "visual": "การ์ดคำถามชวนเมนต์ + พื้นที่ end screen",
+   "motion": "ข้อความขึ้นนิ่ง",
+   "transition_in": "fade",
+   "labels": [],
+   "text": "ใครชอบเรื่องแบบนี้ ฝากกดไลก์ กด Subscribe ให้กับช่อง Vision ของเรากันด้วยนะครับ ขอบคุณที่รับชม สวัสดีครับ",
+   "notes": "ค้างถึงจบวิดีโอ (+10 วิหลังเสียง) ใช้เป็น end screen ได้",
+   "layer": "full",
+   "base": {
+    "src": "P06",
+    "code": "P06-3451",
+    "url": "https://cdn.pixabay.com/video/2016/06/11/3451-170348491_large.mp4",
+    "page": "https://pixabay.com/videos/id-3451/",
+    "start": 7.24,
+    "end": 23.24,
+    "rate": 1.0,
+    "approx": false,
+    "kind": "pixabay",
+    "note": "Pixabay 3451 (Nova_27) old photos"
+   },
+   "fx": "ฟุตเทจเบลอ drift ช้า + กราฟิกเต็มจอ",
+   "sfx": []
+  }
+ ],
+ "subtitles": [
+  {
+   "row": 1,
+   "chapter": 1,
+   "start": 0.0,
+   "end": 1.43,
+   "text": "ธันวาคม ปี 1975",
+   "flag": false
+  },
+  {
+   "row": 1,
+   "chapter": 1,
+   "start": 1.43,
+   "end": 4.52,
+   "text": "ในห้องแล็บแห่งหนึ่งในอเมริกา",
+   "flag": false
+  },
+  {
+   "row": 1,
+   "chapter": 1,
+   "start": 4.52,
+   "end": 7.61,
+   "text": "วิศวกรหนุ่มคนหนึ่ง กดชัตเตอร์",
+   "flag": false
+  },
+  {
+   "row": 1,
+   "chapter": 1,
+   "start": 7.61,
+   "end": 9.82,
+   "text": "แล้วก็นั่งรอ 23 วินาที",
+   "flag": false
+  },
+  {
+   "row": 2,
+   "chapter": 1,
+   "start": 10.02,
+   "end": 12.32,
+   "text": "กว่ารูปแค่รูปเดียวจะบันทึกลงเทปเสร็จ",
+   "flag": false
+  },
+  {
+   "row": 3,
+   "chapter": 1,
+   "start": 12.54,
+   "end": 15.65,
+   "text": "แล้วภาพขาวดำเบลอๆ ก็ค่อยๆ ขึ้นบนจอทีวี",
+   "flag": false
+  },
+  {
+   "row": 4,
+   "chapter": 1,
+   "start": 15.87,
+   "end": 18.87,
+   "text": "นี่คือสิ่งที่คนยกให้เป็นกล้องดิจิทัลตัวแรกของโลก",
+   "flag": false
+  },
+  {
+   "row": 5,
+   "chapter": 1,
+   "start": 19.08,
+   "end": 21.17,
+   "text": "วิศวกรคนนี้ทำงานอยู่ที่ Kodak",
+   "flag": false
+  },
+  {
+   "row": 5,
+   "chapter": 1,
+   "start": 21.17,
+   "end": 24.24,
+   "text": "บริษัทกล้องกับฟิล์มที่ใหญ่ที่สุดในโลกตอนนั้น",
+   "flag": false
+  },
+  {
+   "row": 6,
+   "chapter": 1,
+   "start": 24.46,
+   "end": 28.91,
+   "text": "แต่อีก 37 ปีต่อมา Kodak กลับต้องยื่นล้มละลาย",
+   "flag": false
+  },
+  {
+   "row": 7,
+   "chapter": 1,
+   "start": 29.11,
+   "end": 31.32,
+   "text": "แล้วสิ่งที่ทำให้ Kodak ล้มละลาย",
+   "flag": false
+  },
+  {
+   "row": 7,
+   "chapter": 1,
+   "start": 31.32,
+   "end": 33.46,
+   "text": "ก็คือกล้องดิจิทัลนี่แหละครับ",
+   "flag": false
+  },
+  {
+   "row": 8,
+   "chapter": 1,
+   "start": 33.66,
+   "end": 36.7,
+   "text": "บริษัทที่ถือของที่จะเปลี่ยนโลกไว้ในมือก่อนใคร",
+   "flag": false
+  },
+  {
+   "row": 8,
+   "chapter": 1,
+   "start": 36.7,
+   "end": 38.99,
+   "text": "ทำไมถึงแพ้ของที่ตัวเองคิดขึ้นมาเอง",
+   "flag": false
+  },
+  {
+   "row": 9,
+   "chapter": 1,
+   "start": 39.22,
+   "end": 41.47,
+   "text": "วันนี้เราจะไล่ไปทีละช่วงกันนะครับ",
+   "flag": false
+  },
+  {
+   "row": 10,
+   "chapter": 2,
+   "start": 42.04,
+   "end": 43.58,
+   "text": "ย้อนกลับไปปี 1881",
+   "flag": true
+  },
+  {
+   "row": 10,
+   "chapter": 2,
+   "start": 43.58,
+   "end": 45.79,
+   "text": "ผู้ชายชื่อ George Eastman",
+   "flag": false
+  },
+  {
+   "row": 11,
+   "chapter": 2,
+   "start": 45.99,
+   "end": 48.32,
+   "text": "เปิดบริษัททำแผ่นรับภาพสำหรับถ่ายรูป",
+   "flag": false
+  },
+  {
+   "row": 12,
+   "chapter": 2,
+   "start": 48.53,
+   "end": 51.33,
+   "text": "ที่เมือง Rochester ในสหรัฐอเมริกา",
+   "flag": false
+  },
+  {
+   "row": 13,
+   "chapter": 2,
+   "start": 51.56,
+   "end": 55.17,
+   "text": "สมัยนั้น ถ่ายรูปไม่ใช่เรื่องของคนทั่วไปเลย",
+   "flag": false
+  },
+  {
+   "row": 13,
+   "chapter": 2,
+   "start": 55.17,
+   "end": 56.92,
+   "text": "กล้องใหญ่ อุปกรณ์เยอะ",
+   "flag": false
+  },
+  {
+   "row": 13,
+   "chapter": 2,
+   "start": 56.92,
+   "end": 59.39,
+   "text": "แล้วยังต้องรู้เรื่องเคมีด้วย",
+   "flag": false
+  },
+  {
+   "row": 13,
+   "chapter": 2,
+   "start": 59.39,
+   "end": 60.97,
+   "text": "ถึงจะล้างรูปเองได้",
+   "flag": false
+  },
+  {
+   "row": 14,
+   "chapter": 2,
+   "start": 61.18,
+   "end": 62.81,
+   "text": "ปี 1888",
+   "flag": false
+  },
+  {
+   "row": 15,
+   "chapter": 2,
+   "start": 63.03,
+   "end": 65.13,
+   "text": "Eastman ออกกล้องชื่อ Kodak",
+   "flag": false
+  },
+  {
+   "row": 16,
+   "chapter": 2,
+   "start": 65.34,
+   "end": 67.07,
+   "text": "ชื่อนี้เขาคิดขึ้นมาเอง",
+   "flag": false
+  },
+  {
+   "row": 16,
+   "chapter": 2,
+   "start": 67.07,
+   "end": 69.34,
+   "text": "มันไม่มีความหมายอะไรเป็นพิเศษ",
+   "flag": false
+  },
+  {
+   "row": 17,
+   "chapter": 2,
+   "start": 69.55,
+   "end": 71.39,
+   "text": "ไอเดียของกล้องตัวนี้มันง่ายมาก",
+   "flag": false
+  },
+  {
+   "row": 18,
+   "chapter": 2,
+   "start": 71.6,
+   "end": 74.89,
+   "text": "แค่ซื้อ กดชัตเตอร์ ถ่ายจนฟิล์มหมด",
+   "flag": false
+  },
+  {
+   "row": 19,
+   "chapter": 2,
+   "start": 75.1,
+   "end": 77.14,
+   "text": "แล้วส่งกล้องทั้งตัวกลับไปที่บริษัท",
+   "flag": false
+  },
+  {
+   "row": 20,
+   "chapter": 2,
+   "start": 77.35,
+   "end": 80.57,
+   "text": "บริษัทจะล้างรูป อัดรูป ใส่ฟิล์มม้วนใหม่",
+   "flag": false
+  },
+  {
+   "row": 20,
+   "chapter": 2,
+   "start": 80.57,
+   "end": 82.39,
+   "text": "แล้วส่งกล้องกลับมาให้",
+   "flag": false
+  },
+  {
+   "row": 21,
+   "chapter": 2,
+   "start": 82.65,
+   "end": 84.32,
+   "text": "สโลแกนยุคแรกของ Kodak",
+   "flag": false
+  },
+  {
+   "row": 22,
+   "chapter": 2,
+   "start": 84.53,
+   "end": 86.4,
+   "text": "มีการพูดเอาไว้ประมาณว่า",
+   "flag": false
+  },
+  {
+   "row": 23,
+   "chapter": 2,
+   "start": 86.6,
+   "end": 89.79,
+   "text": "“คุณแค่กดปุ่ม ที่เหลือเราจัดการเอง”",
+   "flag": false
+  },
+  {
+   "row": 24,
+   "chapter": 2,
+   "start": 90.0,
+   "end": 91.6,
+   "text": "แล้วปี 1900",
+   "flag": false
+  },
+  {
+   "row": 25,
+   "chapter": 2,
+   "start": 91.79,
+   "end": 94.74,
+   "text": "ก็มีกล้องที่เปลี่ยนเกมจริงๆ ชื่อ Brownie",
+   "flag": false
+  },
+  {
+   "row": 26,
+   "chapter": 2,
+   "start": 94.95,
+   "end": 98.13,
+   "text": "ขายแค่ 1 ดอลลาร์ และฟิล์มม้วนละ 15 เซนต์",
+   "flag": false
+  },
+  {
+   "row": 26,
+   "chapter": 2,
+   "start": 98.13,
+   "end": 98.23,
+   "text": "",
+   "flag": true
+  },
+  {
+   "row": 27,
+   "chapter": 2,
+   "start": 98.45,
+   "end": 100.0,
+   "text": "พอราคาถูกขนาดนี้",
+   "flag": false
+  },
+  {
+   "row": 27,
+   "chapter": 2,
+   "start": 100.0,
+   "end": 102.36,
+   "text": "เด็ก แม่บ้าน คนธรรมดาทั่วไป",
+   "flag": false
+  },
+  {
+   "row": 27,
+   "chapter": 2,
+   "start": 102.36,
+   "end": 105.07,
+   "text": "ก็สามารถถ่ายรูปกันได้หมดแล้ว",
+   "flag": false
+  },
+  {
+   "row": 27,
+   "chapter": 2,
+   "start": 105.07,
+   "end": 107.18,
+   "text": "ไม่จำเป็นจะต้องเป็นคนรวย",
+   "flag": false
+  },
+  {
+   "row": 28,
+   "chapter": 2,
+   "start": 107.39,
+   "end": 110.0,
+   "text": "ทั้งรูปครอบครัว รูปเที่ยว รูปวันเกิด",
+   "flag": false
+  },
+  {
+   "row": 28,
+   "chapter": 2,
+   "start": 110.0,
+   "end": 112.6,
+   "text": "เริ่มกลายเป็นของที่ทุกบ้านจะต้องมี",
+   "flag": false
+  },
+  {
+   "row": 29,
+   "chapter": 2,
+   "start": 112.83,
+   "end": 114.75,
+   "text": "อยากให้ทุกคนจำ Brownie ไว้นะครับ",
+   "flag": false
+  },
+  {
+   "row": 30,
+   "chapter": 2,
+   "start": 114.96,
+   "end": 117.71,
+   "text": "เพราะวิธีขายของแบบนี้แหละครับ ที่ทั้งทำให้",
+   "flag": false
+  },
+  {
+   "row": 30,
+   "chapter": 2,
+   "start": 117.71,
+   "end": 118.13,
+   "text": "Kodak รวย",
+   "flag": false
+  },
+  {
+   "row": 30,
+   "chapter": 2,
+   "start": 118.13,
+   "end": 120.68,
+   "text": "และก็ทำให้ล้มละลายในอีกร้อยกว่าปีต่อมา",
+   "flag": false
+  },
+  {
+   "row": 31,
+   "chapter": 3,
+   "start": 121.25,
+   "end": 124.27,
+   "text": "ทีนี้เรามาดูกันว่า Kodak นั้นหาเงินยังไง",
+   "flag": false
+  },
+  {
+   "row": 31,
+   "chapter": 3,
+   "start": 124.27,
+   "end": 126.77,
+   "text": "กล้องก็ขายถูก ได้กำไรไม่เท่าไหร่",
+   "flag": false
+  },
+  {
+   "row": 32,
+   "chapter": 3,
+   "start": 126.99,
+   "end": 129.24,
+   "text": "แต่ทุกครั้งที่มีคนถ่ายรูป",
+   "flag": false
+  },
+  {
+   "row": 32,
+   "chapter": 3,
+   "start": 129.24,
+   "end": 132.02,
+   "text": "ต้องซื้อฟิล์ม ต้องล้าง ต้องอัดรูป",
+   "flag": false
+  },
+  {
+   "row": 33,
+   "chapter": 3,
+   "start": 132.23,
+   "end": 134.21,
+   "text": "แล้วพวกอุปกรณ์ ฟิล์ม น้ำยา",
+   "flag": false
+  },
+  {
+   "row": 33,
+   "chapter": 3,
+   "start": 134.21,
+   "end": 135.94,
+   "text": "กับกระดาษอัดรูปพวกนี้",
+   "flag": false
+  },
+  {
+   "row": 33,
+   "chapter": 3,
+   "start": 135.94,
+   "end": 138.74,
+   "text": "Kodak ก็เป็นผู้จัดจำหน่ายเองทั้งหมด",
+   "flag": false
+  },
+  {
+   "row": 34,
+   "chapter": 3,
+   "start": 138.96,
+   "end": 140.48,
+   "text": "คิดภาพเหมือนมีดโกนครับ",
+   "flag": false
+  },
+  {
+   "row": 35,
+   "chapter": 3,
+   "start": 140.69,
+   "end": 141.68,
+   "text": "ด้ามมีด",
+   "flag": false
+  },
+  {
+   "row": 36,
+   "chapter": 3,
+   "start": 141.89,
+   "end": 143.46,
+   "text": "ขายถูกจนแทบจะแจกฟรี",
+   "flag": false
+  },
+  {
+   "row": 36,
+   "chapter": 3,
+   "start": 143.46,
+   "end": 146.4,
+   "text": "แต่ใบมีดกลับต้องซื้อไปเรื่อยๆ ตลอดชีวิต",
+   "flag": false
+  },
+  {
+   "row": 37,
+   "chapter": 3,
+   "start": 146.59,
+   "end": 148.72,
+   "text": "เปรียบเทียบให้เห็นภาพง่ายๆ",
+   "flag": false
+  },
+  {
+   "row": 37,
+   "chapter": 3,
+   "start": 148.72,
+   "end": 150.2,
+   "text": "ก็คือใบมีดของ Kodak",
+   "flag": false
+  },
+  {
+   "row": 38,
+   "chapter": 3,
+   "start": 150.4,
+   "end": 152.46,
+   "text": "และเป็นใบมีดที่กำไรสูงมากด้วย",
+   "flag": false
+  },
+  {
+   "row": 39,
+   "chapter": 3,
+   "start": 152.66,
+   "end": 156.74,
+   "text": "มีกรณีศึกษาหนึ่งของ Harvard Business School",
+   "flag": false
+  },
+  {
+   "row": 39,
+   "chapter": 3,
+   "start": 156.74,
+   "end": 158.57,
+   "text": "บอกไว้ว่า ช่วงปี 1976",
+   "flag": false
+  },
+  {
+   "row": 40,
+   "chapter": 3,
+   "start": 158.86,
+   "end": 161.34,
+   "text": "ฟิล์มที่ขายในอเมริกา ราว 9 ใน 10 ม้วน",
+   "flag": false
+  },
+  {
+   "row": 40,
+   "chapter": 3,
+   "start": 161.34,
+   "end": 162.43,
+   "text": "จะเป็นของ Kodak",
+   "flag": false
+  },
+  {
+   "row": 41,
+   "chapter": 3,
+   "start": 162.63,
+   "end": 165.4,
+   "text": "คนไทยหลายคนน่าจะยังทันร้านล้างรูป Kodak",
+   "flag": false
+  },
+  {
+   "row": 41,
+   "chapter": 3,
+   "start": 165.4,
+   "end": 166.22,
+   "text": "Express นะครับ",
+   "flag": false
+  },
+  {
+   "row": 41,
+   "chapter": 3,
+   "start": 166.22,
+   "end": 167.79,
+   "text": "ที่จะมีป้ายสีเหลืองแดง",
+   "flag": false
+  },
+  {
+   "row": 42,
+   "chapter": 3,
+   "start": 168.04,
+   "end": 170.18,
+   "text": "ถ่ายเสร็จแล้วก็จะต้องเอาฟิล์มไปส่ง",
+   "flag": false
+  },
+  {
+   "row": 43,
+   "chapter": 3,
+   "start": 170.41,
+   "end": 173.11,
+   "text": "รอวันสองวัน แล้วค่อยไปรับรูป",
+   "flag": false
+  },
+  {
+   "row": 44,
+   "chapter": 3,
+   "start": 173.32,
+   "end": 175.16,
+   "text": "ทุกม้วนที่ไปล้างร้าน Kodak",
+   "flag": false
+  },
+  {
+   "row": 44,
+   "chapter": 3,
+   "start": 175.16,
+   "end": 177.84,
+   "text": "คือเงินที่ไหลกลับไปหา Kodak ทั้งนั้นครับ",
+   "flag": false
+  },
+  {
+   "row": 44,
+   "chapter": 3,
+   "start": 177.84,
+   "end": 179.4,
+   "text": "ระบบนี้ทำเงินได้ดีมาก",
+   "flag": false
+  },
+  {
+   "row": 44,
+   "chapter": 3,
+   "start": 179.4,
+   "end": 182.23,
+   "text": "จนแทบไม่มีใครในบริษัทอยากให้มันเปลี่ยน",
+   "flag": false
+  },
+  {
+   "row": 45,
+   "chapter": 3,
+   "start": 182.48,
+   "end": 184.42,
+   "text": "แล้วเครื่องผลิตเงินที่ดีขนาดนี้",
+   "flag": false
+  },
+  {
+   "row": 45,
+   "chapter": 3,
+   "start": 184.42,
+   "end": 185.42,
+   "text": "มันจะพังได้ยังไง",
+   "flag": false
+  },
+  {
+   "row": 46,
+   "chapter": 3,
+   "start": 185.64,
+   "end": 187.89,
+   "text": "คำตอบนั้น มันเริ่มที่ห้องแล็บของ Kodak",
+   "flag": false
+  },
+  {
+   "row": 46,
+   "chapter": 3,
+   "start": 187.89,
+   "end": 188.83,
+   "text": "เองนั่นแหละครับ",
+   "flag": false
+  },
+  {
+   "row": 47,
+   "chapter": 4,
+   "start": 189.39,
+   "end": 191.89,
+   "text": "ทีนี้เรากลับมาที่ปี 1975",
+   "flag": false
+  },
+  {
+   "row": 48,
+   "chapter": 4,
+   "start": 192.12,
+   "end": 194.41,
+   "text": "วิศวกรคนนั้นชื่อ Steve Sasson",
+   "flag": false
+  },
+  {
+   "row": 49,
+   "chapter": 4,
+   "start": 194.63,
+   "end": 197.76,
+   "text": "เขาได้โจทย์ ให้ลองเล่นกับชิปรับแสงแบบใหม่",
+   "flag": false
+  },
+  {
+   "row": 49,
+   "chapter": 4,
+   "start": 197.76,
+   "end": 200.06,
+   "text": "ที่เปลี่ยนแสงเป็นสัญญาณไฟฟ้าได้",
+   "flag": false
+  },
+  {
+   "row": 50,
+   "chapter": 4,
+   "start": 200.27,
+   "end": 202.54,
+   "text": "เขาเอาชิ้นส่วนหลายอย่างมาประกอบกัน",
+   "flag": false
+  },
+  {
+   "row": 50,
+   "chapter": 4,
+   "start": 202.54,
+   "end": 204.07,
+   "text": "จนได้กล้องที่ถ่ายรูปได้",
+   "flag": false
+  },
+  {
+   "row": 50,
+   "chapter": 4,
+   "start": 204.07,
+   "end": 206.14,
+   "text": "โดยที่ไม่ต้องใช้ฟิล์มเลยด้วยซ้ำ",
+   "flag": false
+  },
+  {
+   "row": 51,
+   "chapter": 4,
+   "start": 206.36,
+   "end": 208.8,
+   "text": "แล้วกล้องตัวนี้หนักประมาณ 3.6 กิโลกรัม",
+   "flag": false
+  },
+  {
+   "row": 51,
+   "chapter": 4,
+   "start": 208.8,
+   "end": 211.45,
+   "text": "มีขนาดพอๆ กับเครื่องปิ้งขนมปังเลยทีเดียว",
+   "flag": false
+  },
+  {
+   "row": 52,
+   "chapter": 4,
+   "start": 211.67,
+   "end": 214.33,
+   "text": "รูปที่ได้ละเอียดแค่ 100 คูณ 100 จุด",
+   "flag": false
+  },
+  {
+   "row": 53,
+   "chapter": 4,
+   "start": 214.55,
+   "end": 216.67,
+   "text": "หรือประมาณหนึ่งหมื่นพิกเซล ขาวดำ",
+   "flag": false
+  },
+  {
+   "row": 54,
+   "chapter": 4,
+   "start": 216.89,
+   "end": 218.48,
+   "text": "ถ้าเทียบกับมือถือทุกวันนี้",
+   "flag": false
+  },
+  {
+   "row": 54,
+   "chapter": 4,
+   "start": 218.48,
+   "end": 221.06,
+   "text": "มันเล็กจนแทบมองไม่ออกเลยครับว่าเป็นรูปอะไร",
+   "flag": false
+  },
+  {
+   "row": 55,
+   "chapter": 4,
+   "start": 221.27,
+   "end": 223.77,
+   "text": "แล้วรูปไม่ได้เก็บในเมมโมรี่การ์ดนะครับ",
+   "flag": false
+  },
+  {
+   "row": 55,
+   "chapter": 4,
+   "start": 223.77,
+   "end": 225.29,
+   "text": "แต่จะบันทึกลงเทปคาสเซ็ต",
+   "flag": false
+  },
+  {
+   "row": 56,
+   "chapter": 4,
+   "start": 225.51,
+   "end": 226.91,
+   "text": "แบบเทปเพลงสมัยก่อน",
+   "flag": false
+  },
+  {
+   "row": 57,
+   "chapter": 4,
+   "start": 227.13,
+   "end": 230.38,
+   "text": "ถ้าจะดูรูป ก็ต้องต่อเครื่องอ่านเข้ากับจอทีวี",
+   "flag": false
+  },
+  {
+   "row": 58,
+   "chapter": 4,
+   "start": 230.61,
+   "end": 234.35,
+   "text": "Sasson เล่าทีหลังว่า พอเอาไปโชว์ผู้บริหาร",
+   "flag": false
+  },
+  {
+   "row": 59,
+   "chapter": 4,
+   "start": 234.55,
+   "end": 235.83,
+   "text": "ท่าทีที่ได้คือ",
+   "flag": false
+  },
+  {
+   "row": 59,
+   "chapter": 4,
+   "start": 235.83,
+   "end": 238.88,
+   "text": "กล้องดิจิทัลขายได้ก็จริง แต่ไม่ควรขาย",
+   "flag": false
+  },
+  {
+   "row": 60,
+   "chapter": 4,
+   "start": 239.09,
+   "end": 240.86,
+   "text": "เพราะถ้าคนถ่ายรูปไม่ใช้ฟิล์ม",
+   "flag": false
+  },
+  {
+   "row": 60,
+   "chapter": 4,
+   "start": 240.86,
+   "end": 242.51,
+   "text": "แล้วใครจะซื้อฟิล์มของ Kodak",
+   "flag": false
+  },
+  {
+   "row": 61,
+   "chapter": 4,
+   "start": 242.73,
+   "end": 246.57,
+   "text": "บางคนก็ถามเขาว่า ใครมันจะอยากดูรูปบนจอทีวีกัน",
+   "flag": false
+  },
+  {
+   "row": 62,
+   "chapter": 4,
+   "start": 246.78,
+   "end": 250.14,
+   "text": "ปี 1978 Kodak ได้สิทธิบัตรกล้องดิจิทัลตัวนี้",
+   "flag": false
+  },
+  {
+   "row": 62,
+   "chapter": 4,
+   "start": 250.14,
+   "end": 252.875,
+   "text": "แต่เขาก็ไม่ได้เอาออกมาขายกันนะครับ",
+   "flag": false
+  },
+  {
+   "row": 63,
+   "chapter": 4,
+   "start": 252.98,
+   "end": 255.94,
+   "text": "และนี่คือกุญแจแห่งความผิดพลาดครั้งแรก",
+   "flag": false
+  },
+  {
+   "row": 64,
+   "chapter": 4,
+   "start": 256.14,
+   "end": 258.6,
+   "text": "Kodak ที่ถือกุญแจของอนาคตไว้ในมือ",
+   "flag": false
+  },
+  {
+   "row": 64,
+   "chapter": 4,
+   "start": 258.6,
+   "end": 262.06,
+   "text": "แต่ว่ากลับเก็บกุญแจที่สำคัญในการเปลี่ยนเกมนี้",
+   "flag": false
+  },
+  {
+   "row": 64,
+   "chapter": 4,
+   "start": 262.06,
+   "end": 264.13,
+   "text": "เอาไว้ในลิ้นชักตัวเองซะงั้น",
+   "flag": false
+  },
+  {
+   "row": 65,
+   "chapter": 5,
+   "start": 264.69,
+   "end": 265.79,
+   "text": "แต่ช้าก่อนนะครับ",
+   "flag": false
+  },
+  {
+   "row": 65,
+   "chapter": 5,
+   "start": 265.79,
+   "end": 268.47,
+   "text": "อย่าเพิ่งคิดว่า Kodak มองไม่เห็นอนาคต หรือ",
+   "flag": false
+  },
+  {
+   "row": 65,
+   "chapter": 5,
+   "start": 268.47,
+   "end": 269.3,
+   "text": "lack vision นะ",
+   "flag": false
+  },
+  {
+   "row": 66,
+   "chapter": 5,
+   "start": 269.51,
+   "end": 270.89,
+   "text": "ปี 1981 Kodak ให้",
+   "flag": true
+  },
+  {
+   "row": 67,
+   "chapter": 5,
+   "start": 271.09,
+   "end": 271.62,
+   "text": "Kodak",
+   "flag": false
+  },
+  {
+   "row": 68,
+   "chapter": 5,
+   "start": 271.83,
+   "end": 273.25,
+   "text": "หัวหน้าฝ่ายวิจัยตลาด",
+   "flag": false
+  },
+  {
+   "row": 69,
+   "chapter": 5,
+   "start": 273.47,
+   "end": 274.65,
+   "text": "ชื่อ Vince Barabba",
+   "flag": false
+  },
+  {
+   "row": 69,
+   "chapter": 5,
+   "start": 274.65,
+   "end": 276.79,
+   "text": "ศึกษาเรื่องดิจิทัลอย่างจริงจัง",
+   "flag": false
+  },
+  {
+   "row": 69,
+   "chapter": 5,
+   "start": 276.79,
+   "end": 277.81,
+   "text": "เพราะตอนนั้น Sony",
+   "flag": false
+  },
+  {
+   "row": 69,
+   "chapter": 5,
+   "start": 277.81,
+   "end": 280.02,
+   "text": "เพิ่งโชว์กล้องอิเล็กทรอนิกส์ไป",
+   "flag": false
+  },
+  {
+   "row": 70,
+   "chapter": 5,
+   "start": 280.24,
+   "end": 283.12,
+   "text": "แล้วร้านล้างรูปใหญ่ๆ ก็เริ่มมาถามแล้วว่า",
+   "flag": false
+  },
+  {
+   "row": 70,
+   "chapter": 5,
+   "start": 283.12,
+   "end": 284.6,
+   "text": "ตกลงอนาคตจะเป็นยังไง",
+   "flag": false
+  },
+  {
+   "row": 71,
+   "chapter": 5,
+   "start": 284.82,
+   "end": 287.16,
+   "text": "ผลการศึกษามีทั้งข่าวร้ายกับข่าวดีครับ",
+   "flag": false
+  },
+  {
+   "row": 72,
+   "chapter": 5,
+   "start": 287.36,
+   "end": 288.22,
+   "text": "ข่าวร้ายคือ",
+   "flag": false
+  },
+  {
+   "row": 72,
+   "chapter": 5,
+   "start": 288.22,
+   "end": 290.85,
+   "text": "สักวันดิจิทัลนั้นจะมาแทนฟิล์มได้จริง",
+   "flag": false
+  },
+  {
+   "row": 72,
+   "chapter": 5,
+   "start": 290.85,
+   "end": 294.22,
+   "text": "ส่วนข่าวดีก็คือ ช่วงแรกคนจะยังใช้ไม่ค่อยเป็น",
+   "flag": false
+  },
+  {
+   "row": 72,
+   "chapter": 5,
+   "start": 294.22,
+   "end": 295.95,
+   "text": "เลยยังไม่ใช่ภัยใกล้ตัว",
+   "flag": false
+  },
+  {
+   "row": 73,
+   "chapter": 5,
+   "start": 296.16,
+   "end": 297.83,
+   "text": "แปลง่ายๆ ก็คือ ทาง Kodak",
+   "flag": false
+  },
+  {
+   "row": 73,
+   "chapter": 5,
+   "start": 297.83,
+   "end": 299.66,
+   "text": "เนี่ยจะยังพอมีเวลาเหลือ",
+   "flag": false
+  },
+  {
+   "row": 74,
+   "chapter": 5,
+   "start": 299.88,
+   "end": 301.49,
+   "text": "แล้วหลายคนก็มองว่า Kodak",
+   "flag": false
+  },
+  {
+   "row": 74,
+   "chapter": 5,
+   "start": 301.49,
+   "end": 303.72,
+   "text": "ใช้เวลานั้นได้ไม่คุ้มสักเท่าไหร่",
+   "flag": false
+  },
+  {
+   "row": 74,
+   "chapter": 5,
+   "start": 303.72,
+   "end": 306.55,
+   "text": "และนี่คือกุญแจแห่งความผิดพลาดครั้งที่ 2 ของทาง",
+   "flag": false
+  },
+  {
+   "row": 74,
+   "chapter": 5,
+   "start": 306.55,
+   "end": 306.9,
+   "text": "Kodak",
+   "flag": false
+  },
+  {
+   "row": 75,
+   "chapter": 6,
+   "start": 307.45,
+   "end": 310.6,
+   "text": "แล้วก็มีตัวละครตัวใหม่โผล่เข้ามาอีกครั้ง",
+   "flag": false
+  },
+  {
+   "row": 76,
+   "chapter": 6,
+   "start": 310.82,
+   "end": 314.85,
+   "text": "ปี 1984 มีการจัดงานโอลิมปิกที่ Los Angeles",
+   "flag": false
+  },
+  {
+   "row": 77,
+   "chapter": 6,
+   "start": 315.02,
+   "end": 318.86,
+   "text": "ฝั่งผู้จัดคิดว่า",
+   "flag": true
+  },
+  {
+   "row": 78,
+   "chapter": 6,
+   "start": 319.15,
+   "end": 321.17,
+   "text": "เพราะเป็นแบรนด์อเมริกันที่ใหญ่ที่สุด",
+   "flag": false
+  },
+  {
+   "row": 79,
+   "chapter": 6,
+   "start": 321.39,
+   "end": 322.9,
+   "text": "แต่ Kodak กลับต่อราคา",
+   "flag": false
+  },
+  {
+   "row": 79,
+   "chapter": 6,
+   "start": 322.9,
+   "end": 325.6,
+   "text": "ยอมจ่ายแค่ครึ่งเดียวของที่ผู้จัดขอ",
+   "flag": false
+  },
+  {
+   "row": 80,
+   "chapter": 6,
+   "start": 325.81,
+   "end": 329.56,
+   "text": "ผู้จัดเลยหันไปหา Fuji บริษัทฟิล์มจากญี่ปุ่น",
+   "flag": false
+  },
+  {
+   "row": 81,
+   "chapter": 6,
+   "start": 329.77,
+   "end": 332.07,
+   "text": "ให้เวลาตัดสินใจแค่ 72 ชั่วโมง",
+   "flag": false
+  },
+  {
+   "row": 81,
+   "chapter": 6,
+   "start": 332.07,
+   "end": 335.06,
+   "text": "และ Fuji ก็ยอมจ่ายเกินราคาที่ขอซะอีก",
+   "flag": false
+  },
+  {
+   "row": 82,
+   "chapter": 6,
+   "start": 335.27,
+   "end": 336.19,
+   "text": "โลโก้ของ Fuji",
+   "flag": false
+  },
+  {
+   "row": 82,
+   "chapter": 6,
+   "start": 336.19,
+   "end": 339.43,
+   "text": "เลยไปอยู่ในงานกีฬาที่คนทั้งอเมริกาดูซะงั้น",
+   "flag": false
+  },
+  {
+   "row": 82,
+   "chapter": 6,
+   "start": 339.43,
+   "end": 342.13,
+   "text": "ทั้งๆ ที่อเมริกาเป็นบ้านของ Kodak แท้ๆ",
+   "flag": false
+  },
+  {
+   "row": 82,
+   "chapter": 6,
+   "start": 342.13,
+   "end": 342.82,
+   "text": "เลยนะครับ",
+   "flag": false
+  },
+  {
+   "row": 83,
+   "chapter": 6,
+   "start": 343.01,
+   "end": 345.72,
+   "text": "นี่คือกุญแจแห่งความผิดพลาดครั้งที่สามของทาง",
+   "flag": false
+  },
+  {
+   "row": 83,
+   "chapter": 6,
+   "start": 345.72,
+   "end": 346.04,
+   "text": "Kodak",
+   "flag": false
+  },
+  {
+   "row": 84,
+   "chapter": 7,
+   "start": 346.6,
+   "end": 348.13,
+   "text": "ข้ามมาช่วงปี 2000",
+   "flag": false
+  },
+  {
+   "row": 85,
+   "chapter": 7,
+   "start": 348.33,
+   "end": 350.38,
+   "text": "ตอนนี้กล้องดิจิทัลมาแล้วจริงๆ ครับ",
+   "flag": false
+  },
+  {
+   "row": 85,
+   "chapter": 7,
+   "start": 350.38,
+   "end": 352.36,
+   "text": "แล้วก็มาเร็วกว่าที่หลายคนคิดด้วย",
+   "flag": false
+  },
+  {
+   "row": 86,
+   "chapter": 7,
+   "start": 352.56,
+   "end": 354.34,
+   "text": "ประเด็นที่คนส่วนใหญ่ยังไม่รู้คือ",
+   "flag": false
+  },
+  {
+   "row": 86,
+   "chapter": 7,
+   "start": 354.34,
+   "end": 355.89,
+   "text": "Kodak ก็ไม่ได้นิ่งนอนใจนะครับ",
+   "flag": false
+  },
+  {
+   "row": 87,
+   "chapter": 7,
+   "start": 356.13,
+   "end": 359.52,
+   "text": "จริงๆ Kodak ขายกล้องดิจิทัลตั้งแต่ปี 1991",
+   "flag": false
+  },
+  {
+   "row": 87,
+   "chapter": 7,
+   "start": 359.52,
+   "end": 360.14,
+   "text": "ด้วยซ้ำ",
+   "flag": false
+  },
+  {
+   "row": 88,
+   "chapter": 7,
+   "start": 360.36,
+   "end": 363.74,
+   "text": "แต่เป็นกล้องเพื่อมืออาชีพ ซึ่งราคาแพงมาก",
+   "flag": false
+  },
+  {
+   "row": 89,
+   "chapter": 7,
+   "start": 364.03,
+   "end": 366.52,
+   "text": "คนทั่วไปแทบไม่มีโอกาสจะได้ใช้มันเลยครับ",
+   "flag": false
+  },
+  {
+   "row": 90,
+   "chapter": 7,
+   "start": 366.72,
+   "end": 370.05,
+   "text": "ปี 2001 Kodak ซื้อเว็บฝากรูปออนไลน์ชื่อ Ofoto",
+   "flag": false
+  },
+  {
+   "row": 90,
+   "chapter": 7,
+   "start": 370.05,
+   "end": 370.3,
+   "text": "ไว้",
+   "flag": false
+  },
+  {
+   "row": 90,
+   "chapter": 7,
+   "start": 370.3,
+   "end": 372.83,
+   "text": "ต่อมาเปลี่ยนชื่อเป็น Kodak Gallery",
+   "flag": false
+  },
+  {
+   "row": 90,
+   "chapter": 7,
+   "start": 372.83,
+   "end": 376.49,
+   "text": "แล้วก็ลงมาทำกล้องดิจิทัลสำหรับคนทั่วไปเต็มตัว",
+   "flag": false
+  },
+  {
+   "row": 91,
+   "chapter": 7,
+   "start": 376.71,
+   "end": 378.27,
+   "text": "ผลออกมาดีมากด้วยครับ",
+   "flag": false
+  },
+  {
+   "row": 92,
+   "chapter": 7,
+   "start": 378.47,
+   "end": 379.62,
+   "text": "ในปี 2004 Kodak",
+   "flag": false
+  },
+  {
+   "row": 92,
+   "chapter": 7,
+   "start": 379.62,
+   "end": 383.86,
+   "text": "ขึ้นเป็นเบอร์หนึ่งของยอดขายกล้องดิจิทัลในอเมริกา",
+   "flag": false
+  },
+  {
+   "row": 92,
+   "chapter": 7,
+   "start": 383.86,
+   "end": 386.68,
+   "text": "แซง Sony ได้ ได้ส่วนแบ่งไปประมาณ 22%",
+   "flag": false
+  },
+  {
+   "row": 93,
+   "chapter": 7,
+   "start": 386.89,
+   "end": 388.42,
+   "text": "ต่อมาในปี 2005 Kodak",
+   "flag": false
+  },
+  {
+   "row": 93,
+   "chapter": 7,
+   "start": 388.42,
+   "end": 391.13,
+   "text": "ก็ยังคงเป็นนัมเบอร์วันอยู่นะครับ",
+   "flag": false
+  },
+  {
+   "row": 93,
+   "chapter": 7,
+   "start": 391.13,
+   "end": 392.66,
+   "text": "ขยับขึ้นไปเกือบ 25%",
+   "flag": false
+  },
+  {
+   "row": 94,
+   "chapter": 7,
+   "start": 392.87,
+   "end": 394.18,
+   "text": "ฟังทุกอย่างแล้วเนี่ย",
+   "flag": false
+  },
+  {
+   "row": 94,
+   "chapter": 7,
+   "start": 394.18,
+   "end": 396.8,
+   "text": "เหมือนมันจะจบแบบแฮปปี้เอ็นดิ้งใช่ไหมครับ",
+   "flag": false
+  },
+  {
+   "row": 95,
+   "chapter": 7,
+   "start": 397.0,
+   "end": 399.93,
+   "text": "แต่ปัญหาก็คือ การเป็นเบอร์ 1 กล้องดิจิทัล",
+   "flag": false
+  },
+  {
+   "row": 95,
+   "chapter": 7,
+   "start": 399.93,
+   "end": 402.23,
+   "text": "ไม่ได้ทำเงินแบบที่ฟิล์มเคยทำให้",
+   "flag": false
+  },
+  {
+   "row": 95,
+   "chapter": 7,
+   "start": 402.23,
+   "end": 405.39,
+   "text": "เพราะกล้องดิจิทัล ถ่ายเสร็จก็ดูได้เลย ลบได้",
+   "flag": false
+  },
+  {
+   "row": 95,
+   "chapter": 7,
+   "start": 405.39,
+   "end": 406.24,
+   "text": "ถ่ายใหม่ได้",
+   "flag": false
+  },
+  {
+   "row": 96,
+   "chapter": 7,
+   "start": 406.46,
+   "end": 409.26,
+   "text": "ทำให้ไม่ต้องไปซื้อฟิล์ม ไม่ต้องไปที่ร้าน",
+   "flag": false
+  },
+  {
+   "row": 97,
+   "chapter": 7,
+   "start": 409.49,
+   "end": 412.54,
+   "text": "ใบมีดที่เคยซื้อไปตลอดชีวิตนั้นได้หายไปแล้วครับ",
+   "flag": false
+  },
+  {
+   "row": 98,
+   "chapter": 7,
+   "start": 412.74,
+   "end": 413.94,
+   "text": "เหลือแต่ด้ามมีดโกน",
+   "flag": false
+  },
+  {
+   "row": 98,
+   "chapter": 7,
+   "start": 413.94,
+   "end": 416.26,
+   "text": "ที่ไม่จำเป็นต้องมีใบมีดเสริมด้วยซ้ำ",
+   "flag": false
+  },
+  {
+   "row": 99,
+   "chapter": 7,
+   "start": 416.52,
+   "end": 418.36,
+   "text": "พร้อมกับคู่แข่งอีกเป็นสิบเจ้า",
+   "flag": false
+  },
+  {
+   "row": 99,
+   "chapter": 7,
+   "start": 418.36,
+   "end": 420.52,
+   "text": "ที่สามารถทำโปรดักต์นี้ได้เหมือนกัน",
+   "flag": false
+  },
+  {
+   "row": 100,
+   "chapter": 8,
+   "start": 421.08,
+   "end": 423.17,
+   "text": "ในปี 2007 Apple เปิดตัว iPhone",
+   "flag": false
+  },
+  {
+   "row": 100,
+   "chapter": 8,
+   "start": 423.17,
+   "end": 426.0,
+   "text": "จริงๆ มือถือมีกล้องมาตั้งแต่ราวปี 2000",
+   "flag": false
+  },
+  {
+   "row": 100,
+   "chapter": 8,
+   "start": 426.0,
+   "end": 426.81,
+   "text": "แล้วนะครับ",
+   "flag": false
+  },
+  {
+   "row": 101,
+   "chapter": 8,
+   "start": 427.02,
+   "end": 430.2,
+   "text": "แต่พอเข้ายุคสมาร์ตโฟน กล้องมือถือก็ดีพอ",
+   "flag": false
+  },
+  {
+   "row": 101,
+   "chapter": 8,
+   "start": 430.2,
+   "end": 432.32,
+   "text": "จนคนเลิกพกกล้องแยกกันแล้ว",
+   "flag": false
+  },
+  {
+   "row": 102,
+   "chapter": 8,
+   "start": 432.53,
+   "end": 434.26,
+   "text": "ถ่ายเสร็จก็โพสต์ลงเน็ตเลย",
+   "flag": false
+  },
+  {
+   "row": 102,
+   "chapter": 8,
+   "start": 434.26,
+   "end": 437.03,
+   "text": "ไม่ได้อัดรูปเก็บใส่อัลบั้มเหมือนเดิมครับ",
+   "flag": false
+  },
+  {
+   "row": 103,
+   "chapter": 8,
+   "start": 437.24,
+   "end": 440.1,
+   "text": "เท่ากับว่าธุรกิจเก่าอย่างฟิล์มก็หดลงไปอีกนะครับ",
+   "flag": false
+  },
+  {
+   "row": 104,
+   "chapter": 8,
+   "start": 440.33,
+   "end": 442.43,
+   "text": "ส่วนธุรกิจใหม่อย่างกล้องดิจิทัล",
+   "flag": false
+  },
+  {
+   "row": 104,
+   "chapter": 8,
+   "start": 442.43,
+   "end": 443.71,
+   "text": "ก็โดนมือถือกินอีกที",
+   "flag": false
+  },
+  {
+   "row": 104,
+   "chapter": 8,
+   "start": 443.71,
+   "end": 445.0,
+   "text": "เป็นงูกินหางเลยครับ",
+   "flag": false
+  },
+  {
+   "row": 105,
+   "chapter": 8,
+   "start": 445.2,
+   "end": 447.0,
+   "text": "Kodak ก็เลยโดนโจมตีทั้ง 2 ทาง",
+   "flag": false
+  },
+  {
+   "row": 105,
+   "chapter": 8,
+   "start": 447.0,
+   "end": 448.17,
+   "text": "ในเวลาไล่เลี่ยกัน",
+   "flag": false
+  },
+  {
+   "row": 106,
+   "chapter": 9,
+   "start": 448.73,
+   "end": 451.14,
+   "text": "วันที่ 19 มกราคม ปี 2012",
+   "flag": false
+  },
+  {
+   "row": 107,
+   "chapter": 9,
+   "start": 451.35,
+   "end": 452.91,
+   "text": "Kodak ยื่นขอล้มละลาย",
+   "flag": false
+  },
+  {
+   "row": 107,
+   "chapter": 9,
+   "start": 452.91,
+   "end": 455.22,
+   "text": "แบบที่อเมริกาเรียกว่า Chapter",
+   "flag": false
+  },
+  {
+   "row": 108,
+   "chapter": 9,
+   "start": 455.42,
+   "end": 455.94,
+   "text": "11",
+   "flag": false
+  },
+  {
+   "row": 109,
+   "chapter": 9,
+   "start": 456.44,
+   "end": 459.41,
+   "text": "พูดง่ายๆ ก็คือ ขอให้ศาลช่วยคุ้มครองไว้ก่อน",
+   "flag": false
+  },
+  {
+   "row": 109,
+   "chapter": 9,
+   "start": 459.41,
+   "end": 461.56,
+   "text": "ระหว่างที่บริษัทหาทางจ่ายหนี้",
+   "flag": false
+  },
+  {
+   "row": 110,
+   "chapter": 9,
+   "start": 461.75,
+   "end": 464.9,
+   "text": "ตอนกันยายนปี 2011 Kodak มีทรัพย์สินราว 5,000",
+   "flag": false
+  },
+  {
+   "row": 110,
+   "chapter": 9,
+   "start": 464.9,
+   "end": 465.77,
+   "text": "ล้านดอลลาร์",
+   "flag": false
+  },
+  {
+   "row": 111,
+   "chapter": 9,
+   "start": 465.98,
+   "end": 467.59,
+   "text": "แต่มีหนี้เกือบเจ็ดพันล้าน",
+   "flag": false
+  },
+  {
+   "row": 112,
+   "chapter": 9,
+   "start": 467.81,
+   "end": 469.97,
+   "text": "หนี้เนี่ย มากกว่าทรัพย์สินที่มีอยู่",
+   "flag": false
+  },
+  {
+   "row": 113,
+   "chapter": 9,
+   "start": 470.2,
+   "end": 472.82,
+   "text": "ปีเดียวกันนั้น Kodak ขายเว็บ Kodak Gallery",
+   "flag": false
+  },
+  {
+   "row": 113,
+   "chapter": 9,
+   "start": 472.82,
+   "end": 473.65,
+   "text": "ที่เคยซื้อไว้",
+   "flag": false
+  },
+  {
+   "row": 113,
+   "chapter": 9,
+   "start": 473.65,
+   "end": 475.17,
+   "text": "ให้กับบริษัท Shutterfly",
+   "flag": false
+  },
+  {
+   "row": 114,
+   "chapter": 9,
+   "start": 475.38,
+   "end": 478.46,
+   "text": "ไปในราคาแค่ราว 24 ล้านดอลลาร์เท่านั้น",
+   "flag": false
+  },
+  {
+   "row": 115,
+   "chapter": 9,
+   "start": 478.68,
+   "end": 482.09,
+   "text": "แล้วปลายปีก็ต้องขายสิทธิบัตรด้านภาพดิจิทัลอีกพันกว่าฉบับ",
+   "flag": false
+  },
+  {
+   "row": 116,
+   "chapter": 9,
+   "start": 482.29,
+   "end": 485.33,
+   "text": "กลับได้เงินมาแค่ราวๆ 525 ล้านดอลลาร์",
+   "flag": false
+  },
+  {
+   "row": 117,
+   "chapter": 9,
+   "start": 485.54,
+   "end": 486.98,
+   "text": "แต่ที่เจ็บที่สุดก็คือ",
+   "flag": false
+  },
+  {
+   "row": 118,
+   "chapter": 9,
+   "start": 487.19,
+   "end": 489.85,
+   "text": "ในกลุ่มบริษัทที่ได้ใช้สิทธิบัตรพวกนี้",
+   "flag": false
+  },
+  {
+   "row": 118,
+   "chapter": 9,
+   "start": 489.85,
+   "end": 491.88,
+   "text": "มีชื่อ Apple กับ Google อยู่ด้วย",
+   "flag": false
+  },
+  {
+   "row": 119,
+   "chapter": 9,
+   "start": 492.08,
+   "end": 493.79,
+   "text": "พูดอีกแบบก็คือ Kodak เนี่ย",
+   "flag": false
+  },
+  {
+   "row": 119,
+   "chapter": 9,
+   "start": 493.79,
+   "end": 496.14,
+   "text": "ต้องยอมให้บริษัทที่ทำให้ตัวเองแพ้",
+   "flag": false
+  },
+  {
+   "row": 119,
+   "chapter": 9,
+   "start": 496.14,
+   "end": 497.7,
+   "text": "ได้ใช้ความคิดของตัวเอง",
+   "flag": false
+  },
+  {
+   "row": 119,
+   "chapter": 9,
+   "start": 497.7,
+   "end": 501.12,
+   "text": "เพื่อแลกกับเงินก้อนเดียวที่มันไม่คุ้มค่าเอาซะเลย",
+   "flag": false
+  },
+  {
+   "row": 120,
+   "chapter": 9,
+   "start": 501.34,
+   "end": 503.61,
+   "text": "และมีเรื่องบังเอิญที่โหดมากอยู่เรื่องหนึ่งครับ",
+   "flag": false
+  },
+  {
+   "row": 121,
+   "chapter": 9,
+   "start": 503.8,
+   "end": 506.72,
+   "text": "ปี 2012 เป็นปีเดียวกับที่ Kodak ล้มละลาย",
+   "flag": false
+  },
+  {
+   "row": 122,
+   "chapter": 9,
+   "start": 506.97,
+   "end": 509.81,
+   "text": "Facebook ประกาศซื้อแอปแต่งรูปกับแชร์รูป",
+   "flag": false
+  },
+  {
+   "row": 122,
+   "chapter": 9,
+   "start": 509.81,
+   "end": 511.28,
+   "text": "ที่ชื่อว่า Instagram",
+   "flag": false
+  },
+  {
+   "row": 122,
+   "chapter": 9,
+   "start": 511.28,
+   "end": 513.21,
+   "text": "ในราคาราว 1,000 ล้านดอลลาร์",
+   "flag": false
+  },
+  {
+   "row": 123,
+   "chapter": 9,
+   "start": 513.42,
+   "end": 516.33,
+   "text": "ซึ่งตอนนั้น Instagram มีพนักงานเพียงแค่ 13",
+   "flag": false
+  },
+  {
+   "row": 123,
+   "chapter": 9,
+   "start": 516.33,
+   "end": 517.38,
+   "text": "คนเท่านั้นครับ",
+   "flag": false
+  },
+  {
+   "row": 124,
+   "chapter": 9,
+   "start": 517.57,
+   "end": 518.92,
+   "text": "ลองนึกภาพตามนะครับ",
+   "flag": false
+  },
+  {
+   "row": 124,
+   "chapter": 9,
+   "start": 518.92,
+   "end": 521.39,
+   "text": "บริษัทที่ทำให้คนทั้งโลกได้ถ่ายรูป",
+   "flag": false
+  },
+  {
+   "row": 124,
+   "chapter": 9,
+   "start": 521.39,
+   "end": 522.73,
+   "text": "กลับต้องมาล้มละลาย",
+   "flag": false
+  },
+  {
+   "row": 124,
+   "chapter": 9,
+   "start": 522.73,
+   "end": 524.61,
+   "text": "แต่กลับกันในปีเดียวกันนั้น",
+   "flag": false
+  },
+  {
+   "row": 125,
+   "chapter": 9,
+   "start": 524.81,
+   "end": 527.57,
+   "text": "แอปแชร์รูปที่มีพนักงานเพียง 13 คน",
+   "flag": false
+  },
+  {
+   "row": 125,
+   "chapter": 9,
+   "start": 527.57,
+   "end": 530.51,
+   "text": "โดนซื้อไปเป็นมูลค่าพันล้านดอลลาร์",
+   "flag": false
+  },
+  {
+   "row": 126,
+   "chapter": 10,
+   "start": 531.08,
+   "end": 533.42,
+   "text": "ทีนี้มาที่บริษัทที่บอกไว้ตอนต้นครับ",
+   "flag": false
+  },
+  {
+   "row": 127,
+   "chapter": 10,
+   "start": 533.63,
+   "end": 535.81,
+   "text": "Fujifilm เนี่ยเจอปัญหาเดียวกับ Kodak",
+   "flag": false
+  },
+  {
+   "row": 127,
+   "chapter": 10,
+   "start": 535.81,
+   "end": 536.51,
+   "text": "ทุกอย่างเลย",
+   "flag": false
+  },
+  {
+   "row": 127,
+   "chapter": 10,
+   "start": 536.51,
+   "end": 538.27,
+   "text": "ธุรกิจหลักก็เป็นฟิล์มเหมือนกัน",
+   "flag": false
+  },
+  {
+   "row": 127,
+   "chapter": 10,
+   "start": 538.27,
+   "end": 541.09,
+   "text": "แล้วก็โดนดิจิทัลกับมือถือกินเรียบไปเหมือนกัน",
+   "flag": false
+  },
+  {
+   "row": 128,
+   "chapter": 10,
+   "start": 541.33,
+   "end": 545.71,
+   "text": "โดยในปี 2000 Shigetaka Komori ขึ้นมาคุมบริษัท",
+   "flag": false
+  },
+  {
+   "row": 129,
+   "chapter": 10,
+   "start": 545.91,
+   "end": 548.72,
+   "text": "ตรงกับปีที่ตลาดฟิล์มถ่ายรูปขึ้นไปถึงจุดสูงสุด",
+   "flag": false
+  },
+  {
+   "row": 129,
+   "chapter": 10,
+   "start": 548.72,
+   "end": 550.06,
+   "text": "แล้วก็เริ่มดิ่งลงครับ",
+   "flag": false
+  },
+  {
+   "row": 130,
+   "chapter": 10,
+   "start": 550.26,
+   "end": 553.16,
+   "text": "Komori นั้นไม่รอให้ฟิล์มฟื้นครับ",
+   "flag": false
+  },
+  {
+   "row": 131,
+   "chapter": 10,
+   "start": 553.38,
+   "end": 556.53,
+   "text": "โดยในปี 2004 เขาเริ่มแผนปรับบริษัทครั้งใหญ่",
+   "flag": false
+  },
+  {
+   "row": 132,
+   "chapter": 10,
+   "start": 556.73,
+   "end": 560.76,
+   "text": "แล้วอีก 2 ปีต่อมา ก็ประกาศลดคนในฝ่ายฟิล์มลงราว",
+   "flag": false
+  },
+  {
+   "row": 132,
+   "chapter": 10,
+   "start": 560.76,
+   "end": 561.79,
+   "text": "5,000 คนครับ",
+   "flag": false
+  },
+  {
+   "row": 132,
+   "chapter": 10,
+   "start": 561.79,
+   "end": 563.56,
+   "text": "แล้วหันไปหาธุรกิจใหม่",
+   "flag": false
+  },
+  {
+   "row": 133,
+   "chapter": 10,
+   "start": 563.78,
+   "end": 566.04,
+   "text": "คำถามที่เขาถามคือ ที่ผ่านมาเนี่ย",
+   "flag": false
+  },
+  {
+   "row": 133,
+   "chapter": 10,
+   "start": 566.04,
+   "end": 567.21,
+   "text": "เราเก่งอะไรจริงๆ",
+   "flag": false
+  },
+  {
+   "row": 134,
+   "chapter": 10,
+   "start": 567.46,
+   "end": 569.21,
+   "text": "คำตอบก็คือ ไม่ใช่ทำฟิล์มครับ",
+   "flag": false
+  },
+  {
+   "row": 134,
+   "chapter": 10,
+   "start": 569.21,
+   "end": 571.29,
+   "text": "แต่เป็นความรู้ที่อยู่ข้างในฟิล์ม",
+   "flag": false
+  },
+  {
+   "row": 135,
+   "chapter": 10,
+   "start": 571.56,
+   "end": 573.71,
+   "text": "ฟิล์มถ่ายรูปมีส่วนผสมของคอลลาเจน",
+   "flag": false
+  },
+  {
+   "row": 136,
+   "chapter": 10,
+   "start": 573.92,
+   "end": 576.35,
+   "text": "และต้องกันไม่ให้ภาพซีดจางไปตามกาลเวลา",
+   "flag": false
+  },
+  {
+   "row": 137,
+   "chapter": 10,
+   "start": 576.57,
+   "end": 578.38,
+   "text": "เรื่องพวกนี้เนี่ย Fujifilm",
+   "flag": false
+  },
+  {
+   "row": 137,
+   "chapter": 10,
+   "start": 578.38,
+   "end": 579.84,
+   "text": "ศึกษามาหลายสิบปีแล้ว",
+   "flag": false
+  },
+  {
+   "row": 137,
+   "chapter": 10,
+   "start": 579.84,
+   "end": 582.52,
+   "text": "แล้ว Fujifilm ก็มองว่า ผิวคนก็มีคอลลาเจน",
+   "flag": false
+  },
+  {
+   "row": 137,
+   "chapter": 10,
+   "start": 582.52,
+   "end": 584.77,
+   "text": "แล้วก็แก่ลงเพราะเรื่องคล้ายๆ กัน",
+   "flag": false
+  },
+  {
+   "row": 138,
+   "chapter": 10,
+   "start": 585.03,
+   "end": 588.2,
+   "text": "ปี 2007 Fujifilm เลยออกเครื่องสำอางบำรุงผิว",
+   "flag": false
+  },
+  {
+   "row": 138,
+   "chapter": 10,
+   "start": 588.2,
+   "end": 589.15,
+   "text": "ชื่อ Astalift",
+   "flag": false
+  },
+  {
+   "row": 138,
+   "chapter": 10,
+   "start": 589.15,
+   "end": 592.55,
+   "text": "โดยใช้ความรู้ที่มาจากการทำฟิล์มนั่นแหละครับ",
+   "flag": false
+  },
+  {
+   "row": 139,
+   "chapter": 10,
+   "start": 592.75,
+   "end": 594.95,
+   "text": "แถมยังขยายไปทำธุรกิจด้านการแพทย์",
+   "flag": false
+  },
+  {
+   "row": 139,
+   "chapter": 10,
+   "start": 594.95,
+   "end": 597.71,
+   "text": "จนกลายเป็นธุรกิจใหญ่ของบริษัทในทุกวันนี้",
+   "flag": false
+  },
+  {
+   "row": 140,
+   "chapter": 10,
+   "start": 597.91,
+   "end": 602.05,
+   "text": "บริษัทฟิล์มสองเจ้า โดนพายุลูกเดียวกัน",
+   "flag": false
+  },
+  {
+   "row": 141,
+   "chapter": 10,
+   "start": 602.27,
+   "end": 603.69,
+   "text": "เจ้าหนึ่งกลับล้มละลาย",
+   "flag": false
+  },
+  {
+   "row": 141,
+   "chapter": 10,
+   "start": 603.69,
+   "end": 605.58,
+   "text": "แต่อีกเจ้าหนึ่ง เปลี่ยนตัวเอง",
+   "flag": false
+  },
+  {
+   "row": 141,
+   "chapter": 10,
+   "start": 605.58,
+   "end": 608.35,
+   "text": "ไปทำตั้งแต่เครื่องมือแพทย์ ยันครีมบำรุงผิว",
+   "flag": false
+  },
+  {
+   "row": 141,
+   "chapter": 10,
+   "start": 608.35,
+   "end": 611.12,
+   "text": "แล้วก็นำพาบริษัทรอดจากวิกฤตครั้งนั้นมาได้",
+   "flag": false
+  },
+  {
+   "row": 142,
+   "chapter": 11,
+   "start": 611.69,
+   "end": 613.84,
+   "text": "แล้วตกลงเนี่ย Kodak พลาดตรงไหนครับ",
+   "flag": false
+  },
+  {
+   "row": 143,
+   "chapter": 11,
+   "start": 614.05,
+   "end": 617.4,
+   "text": "เรื่องนี้ผู้เชี่ยวชาญเองก็ยังเถียงกันอยู่เลยนะครับ",
+   "flag": false
+  },
+  {
+   "row": 143,
+   "chapter": 11,
+   "start": 617.4,
+   "end": 619.17,
+   "text": "โดยฝั่งแรกเนี่ยบอกว่า Kodak",
+   "flag": false
+  },
+  {
+   "row": 143,
+   "chapter": 11,
+   "start": 619.17,
+   "end": 620.87,
+   "text": "ติดอยู่กับกับดักของผู้ชนะ",
+   "flag": false
+  },
+  {
+   "row": 144,
+   "chapter": 11,
+   "start": 621.08,
+   "end": 622.59,
+   "text": "ฟิล์มทำเงินดีเกินไป",
+   "flag": false
+  },
+  {
+   "row": 145,
+   "chapter": 11,
+   "start": 622.89,
+   "end": 625.83,
+   "text": "จนไม่มีใครกล้าฆ่ามันทิ้งด้วยมือของตัวเอง",
+   "flag": false
+  },
+  {
+   "row": 146,
+   "chapter": 11,
+   "start": 626.11,
+   "end": 628.41,
+   "text": "แล้วกล้องดิจิทัลยุคแรกก็ดูห่วยมาก",
+   "flag": false
+  },
+  {
+   "row": 146,
+   "chapter": 11,
+   "start": 628.41,
+   "end": 631.48,
+   "text": "จนคนในบริษัทเนี่ย คิดว่ายังไงก็แทนฟิล์มไม่ได้",
+   "flag": false
+  },
+  {
+   "row": 147,
+   "chapter": 11,
+   "start": 631.68,
+   "end": 633.48,
+   "text": "แต่ของที่ดูห่วยในวันนี้",
+   "flag": false
+  },
+  {
+   "row": 147,
+   "chapter": 11,
+   "start": 633.48,
+   "end": 635.51,
+   "text": "มันพัฒนาเร็วกว่าที่คิดเสมอ",
+   "flag": false
+  },
+  {
+   "row": 148,
+   "chapter": 11,
+   "start": 635.72,
+   "end": 638.63,
+   "text": "โดยอีกฝั่งหนึ่ง อย่างอาจารย์ Willy Shih จาก",
+   "flag": false
+  },
+  {
+   "row": 148,
+   "chapter": 11,
+   "start": 638.63,
+   "end": 640.16,
+   "text": "Harvard Business School",
+   "flag": false
+  },
+  {
+   "row": 148,
+   "chapter": 11,
+   "start": 640.16,
+   "end": 641.28,
+   "text": "เขาได้บอกไว้ว่า",
+   "flag": false
+  },
+  {
+   "row": 148,
+   "chapter": 11,
+   "start": 641.28,
+   "end": 643.82,
+   "text": "เรื่องที่ว่า Kodak มองไม่เห็นดิจิทัล",
+   "flag": false
+  },
+  {
+   "row": 148,
+   "chapter": 11,
+   "start": 643.82,
+   "end": 644.79,
+   "text": "มันเล่าไม่ครบ",
+   "flag": false
+  },
+  {
+   "row": 149,
+   "chapter": 11,
+   "start": 644.99,
+   "end": 647.51,
+   "text": "เพราะ Kodak เห็นแล้ว แล้วก็ลงทุนจริงด้วย",
+   "flag": false
+  },
+  {
+   "row": 149,
+   "chapter": 11,
+   "start": 647.51,
+   "end": 650.23,
+   "text": "ปัญหาคือธุรกิจทั้งระบบที่ผูกอยู่กับฟิล์ม",
+   "flag": false
+  },
+  {
+   "row": 149,
+   "chapter": 11,
+   "start": 650.23,
+   "end": 651.87,
+   "text": "ทั้งโรงงานเคมี ร้านล้างรูป",
+   "flag": false
+  },
+  {
+   "row": 149,
+   "chapter": 11,
+   "start": 651.87,
+   "end": 653.44,
+   "text": "ร้านค้าที่พึ่งยอดอัดรูป",
+   "flag": false
+  },
+  {
+   "row": 150,
+   "chapter": 11,
+   "start": 653.73,
+   "end": 658.91,
+   "text": "มันใหญ่เกินกว่าจะหมุนตัวทันในเวลาไม่กี่ปี",
+   "flag": false
+  },
+  {
+   "row": 151,
+   "chapter": 11,
+   "start": 659.14,
+   "end": 660.89,
+   "text": "แล้วความเก่งด้านเคมีของ Kodak",
+   "flag": false
+  },
+  {
+   "row": 151,
+   "chapter": 11,
+   "start": 660.89,
+   "end": 662.9,
+   "text": "ก็ใช้กับโลกดิจิทัลไม่ได้ด้วยครับ",
+   "flag": false
+  },
+  {
+   "row": 152,
+   "chapter": 11,
+   "start": 663.12,
+   "end": 665.42,
+   "text": "สรุปก็คือ Kodak เนี่ย เขารู้นะครับ",
+   "flag": false
+  },
+  {
+   "row": 152,
+   "chapter": 11,
+   "start": 665.42,
+   "end": 668.24,
+   "text": "ว่าการมาของดิจิทัลเนี่ย มันจะต้องดีแน่ๆ",
+   "flag": false
+  },
+  {
+   "row": 153,
+   "chapter": 11,
+   "start": 668.45,
+   "end": 671.28,
+   "text": "แต่ฟิล์มเนี่ย มันทำเงินให้กับพวกเขาแบบมหาศาล",
+   "flag": false
+  },
+  {
+   "row": 154,
+   "chapter": 11,
+   "start": 671.5,
+   "end": 673.03,
+   "text": "ยังตัดใจทิ้งมันไม่ลงครับ",
+   "flag": false
+  },
+  {
+   "row": 155,
+   "chapter": 11,
+   "start": 673.26,
+   "end": 674.8,
+   "text": "กว่าเขาจะยอมเปลี่ยนแปลงเนี่ย",
+   "flag": false
+  },
+  {
+   "row": 155,
+   "chapter": 11,
+   "start": 674.8,
+   "end": 675.79,
+   "text": "มันก็สายไปเสียแล้ว",
+   "flag": false
+  },
+  {
+   "row": 156,
+   "chapter": 13,
+   "start": 676.37,
+   "end": 678.98,
+   "text": "ย้อนกลับไปที่ห้องแล็บปี 1975 อีกที",
+   "flag": false
+  },
+  {
+   "row": 156,
+   "chapter": 13,
+   "start": 678.98,
+   "end": 682.09,
+   "text": "ตอนที่รูปขาวดำเบลอๆ รูปนั้นขึ้นบนจอทีวี",
+   "flag": false
+  },
+  {
+   "row": 156,
+   "chapter": 13,
+   "start": 682.09,
+   "end": 685.13,
+   "text": "Kodak มีอนาคตของการถ่ายรูปอยู่ในมือแล้ว",
+   "flag": false
+  },
+  {
+   "row": 157,
+   "chapter": 13,
+   "start": 685.4,
+   "end": 687.48,
+   "text": "แต่สิ่งที่ Kodak ห่วงตอนนั้นคือ",
+   "flag": false
+  },
+  {
+   "row": 157,
+   "chapter": 13,
+   "start": 687.48,
+   "end": 688.92,
+   "text": "แล้วฟิล์มจะขายให้ใคร",
+   "flag": false
+  },
+  {
+   "row": 157,
+   "chapter": 13,
+   "start": 688.92,
+   "end": 691.86,
+   "text": "ส่วน Fujifilm พอถึงวันที่ฟิล์มเริ่มขายไม่ออก",
+   "flag": false
+  },
+  {
+   "row": 157,
+   "chapter": 13,
+   "start": 691.86,
+   "end": 693.77,
+   "text": "เขาไม่ได้ตั้งคำถามแบบเดียวกัน",
+   "flag": false
+  },
+  {
+   "row": 158,
+   "chapter": 13,
+   "start": 693.98,
+   "end": 695.86,
+   "text": "แต่กลับถามว่า นอกจากฟิล์มแล้ว",
+   "flag": false
+  },
+  {
+   "row": 158,
+   "chapter": 13,
+   "start": 695.86,
+   "end": 697.53,
+   "text": "เรายังมีความสามารถอะไรอีก",
+   "flag": false
+  },
+  {
+   "row": 159,
+   "chapter": 13,
+   "start": 697.74,
+   "end": 699.19,
+   "text": "ลองคิดดูว่าทุกวันนี้",
+   "flag": false
+  },
+  {
+   "row": 159,
+   "chapter": 13,
+   "start": 699.19,
+   "end": 701.11,
+   "text": "เราถ่ายรูปกันวันละเป็นสิบรูป",
+   "flag": false
+  },
+  {
+   "row": 159,
+   "chapter": 13,
+   "start": 701.11,
+   "end": 702.46,
+   "text": "โดยไม่ต้องคิดอะไรเลย",
+   "flag": false
+  },
+  {
+   "row": 159,
+   "chapter": 13,
+   "start": 702.46,
+   "end": 705.43,
+   "text": "ด้วยไอเดียที่วิศวกรของ Kodak ทำได้ตั้งแต่ 50",
+   "flag": false
+  },
+  {
+   "row": 159,
+   "chapter": 13,
+   "start": 705.43,
+   "end": 706.15,
+   "text": "กว่าปีก่อน",
+   "flag": false
+  },
+  {
+   "row": 160,
+   "chapter": 13,
+   "start": 706.36,
+   "end": 709.04,
+   "text": "แต่คนที่ได้ประโยชน์จากมัน กลับไม่ใช่ Kodak",
+   "flag": false
+  },
+  {
+   "row": 160,
+   "chapter": 13,
+   "start": 709.04,
+   "end": 709.64,
+   "text": "เองซะงั้น",
+   "flag": false
+  },
+  {
+   "row": 161,
+   "chapter": 13,
+   "start": 709.86,
+   "end": 712.3,
+   "text": "Kodak ที่มองเห็นอนาคตก่อนใคร",
+   "flag": false
+  },
+  {
+   "row": 161,
+   "chapter": 13,
+   "start": 712.3,
+   "end": 715.38,
+   "text": "แต่ดันมัวห่วงของที่ทำเงินอยู่ในมือ",
+   "flag": false
+  },
+  {
+   "row": 162,
+   "chapter": 13,
+   "start": 715.59,
+   "end": 717.53,
+   "text": "กว่าเขาจะยอมเปลี่ยนแปลงจริงๆ",
+   "flag": false
+  },
+  {
+   "row": 162,
+   "chapter": 13,
+   "start": 717.53,
+   "end": 719.6,
+   "text": "โลกก็เปลี่ยนจนเขาตามไม่ทันแล้ว",
+   "flag": false
+  },
+  {
+   "row": 163,
+   "chapter": 13,
+   "start": 719.85,
+   "end": 722.36,
+   "text": "และสำหรับ Kodak นั้น มันก็สายเกินไปแล้วจริงๆ",
+   "flag": false
+  },
+  {
+   "row": 163,
+   "chapter": 13,
+   "start": 722.36,
+   "end": 722.61,
+   "text": "ครับ",
+   "flag": false
+  },
+  {
+   "row": 164,
+   "chapter": 13,
+   "start": 722.83,
+   "end": 725.04,
+   "text": "ใครชอบเรื่องแบบนี้ ฝากกดไลก์ กด Subscribe",
+   "flag": false
+  },
+  {
+   "row": 164,
+   "chapter": 13,
+   "start": 725.04,
+   "end": 726.98,
+   "text": "ให้กับช่อง Vision ของเรากันด้วยนะครับ",
+   "flag": false
+  },
+  {
+   "row": 164,
+   "chapter": 13,
+   "start": 726.98,
+   "end": 728.38,
+   "text": "ขอบคุณที่รับชม สวัสดีครับ",
+   "flag": false
+  }
+ ],
+ "sfx": [
+  {
+   "t": 6.8,
+   "sfx": "counter-tick",
+   "shot": "s002",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 15.775,
+   "sfx": "shutter",
+   "shot": "s004",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 18.89,
+   "sfx": "swoosh-A",
+   "shot": "s005",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 24.26,
+   "sfx": "swoosh-B",
+   "shot": "s006",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 29.06,
+   "sfx": "typewriter-burst",
+   "shot": "s007",
+   "why": "พาดหัวข่าว",
+   "gain_db": -12
+  },
+  {
+   "t": 33.51,
+   "sfx": "low-boom",
+   "shot": "s008",
+   "why": "หักมุม",
+   "gain_db": -10
+  },
+  {
+   "t": 41.52,
+   "sfx": "film-reel-1s",
+   "shot": "s010",
+   "why": "การ์ดบท",
+   "gain_db": -12
+  },
+  {
+   "t": 56.4,
+   "sfx": "mouse-click-A",
+   "shot": "s015",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 60.99,
+   "sfx": "swoosh-A",
+   "shot": "s016",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 69.455,
+   "sfx": "shutter",
+   "shot": "s018",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 82.54,
+   "sfx": "shutter",
+   "shot": "s020",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 89.81,
+   "sfx": "swoosh-A",
+   "shot": "s022",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 94.89,
+   "sfx": "counter-tick",
+   "shot": "s023",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 112.735,
+   "sfx": "shutter",
+   "shot": "s027",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 116.86,
+   "sfx": "swoosh-A",
+   "shot": "s028",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 152.48,
+   "sfx": "swoosh-B",
+   "shot": "s036",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 162.58,
+   "sfx": "mouse-click-A",
+   "shot": "s038",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 177.64,
+   "sfx": "shutter",
+   "shot": "s041",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 188.88,
+   "sfx": "film-reel-1s",
+   "shot": "s044",
+   "why": "การ์ดบท",
+   "gain_db": -12
+  },
+  {
+   "t": 194.93,
+   "sfx": "mouse-click-A",
+   "shot": "s046",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 246.73,
+   "sfx": "mouse-click-B",
+   "shot": "s057",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 252.875,
+   "sfx": "low-boom",
+   "shot": "s058",
+   "why": "หักมุม",
+   "gain_db": -10
+  },
+  {
+   "t": 264.18,
+   "sfx": "film-reel-1s",
+   "shot": "s060",
+   "why": "การ์ดบท",
+   "gain_db": -12
+  },
+  {
+   "t": 271.735,
+   "sfx": "mouse-click-A",
+   "shot": "s062",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 276.71,
+   "sfx": "swoosh-A",
+   "shot": "s063",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 303.26,
+   "sfx": "low-boom",
+   "shot": "s069",
+   "why": "หักมุม",
+   "gain_db": -10
+  },
+  {
+   "t": 310.92,
+   "sfx": "mouse-click-A",
+   "shot": "s071",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 325.62,
+   "sfx": "swoosh-A",
+   "shot": "s074",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 329.675,
+   "sfx": "counter-tick",
+   "shot": "s075",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 342.87,
+   "sfx": "low-boom",
+   "shot": "s078",
+   "why": "หักมุม",
+   "gain_db": -10
+  },
+  {
+   "t": 348.35,
+   "sfx": "swoosh-A",
+   "shot": "s080",
+   "why": "whip",
+   "gain_db": -12
+  },
+  {
+   "t": 356.005,
+   "sfx": "shutter",
+   "shot": "s082",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 376.615,
+   "sfx": "shutter",
+   "shot": "s086",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 386.94,
+   "sfx": "counter-tick",
+   "shot": "s088",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 397.05,
+   "sfx": "counter-tick",
+   "shot": "s090",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 420.57,
+   "sfx": "swoosh-A",
+   "shot": "s095",
+   "why": "การ์ดบท",
+   "gain_db": -12
+  },
+  {
+   "t": 426.925,
+   "sfx": "shutter",
+   "shot": "s097",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 451.255,
+   "sfx": "typewriter-burst",
+   "shot": "s102",
+   "why": "พาดหัวข่าว",
+   "gain_db": -12
+  },
+  {
+   "t": 461.8,
+   "sfx": "counter-tick",
+   "shot": "s104",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 470.25,
+   "sfx": "counter-tick",
+   "shot": "s105",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 475.43,
+   "sfx": "counter-tick",
+   "shot": "s106",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 485.59,
+   "sfx": "counter-tick",
+   "shot": "s108",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 491.995,
+   "sfx": "shutter",
+   "shot": "s109",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 501.17,
+   "sfx": "low-boom",
+   "shot": "s111",
+   "why": "หักมุม",
+   "gain_db": -10
+  },
+  {
+   "t": 506.875,
+   "sfx": "typewriter-burst",
+   "shot": "s112",
+   "why": "พาดหัวข่าว",
+   "gain_db": -12
+  },
+  {
+   "t": 530.56,
+   "sfx": "swoosh-A",
+   "shot": "s116",
+   "why": "การ์ดบท",
+   "gain_db": -12
+  },
+  {
+   "t": 541.205,
+   "sfx": "shutter",
+   "shot": "s119",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 556.78,
+   "sfx": "counter-tick",
+   "shot": "s122",
+   "why": "ตัวเลขวิ่ง",
+   "gain_db": -14
+  },
+  {
+   "t": 585.13,
+   "sfx": "mouse-click-A",
+   "shot": "s128",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 611.17,
+   "sfx": "swoosh-A",
+   "shot": "s134",
+   "why": "การ์ดบท",
+   "gain_db": -12
+  },
+  {
+   "t": 635.625,
+   "sfx": "shutter",
+   "shot": "s140",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 645.14,
+   "sfx": "shutter",
+   "shot": "s142",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 659.34,
+   "sfx": "mouse-click-A",
+   "shot": "s145",
+   "why": "ป้ายเด้ง",
+   "gain_db": -14
+  },
+  {
+   "t": 675.84,
+   "sfx": "swoosh-A",
+   "shot": "s149",
+   "why": "การ์ดบท",
+   "gain_db": -12
+  },
+  {
+   "t": 681.88,
+   "sfx": "shutter",
+   "shot": "s151",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  },
+  {
+   "t": 706.265,
+   "sfx": "shutter",
+   "shot": "s157",
+   "why": "ภาพถ่ายขึ้น",
+   "gain_db": -12
+  }
+ ]
+}

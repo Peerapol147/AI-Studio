@@ -13,6 +13,31 @@ CH = [(0.0, "เปิดเรื่อง: ห้องแล็บปี 1975
       (560.44, "เจ้าที่เอาตัวรอดได้: Fujifilm"), (644.84, "สรุปแล้วพังเพราะอะไร"), (712.09, "กุญแจที่ไม่เคยได้ใช้")]
 
 
+V3 = bool(os.environ.get("KODAK_V3"))
+V2 = bool(os.environ.get("KODAK_V2")) or V3
+if V2:  # เวลาบทตาม voice_v2 (ตัด air) + intro 1 วิ (v2) หรือ cold open (v3)
+    TMAP = json.load(open(os.path.join(H, "timemap.json"), encoding="utf-8"))["cuts"]
+
+    def tm(t):
+        s_ = 0.0
+        for c in TMAP:
+            if t >= c["t"] + c["len"]:
+                s_ += c["len"]
+            elif t > c["t"]:
+                return c["t"] - s_
+        return t - s_
+    if V3:
+        CJ = json.load(open(f"{FOOT}/render/cold/cold.json", encoding="utf-8"))
+        V0, V1 = CJ["voice_span_v2"]
+        mp = lambda t: 0.0 if t == 0 else (tm(t) + CJ["seconds"] - (V1 - V0 if tm(t) >= V1 else 0))
+    else:
+        mp = lambda t: 0.0 if t == 0 else tm(t) + 1.0
+    CH = [(mp(t), n) for t, n in CH]
+VER = "v3" if V3 else ("v2" if V2 else "")
+FINAL = f"kodak-long-final-{VER}.mp4" if VER else "kodak-long-final.mp4"
+DUR = {"v3": 744.0, "v2": 736.3}.get(VER, 776.83)
+
+
 def ts(t):
     t = int(t)
     return f"{t // 60}:{t % 60:02d}"
@@ -51,10 +76,10 @@ for p in pl:
                     pv.add((c["user"], c["page"]))
 music = ["Documentary Suspense — leberch", "Vintage transport 1 Piano Only — Billy_Ziogas", "Investigation - Investigation Music — leberch",
          "Innovation — AtlasAudio", "Tension — Sub_Clair", "Mysterious Dark Ambient — everything_is_dead",
-         "Innovation — The_Mountain", "Light And Shade: Heartfelt — AlesiaDavina"]
+         "Hopeful — AtlasAudio", "Light And Shade: Heartfelt — AlesiaDavina"]
 
-L = ["# Upload: ทำไม Kodak ล้มละลาย ทั้งที่คิดกล้องดิจิทัลเอง (คลิปยาว 16:9, 12:56)", "",
-     "ไฟล์: `C:\\Users\\PC\\Desktop\\Godak\\kodak-long-final.mp4` (หลังผ่าน QA อิสระ) · ปก: `edit/covers/cover-a.png`, `cover-b.png` (A/B)", "",
+L = ["# Upload: ทำไม Kodak ล้มละลาย ทั้งที่คิดกล้องดิจิทัลเอง (คลิปยาว 16:9, " + ts(DUR) + ")", "",
+     "ไฟล์: `C:\\Users\\PC\\Desktop\\Godak\\" + FINAL + "` (หลังผ่าน QA อิสระ) · ปก: `edit/covers/cover-a.png`, `cover-b.png` (A/B)", "",
      "## ชื่อคลิป (เลือก 1, ทดสอบ A/B ได้)",
      "1. ทำไม Kodak ล้มละลาย ทั้งที่คิดกล้องดิจิทัลเอง",
      "2. Kodak คิดกล้องดิจิทัลได้ก่อนใคร แต่ทำไมถึงเจ๊ง?",
