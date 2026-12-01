@@ -83,7 +83,8 @@ OVERRIDE = {"s011": ("lib/L22_museum_eastman", 1.0),  # P06-3451 = กล้อ�
             # QA อิสระ RC3 🟡: ช่วงใบมีดโกนใช้ดอกไม้/กิ่งไม้ → ฟุตเทจโกนหนวด (คลิปเดียว 8 วิ: ต่างความเร็ว + กลับซ้ายขวา)
             "s034": ("pixabay/P20-32057", 0.0, 0.65), "s035": ("pixabay/P20-32057", 1.0, 0.9, "hflip"),
             "s093": ("pixabay/P20-32057", 0.3, 0.95), "s094": ("pixabay/P20-32057", 3.0, 0.8, "hflip"),
-            "s122": ("A14", 20.0)}  # ~5,000 คน: พื้นเกือบดำ → งานแถลง Fujifilm (เบลอ)
+            "s122": ("A14", 20.0),
+            "s030": ("lib/L15_film_boxes_line", 30.0)}  # qa RC4: ภาพแทบไม่ขยับ 141.5-144 (พื้นนิ่ง) → สายพานกลักฟิล์ม  # ~5,000 คน: พื้นเกือบดำ → งานแถลง Fujifilm (เบลอ)
 # QA อิสระ RC3: s062 กระดาษรายงานว่าง (ขั้น 1 มีแค่หัวข้อ) → ฟุตเทจล้วน + ป้าย Vince Barabba
 LAYER_OVERRIDE = {"s062": "footage"}
 GOFF = {"s065": 2.0}  # เริ่มกราฟิกเร็วขึ้น 2 วิ: กระดาษว่างก่อนเนื้อหาโผล่สั้นลง
@@ -339,8 +340,8 @@ def seg_cmd(p, nframes):
         png = card_png(p)
         idx = len([x for x in inp if x == "-i"])
         inp += ["-loop", "1", "-t", f"{dur:.3f}", "-i", png]
-        # parallax: การ์ดขยาย 100→104% สวนกับฉากหลัง
-        fc.append(f"[{idx}:v]format=rgba,scale=w='2112*(1+0.04*t/{dur:.2f})':h=-2:eval=frame[cd]")
+        # parallax: การ์ดขยาย 100→108% สวนกับฉากหลัง (qa RC4: 104% ยังดูนิ่ง)
+        fc.append(f"[{idx}:v]format=rgba,scale=w='2112*(1+0.08*t/{dur:.2f})':h=-2:eval=frame[cd]")
         fc.append(f"[{cur}][cd]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1[cv]")
         cur = "cv"
     if lay in ("panel", "full"):
@@ -391,18 +392,39 @@ def seg_frames():
     return res
 
 
+def seg_hash(p, nf):
+    """แฮชของทุกอย่างที่ทำให้ seg ต่างไป: plate + จำนวนเฟรม + ไฟล์กราฟิก/ภาพนิ่ง (ขนาด+mtime) + คำสั่ง ffmpeg"""
+    import hashlib
+    parts = [json.dumps(p, sort_keys=True, ensure_ascii=False), str(nf)]
+    for f in [os.path.join(H, p["graphic"]) if p.get("graphic") else None,
+              f"{FOOT}/stills/{p['still']}" if p.get("still") and not p["still"].startswith("@") else None]:
+        if f and os.path.exists(f):
+            st = os.stat(f)
+            parts.append(f"{f}:{st.st_size}:{int(st.st_mtime)}")
+    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:16]
+
+
+def seg_ok(p, nf):
+    side = f"{R}/seg/{p['id']}.json"
+    out = f"{R}/seg/{p['id']}.mp4"
+    return os.path.exists(out) and os.path.exists(side) and json.load(open(side)).get("hash") == seg_hash(p, nf)
+
+
 def render_segs(jobs=3, only=None):
+    """สร้างเฉพาะ seg ที่แฮชไม่ตรง (ของเก่า/ไม่มี) — ไม่ใช้ cache เก่า (QA A4)"""
     os.makedirs(R + "/seg", exist_ok=True)
     work = [(p, n + t) for p, n, t in seg_frames() if not only or p["id"] in only]
 
     def run(x):
         p, nf = x
         out = f"{R}/seg/{p['id']}.mp4"
-        if not only and os.path.exists(out) and os.path.getsize(out) > 0:
+        if not only and seg_ok(p, nf):
             return p["id"], "skip"
         if p.get("graphic") and not os.path.exists(os.path.join(H, p["graphic"])):
             return p["id"], "wait-graphic"
         r = subprocess.run(seg_cmd(p, nf), capture_output=True, text=True)
+        if r.returncode == 0:
+            json.dump({"hash": seg_hash(p, nf), "frames": nf}, open(f"{R}/seg/{p['id']}.json", "w"))
         return p["id"], ("ok" if r.returncode == 0 else "ERR " + r.stderr[-600:])
 
     with ThreadPoolExecutor(jobs) as ex:
@@ -482,6 +504,88 @@ def join2(jobs=3):
     subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", f"{R}/timeline.mp4"], check=True)
     total = sum(w[3] for w in work)
     print("timeline", total, "frames =", total / FPS, "s")
+
+
+def build(tag, jobs=3):
+    """ไฟล์ส่ง: ทุกช็อต = ชิ้น [ทรานซิชันเข้า] + [เนื้อช็อต] ทับซับ+ป้ายในชิ้นเลย → concat (copy) + เสียง
+    (RC4/RC5: timeline.mp4 ที่ concat-copy แล้ว seek ด้วย -ss ลงผิด ~30 วิ → ไม่มีการ seek ไฟล์รวมอีก)"""
+    segs = seg_frames()
+    stale = [p["id"] for p, n, t in segs if not seg_ok(p, n + t)]
+    if stale:
+        raise SystemExit(f"seg ไม่ตรงแฮช/ไม่มี (ต้อง segs ก่อน): {stale}")
+    gdir = os.path.join(H, "graphics")
+    labels = json.load(open(os.path.join(gdir, "labels.batch.json"), encoding="utf-8"))
+    subs = os.path.join(gdir, "out/subtitles.webm")
+    od = f"{R}/build-{tag}"
+    os.makedirs(od, exist_ok=True)
+    work, f0 = [], 0
+    total = sum(n for p, n, t in segs)
+    for i, (p, n, t) in enumerate(segs):
+        k, T = p["trans"]
+        Tf = segs[i - 1][2] if (i > 0 and k not in ("cut", "fadein")) else 0
+        src = f"{R}/seg/{p['id']}.mp4"
+        parts = []
+        if Tf:
+            a = f"{R}/seg/{segs[i - 1][0]['id']}.mp4"
+            na = segs[i - 1][1]
+            parts.append(("a", ["-i", a, "-i", src],
+                          f"[0:v]trim=start_frame={na}:end_frame={na + Tf},setpts=PTS-STARTPTS,settb=AVTB,fps={FPS}[x0];"
+                          f"[1:v]trim=end_frame={Tf},setpts=PTS-STARTPTS,settb=AVTB,fps={FPS}[x1];"
+                          f"[x0][x1]xfade=transition={XF.get(k, 'fade')}:duration={Tf / FPS:.4f}:offset=0[base]", Tf))
+        vf = f"[0:v]trim=start_frame={Tf}:end_frame={n},setpts=PTS-STARTPTS"
+        if k == "fadein":
+            vf += f",fade=t=in:d={T}"
+        parts.append(("b", ["-i", src], vf + "[base]", n - Tf))
+        for tagp, inp, fc, nf in parts:
+            a0 = f0 / FPS
+            d = nf / FPS
+            inp = list(inp)
+            fcs = [fc]
+            idx = inp.count("-i")
+            inp += ["-c:v", "libvpx-vp9", "-ss", f"{a0:.4f}", "-i", subs]
+            fcs.append(f"[{idx}:v]format=yuva420p,trim=end_frame={nf},setpts=PTS-STARTPTS[sub]")
+            fcs.append("[base][sub]overlay=eof_action=pass:format=auto[v0]")
+            cur = "v0"
+            for j, l in enumerate(labels):
+                at, ld = l["_at"], l["dur"] + 0.1
+                if at + ld <= a0 or at >= a0 + d:
+                    continue
+                idx = inp.count("-i")
+                if at >= a0:
+                    inp += ["-c:v", "libvpx-vp9", "-i", os.path.join(gdir, l["_out"])]
+                    pad = f",tpad=start={F(at - a0)}:color=0x00000000"
+                else:
+                    inp += ["-c:v", "libvpx-vp9", "-ss", f"{a0 - at:.4f}", "-i", os.path.join(gdir, l["_out"])]
+                    pad = ""
+                fcs.append(f"[{idx}:v]format=rgba,setpts=PTS-STARTPTS{pad},format=yuva420p[l{j}]")
+                fcs.append(f"[{cur}][l{j}]overlay=eof_action=pass:format=auto[w{j}]")
+                cur = f"w{j}"
+            if f0 + nf >= total:
+                fcs.append(f"[{cur}]fade=t=out:st={max(0, d - 1.0):.3f}:d=1[{cur}f]")
+                cur += "f"
+            fcs.append(f"[{cur}]format=yuv420p[v]")
+            out = f"{od}/{p['id']}-{tagp}.mp4"
+            work.append((out, p["id"], f0, nf, [FF, "-v", "error", "-y", *inp, "-filter_complex", ";".join(fcs), "-map", "[v]",
+                                                  "-frames:v", str(nf), "-r", str(FPS), "-c:v", "libx264", "-crf", "18",
+                                                  "-preset", "medium", "-profile:v", "high", "-pix_fmt", "yuv420p", out]))
+            f0 += nf
+
+    def run(w):
+        r = subprocess.run(w[4], capture_output=True, text=True)
+        return w[0], r.returncode, r.stderr[-300:]
+
+    with ThreadPoolExecutor(jobs) as ex:
+        errs = [(o, e) for o, rc, e in ex.map(run, work) if rc]
+    if errs:
+        raise SystemExit(f"ERR {errs[:3]}")
+    lst = f"{od}/list.txt"
+    open(lst, "w").write("".join("file '" + w[0] + "'" + chr(10) for w in work))
+    json.dump([{"file": w[0], "shot": w[1], "start_frame": w[2], "frames": w[3]} for w in work],
+              open(f"{od}/list.json", "w"), indent=0)
+    out = f"{OUTDIR}/kodak-long-{tag}.mp4"
+    subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", f"{R}/mix.wav", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
+    print("→", out, f0, "frames")
 
 
 # ---------------------------------------------------------------- audio
@@ -646,11 +750,14 @@ def final(tag, chunk=60.0, jobs=3):
             if at + ld <= a or at >= a + d:
                 continue
             idx = inp.count("-i")
+            # RC4: -itsoffset ทำให้ ffmpeg ข้ามเฟรมภาพหลัก ~30 วิ (ภาพสั้นกว่าเสียง) → เติมเฟรมโปร่งใสหน้าป้ายด้วย tpad แทน
             if at >= a:
-                inp += ["-itsoffset", f"{at - a:.4f}", "-c:v", "libvpx-vp9", "-i", os.path.join(gdir, l["_out"])]
+                inp += ["-c:v", "libvpx-vp9", "-i", os.path.join(gdir, l["_out"])]
+                pad = f",tpad=start={F(at - a)}:color=0x00000000"
             else:
                 inp += ["-c:v", "libvpx-vp9", "-ss", f"{a - at:.4f}", "-i", os.path.join(gdir, l["_out"])]
-            fc.append(f"[{idx}:v]format=yuva420p[l{j}]")
+                pad = ""
+            fc.append(f"[{idx}:v]format=rgba,setpts=PTS-STARTPTS{pad},format=yuva420p[l{j}]")
             fc.append(f"[{cur}][l{j}]overlay=eof_action=pass:format=auto[w{j}]")
             cur = f"w{j}"
         if f0 + nf >= total:
@@ -690,3 +797,5 @@ if __name__ == "__main__":
         audio()
     elif a == "final":
         final(sys.argv[2])
+    elif a == "build":
+        build(sys.argv[2])

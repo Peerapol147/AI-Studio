@@ -791,15 +791,26 @@
    "cut",
    0
   ],
-  "file": "pixabay/P12-12564.mp4",
-  "src": "pixabay/P12-12564",
-  "start": 0.0,
+  "file": "lib/L15_film_boxes_line.mp4",
+  "src": "lib/L15_film_boxes_line",
+  "start": 30.0,
   "rate": 1.0,
   "res": [
    1920,
    1080
   ],
-  "crop": null,
+  "lbox": [
+   1476,
+   1080,
+   222,
+   0
+  ],
+  "crop": [
+   0.1,
+   0,
+   0.8,
+   0.8
+  ],
   "boxed": false,
   "goff": 0.0,
   "gshift": 0,
