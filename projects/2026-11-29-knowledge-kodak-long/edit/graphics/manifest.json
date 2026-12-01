@@ -1,0 +1,1280 @@
+{
+ "graphics": [
+  {
+   "shot": "s002",
+   "start": 6.4,
+   "end": 12.47,
+   "file": "g-timer23.html",
+   "graphic": "G-TIMER23",
+   "params": {}
+  },
+  {
+   "shot": "s003",
+   "start": 12.47,
+   "end": 16.08,
+   "file": "g-crt.html",
+   "graphic": "G-CRT",
+   "params": {}
+  },
+  {
+   "shot": "s006",
+   "start": 25.45,
+   "end": 30.4,
+   "file": "g-37y.html",
+   "graphic": "G-37Y",
+   "params": {}
+  },
+  {
+   "shot": "s008",
+   "start": 35.1,
+   "end": 40.93,
+   "file": "g-hook.html",
+   "graphic": "G-HOOK",
+   "params": {}
+  },
+  {
+   "shot": "s009",
+   "start": 40.93,
+   "end": 43.68,
+   "file": "g-title.html",
+   "graphic": "G-TITLE",
+   "params": {}
+  },
+  {
+   "shot": "s010",
+   "start": 43.68,
+   "end": 46.1,
+   "file": "g-ch01.html",
+   "graphic": "G-CH01",
+   "params": {}
+  },
+  {
+   "shot": "s013",
+   "start": 51.31,
+   "end": 54.61,
+   "file": "g-map-roc.html",
+   "graphic": "G-MAP-ROC",
+   "params": {}
+  },
+  {
+   "shot": "s017",
+   "start": 68.45,
+   "end": 72.8,
+   "file": "g-kodakword.html",
+   "graphic": "G-KODAKWORD",
+   "params": {}
+  },
+  {
+   "shot": "s019",
+   "start": 79.18,
+   "end": 87.11,
+   "file": "g-loop1888.html",
+   "graphic": "G-LOOP1888",
+   "params": {}
+  },
+  {
+   "shot": "s021",
+   "start": 91.63,
+   "end": 95.26,
+   "file": "g-slogan.html",
+   "graphic": "G-SLOGAN",
+   "params": {}
+  },
+  {
+   "shot": "s023",
+   "start": 100.66,
+   "end": 104.62,
+   "file": "g-price.html",
+   "graphic": "G-PRICE",
+   "params": {}
+  },
+  {
+   "shot": "s028",
+   "start": 124.5,
+   "end": 128.46,
+   "file": "g-timeline-focus19002012.html",
+   "graphic": "G-TIMELINE",
+   "params": {
+    "focus": "1900,2012"
+   }
+  },
+  {
+   "shot": "s029",
+   "start": 128.46,
+   "end": 131.0,
+   "file": "g-ch02.html",
+   "graphic": "G-CH02",
+   "params": {}
+  },
+  {
+   "shot": "s030",
+   "start": 131.0,
+   "end": 135.26,
+   "file": "g-money-step1.html",
+   "graphic": "G-MONEY",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s032",
+   "start": 140.64,
+   "end": 147.15,
+   "file": "g-money-step2.html",
+   "graphic": "G-MONEY",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s034",
+   "start": 150.36,
+   "end": 155.57,
+   "file": "g-razor-step1.html",
+   "graphic": "G-RAZOR",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s035",
+   "start": 155.57,
+   "end": 162.24,
+   "file": "g-razor-step2.html",
+   "graphic": "G-RAZOR",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s040",
+   "start": 184.57,
+   "end": 189.4,
+   "file": "g-money-step3.html",
+   "graphic": "G-MONEY",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s042",
+   "start": 194.14,
+   "end": 197.58,
+   "file": "g-money-step4.html",
+   "graphic": "G-MONEY",
+   "params": {
+    "step": "4"
+   }
+  },
+  {
+   "shot": "s044",
+   "start": 201.27,
+   "end": 204.62,
+   "file": "g-ch03.html",
+   "graphic": "G-CH03",
+   "params": {}
+  },
+  {
+   "shot": "s046",
+   "start": 207.26,
+   "end": 213.16,
+   "file": "g-ccd.html",
+   "graphic": "G-CCD",
+   "params": {}
+  },
+  {
+   "shot": "s048",
+   "start": 219.53,
+   "end": 224.97,
+   "file": "g-spec-step1.html",
+   "graphic": "G-SPEC",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s049",
+   "start": 224.97,
+   "end": 230.75,
+   "file": "g-pixel-step1.html",
+   "graphic": "G-PIXEL",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s050",
+   "start": 230.75,
+   "end": 235.27,
+   "file": "g-pixel-step2.html",
+   "graphic": "G-PIXEL",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s052",
+   "start": 241.64,
+   "end": 245.36,
+   "file": "g-crt-modewire.html",
+   "graphic": "G-CRT",
+   "params": {
+    "mode": "wire"
+   }
+  },
+  {
+   "shot": "s054",
+   "start": 249.6,
+   "end": 254.53,
+   "file": "g-quote-sasson.html",
+   "graphic": "G-QUOTE-SASSON",
+   "params": {}
+  },
+  {
+   "shot": "s057",
+   "start": 262.59,
+   "end": 269.24,
+   "file": "g-patent.html",
+   "graphic": "G-PATENT",
+   "params": {}
+  },
+  {
+   "shot": "s058",
+   "start": 269.24,
+   "end": 272.68,
+   "file": "g-key1.html",
+   "graphic": "G-KEY1",
+   "params": {}
+  },
+  {
+   "shot": "s059",
+   "start": 272.68,
+   "end": 281.02,
+   "file": "g-drawer.html",
+   "graphic": "G-DRAWER",
+   "params": {}
+  },
+  {
+   "shot": "s060",
+   "start": 281.02,
+   "end": 283.8,
+   "file": "g-ch04.html",
+   "graphic": "G-CH04",
+   "params": {}
+  },
+  {
+   "shot": "s062",
+   "start": 286.48,
+   "end": 294.9,
+   "file": "g-report-step1.html",
+   "graphic": "G-REPORT",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s065",
+   "start": 303.09,
+   "end": 310.3,
+   "file": "g-report-step2.html",
+   "graphic": "G-REPORT",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s066",
+   "start": 310.3,
+   "end": 315.07,
+   "file": "g-report-step3.html",
+   "graphic": "G-REPORT",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s067",
+   "start": 315.07,
+   "end": 318.92,
+   "file": "g-report-step4.html",
+   "graphic": "G-REPORT",
+   "params": {
+    "step": "4"
+   }
+  },
+  {
+   "shot": "s068",
+   "start": 318.92,
+   "end": 322.6,
+   "file": "g-timeline-focus1981.html",
+   "graphic": "G-TIMELINE",
+   "params": {
+    "focus": "1981"
+   }
+  },
+  {
+   "shot": "s069",
+   "start": 322.6,
+   "end": 326.53,
+   "file": "g-key2.html",
+   "graphic": "G-KEY2",
+   "params": {}
+  },
+  {
+   "shot": "s070",
+   "start": 326.53,
+   "end": 330.53,
+   "file": "g-ch05.html",
+   "graphic": "G-CH05",
+   "params": {}
+  },
+  {
+   "shot": "s073",
+   "start": 341.58,
+   "end": 346.14,
+   "file": "g-olympic-step1.html",
+   "graphic": "G-OLYMPIC",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s075",
+   "start": 350.32,
+   "end": 356.19,
+   "file": "g-olympic-step2.html",
+   "graphic": "G-OLYMPIC",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s077",
+   "start": 360.5,
+   "end": 364.09,
+   "file": "g-map-us.html",
+   "graphic": "G-MAP-US",
+   "params": {}
+  },
+  {
+   "shot": "s078",
+   "start": 364.09,
+   "end": 367.47,
+   "file": "g-key3.html",
+   "graphic": "G-KEY3",
+   "params": {}
+  },
+  {
+   "shot": "s079",
+   "start": 367.47,
+   "end": 370.2,
+   "file": "g-ch06.html",
+   "graphic": "G-CH06",
+   "params": {}
+  },
+  {
+   "shot": "s080",
+   "start": 370.2,
+   "end": 374.23,
+   "file": "g-timeline-focus2000.html",
+   "graphic": "G-TIMELINE",
+   "params": {
+    "focus": "2000"
+   }
+  },
+  {
+   "shot": "s084",
+   "start": 388.84,
+   "end": 394.5,
+   "file": "g-ofoto.html",
+   "graphic": "G-OFOTO",
+   "params": {}
+  },
+  {
+   "shot": "s087",
+   "start": 401.09,
+   "end": 409.8,
+   "file": "g-share-year2004.html",
+   "graphic": "G-SHARE",
+   "params": {
+    "year": "2004"
+   }
+  },
+  {
+   "shot": "s088",
+   "start": 409.8,
+   "end": 415.92,
+   "file": "g-share-year2005.html",
+   "graphic": "G-SHARE",
+   "params": {
+    "year": "2005"
+   }
+  },
+  {
+   "shot": "s090",
+   "start": 420.35,
+   "end": 425.0,
+   "file": "g-share-yearfade.html",
+   "graphic": "G-SHARE",
+   "params": {
+    "year": "fade"
+   }
+  },
+  {
+   "shot": "s092",
+   "start": 430.04,
+   "end": 433.34,
+   "file": "g-nofilm.html",
+   "graphic": "G-NOFILM",
+   "params": {}
+  },
+  {
+   "shot": "s093",
+   "start": 433.34,
+   "end": 440.61,
+   "file": "g-razor-step3.html",
+   "graphic": "G-RAZOR",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s094",
+   "start": 440.61,
+   "end": 444.96,
+   "file": "g-razor-step4.html",
+   "graphic": "G-RAZOR",
+   "params": {
+    "step": "4"
+   }
+  },
+  {
+   "shot": "s095",
+   "start": 444.96,
+   "end": 447.6,
+   "file": "g-ch07.html",
+   "graphic": "G-CH07",
+   "params": {}
+  },
+  {
+   "shot": "s099",
+   "start": 462.44,
+   "end": 470.82,
+   "file": "g-squeeze.html",
+   "graphic": "G-SQUEEZE",
+   "params": {}
+  },
+  {
+   "shot": "s101",
+   "start": 474.14,
+   "end": 477.4,
+   "file": "g-ch08.html",
+   "graphic": "G-CH08",
+   "params": {}
+  },
+  {
+   "shot": "s103",
+   "start": 482.79,
+   "end": 488.41,
+   "file": "g-chapter11.html",
+   "graphic": "G-CHAPTER11",
+   "params": {}
+  },
+  {
+   "shot": "s104",
+   "start": 488.41,
+   "end": 497.25,
+   "file": "g-debt.html",
+   "graphic": "G-DEBT",
+   "params": {}
+  },
+  {
+   "shot": "s105",
+   "start": 497.25,
+   "end": 502.64,
+   "file": "g-sale-step1.html",
+   "graphic": "G-SALE",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s106",
+   "start": 502.64,
+   "end": 506.07,
+   "file": "g-sale-step2.html",
+   "graphic": "G-SALE",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s107",
+   "start": 506.07,
+   "end": 513.22,
+   "file": "g-sale-step3.html",
+   "graphic": "G-SALE",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s108",
+   "start": 513.22,
+   "end": 520.08,
+   "file": "g-sale-step4.html",
+   "graphic": "G-SALE",
+   "params": {
+    "step": "4"
+   }
+  },
+  {
+   "shot": "s111",
+   "start": 529.47,
+   "end": 535.63,
+   "file": "g-2012.html",
+   "graphic": "G-2012",
+   "params": {}
+  },
+  {
+   "shot": "s113",
+   "start": 540.6,
+   "end": 546.93,
+   "file": "g-insta.html",
+   "graphic": "G-INSTA",
+   "params": {}
+  },
+  {
+   "shot": "s114",
+   "start": 546.93,
+   "end": 554.39,
+   "file": "g-vs2012-step1.html",
+   "graphic": "G-VS2012",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s115",
+   "start": 554.39,
+   "end": 560.44,
+   "file": "g-vs2012-step2.html",
+   "graphic": "G-VS2012",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s116",
+   "start": 560.44,
+   "end": 563.63,
+   "file": "g-ch09.html",
+   "graphic": "G-CH09",
+   "params": {}
+  },
+  {
+   "shot": "s120",
+   "start": 576.62,
+   "end": 581.29,
+   "file": "g-filmpeak.html",
+   "graphic": "G-FILMPEAK",
+   "params": {}
+  },
+  {
+   "shot": "s121",
+   "start": 581.29,
+   "end": 588.04,
+   "file": "g-fuji-tl-step1.html",
+   "graphic": "G-FUJI-TL",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s122",
+   "start": 588.04,
+   "end": 595.42,
+   "file": "g-5000.html",
+   "graphic": "G-5000",
+   "params": {}
+  },
+  {
+   "shot": "s124",
+   "start": 599.35,
+   "end": 603.68,
+   "file": "g-collagen-step1.html",
+   "graphic": "G-COLLAGEN",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s125",
+   "start": 603.68,
+   "end": 609.22,
+   "file": "g-collagen-step2.html",
+   "graphic": "G-COLLAGEN",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s127",
+   "start": 613.8,
+   "end": 617.92,
+   "file": "g-collagen-step3.html",
+   "graphic": "G-COLLAGEN",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s129",
+   "start": 623.3,
+   "end": 625.79,
+   "file": "g-fuji-tl-step2.html",
+   "graphic": "G-FUJI-TL",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s131",
+   "start": 631.1,
+   "end": 635.74,
+   "file": "g-fuji-vs-step1.html",
+   "graphic": "G-FUJI-VS",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s132",
+   "start": 635.74,
+   "end": 639.0,
+   "file": "g-fuji-vs-step2.html",
+   "graphic": "G-FUJI-VS",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s133",
+   "start": 639.0,
+   "end": 644.84,
+   "file": "g-fuji-vs-step3.html",
+   "graphic": "G-FUJI-VS",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s134",
+   "start": 644.84,
+   "end": 648.34,
+   "file": "g-ch10.html",
+   "graphic": "G-CH10",
+   "params": {}
+  },
+  {
+   "shot": "s135",
+   "start": 648.34,
+   "end": 651.3,
+   "file": "g-debate-step1.html",
+   "graphic": "G-DEBATE",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s136",
+   "start": 651.3,
+   "end": 655.22,
+   "file": "g-debate-step2.html",
+   "graphic": "G-DEBATE",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s138",
+   "start": 660.37,
+   "end": 666.24,
+   "file": "g-crt-modeblur.html",
+   "graphic": "G-CRT",
+   "params": {
+    "mode": "blur"
+   }
+  },
+  {
+   "shot": "s139",
+   "start": 666.24,
+   "end": 670.42,
+   "file": "g-pixel-step3.html",
+   "graphic": "G-PIXEL",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s141",
+   "start": 675.0,
+   "end": 680.23,
+   "file": "g-debate-step3.html",
+   "graphic": "G-DEBATE",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s143",
+   "start": 683.6,
+   "end": 688.74,
+   "file": "g-ecosys.html",
+   "graphic": "G-ECOSYS",
+   "params": {}
+  },
+  {
+   "shot": "s146",
+   "start": 698.38,
+   "end": 703.85,
+   "file": "g-summary-step1.html",
+   "graphic": "G-SUMMARY",
+   "params": {
+    "step": "1"
+   }
+  },
+  {
+   "shot": "s147",
+   "start": 703.85,
+   "end": 709.06,
+   "file": "g-summary-step2.html",
+   "graphic": "G-SUMMARY",
+   "params": {
+    "step": "2"
+   }
+  },
+  {
+   "shot": "s148",
+   "start": 709.06,
+   "end": 712.09,
+   "file": "g-summary-step3.html",
+   "graphic": "G-SUMMARY",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s149",
+   "start": 712.09,
+   "end": 714.6,
+   "file": "g-ch11.html",
+   "graphic": "G-CH11",
+   "params": {}
+  },
+  {
+   "shot": "s150",
+   "start": 714.6,
+   "end": 718.3,
+   "file": "g-crt.html",
+   "graphic": "G-CRT",
+   "params": {}
+  },
+  {
+   "shot": "s154",
+   "start": 730.72,
+   "end": 734.62,
+   "file": "g-fuji-vs-step3.html",
+   "graphic": "G-FUJI-VS",
+   "params": {
+    "step": "3"
+   }
+  },
+  {
+   "shot": "s156",
+   "start": 739.4,
+   "end": 743.73,
+   "file": "g-37y-gap50y-to.html",
+   "graphic": "G-37Y",
+   "params": {
+    "to": "วันนี้",
+    "gap": "50 กว่าปี"
+   }
+  },
+  {
+   "shot": "s158",
+   "start": 747.36,
+   "end": 753.23,
+   "file": "g-diptych.html",
+   "graphic": "G-DIPTYCH",
+   "params": {}
+  },
+  {
+   "shot": "s160",
+   "start": 757.72,
+   "end": 760.83,
+   "file": "g-drawer-modeend.html",
+   "graphic": "G-DRAWER",
+   "params": {
+    "mode": "end"
+   }
+  },
+  {
+   "shot": "s161",
+   "start": 760.83,
+   "end": 776.83,
+   "file": "g-endq.html",
+   "graphic": "G-ENDQ",
+   "params": {}
+  }
+ ],
+ "files": {
+  "g-timer23.html": {
+   "graphic": "G-TIMER23",
+   "dur": 6.07,
+   "alpha": false
+  },
+  "g-crt.html": {
+   "graphic": "G-CRT",
+   "dur": 3.7,
+   "alpha": false
+  },
+  "g-37y.html": {
+   "graphic": "G-37Y",
+   "dur": 4.95,
+   "alpha": false
+  },
+  "g-hook.html": {
+   "graphic": "G-HOOK",
+   "dur": 5.83,
+   "alpha": false
+  },
+  "g-title.html": {
+   "graphic": "G-TITLE",
+   "dur": 2.75,
+   "alpha": false
+  },
+  "g-ch01.html": {
+   "graphic": "G-CH01",
+   "dur": 2.42,
+   "alpha": false
+  },
+  "g-map-roc.html": {
+   "graphic": "G-MAP-ROC",
+   "dur": 3.3,
+   "alpha": false
+  },
+  "g-kodakword.html": {
+   "graphic": "G-KODAKWORD",
+   "dur": 4.35,
+   "alpha": false
+  },
+  "g-loop1888.html": {
+   "graphic": "G-LOOP1888",
+   "dur": 7.93,
+   "alpha": false
+  },
+  "g-slogan.html": {
+   "graphic": "G-SLOGAN",
+   "dur": 3.63,
+   "alpha": false
+  },
+  "g-price.html": {
+   "graphic": "G-PRICE",
+   "dur": 3.96,
+   "alpha": false
+  },
+  "g-timeline-focus19002012.html": {
+   "graphic": "G-TIMELINE",
+   "dur": 3.96,
+   "alpha": false
+  },
+  "g-ch02.html": {
+   "graphic": "G-CH02",
+   "dur": 2.54,
+   "alpha": false
+  },
+  "g-money-step1.html": {
+   "graphic": "G-MONEY",
+   "dur": 4.26,
+   "alpha": false
+  },
+  "g-money-step2.html": {
+   "graphic": "G-MONEY",
+   "dur": 6.51,
+   "alpha": false
+  },
+  "g-razor-step1.html": {
+   "graphic": "G-RAZOR",
+   "dur": 5.21,
+   "alpha": false
+  },
+  "g-razor-step2.html": {
+   "graphic": "G-RAZOR",
+   "dur": 6.67,
+   "alpha": false
+  },
+  "g-money-step3.html": {
+   "graphic": "G-MONEY",
+   "dur": 4.83,
+   "alpha": false
+  },
+  "g-money-step4.html": {
+   "graphic": "G-MONEY",
+   "dur": 3.44,
+   "alpha": false
+  },
+  "g-ch03.html": {
+   "graphic": "G-CH03",
+   "dur": 3.35,
+   "alpha": false
+  },
+  "g-ccd.html": {
+   "graphic": "G-CCD",
+   "dur": 5.9,
+   "alpha": false
+  },
+  "g-spec-step1.html": {
+   "graphic": "G-SPEC",
+   "dur": 5.44,
+   "alpha": false
+  },
+  "g-pixel-step1.html": {
+   "graphic": "G-PIXEL",
+   "dur": 5.78,
+   "alpha": false
+  },
+  "g-pixel-step2.html": {
+   "graphic": "G-PIXEL",
+   "dur": 4.52,
+   "alpha": false
+  },
+  "g-crt-modewire.html": {
+   "graphic": "G-CRT",
+   "dur": 3.72,
+   "alpha": false
+  },
+  "g-quote-sasson.html": {
+   "graphic": "G-QUOTE-SASSON",
+   "dur": 4.93,
+   "alpha": false
+  },
+  "g-patent.html": {
+   "graphic": "G-PATENT",
+   "dur": 6.65,
+   "alpha": false
+  },
+  "g-key1.html": {
+   "graphic": "G-KEY1",
+   "dur": 3.44,
+   "alpha": false
+  },
+  "g-drawer.html": {
+   "graphic": "G-DRAWER",
+   "dur": 8.34,
+   "alpha": false
+  },
+  "g-ch04.html": {
+   "graphic": "G-CH04",
+   "dur": 2.78,
+   "alpha": false
+  },
+  "g-report-step1.html": {
+   "graphic": "G-REPORT",
+   "dur": 8.42,
+   "alpha": false
+  },
+  "g-report-step2.html": {
+   "graphic": "G-REPORT",
+   "dur": 7.21,
+   "alpha": false
+  },
+  "g-report-step3.html": {
+   "graphic": "G-REPORT",
+   "dur": 4.77,
+   "alpha": false
+  },
+  "g-report-step4.html": {
+   "graphic": "G-REPORT",
+   "dur": 3.85,
+   "alpha": false
+  },
+  "g-timeline-focus1981.html": {
+   "graphic": "G-TIMELINE",
+   "dur": 3.68,
+   "alpha": false
+  },
+  "g-key2.html": {
+   "graphic": "G-KEY2",
+   "dur": 3.93,
+   "alpha": false
+  },
+  "g-ch05.html": {
+   "graphic": "G-CH05",
+   "dur": 4.0,
+   "alpha": false
+  },
+  "g-olympic-step1.html": {
+   "graphic": "G-OLYMPIC",
+   "dur": 4.56,
+   "alpha": false
+  },
+  "g-olympic-step2.html": {
+   "graphic": "G-OLYMPIC",
+   "dur": 5.87,
+   "alpha": false
+  },
+  "g-map-us.html": {
+   "graphic": "G-MAP-US",
+   "dur": 3.59,
+   "alpha": false
+  },
+  "g-key3.html": {
+   "graphic": "G-KEY3",
+   "dur": 3.38,
+   "alpha": false
+  },
+  "g-ch06.html": {
+   "graphic": "G-CH06",
+   "dur": 2.73,
+   "alpha": false
+  },
+  "g-timeline-focus2000.html": {
+   "graphic": "G-TIMELINE",
+   "dur": 4.03,
+   "alpha": false
+  },
+  "g-ofoto.html": {
+   "graphic": "G-OFOTO",
+   "dur": 5.66,
+   "alpha": false
+  },
+  "g-share-year2004.html": {
+   "graphic": "G-SHARE",
+   "dur": 8.71,
+   "alpha": false
+  },
+  "g-share-year2005.html": {
+   "graphic": "G-SHARE",
+   "dur": 6.12,
+   "alpha": false
+  },
+  "g-share-yearfade.html": {
+   "graphic": "G-SHARE",
+   "dur": 4.65,
+   "alpha": false
+  },
+  "g-nofilm.html": {
+   "graphic": "G-NOFILM",
+   "dur": 3.3,
+   "alpha": false
+  },
+  "g-razor-step3.html": {
+   "graphic": "G-RAZOR",
+   "dur": 7.27,
+   "alpha": false
+  },
+  "g-razor-step4.html": {
+   "graphic": "G-RAZOR",
+   "dur": 4.35,
+   "alpha": false
+  },
+  "g-ch07.html": {
+   "graphic": "G-CH07",
+   "dur": 2.64,
+   "alpha": false
+  },
+  "g-squeeze.html": {
+   "graphic": "G-SQUEEZE",
+   "dur": 8.38,
+   "alpha": false
+  },
+  "g-ch08.html": {
+   "graphic": "G-CH08",
+   "dur": 3.26,
+   "alpha": false
+  },
+  "g-chapter11.html": {
+   "graphic": "G-CHAPTER11",
+   "dur": 5.62,
+   "alpha": false
+  },
+  "g-debt.html": {
+   "graphic": "G-DEBT",
+   "dur": 8.84,
+   "alpha": false
+  },
+  "g-sale-step1.html": {
+   "graphic": "G-SALE",
+   "dur": 5.39,
+   "alpha": false
+  },
+  "g-sale-step2.html": {
+   "graphic": "G-SALE",
+   "dur": 3.43,
+   "alpha": false
+  },
+  "g-sale-step3.html": {
+   "graphic": "G-SALE",
+   "dur": 7.15,
+   "alpha": false
+  },
+  "g-sale-step4.html": {
+   "graphic": "G-SALE",
+   "dur": 6.86,
+   "alpha": false
+  },
+  "g-2012.html": {
+   "graphic": "G-2012",
+   "dur": 6.16,
+   "alpha": false
+  },
+  "g-insta.html": {
+   "graphic": "G-INSTA",
+   "dur": 6.33,
+   "alpha": false
+  },
+  "g-vs2012-step1.html": {
+   "graphic": "G-VS2012",
+   "dur": 7.46,
+   "alpha": false
+  },
+  "g-vs2012-step2.html": {
+   "graphic": "G-VS2012",
+   "dur": 6.05,
+   "alpha": false
+  },
+  "g-ch09.html": {
+   "graphic": "G-CH09",
+   "dur": 3.19,
+   "alpha": false
+  },
+  "g-filmpeak.html": {
+   "graphic": "G-FILMPEAK",
+   "dur": 4.67,
+   "alpha": false
+  },
+  "g-fuji-tl-step1.html": {
+   "graphic": "G-FUJI-TL",
+   "dur": 6.75,
+   "alpha": false
+  },
+  "g-5000.html": {
+   "graphic": "G-5000",
+   "dur": 7.38,
+   "alpha": false
+  },
+  "g-collagen-step1.html": {
+   "graphic": "G-COLLAGEN",
+   "dur": 4.33,
+   "alpha": false
+  },
+  "g-collagen-step2.html": {
+   "graphic": "G-COLLAGEN",
+   "dur": 5.54,
+   "alpha": false
+  },
+  "g-collagen-step3.html": {
+   "graphic": "G-COLLAGEN",
+   "dur": 4.12,
+   "alpha": false
+  },
+  "g-fuji-tl-step2.html": {
+   "graphic": "G-FUJI-TL",
+   "dur": 2.49,
+   "alpha": false
+  },
+  "g-fuji-vs-step1.html": {
+   "graphic": "G-FUJI-VS",
+   "dur": 4.64,
+   "alpha": false
+  },
+  "g-fuji-vs-step2.html": {
+   "graphic": "G-FUJI-VS",
+   "dur": 3.26,
+   "alpha": false
+  },
+  "g-fuji-vs-step3.html": {
+   "graphic": "G-FUJI-VS",
+   "dur": 5.84,
+   "alpha": false
+  },
+  "g-ch10.html": {
+   "graphic": "G-CH10",
+   "dur": 3.5,
+   "alpha": false
+  },
+  "g-debate-step1.html": {
+   "graphic": "G-DEBATE",
+   "dur": 2.96,
+   "alpha": false
+  },
+  "g-debate-step2.html": {
+   "graphic": "G-DEBATE",
+   "dur": 3.92,
+   "alpha": false
+  },
+  "g-crt-modeblur.html": {
+   "graphic": "G-CRT",
+   "dur": 5.87,
+   "alpha": false
+  },
+  "g-pixel-step3.html": {
+   "graphic": "G-PIXEL",
+   "dur": 4.18,
+   "alpha": false
+  },
+  "g-debate-step3.html": {
+   "graphic": "G-DEBATE",
+   "dur": 5.23,
+   "alpha": false
+  },
+  "g-ecosys.html": {
+   "graphic": "G-ECOSYS",
+   "dur": 5.14,
+   "alpha": false
+  },
+  "g-summary-step1.html": {
+   "graphic": "G-SUMMARY",
+   "dur": 5.47,
+   "alpha": false
+  },
+  "g-summary-step2.html": {
+   "graphic": "G-SUMMARY",
+   "dur": 5.21,
+   "alpha": false
+  },
+  "g-summary-step3.html": {
+   "graphic": "G-SUMMARY",
+   "dur": 3.03,
+   "alpha": false
+  },
+  "g-ch11.html": {
+   "graphic": "G-CH11",
+   "dur": 2.51,
+   "alpha": false
+  },
+  "g-37y-gap50y-to.html": {
+   "graphic": "G-37Y",
+   "dur": 4.33,
+   "alpha": false
+  },
+  "g-diptych.html": {
+   "graphic": "G-DIPTYCH",
+   "dur": 5.87,
+   "alpha": false
+  },
+  "g-drawer-modeend.html": {
+   "graphic": "G-DRAWER",
+   "dur": 3.11,
+   "alpha": false
+  },
+  "g-endq.html": {
+   "graphic": "G-ENDQ",
+   "dur": 16.0,
+   "alpha": false
+  }
+ },
+ "labels": "labels.batch.json (render: --format mov --batch)",
+ "subtitles": "subtitles.html (alpha, ทั้งคลิป) หรือ ../subs.srt"
+}

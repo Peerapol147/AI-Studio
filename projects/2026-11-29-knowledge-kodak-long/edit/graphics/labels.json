@@ -1,0 +1,240 @@
+[
+ {
+  "text": "ธันวาคม 1975",
+  "tone": "year",
+  "start": 0.3,
+  "end": 3.2,
+  "shot": "s001"
+ },
+ {
+  "text": "สหรัฐอเมริกา",
+  "tone": "place",
+  "start": 0.3,
+  "end": 3.2,
+  "shot": "s001"
+ },
+ {
+  "text": "กล้องดิจิทัลต้นแบบ",
+  "tone": "name",
+  "start": 16.58,
+  "end": 19.48,
+  "shot": "s004"
+ },
+ {
+  "text": "Rochester, นิวยอร์ก",
+  "tone": "place",
+  "start": 20.18,
+  "end": 23.08,
+  "shot": "s005"
+ },
+ {
+  "text": "19 ม.ค. 2012",
+  "tone": "year",
+  "start": 30.8,
+  "end": 33.7,
+  "shot": "s007"
+ },
+ {
+  "text": "George Eastman",
+  "tone": "name",
+  "start": 46.3,
+  "end": 48.53,
+  "shot": "s011"
+ },
+ {
+  "text": "1881",
+  "tone": "year",
+  "start": 46.3,
+  "end": 48.53,
+  "shot": "s011"
+ },
+ {
+  "text": "ต้องล้างรูปเอง",
+  "tone": "warn",
+  "start": 59.4,
+  "end": 62.3,
+  "shot": "s015"
+ },
+ {
+  "text": "1888",
+  "tone": "year",
+  "start": 64.32,
+  "end": 67.22,
+  "shot": "s016"
+ },
+ {
+  "text": "1900",
+  "tone": "year",
+  "start": 95.56,
+  "end": 98.46,
+  "shot": "s022"
+ },
+ {
+  "text": "Brownie",
+  "tone": "name",
+  "start": 97.56,
+  "end": 100.46,
+  "shot": "s022"
+ },
+ {
+  "text": "กรณีศึกษา Harvard Business School",
+  "tone": "name",
+  "start": 162.64,
+  "end": 165.54,
+  "shot": "s036"
+ },
+ {
+  "text": "Kodak Express",
+  "tone": "name",
+  "start": 173.31,
+  "end": 176.21,
+  "shot": "s038"
+ },
+ {
+  "text": "Steve Sasson",
+  "tone": "name",
+  "start": 204.92,
+  "end": 207.16,
+  "shot": "s045"
+ },
+ {
+  "text": "ชิป CCD",
+  "tone": "name",
+  "start": 207.86,
+  "end": 210.76,
+  "shot": "s046"
+ },
+ {
+  "text": "เทปคาสเซ็ต",
+  "tone": "name",
+  "start": 235.77,
+  "end": 238.67,
+  "shot": "s051"
+ },
+ {
+  "text": "สิทธิบัตรสหรัฐ · 1978",
+  "tone": "year",
+  "start": 262.99,
+  "end": 265.89,
+  "shot": "s057"
+ },
+ {
+  "text": "Vince Barabba · หัวหน้าฝ่ายวิจัยตลาด",
+  "tone": "name",
+  "start": 289.48,
+  "end": 292.38,
+  "shot": "s062"
+ },
+ {
+  "text": "Sony Mavica · 1981",
+  "tone": "name",
+  "start": 295.2,
+  "end": 298.1,
+  "shot": "s063"
+ },
+ {
+  "text": "1984 · Los Angeles",
+  "tone": "place",
+  "start": 330.93,
+  "end": 333.83,
+  "shot": "s071"
+ },
+ {
+  "text": "Fuji · ญี่ปุ่น",
+  "tone": "fuji",
+  "start": 346.44,
+  "end": 349.34,
+  "shot": "s074"
+ },
+ {
+  "text": "Kodak DCS-100 · 1991",
+  "tone": "name",
+  "start": 378.31,
+  "end": 381.21,
+  "shot": "s082"
+ },
+ {
+  "text": "สำหรับมืออาชีพ",
+  "tone": "warn",
+  "start": 382.77,
+  "end": 385.67,
+  "shot": "s083"
+ },
+ {
+  "text": "9 ม.ค. 2007",
+  "tone": "year",
+  "start": 447.9,
+  "end": 450.8,
+  "shot": "s096"
+ },
+ {
+  "text": "มือถือมีกล้อง ตั้งแต่ราวปี 2000",
+  "tone": "warn",
+  "start": 449.9,
+  "end": 451.51,
+  "shot": "s096"
+ },
+ {
+  "text": "เม.ย. 2012",
+  "tone": "year",
+  "start": 535.93,
+  "end": 538.83,
+  "shot": "s112"
+ },
+ {
+  "text": "Fujifilm",
+  "tone": "fuji",
+  "start": 563.93,
+  "end": 566.83,
+  "shot": "s117"
+ },
+ {
+  "text": "ชิเงทากะ โคโมริ",
+  "tone": "fuji",
+  "start": 572.04,
+  "end": 574.94,
+  "shot": "s119"
+ },
+ {
+  "text": "2000",
+  "tone": "year",
+  "start": 572.04,
+  "end": 574.94,
+  "shot": "s119"
+ },
+ {
+  "text": "Astalift · 2007",
+  "tone": "fuji",
+  "start": 618.32,
+  "end": 621.22,
+  "shot": "s128"
+ },
+ {
+  "text": "ธุรกิจการแพทย์",
+  "tone": "fuji",
+  "start": 626.29,
+  "end": 629.19,
+  "shot": "s130"
+ },
+ {
+  "text": "Willy Shih · Harvard Business School",
+  "tone": "name",
+  "start": 670.82,
+  "end": 673.72,
+  "shot": "s140"
+ },
+ {
+  "text": "ความเก่งด้านเคมี",
+  "tone": "name",
+  "start": 694.77,
+  "end": 697.67,
+  "shot": "s145"
+ },
+ {
+  "text": "ธันวาคม 1975",
+  "tone": "year",
+  "start": 714.9,
+  "end": 717.8,
+  "shot": "s150"
+ }
+]

@@ -1,0 +1,274 @@
+[
+ {
+  "text": "ธันวาคม 1975",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-01.mov",
+  "_at": 0.3,
+  "_shot": "s001"
+ },
+ {
+  "text": "สหรัฐอเมริกา",
+  "tone": "place",
+  "dur": 2.9,
+  "_out": "out/label-02.mov",
+  "_at": 0.3,
+  "_shot": "s001"
+ },
+ {
+  "text": "กล้องดิจิทัลต้นแบบ",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-03.mov",
+  "_at": 16.58,
+  "_shot": "s004"
+ },
+ {
+  "text": "Rochester, นิวยอร์ก",
+  "tone": "place",
+  "dur": 2.9,
+  "_out": "out/label-04.mov",
+  "_at": 20.18,
+  "_shot": "s005"
+ },
+ {
+  "text": "19 ม.ค. 2012",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-05.mov",
+  "_at": 30.8,
+  "_shot": "s007"
+ },
+ {
+  "text": "George Eastman",
+  "tone": "name",
+  "dur": 2.23,
+  "_out": "out/label-06.mov",
+  "_at": 46.3,
+  "_shot": "s011"
+ },
+ {
+  "text": "1881",
+  "tone": "year",
+  "dur": 2.23,
+  "_out": "out/label-07.mov",
+  "_at": 46.3,
+  "_shot": "s011"
+ },
+ {
+  "text": "ต้องล้างรูปเอง",
+  "tone": "warn",
+  "dur": 2.9,
+  "_out": "out/label-08.mov",
+  "_at": 59.4,
+  "_shot": "s015"
+ },
+ {
+  "text": "1888",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-09.mov",
+  "_at": 64.32,
+  "_shot": "s016"
+ },
+ {
+  "text": "1900",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-10.mov",
+  "_at": 95.56,
+  "_shot": "s022"
+ },
+ {
+  "text": "Brownie",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-11.mov",
+  "_at": 97.56,
+  "_shot": "s022"
+ },
+ {
+  "text": "กรณีศึกษา Harvard Business School",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-12.mov",
+  "_at": 162.64,
+  "_shot": "s036"
+ },
+ {
+  "text": "Kodak Express",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-13.mov",
+  "_at": 173.31,
+  "_shot": "s038"
+ },
+ {
+  "text": "Steve Sasson",
+  "tone": "name",
+  "dur": 2.24,
+  "_out": "out/label-14.mov",
+  "_at": 204.92,
+  "_shot": "s045"
+ },
+ {
+  "text": "ชิป CCD",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-15.mov",
+  "_at": 207.86,
+  "_shot": "s046"
+ },
+ {
+  "text": "เทปคาสเซ็ต",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-16.mov",
+  "_at": 235.77,
+  "_shot": "s051"
+ },
+ {
+  "text": "สิทธิบัตรสหรัฐ · 1978",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-17.mov",
+  "_at": 262.99,
+  "_shot": "s057"
+ },
+ {
+  "text": "Vince Barabba · หัวหน้าฝ่ายวิจัยตลาด",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-18.mov",
+  "_at": 289.48,
+  "_shot": "s062"
+ },
+ {
+  "text": "Sony Mavica · 1981",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-19.mov",
+  "_at": 295.2,
+  "_shot": "s063"
+ },
+ {
+  "text": "1984 · Los Angeles",
+  "tone": "place",
+  "dur": 2.9,
+  "_out": "out/label-20.mov",
+  "_at": 330.93,
+  "_shot": "s071"
+ },
+ {
+  "text": "Fuji · ญี่ปุ่น",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-21.mov",
+  "_at": 346.44,
+  "_shot": "s074"
+ },
+ {
+  "text": "Kodak DCS-100 · 1991",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-22.mov",
+  "_at": 378.31,
+  "_shot": "s082"
+ },
+ {
+  "text": "สำหรับมืออาชีพ",
+  "tone": "warn",
+  "dur": 2.9,
+  "_out": "out/label-23.mov",
+  "_at": 382.77,
+  "_shot": "s083"
+ },
+ {
+  "text": "9 ม.ค. 2007",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-24.mov",
+  "_at": 447.9,
+  "_shot": "s096"
+ },
+ {
+  "text": "มือถือมีกล้อง ตั้งแต่ราวปี 2000",
+  "tone": "warn",
+  "dur": 1.61,
+  "_out": "out/label-25.mov",
+  "_at": 449.9,
+  "_shot": "s096"
+ },
+ {
+  "text": "เม.ย. 2012",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-26.mov",
+  "_at": 535.93,
+  "_shot": "s112"
+ },
+ {
+  "text": "Fujifilm",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-27.mov",
+  "_at": 563.93,
+  "_shot": "s117"
+ },
+ {
+  "text": "ชิเงทากะ โคโมริ",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-28.mov",
+  "_at": 572.04,
+  "_shot": "s119"
+ },
+ {
+  "text": "2000",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-29.mov",
+  "_at": 572.04,
+  "_shot": "s119"
+ },
+ {
+  "text": "Astalift · 2007",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-30.mov",
+  "_at": 618.32,
+  "_shot": "s128"
+ },
+ {
+  "text": "ธุรกิจการแพทย์",
+  "tone": "fuji",
+  "dur": 2.9,
+  "_out": "out/label-31.mov",
+  "_at": 626.29,
+  "_shot": "s130"
+ },
+ {
+  "text": "Willy Shih · Harvard Business School",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-32.mov",
+  "_at": 670.82,
+  "_shot": "s140"
+ },
+ {
+  "text": "ความเก่งด้านเคมี",
+  "tone": "name",
+  "dur": 2.9,
+  "_out": "out/label-33.mov",
+  "_at": 694.77,
+  "_shot": "s145"
+ },
+ {
+  "text": "ธันวาคม 1975",
+  "tone": "year",
+  "dur": 2.9,
+  "_out": "out/label-34.mov",
+  "_at": 714.9,
+  "_shot": "s150"
+ }
+]
