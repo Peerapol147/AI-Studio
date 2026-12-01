@@ -24,8 +24,9 @@ Music for an episode is **only** the track in the project's `look.json` `"music_
 
 ## Level and beat sync
 Masters differ by 7 LU (the same five tracks: -7.9 to -14.8 LUFS; the desert track -22.3 LUFS) so a fixed dB is wrong
-(desert: -24 dB = 37 LU under the voice, inaudible). `tools/sound_pass_vo.py` now sets the bed **19 LU under the voice**
-by measurement (`--music-lu 19`, 18-20 ok; `off` = old fixed `--music-db`) and starts the track at
+(desert: -24 dB = 37 LU under the voice, inaudible). `tools/sound_pass_vo.py` now sets the bed **16 LU under the voice**
+by measurement (`--music-lu 16`, 14-18 ok; duck 5 dB — r3: at 19 LU / duck 8 the duck never released between the
+short pauses and the bed sat ~-35 LUFS, review v3.8-B; nobody has listened yet; `off` = old fixed `--music-db`) and starts the track at
 `--music-start <beats.json music_start>`. build_index.py reads beats.json for the beat pulse (look.json fx.beat) and
 the preview's music in-point.
 

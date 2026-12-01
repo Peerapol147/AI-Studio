@@ -7,7 +7,9 @@ voice should already be normalized to -18 LUFS (tools/vo_finish.sh); the report 
 LUFS or the music bed is less than 12 LU under the voice.
 dev v3.8 (desert review 2026-11-30: a -22 LUFS master at the fixed -24 dB sat 37 LU under the voice = gone): the bed is
 set RELATIVE to the voice: --music-lu 19 (default) puts the ducked bed 19 LU under the voice as measured, whatever the
-master; --music-lu off falls back to the fixed --music-db. WARN when the bed is < 17 or > 21 LU under the voice.
+master; --music-lu off falls back to the fixed --music-db. WARN when the bed is < 13 or > 19 LU under the voice.
+r3 (review v3.8-B): with pauses cut to <= 0.2 s the duck (release 350 ms) never let go, so the bed sat ~-35 LUFS all
+clip long ("เพลงสนุก" barely audible) -> defaults 16 LU / duck 5 dB, and a WARN when the music is ducked > 90 % of the time.
 --music-start <s> (tools/beats.py music_start) starts the track there instead of the cut-to-beat search.
 Measured sound pass for a motion-graphics video.
 Approach credit: Vox (@Voxyz_ai), x.com/Voxyz_ai/status/2109358372873183564
@@ -23,8 +25,8 @@ ap=argparse.ArgumentParser()
 for a in ['video','cues','music','manifest','out']: ap.add_argument('--'+a,required=True)
 ap.add_argument('--music-db',type=float,default=-24.0)
 ap.add_argument('--voice',required=True)
-ap.add_argument('--duck-db',type=float,default=8.0)
-ap.add_argument('--music-lu',default='19',help='bed this many LU under the voice (18-20; "off" = use --music-db)')
+ap.add_argument('--duck-db',type=float,default=5.0)
+ap.add_argument('--music-lu',default='16',help='bed this many LU under the voice (14-18; "off" = use --music-db)')
 ap.add_argument('--music-start',type=float,default=None,help='track in-point (s), e.g. beats.json music_start')
 ap.add_argument('--sfx-db',type=float,default=-3.0)
 ap.add_argument('--music-source',default=None,help='where the music came from (track, artist, link), for CREDITS.txt')
@@ -138,6 +140,9 @@ g=np.zeros(n); att,rel=np.exp(-1/(0.04*SR/hop)),np.exp(-1/(0.35*SR/hop)); x=0.0
 for k in range(n): a_=att if act[k]>x else rel; x=a_*x+(1-a_)*act[k]; g[k]=x
 duck=10**(-A.duck_db*np.interp(np.arange(len(seg)),np.arange(n)*hop,g)/20)
 seg=seg*duck[:,None]
+ducked=float((np.interp(np.arange(0,len(seg),hop),np.arange(n)*hop,g)>0.5).mean()) if n else 0.0
+log.append(f"Music ducked {ducked:.0%} of the time (duck {A.duck_db:.0f} dB).")
+if ducked>0.9 and A.duck_db>5: log.append(f"WARN music ducked {ducked:.0%} of the time: the bed never comes up between words; use --duck-db 5 or less.")
 def _lufs(arr):
   f=f'{A.out}/_m.wav'; sf.write(f,arr,SR); o=run(['ffmpeg','-nostats','-i',f,'-af','ebur128','-f','null','-']).stderr; os.remove(f)
   try: return float(re.findall(r'I:\s+([-\d.]+) LUFS',o)[-1])
@@ -168,7 +173,7 @@ if vl is not None:
              +(f"; music bed {ml:.1f} LUFS = {vmix-ml:.1f} LU under the voice" if ml is not None and vmix is not None else '')+'.')
   if abs(vl+18)>2: log.append(f"WARN voice is {vl:.1f} LUFS, not ~-18: run tools/vo_finish.sh on the voice before words/mix.")
   if ml is not None and vmix is not None and vmix-ml<12: log.append(f"WARN music bed only {vmix-ml:.1f} LU under the voice (want >= 12, palmaris ~20): lower --music-db.")
-  elif ml is not None and vmix is not None and str(A.music_lu).lower()!='off' and not 17<=vmix-ml<=21: log.append(f"WARN music bed {vmix-ml:.1f} LU under the voice (want 18-20 with --music-lu).")
+  elif ml is not None and vmix is not None and str(A.music_lu).lower()!='off' and not 13<=vmix-ml<=19: log.append(f"WARN music bed {vmix-ml:.1f} LU under the voice (want 14-18 with --music-lu).")
   elif ml is not None and vmix is not None and vmix-ml>24: log.append(f"WARN music bed {vmix-ml:.1f} LU under the voice: too quiet to hear (desert 2026-11-30 -24 dB = 37 LU); use --music-lu 19.")
 mix=mix[:int(dur*SR)]; sf.write(f'{A.out}/mix_raw.wav',mix,SR)
 # 4. loudness: measure the exported MP4, adjust, repeat

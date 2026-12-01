@@ -83,7 +83,7 @@ python3 tools/sound_pass_vo.py --video renders/<slug>-<lang>-silent.mp4 --voice 
   --manifest .claude/skills/sound-effects/sfx/manifest.json --out renders/sound-<lang> \
   --music-source "<เพลง> by <ศิลปิน> <ลิงก์>" --music-license "CC BY 3.0"
 ```
-**ค่ามาตรฐานมิกซ์ (dev v3.8 แทน -24 dB คงที่):** เพลงตั้งตาม**ความดังจริงเทียบเสียงพูด** `--music-lu 19` (ค่าเริ่มต้น: ต่ำกว่าพูด 19 LU ไม่ว่ามาสเตอร์ดังแค่ไหน; ทะเลทราย 2026-11-30 เพลง -22 LUFS ที่ -24 dB = ต่ำกว่าพูด 37 LU ไม่ได้ยิน), duck `--duck-db 8`, `--music-start` จาก `assets/audio/beats.json` (`tools/beats.py`: เพลงเริ่มที่ drop ตรง hook, คัตลงจังหวะ); SOUND.md WARN ถ้าเพลงไม่อยู่ 17-21 LU ใต้พูด
+**ค่ามาตรฐานมิกซ์ (dev v3.8 แทน -24 dB คงที่):** เพลงตั้งตาม**ความดังจริงเทียบเสียงพูด** `--music-lu 16` (ค่าเริ่มต้น: ต่ำกว่าพูด 16 LU ไม่ว่ามาสเตอร์ดังแค่ไหน (dev v3.8 r3: เดิม 19 LU duck 8 แต่ช่วงหยุดถูกตัดเหลือ ≤0.2 วิ ดั๊กเลยไม่เคยปล่อย เพลงอยู่ ~-35 LUFS ทั้งคลิป แทบไม่ได้ยิน — ห้องตรวจ v3.8-B); ทะเลทราย 2026-11-30 เพลง -22 LUFS ที่ -24 dB = ต่ำกว่าพูด 37 LU ไม่ได้ยิน), duck `--duck-db 5`, `--music-start` จาก `assets/audio/beats.json` (`tools/beats.py`: เพลงเริ่มที่ drop ตรง hook, คัตลงจังหวะ); SOUND.md WARN ถ้าเพลงไม่อยู่ 13-19 LU ใต้พูด หรือดั๊ก >90% ของเวลา; **ยังไม่มีใครฟังค่านี้จริง ให้ผู้ใช้ฟังแล้วจด**
 เสียงพากย์ต้องผ่าน `tools/vo_finish.sh` (-18 LUFS) **ก่อน** words และก่อนมิกซ์ → เพลงต่ำกว่าเสียงพูด ~20 LU; SOUND.md ขึ้น `WARN` ถ้าพากย์ไม่ใกล้ -18 หรือเพลงต่ำกว่าพูดไม่ถึง 12 LU = แก้ก่อนส่ง
 cues: list ของ `{"t": วินาที, "type": "appear|scene_cut|...", "desc": "...", "sfx": "kit/pop.ogg", "gain": -8}` (ไฟล์ sfx อ้างจาก `.claude/skills/sound-effects/sfx/`) ตัวอย่าง: `templates/brainrot-v2/sound/cues-th.json` (สร้างด้วย `sound/make_cues.py`)
 
@@ -96,8 +96,8 @@ cues: list ของ `{"t": วินาที, "type": "appear|scene_cut|...", 
   `tools/pacing.py` (จาก episode.json) และ `tools/contact_sheet.py` (พื้นเรียบ/ภาพค้างรวม) ขึ้น WARN = แก้ก่อนส่ง reviewer; ยอมรับได้เฉพาะ reviewer เขียนเหตุผลเอง ผู้กำกับห้ามยอมรับเอง
 - **Motion v3.8 (ผู้ใช้ 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก"):** ทุกช็อตต้องมีของขยับนอกจากกล้อง; ภาพนิ่ง = parallax 2.5D อัตโนมัติ + ลูกเล่น (focus/sticker/counter);
   ใช้คลังใน `templates/brainrot-v3/TEMPLATE.md` หัวข้อ "Motion v3.8" (`episode.json` `"fx"`, split screen, `tools/speed_ramp.sh`); build ต้องไม่มี WARN ความหนาแน่น (`fx: ... events/s` ≥0.5)
-- ซับ 1-3 คำ (อังกฤษ 1-4) **ทุกก้อน ≥0.4 วิ**, ขาวขอบดำ, ~60-62% ความสูง, Kanit 700 จาก `assets/fonts/` (v3: ฟอนต์/แบบซับตาม look.json ใน `video/fonts/`), ข้อความต้องตรงเสียงที่อ่านจริง (ดูจาก words.json ไม่ใช่บท)
-- เสียง: -16 LUFS, true peak < -4 dBFS วัดจากไฟล์ MP4 จริง; พากย์ดิบ normalize -18 LUFS ก่อนมิกซ์, เพลงต่ำกว่าพูด 19 LU (`--music-lu`) duck 8 dB (หัวข้อ "มิกซ์เสียง")
+- ซับ 1-3 คำ (อังกฤษ 1-4) **ทุกก้อน ≥0.4 วิ** ("ก้อน" = ประโยคย่อยที่ขึ้นจอพร้อมกัน ไม่ใช่คำที่โผล่ทีละคำของซับ v3.8), ขาวขอบดำ, ~60-62% ความสูง, Kanit 700 จาก `assets/fonts/` (v3: ฟอนต์/แบบซับตาม look.json ใน `video/fonts/`), ข้อความต้องตรงเสียงที่อ่านจริง (ดูจาก words.json ไม่ใช่บท)
+- เสียง: -16 LUFS, true peak < -4 dBFS วัดจากไฟล์ MP4 จริง; พากย์ดิบ normalize -18 LUFS ก่อนมิกซ์, เพลงต่ำกว่าพูด 16 LU (`--music-lu`) duck 5 dB (หัวข้อ "มิกซ์เสียง")
 
 ## เรียนสไตล์จากคลิปตัวอย่าง
 ห้ามดาวน์โหลดจาก YouTube เอง ขอให้ผู้ใช้ส่งไฟล์ (อัดหน้าจอได้) แล้ว: ffmpeg contact sheet ทุก 1 วิ, `select='gt(scene,0.3)'` นับจุดตัด, ถอดเสียงด้วย ElevenLabs `scribe_v1` (ภาษาไทยได้) วัดความเร็วพูด/ความยาวบท, ดูซับ (ตำแหน่ง ขนาด กี่คำ) → เขียน `channels/<channel>/style.md` เรียนแค่รูปแบบ ไม่ลอกเนื้อหา
@@ -108,7 +108,7 @@ cues: list ของ `{"t": วินาที, "type": "appear|scene_cut|...", 
 | Freesound ดาวน์โหลดไม่ได้ (403) | ใช้ sfx ใน skill `sound-effects` / HyperFrames; ห้ามพยายามเลี่ยงการบล็อก |
 | raw.githubusercontent / github raw 403 | ดึงผ่าน npm (`@fontsource/*`) หรือ `npx skills add` |
 | ภาษาไทยไม่ออกเสียง | `eleven_multilingual_v2` ไม่รองรับไทย ใช้ `eleven_v3`/`v4` |
-| เสียงยาวเกิน | silenceremove ก่อน แล้ว atempo ≤1.12 ไม่ตัดบททิ้งโดยไม่บอก |
+| เสียงยาวเกิน | knowledge: ค่าล็อก (ตัดช่วงหยุด ≤0.2 วิ + atempo 1.2 ใน `vo_finish.sh` จาก look.json) ห้ามเร่งเกินนั้น ยาวเกินให้ตัดบทแล้วบอก; ช่องอื่น atempo ≤1.12 ไม่ตัดบททิ้งโดยไม่บอก |
 | skill `sound-effects` ตัด/ทับเสียงพากย์ | ใช้ `tools/sound_pass_vo.py --voice ... --duck-db ...` |
 | node fetch ไม่ผ่าน proxy | ใช้ curl ในสคริปต์ |
 | pubmed / pmc / plos / jamendo.com (หน้าไลเซนส์) โดนบล็อก | ยืนยันจากบทคัดย่อ/แหล่งรอง และบอกผู้ใช้; ขอเพิ่ม host เฉพาะเมื่อผู้ใช้ตกลง |

@@ -309,7 +309,7 @@ def test_hard_cuts_inside_a_beat_and_zoom_punch_on_key_words(tmp_path):
 def test_motion_v38_library(tmp_path):
     """dev v3.8 (user 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ"): word-by-word captions, fx events from
     episode.json (focus / counter / sticker / shake), split screen, 2.5D parallax on every still, fx set from look.json."""
-    look = {**LOOK_A, 'transition': 'iris',
+    look = {**LOOK_A, 'transition': 'iris', 'caption': 'stroke',
             'fx': {'text': 'typewriter', 'hit': 'slam', 'impact': 'glitch', 'cut': ['kick', 'whip'], 'ramp': 'on', 'beat': 'edge', 'sticker': 'tag'}}
     ep = {'plates': {**json.loads((FIX / 'episode.json').read_text())['plates'],
                      'share': {'split': ['assets/b-v.mp4', 'assets/still.jpg'], 'labels': ['หนู', 'คน']},
@@ -324,7 +324,8 @@ def test_motion_v38_library(tmp_path):
     assert r.returncode == 0, r.stderr
     page = (video / 'index.html').read_text()
     data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
-    assert data['fx']['text'][0] == 'typewriter' and len(set(data['fx']['text'])) == 3 and data['fx']['impact'] == 'glitch'
+    assert data['fx']['text'][0] == 'typewriter' and 2 <= len(set(data['fx']['text'])) <= 3 and data['fx']['impact'] == 'glitch'
+    assert data['fx']['hit'][0] != data['fx']['text'][0]
     assert len({tuple(x) for x in data['capStyle']}) >= 2          # word motion changes from shot to shot in one clip
     assert [e['do'] for e in data['events']] == ['focus', 'counter', 'sticker', 'shake']
     assert all(a['t'] <= b['t'] for a, b in zip(data['events'], data['events'][1:]))
@@ -354,3 +355,29 @@ def test_density_warns_on_empty_long_shot(tmp_path):
     r = build(video)
     assert r.returncode == 0
     assert 'is a still with no fx event' in r.stderr and 'fx events in' in r.stderr
+
+
+def test_v38_r3_variety_rules(tmp_path):
+    """review v3.8-B: box captions never typewriter (empty box), strong words move unlike the rest, a year counter does not
+    roll through fake years, framed shots <= 3 / >= 3 apart / never the same picture twice, sticker spots rotate."""
+    plates = json.loads((FIX / 'episode.json').read_text())['plates']
+    plates = {k: (v if v != 'assets/b-v.mp4' or k == 'setup' else 'assets/c-v.mp4') for k, v in plates.items()}
+    ep = {'plates': plates,
+          'fx': [{'at': 'ช่วงอธิบาย', 'do': 'counter', 'to': 2020, 'from': 1990, 'label': 'ปี'},
+                 {'at': '*ค้างภาพ*', 'do': 'sticker', 'icon': 'flame'}, {'at': 'หักมุม', 'do': 'sticker', 'icon': 'star'}]}
+    look = {**LOOK_A, 'caption': 'box', 'fx': {'text': ['typewriter', 'slam'], 'hit': ['slam'], 'impact': 'shake',
+            'cut': ['kick'], 'ramp': 'off', 'beat': 'pulse', 'sticker': ['badge', 'tag'], 'camera': 'mixed', 'frame': 'polaroid'}}
+    proj, video = project(tmp_path / 'a', look, episode=ep)
+    r = build(video)
+    assert r.returncode == 0, r.stderr
+    page = (video / 'index.html').read_text()
+    data = json.loads(re.search(r'const D=(\{.*?\}), DUR=', page).group(1))
+    assert 'typewriter' not in data['fx']['text'] and data['fx']['hit'][0] != data['fx']['text'][0]
+    ctr = next(e for e in data['events'] if e['do'] == 'counter')
+    assert ctr['from'] == 2020 and 'looks like a year' in r.stderr
+    fr = [s for s in data['sc'] if s['framed']]
+    assert 1 <= len(fr) <= 3
+    idx = [i for i, s in enumerate(data['sc']) if s['framed']]
+    assert all(b - a >= 3 for a, b in zip(idx, idx[1:]))
+    spots = re.findall(r'class="stk sty-\w+" id="fx\d" style="left:(\d+)px;top:(\d+)px"', page)
+    assert len(spots) == 2 and spots[0] != spots[1]                       # default sticker spots rotate

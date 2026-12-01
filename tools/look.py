@@ -334,7 +334,9 @@ def style_of(look, dim):
     if not dim.startswith('fx.'):
         return look.get(dim)
     v = (look.get('fx') or {}).get(dim[3:])
-    return v[0] if isinstance(v, list) and v else v
+    # the whole set that rotates in the clip counts, not only its first value (review v3.8-B: [a,b,c] vs [b,c,a] are the
+    # same three stickers to a viewer); cut keeps its order-free set too
+    return tuple(sorted(v)) if isinstance(v, list) else v
 
 
 def style_diff(a, b):
@@ -364,13 +366,24 @@ def pick_fx(cat, project, rec, pins):
             out[slot] = v.split('/') if slot == 'cut' else v
             continue
         rank = sorted(opts, key=lambda o: (-age(slot, o), hashlib.sha256(f'{project.name}|fx|{slot}|{o}'.encode()).hexdigest()))
+        hn = int(hashlib.sha256(f'{project.name}|fxn|{slot}'.encode()).hexdigest(), 16)
         if slot == 'cut':
-            n = 2 + int(hashlib.sha256(f'{project.name}|fxn'.encode()).hexdigest(), 16) % 2
+            n = 2 + hn % 2
             pick_ = [o for o in rank if o not in (prev.get('cut') or [])[:1]][:n]
             out[slot] = pick_ if len(pick_) == n else rank[:n]
+        elif slot in MIX:                                   # a subset rotates inside the clip; its SIZE differs per episode
+            lo, hi = MIX[slot]
+            n = min(len(rank), lo + hn % (hi - lo + 1))
+            out[slot] = rank[:n]
         else:
             out[slot] = next((o for o in rank if o != prev.get(slot)), rank[0])
+    if out.get('text') and out.get('hit') and out['hit'][0] == out['text'][0]:     # strong words move differently
+        out['hit'] = out['hit'][1:] + out['hit'][:1] if len(out['hit']) > 1 else \
+            [next(o for o in cat['fx']['hit'] if not o.startswith('_') and o not in out['text'])]
     return out
+
+
+MIX = {'text': (2, 3), 'hit': (1, 2), 'sticker': (1, 3)}     # = templates/brainrot-v3/build_index.py MIX_SLOTS
 
 
 def pick(root, project, pins, use_git=True):

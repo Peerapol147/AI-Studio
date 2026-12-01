@@ -47,4 +47,4 @@ short กับ long จากหัวข้อเดียวกัน: ทำ
 ## ด่าน v3.8 (2026-11-30 หลังห้องตรวจเข้มตอนทะเลทราย)
 - หลัง research ก่อนเขียนบท: `python3 tools/review_gate.py topic <project>` (ตัวเลขว้าวหน่วยไทย ✅ + เดิมพัน + ภาพจริง ≥3)
 - ก่อนส่งผู้ใช้: `python3 tools/review_gate.py final <project> <mp4>` (reviewer ตรวจไฟล์นี้จริง sha256 ตรง, รอบคนดู Gen Z 6 ข้อ, เทียบ palmaris, ผลตรวจ: ผ่าน, ผู้กำกับไม่ลดระดับเอง)
-- ภาพนิ่ง/แผนภาพ ≤3 วิติดกัน ≤25% ของคลิป (`tools/pacing.py`, `tools/contact_sheet.py`); เพลง 110-140 BPM (`tools/beats.py`) ต่ำกว่าพูด 19 LU
+- ภาพนิ่ง/แผนภาพ ≤3 วิติดกัน ≤25% ของคลิป (`tools/pacing.py`, `tools/contact_sheet.py`); เพลง 110-140 BPM (`tools/beats.py`) ต่ำกว่าพูด 16 LU (duck 5 dB)

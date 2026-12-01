@@ -362,3 +362,13 @@ def test_style_differs_from_last_three_in_3_ways(tmp_path):
     (last / 'look.json').write_text(json.dumps(copy))
     res = run('check', last, '--no-git')
     assert res.returncode == 1 and 'in only 0 of 11 ways' in res.stdout and 'colour and font do not count' in res.stdout, res.stdout
+
+
+def test_style_diff_compares_whole_sets():
+    """review v3.8-B: stickers [badge, burst, tag] vs [burst, tag, badge] look the same to a viewer -> not a difference."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import look
+    a = {'fx': {'sticker': ['badge', 'burst', 'tag'], 'text': ['pop', 'slam'], 'cut': ['kick', 'blur']}}
+    b = {'fx': {'sticker': ['burst', 'tag', 'badge'], 'text': ['pop', 'bounce'], 'cut': ['blur', 'kick']}}
+    d = look.style_diff(a, b)
+    assert 'fx.sticker' not in d and 'fx.cut' not in d and 'fx.text' in d

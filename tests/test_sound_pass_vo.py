@@ -46,10 +46,11 @@ def test_mix_and_report_from_other_checkout(tmp_path):
         assert (out / f).stat().st_size > 0, f
     assert 'FINAL after.mp4' in (out / 'SOUND.md').read_text()
     rep = (out / 'SOUND.md').read_text()
-    # dev v3.8: the bed sits 19 LU under the voice whatever the master (was a fixed -24 dB), ducked 8 dB
-    assert 'Music normalised to the voice' in rep and '19 LU under the voice' in rep and 'ducked 8 dB' in rep
+    # dev v3.8 r3: the bed sits 16 LU under the voice whatever the master (was a fixed -24 dB), ducked 5 dB
+    assert 'Music normalised to the voice' in rep and '16 LU under the voice' in rep and 'ducked 5 dB' in rep
+    assert 'Music ducked' in rep and 'of the time' in rep
     m = re.search(r'= ([\d.]+) LU under the voice\.', rep)
-    assert m and 17 <= float(m.group(1)) <= 21, rep
+    assert m and 14 <= float(m.group(1)) <= 18, rep
     assert 'Voice loudness' in rep and 'WARN voice is' in rep    # the synthetic voice is ~-13 LUFS, not -18
 
 

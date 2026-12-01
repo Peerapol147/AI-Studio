@@ -133,7 +133,6 @@ def final(project, mp4):
     elif verdicts[-1] != 'ผ่าน':          # the LAST round counts, and "ผ่านไม่ได้" is not "ผ่าน" (review v3.8-B 🔴)
         errs.append(f'review.md last verdict is "ผลตรวจ: {verdicts[-1]}", not "ผลตรวจ: ผ่าน"')
     # a 🔴 still open in the reviewer's own table cannot ship under a pass
-    last = text[text.rfind('\n## '):] if '\n## ' in text else text
     open_red = [l.strip() for l in text.splitlines() if l.strip().startswith('|') and '🔴' in l and not OPEN_RED.search(l)]
     if open_red:
         errs.append(f'review.md has {len(open_red)} 🔴 row(s) not marked แก้แล้ว/✅: {open_red[0][:80]}')

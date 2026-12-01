@@ -76,7 +76,7 @@ for axis in ('palette', 'font', 'caption', 'opening', 'cover', 'transition'):
         raise SystemExit(f'look.json {axis}={LOOK.get(axis)!r} not in templates/looks/looks.json')
 PAL, FONT = CAT['palette'][LOOK['palette']], CAT['font'][LOOK['font']]
 FX_SLOTS = ('text', 'hit', 'impact', 'cut', 'ramp', 'beat', 'sticker', 'camera', 'frame')
-MIX_SLOTS = {'text': 3, 'hit': 2, 'sticker': 3}   # rotated inside ONE clip (per shot / per event); [0] = the look's own
+MIX_SLOTS = {'text': (2, 3), 'hit': (1, 2), 'sticker': (1, 3)}   # how many rotate inside ONE clip, drawn per episode
 
 
 def fx_opts(slot):
@@ -100,11 +100,22 @@ def fx_of(look):
         bad = [x for x in vals if x not in opts]
         if bad or not vals:
             raise SystemExit(f'look.json fx.{slot}={v!r} not in templates/looks/looks.json fx.{slot} ({", ".join(opts)})')
-        if slot in MIX_SLOTS:       # user 2026-11-30 "รวมโมชั่นหลายๆแบบในคลิปเดียว": the look's value first, then the others
-            vals = list(dict.fromkeys(vals + [o for o in sorted(opts, key=lambda o: hashlib.sha256(f'{h}{slot}{o}'.encode()).hexdigest())]))
-            out[slot] = vals[:MIX_SLOTS[slot]]
+        if slot in MIX_SLOTS:       # user 2026-11-30 "รวมโมชั่นหลายๆแบบในคลิปเดียว": the look's value first, then others
+            if isinstance(v, list):                 # look.py pick writes the episode's own subset: use it as is
+                out[slot] = list(dict.fromkeys(vals))
+            else:                                   # how MANY rotate also differs per episode (review v3.8-B: all 3 every time)
+                lo, hi = MIX_SLOTS[slot]
+                n = lo + (h >> (3 * i + 40)) % (hi - lo + 1)
+                vals = list(dict.fromkeys(vals + sorted(opts, key=lambda o: hashlib.sha256(f'{h}{slot}{o}'.encode()).hexdigest())))
+                out[slot] = vals[:n]
         else:
             out[slot] = list(dict.fromkeys(vals)) if slot == 'cut' else v
+    if look.get('caption') == 'box':                # typewriter reserves the whole word box before its letters (empty box)
+        out['text'] = [x for x in out['text'] if x != 'typewriter'] or ['pop']
+    if out['hit'][0] == out['text'][0]:             # a strong word must move differently from the others
+        rest = [o for o in fx_opts('hit') if o != out['text'][0]]
+        out['hit'] = list(dict.fromkeys([x for x in out['hit'] if x != out['text'][0]] + rest))[:max(1, len(out['hit']))]
+    out['_seed'] = h % 9973                         # per-episode rhythm: where frames / stickers / camera cycle start
     return out
 
 
@@ -231,13 +242,35 @@ def cam_mode(i, beat):
     if beat in ('hook', 'loop'):
         return 'push'
     cyc = CAM_CYCLE[FX['camera']]
-    return cyc[i % len(cyc)]
+    return cyc[(i + FX['_seed']) % len(cyc)]       # the cycle starts at a different move per episode
+
+
+FRAME_MAX, FRAME_GAP = 3, 3
+
+
+def frame_plan():
+    """Shot ids that sit in a frame (card / polaroid / tv): <= FRAME_MAX a clip, >= FRAME_GAP shots apart, never the same
+    picture twice in a frame, positions drawn per episode (review v3.8-B: every 3rd shot = 6 polaroids, 3 of one skin)."""
+    if FX['frame'] == 'full':
+        return set()
+    cands = []
+    for i, s in enumerate(SHOTS):
+        pl = plate_of(PLATES[s['id']]) if s['beat'] != 'loop' else None
+        if not pl or pl['split'] or pl['src'] == 'graphic' or s['beat'] in ('hook', 'loop', 'cta'):
+            continue
+        cands.append((hashlib.sha256(f"{FX['_seed']}|{s['id']}".encode()).hexdigest(), i, s['id'], pl['src']))
+    chosen, srcs = [], set()
+    for _, i, sid, src in sorted(cands):
+        if len(chosen) >= FRAME_MAX:
+            break
+        if src in srcs or any(abs(i - j) < FRAME_GAP for j, _ in chosen):
+            continue
+        chosen.append((i, sid)); srcs.add(src)
+    return {sid for _, sid in chosen}
 
 
 def framed(i, s, kind):
-    """Every 3rd hard-cut shot of the body sits in a frame (card / polaroid / tv) over the look's backdrop."""
-    return (FX['frame'] != 'full' and s['beat'] not in ('hook', 'loop', 'cta') and kind in ('video', 'still')
-            and i % 3 == 1)
+    return kind in ('video', 'still') and s['id'] in FRAMED
 
 
 def cut_kind(i, s, prev):
@@ -331,6 +364,10 @@ def events(ep_fx, caps_tok, dur, icons_have):
                 icons_have.append(e['icon'])
         if do == 'counter' and not isinstance(e.get('to'), (int, float)):
             raise SystemExit(f'counter {e!r}: needs a number "to" (from research.md, Thai units: °C, บาท, กม.)')
+        if do == 'counter' and isinstance(e['to'], int) and 1800 <= e['to'] <= 2100 and e.get('from', e['to']) != e['to']:
+            print(f'WARN counter to {e["to"]} looks like a year: it lands without rolling through years that never happened '
+                  '(review v3.8-B: 2005 -> 2017 -> 2020)', file=sys.stderr)
+            ev['from'] = e['to']; ev['group'] = False
         out.append(ev)
     return sorted(out, key=lambda x: x['t'])
 
@@ -584,6 +621,7 @@ def icons():
     return '\n'.join(out)
 
 
+FRAMED = frame_plan()
 SCENES, SC = scenes()
 ICONS_USED = list(EP.get('icons', []))
 EVENTS = events(EP.get('fx'), CAP_TOK, DUR, ICONS_USED)
@@ -618,6 +656,9 @@ DATA = {'dur': DUR, 'capt': capt, 'sc': SC, 'hookEnd': HOOK_END, 'capStyle': cap
         'beats': BEATS, 'look': {k: LOOK[k] for k in ('palette', 'font', 'caption', 'opening', 'cover', 'transition')}}
 
 
+STK_SPOTS = [(0.76, 0.27), (0.24, 0.28), (0.78, 0.45), (0.22, 0.44)]   # clear of title (hook) and caption band (Y 55-73 %)
+
+
 def fx_html():
     """Overlay layer above the picture, below title/captions: focus dim + ring, counters, stickers, glitch bars."""
     out = ['<div id="fxl" data-layout-allow-overflow data-layout-allow-overlap>',
@@ -636,7 +677,8 @@ def fx_html():
             out.append(f'<div class="ctr" id="fx{i}" style="top:{y:.0f}px"><div class="ctr-num"><b id="cn{i}">'
                        f'{html.escape(str(e.get("from", 0)))}</b><small>{html.escape(e.get("suffix", ""))}</small></div>{lab}</div>')
         elif e['do'] == 'sticker':
-            x, y = float(e.get('x', 0.76)) * 1080, float(e.get('y', 0.3)) * 1920
+            sx, sy = STK_SPOTS[(n_stk + FX['_seed']) % len(STK_SPOTS)]   # not always top-right (review v3.8-B)
+            x, y = float(e.get('x', sx)) * 1080, float(e.get('y', sy)) * 1920
             if e.get('icon'):
                 body = f'<div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-{html.escape(e["icon"])}"/></svg></div>'
             else:
