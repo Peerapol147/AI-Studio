@@ -15,14 +15,14 @@ FONTS = os.path.join(H, "..", "graphics", "assets", "fonts")
 W, HH = 1280, 720
 
 COVERS = [
-    {"id": "a", "layout": "hero", "hero": "S11g", "crop": [700, 120, 1280, 700], "bg": ["S26"], "grade": "teal-orange",
+    {"id": "a", "layout": "hero", "hero": "S33", "crop": [100, 235, 955, 795], "bg": ["S26"], "grade": "teal-orange",
      "draft": "Kodak คิดกล้องดิจิทัลเองแต่กลับล้มละลายเพราะมัน",
-     "lines": ["Kodak คิดได้ก่อน", "แต่ไม่กล้าใช้"], "tag": "กล้องดิจิทัล", "badge": "รู้ไหม?",
-     "hero_box": [640, 80, 620, 600], "arrow": {"from": [610, 220], "to": [790, 330]}},
+     "lines": ["Kodak คิดได้ก่อน", "แต่ไม่กล้าใช้"], "tag": "เรื่องจริง", "badge": "รู้ไหม?",
+     "hero_box": [700, 170, 560, 470], "arrow": {"from": [470, 140], "to": [790, 300]}},
     {"id": "b", "layout": "split", "hero": "S20b", "bg": ["S27", "S26"], "grade": "warm-cold",
      "draft": "ฟิล์มทำให้ Kodak รวยแล้วก็ทำให้ล้ม",
      "lines": ["รวยมาร้อยปี", "เจ๊งเพราะไม่กล้าทิ้ง"], "tag": "Kodak", "badge": "รู้ไหม?",
-     "crop": [714, 30, 1110, 598], "key": True, "hero_box": [680, 110, 600, 610], "arrow": {"from": [560, 480], "to": [755, 380]}},
+     "crop": [714, 30, 1110, 598], "key": True, "hero_box": [720, 110, 560, 610], "arrow": {"from": [470, 140], "to": [800, 300]}},
 ]
 
 
@@ -156,8 +156,8 @@ def html(c, bgpath):
 *{{margin:0;padding:0;box-sizing:border-box}}body{{width:1280px;height:720px;overflow:hidden;font-family:Mitr;font-weight:700}}
 .bg{{position:absolute;inset:0;width:1280px;height:720px}}
 .box{{position:absolute;left:52px;padding:6px 26px 14px;line-height:1.3;transform:rotate(-4deg);box-shadow:0 12px 30px rgba(0,0,0,.55)}}
-#l1{{top:250px;background:#F5B700;color:#141110;font-size:96px}}
-#l2{{top:400px;left:70px;background:#fff;color:#141110;font-size:84px;transform:rotate(-2deg)}}
+#l1{{top:250px;background:#F5B700;color:#141110;font-size:84px;white-space:nowrap}}
+#l2{{top:395px;left:70px;background:#fff;color:#141110;font-size:72px;transform:rotate(-2deg);white-space:nowrap}}
 #badge{{position:absolute;left:46px;top:46px;background:#E0352B;color:#fff;font-size:44px;padding:4px 24px 10px;border-radius:14px;transform:rotate(-6deg)}}
 #tag{{position:absolute;left:60px;top:590px;color:#F4EBDD;font-size:46px;padding:2px 20px 8px;border:5px solid #F5B700;border-radius:12px;background:rgba(20,17,16,.55)}}
 </style></head><body>
@@ -168,6 +168,17 @@ def html(c, bgpath):
 <svg style="position:absolute;left:0;top:0" width="1280" height="720"><defs><marker id="h" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F5B700"/></marker></defs>
 <path d="M{fx} {fy} Q{mx} {my} {tx} {ty}" fill="none" stroke="#F5B700" stroke-width="13" stroke-linecap="round" marker-end="url(#h)" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))"/></svg>
 </body></html>"""
+
+
+# ข้อความต้องไม่ชนตัวเด่น/ลูกศร/ขอบ: ย่อฟอนต์จนพอดีคอลัมน์ซ้าย (≤ ขอบตัวเด่น - 20px) แล้วตรวจ
+CHECKJS = """const CHECK=(hero)=>{const hx=hero[0]-20;const R=id=>document.getElementById(id).getBoundingClientRect();
+for(const id of ['l1','l2']){const el=document.getElementById(id);let f=parseFloat(getComputedStyle(el).fontSize);while(R(id).right>hx&&f>40){f-=2;el.style.fontSize=f+'px';}}
+const boxes=['l1','l2','badge','tag'].map(id=>[id,R(id)]);const err=[];
+const H={left:hero[0],top:hero[1],right:hero[0]+hero[2],bottom:hero[1]+hero[3]};
+const hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+for(const [id,r] of boxes){if(hit(r,H))err.push(id+' ชนตัวเด่น');if(r.right>1280||r.left<0||r.bottom>720||r.top<0)err.push(id+' ล้นขอบ');}
+const P=document.querySelector('svg path');const L=P.getTotalLength();for(let i=0;i<=60;i++){const q=P.getPointAtLength(L*i/60);for(const [id,r] of boxes){if(q.x>r.left-6&&q.x<r.right+6&&q.y>r.top-6&&q.y<r.bottom+6){err.push('ลูกศรทับ '+id);break;}}}
+return {fontsize:[R('l1').right,R('l2').right],errors:[...new Set(err)]};};"""
 
 
 def main():
@@ -185,8 +196,8 @@ def main():
         open(hp, "w", encoding="utf-8").write(html(c, bp))
         shots.append((hp, os.path.join(H, f"cover-{c['id']}.png")))
         meta.append({**c, "hero_px": box, "file": f"cover-{c['id']}.png", "edge_checked": False})
-    js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});" + \
-         "".join(f"await p.goto('file://{a}');await p.waitForTimeout(400);await p.screenshot({{path:'{o}'}});" for a, o in shots) + "await b.close();})();"
+    js = CHECKJS + "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});" + \
+         "".join(f"await p.goto('file://{a}');await p.waitForTimeout(400);console.log('{os.path.basename(o)}',JSON.stringify(await p.evaluate(CHECK,{json.dumps(m['hero_px'])})));await p.screenshot({{path:'{o}'}});" for (a, o), m in zip(shots, meta)) + "await b.close();})();"
     subprocess.run(["node", "-e", js], check=True)
     ims = [Image.open(o) for _, o in shots]
     if ims:
