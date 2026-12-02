@@ -1,6 +1,6 @@
 {
  "grade": "hue=s=0,eq=contrast=1.16:brightness=0.01",
- "_note": "look mono-yellow = high contrast black and white. hook: pixabay-1146277 instead of 2399974 (2399974 shows a club crest + Puma/Nike logos). sit/press: Converse patch blurred (delogo). press = the sit photo zoomed on the crossed legs (movie= re-crop of the same file, 2600 px high, centre x 830 / y 260 of the original). standup: line drawing on white, negated (dark field like the rest of the mono look). english: re-cropped to the left edge (pin heads, movie= of the same file). fire/doctor: contrast; numb: unsharp (soft original). nerve overlay: video/assets/nerve-w.png = ffmpeg -i assets/footage/pixabay-7485672.png -vf \"format=rgba,lutrgb=r=255:g=255:b=255\" (lines turned white, alpha kept).",
+ "_note": "look mono-yellow = high contrast black and white. hook: pixabay-1146277 (2399974 had a club crest + Puma/Nike logos). round 2 (review f8ef8cd): blame = 35461 (354150 was AI), kneel = 1235277, toilet = 1037251 (frog on a toilet; re-cropped onto the figure with movie=), wobble = 192850 full frame (a tighter crop lost the walker: he crosses the frame; snow stays). sit/press: Converse patch blurred (delogo); press = the sit photo zoomed on the crossed legs (movie= re-crop). nerve: footage.json says 7485672.png = the white-line overlay (video/assets/nerve-w.png = ffmpeg -i assets/footage/pixabay-7485672.png -vf \"format=rgba,lutrgb=r=255:g=255:b=255\") over this neuron plate. standup: negated line drawing. english: left-edge crop (pin heads). fire/doctor/signal/numb/cta/count: contrast/unsharp (contact_sheet murky).",
  "plates": {
   "hook": {
    "src": "assets/footage/pixabay-1146277.jpg",
@@ -8,9 +8,10 @@
    "size": "full"
   },
   "blame": {
-   "src": "assets/footage/pixabay-354150.mp4",
-   "ss": 0.5,
-   "size": "full"
+   "src": "assets/footage/pixabay-35461.mp4",
+   "ss": 2.0,
+   "size": "full",
+   "vf": "eq=brightness=0.2:contrast=1.9:gamma=1.9,unsharp=7:7:1.6"
   },
   "culprit": {
    "src": "assets/footage/pixabay-3135710.jpg",
@@ -18,14 +19,15 @@
    "size": "full"
   },
   "kneel": {
-   "src": "assets/footage/pixabay-7010908.jpg",
+   "src": "assets/footage/pixabay-1235277.jpg",
    "ss": 0,
    "size": "full"
   },
   "toilet": {
-   "src": "assets/footage/pixabay-6345728.jpg",
+   "src": "assets/footage/pixabay-1037251.jpg",
    "ss": 0,
-   "size": "full"
+   "size": "full",
+   "vf": "null[a];movie=assets/footage/pixabay-1037251.jpg,scale=-1:1920,crop=1080:1920:1246:0[b];[a][b]overlay=0:0"
   },
   "wobble": {
    "src": "assets/footage/pixabay-192850.mp4",
@@ -46,13 +48,15 @@
   "partly": {
    "src": "assets/footage/pixabay-57691.mp4",
    "ss": 8,
-   "size": "full"
+   "size": "full",
+   "vf": "eq=contrast=1.35,unsharp=7:7:1.2"
   },
   "nerve": {
    "src": "assets/footage/pixabay-362487.mp4",
    "ss": 16,
    "size": "full",
-   "vf": "eq=brightness=-0.1"
+   "vf": "eq=brightness=-0.1",
+   "overlay": "assets/footage/pixabay-7485672.png"
   },
   "signal": {
    "src": "assets/footage/pixabay-362487.mp4",

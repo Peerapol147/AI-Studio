@@ -64,7 +64,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 %%FXCSS%%
 /* ---- EPISODE CSS (editor adds the episode's own graphics styles here) ---- */
 /* numb: chunky caption outline (caption prompt) */
-.cap-stroke .cap>span{-webkit-text-stroke:24px #000}
+.cap-stroke .cap>span{-webkit-text-stroke:0;z-index:1}
+.cap-stroke .cap>span.ol{-webkit-text-stroke:24px #000;paint-order:stroke fill;color:#000;z-index:0}
+.cap-stroke .cap>span.ol em{color:#000}
+.cap>span,.stmp .lab,#pt .lab,.lab,.ctr-num{font-family:var(--font),sans-serif}
 /* numb: second title line = pink emphasis stamp (user caption prompt) */
 .op-midstory #title .tl:nth-of-type(2){background:var(--accent2);color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;
   box-shadow:0 0 0 8px var(--ink);transform:rotate(-4deg);padding:.12em 44px .02em}
@@ -85,6 +88,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 </style></head><body>
 <div id="root" class="%%CAPSTYLE%% %%OPENING%%" data-composition-id="main" data-start="0" data-duration="%%DUR%%" data-width="1080" data-height="1920"
  data-motion-blur="on" data-motion-blur-events="on">
+<div id="fontwarm" aria-hidden="true" style="position:absolute;left:-4000px;top:0;white-space:nowrap;font-family:Kanit"><b style="font-weight:400">0123456789 abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ ?!./% กขค่้</b><b style="font-weight:700">0123456789 abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ ?!./% กขค่้</b><b style="font-weight:900">0123456789 abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ ?!./% กขค่้</b></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 %%ICONS%%
 <!-- v3.8 RGB split (glitch): red and green/blue channels pushed apart, dx set per frame by fx.js -->
@@ -104,7 +108,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <!-- captions/title: motion blur off (review round 5: moving words left a doubled ghost "ไม่ได้ ไม่ได้", 15.4 s) -->
 <!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
 <div id="nv" data-layout-allow-overflow data-layout-allow-overlap><img src="assets/nerve-w.png" alt=""/><svg width="1080" height="1920" viewBox="0 0 1080 1920"><polyline id="nv-p0" points="398,1636 376,1351 354,1044 332,694 409,344 441,256" pathLength="100"/><polyline id="nv-p1" points="803,1636 759,1351 715,1044 628,694 540,366 441,256" pathLength="100"/><circle id="nv-d00" r="22"/><circle id="nv-d01" r="22"/><circle id="nv-d02" r="22"/><circle id="nv-d10" r="22"/><circle id="nv-d11" r="22"/><circle id="nv-d12" r="22"/></svg></div>
-<div id="pt" data-layout-allow-overflow data-layout-allow-overlap><div class="str"></div><div class="pin"></div><div class="lab">pins and needles</div></div>
+<div id="pt" data-layout-allow-overflow data-layout-allow-overlap><div class="str"></div><div class="pin"></div><div class="lab">ชื่อเล่นฝรั่ง</div></div>
 <div id="flash"></div>
 </div>
 </div>
@@ -194,6 +198,7 @@ function captions(t){
   capEls[i].style.opacity=f2(fade);
   const tr=`translateY(${f2(16*(1-a))}px) scale(${(0.94+0.06*a).toFixed(4)})`;   // near-constant size (review round 4)
   capEls[i].style.transform=BOX?`translateX(-50%) ${tr}`:tr;
+  const ol=capEls[i].nextElementSibling; if(ol&&ol.classList.contains('ol')){ ol.style.opacity=capEls[i].style.opacity; ol.style.transform=capEls[i].style.transform; }
   capWords(i,t);
 }
 // EPISODE MOTION: editor adds functions of t for the episode graphics and calls them in render()
@@ -227,7 +232,8 @@ const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(
 const tl=gsap.timeline({paused:true});
 tl.to(proxy,{t:%%DUR%%,duration:%%DUR%%,ease:'none'},0);
 render(0);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render(proxy._t));
+if(document.fonts){ ['400','700','900'].forEach(w=>{ document.fonts.load(`${w} 80px Kanit`,'0123456789 pins ก่'); });
+  document.fonts.ready.then(()=>render(proxy._t)); }
 window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
 })();
 </script>

@@ -693,7 +693,8 @@ DENS_WARN, DENS_RATE = density(SC, EVENTS, IMPACTS, DUR)
 for w in DENS_WARN:
     print('WARN', w, file=sys.stderr)
 VARS = {'--bg': PAL['bg'], '--bg2': PAL['bg2'], '--ink': PAL['ink'], '--text': PAL['text'], '--accent': PAL['accent'],
-        '--accent2': LOOK.get('accent2_override') or PAL['accent2'],   # numb: pink emphasis stamps (look.json accent2_override, user caption prompt) '--panel': PAL['panel'], '--paneltext': PAL['panel_text'], '--font': f"'{FONT['family']}'",
+        '--accent2': LOOK.get('accent2_override') or PAL['accent2'],   # numb: pink emphasis stamps (look.json accent2_override)
+        '--panel': PAL['panel'], '--paneltext': PAL['panel_text'], '--font': f"'{FONT['family']}'",
         '--tw': str(FONT['title_weight']), '--cw': str(FONT['cap_weight'])}
 music = LOOK.get('music_file')
 MUSIC = (f'<audio id="music" class="clip" data-start="0" data-duration="{DUR}" data-track-index="31" data-volume="0.1" '

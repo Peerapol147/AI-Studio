@@ -13,13 +13,13 @@ Music: "The Gallant Tailor - Funny theme 1" by Razvan Veina https://www.jamendo.
 - librosa tempo 117.2 BPM, beat period 0.512s. Kicks (<120 Hz) vs librosa grid: median offset +39 ms -> SHIFTED whole grid.
 - Music in-point 0.676s given (--music-start, tools/beats.py).
 - Music starts 0.676s into the track. Cut-to-beat error: 6.22s=201ms, 12.90s=225ms, 15.00s=213ms, 24.26s=169ms, 25.66s=228ms, 27.80s=224ms
-- Music ducked 99% of the time (duck 5 dB).
-- Music normalised to the voice: bed -48.2 -> -31.6 LUFS = 16 LU under the voice (-15.6 LUFS); effective bed -7.4 dB (masters differ: dev v3.8).
-- Voice vo-th.mp3 at 0 dB; music bed -7.4 dB, ducked 5 dB under the voice; SFX offset -3 dB.
-- Voice loudness -18.6 LUFS (mono file; target -18: tools/vo_finish.sh); in the stereo mix -15.6 LUFS; music bed -31.6 LUFS = 16.0 LU under the voice.
-- pass 1: gain +0.0 dB, limiter off -> -15.5 LUFS, true peak -1.6 dBFS
-- pass 2: gain +0.0 dB, limiter 0.54 -> -16.3 LUFS, true peak -5.2 dBFS
-- FINAL after.mp4: -16.3 LUFS integrated, true peak -5.2 dBFS. Mono downmix: -16.3 LUFS, peak -5.2 dBFS.
+- Music ducked 100% of the time (duck 5 dB).
+- Music normalised to the voice: bed -48.5 -> -31.0 LUFS = 16 LU under the voice (-15.0 LUFS); effective bed -6.5 dB (masters differ: dev v3.8).
+- Voice vo-th-softclip.wav at 0 dB; music bed -6.5 dB, ducked 5 dB under the voice; SFX offset -3 dB.
+- Voice loudness -18.0 LUFS (mono file; target -18: tools/vo_finish.sh); in the stereo mix -15.0 LUFS; music bed -31.0 LUFS = 16.0 LU under the voice.
+- pass 1: gain +0.0 dB, limiter off -> -14.9 LUFS, true peak -5.2 dBFS
+- pass 2: gain -1.1 dB, limiter off -> -16.0 LUFS, true peak -6.3 dBFS
+- FINAL after.mp4: -16.0 LUFS integrated, true peak -6.3 dBFS. Mono downmix: -16.0 LUFS, peak -6.3 dBFS.
 
 ## Cues
 - 0.98s movement -> kit/whoosh.ogg (start 0.913s, -27.0 dB)
@@ -73,11 +73,11 @@ Music: "The Gallant Tailor - Funny theme 1" by Razvan Veina https://www.jamendo.
 - 27.80s (reveal: impact punch) - check beat sync
 
 Not claiming it sounds good: listen to these.
-## Final export (editor, numb 2026-12-02) — what ships in renders/numb-th.mp4
-- The tool's pass 2 used alimiter limit=0.54 (~3.5 dB of limiting) to reach its -4 dBFS rule. The user heard distortion in an earlier clip and the director asked for no heavy limiter, true peak <= -1.5 dBTP, so that file (renders/sound-th/after.mp4) is NOT the delivery.
-- Delivery = the tool's own mix_raw.wav (same voice / -16 LU bed / 5 dB duck / --music-start 0.676 / sfx), gain -0.5 dB, **no limiter, no compressor**, AAC 320k 48 kHz, muxed on the final silent render:
-  ffmpeg -i renders/numb-th-silent.mp4 -i renders/sound-th/mix_raw.wav -map 0:v -map 1:a -c:v copy -af volume=-0.5dB -c:a aac -b:a 320k -ar 48000 -shortest renders/numb-th.mp4
-- Music: renders/tmp/music-jamendo-623907-fadein.wav = look.json music_file with a 0.25 s fade-in at the drop (afade st=0.676); the tool fades the last 0.6 s out.
-- Measured on the ENCODED MP4 (ffmpeg ebur128=peak=true):  I: -16.0 LUFS; LRA: 2.2 LU; Peak: -2.1 dBFS;
-- Ducking: attack 40 ms / release 350 ms is the tool's; with only 5 dB of duck and the voice's pauses cut to <= 0.2 s the bed sits ducked ~99% of the time (no audible pumping). Listen at 6.22, 12.90, 15.00, 25.66, 27.80 s.
-- SFX: bundled CC0 kit of the sound-effects skill only (pop/whoosh/tick/impact/glitch), no Mixkit. Cues: video/sound/cues-th.json (video/sound/make_cues.py = tools/fx_cues.py + this episode's stamps as pops + the reveal flash at 15.24 s).
+## Delivery (editor, round 2 after review f8ef8cd #8) — renders/numb-th.mp4
+- Voice peaks handled on the VOICE only, before the mix (no limiter anywhere, nothing applied to the music):
+  vo-th.mp3 -> acompressor threshold -24 dB ratio 4 attack 1 ms release 50 ms knee 6 -> -18 LUFS -> asoftclip tanh threshold 0.5
+  (touches 0.017 % of samples) -> -18 LUFS again = renders/tmp/vo-th-softclip.wav (voice peak -6.2 dBTP at -18 LUFS).
+- Music: look.json music_file with a 0.25 s fade-in at the drop (afade st=0.676), tool fade-out 0.6 s; --music-lu 16, --duck-db 5, --music-start 0.676 (beats.json).
+- The tool reached -16 LUFS with gain -1.1 dB, **limiter off** (pass 2 above); its after.mp4 audio is muxed (stream copy) on the final silent render.
+- Measured on the encoded MP4 (ffmpeg ebur128=peak=true): **I -16.0 LUFS, true peak -6.3 dBTP, LRA 1.1 LU**, AAC 48 kHz ~265 kb/s. Meets formula v3.8 (< -4) and the planning room (<= -1.5).
+- SFX: bundled CC0 kit of the sound-effects skill (no Mixkit); cues video/sound/cues-th.json from video/sound/make_cues.py.

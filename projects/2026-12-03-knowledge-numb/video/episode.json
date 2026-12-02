@@ -1,7 +1,7 @@
 {
  "title": [
   "ขาชาเพราะ*เลือด*?",
-  "ผิด!"
+  "ไม่ใช่แค่นั้น!"
  ],
  "kicker": null,
  "caps": [
@@ -107,7 +107,11 @@
   "brain": "assets/brain.mp4",
   "numb": {
    "src": "assets/numb.jpg",
-   "parallax": "off"
+   "parallax": [
+    0.45,
+    0.5,
+    0.6
+   ]
   },
   "standup": "assets/standup.mp4",
   "fire": "assets/fire.mp4",
@@ -131,11 +135,19 @@
   "doctor": "assets/doctor.mp4",
   "cta": {
    "src": "assets/cta.jpg",
-   "parallax": "off"
+   "parallax": [
+    0.5,
+    0.45,
+    0.6
+   ]
   },
   "count": {
    "src": "assets/count.jpg",
-   "parallax": "off"
+   "parallax": [
+    0.5,
+    0.4,
+    0.6
+   ]
   },
   "loop": {
    "src": "assets/hook.jpg",
@@ -146,14 +158,11 @@
    ]
   }
  },
- "icons": [
-  "toilet"
- ],
  "fx": [
   {
    "at": "อย่าเพิ่งโทษ *เลือด*นะ",
    "do": "stamp",
-   "label": "ผิดตัว!",
+   "label": "เดี๋ยวก่อน!",
    "x": 0.5,
    "y": 0.43,
    "dur": 0.5,
@@ -171,26 +180,18 @@
    "at": "นั่ง*พับเพียบ*",
    "do": "stamp",
    "label": "ท่ายอดฮิต",
-   "x": 0.36,
-   "y": 0.2,
+   "x": 0.68,
+   "y": 0.3,
    "dur": 0.62
-  },
-  {
-   "at": "นั่ง*ส้วม*เล่นมือถือ",
-   "do": "sticker",
-   "icon": "toilet",
-   "x": 0.76,
-   "y": 0.27,
-   "dur": 1.14
   },
   {
    "at": "นั่ง*ส้วม*เล่นมือถือ",
    "do": "stamp",
    "label": "ไถเพลิน",
-   "x": 0.3,
-   "y": 0.44,
+   "x": 0.5,
+   "y": 0.7,
    "dur": 0.8,
-   "rot": 6,
+   "rot": -6,
    "delay": 0.4
   },
   {

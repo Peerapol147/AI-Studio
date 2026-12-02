@@ -75,7 +75,10 @@ function overlays(t){
       el.style.transform=`translateY(${f2(10*Math.sin(u*3.6))}px) scale(${(a*(1-0.7*out)).toFixed(4)}) rotate(${f2(rot)}deg)`; } });
 }
 // kinetic captions: each word enters on its own spoken time with the look's text motion (hit words: fx.hit)
-const capWordEls=CAPT.map((_,i)=>[...$('c'+i).querySelectorAll('.w')].map(el=>({el,t:+el.dataset.t,hit:el.classList.contains('hit')})));
+// numb: a copy of every caption line carries the black outline behind all the fills (see index.html.tpl captions())
+CAPT.forEach((_,i)=>{ const sp=$('c'+i).querySelector('span'); const ol=sp.cloneNode(true); ol.classList.add('ol'); ol.setAttribute('aria-hidden','true'); sp.after(ol); });
+const capWordEls=CAPT.map((_,i)=>{ const twins=[...$('c'+i).querySelector('span.ol').querySelectorAll('.w')];
+  return [...$('c'+i).querySelector('span:not(.ol)').querySelectorAll('.w')].map((el,k)=>({el,tw:twins[k],t:+el.dataset.t,hit:el.classList.contains('hit')})); });
 // numb (user caption prompt): every word pops with a 6-frame (0.2 s @ 30 fps) scale overshoot, then holds at 1.0
 const backOut=(p,c)=>{p=clamp(p)-1; return 1+(c+1)*p*p*p+c*p*p;};
 function pop6(u,hit){ const p=u/0.2; if(p>=1) return {o:1,tf:'scale(1)'};
@@ -95,12 +98,13 @@ function capWords(i,t){
   capWordEls[i].forEach((w,k)=>{
     const u=t-(k===0?CAPT[i]:w.t)+0.03;
     // a word not spoken yet takes no room (box captions grew an empty tail: demo v3.8); the line grows word by word
-    if(u<0){ w.el.style.display='none'; return; }
+    if(u<0){ w.el.style.display='none'; if(w.tw) w.tw.style.display='none'; return; }
     w.el.style.display='';
     const m=wordMotion(w.hit?'pop6hit':'pop6',u);   // numb: one motion for every word (caption prompt)   // style rotates per shot
     const wig=w.hit?` rotate(${f2(u<0.2?-4*(1-u/0.2):0)}deg)`:'';
     w.el.style.opacity=f2(m.o); w.el.style.transform=(m.tf||'')+wig;
     w.el.style.clipPath=m.clip||''; w.el.style.filter=m.blur>0.3?`blur(${f2(m.blur)}px)`:'';
+    if(w.tw){ w.tw.style.display=''; w.tw.style.opacity=w.el.style.opacity; w.tw.style.transform=w.el.style.transform; }
   });
 }
 function fxRender(t){ camFx(t); overlays(t); }
