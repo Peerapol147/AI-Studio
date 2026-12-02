@@ -15,6 +15,9 @@ branch ของห้องวางแผน: `claude/content-strategy` (`git 
 - Showreel 15 วิ `session_016zMkaNzvSNuv7c6HHae6Q1` (claude/showreel-2026-12-02) v1 6/10 ส่งแล้ว, v2 เล่าอัปเดต long-v2 กำลังทำ
 - Short เหน็บชา `session_016zMkaRghQtw3hxG3DBqyad` (claude/ep-2026-12-03-numb) ผู้ใช้อนุมัติ; ซับสไตล์ใหม่ + ห้องตรวจอิสระก่อนส่ง
 - ห้องตรวจ long-v2 รอบ 2 กำลังตรวจ dev @ebdc244
+- **Short เหน็บชา เสร็จ** (29.2 วิ, ตรวจผ่าน 3 รอบ, ส่งผู้ใช้แล้ว; สรุป `projects/2026-12-03-knowledge-numb/HANDOFF-planning.md` บน claude/ep-2026-12-03-numb) — ผู้ใช้ "เพลงดังไปนิด" → ลด 3 dB (เพลง 19 LU ใต้เสียงพูด)
+- **คิวแก้สูตร Short รอบ dev ถัดไป (ต้องมีห้องตรวจ):** (1) formula-v3.8 มิกซ์เพลง 16 → ~19 LU ใต้เสียงพูด (ผู้ใช้สั่ง) (2) footage เช็ก Pixabay `isAiGenerated` ผ่าน API ทุกไฟล์ที่ใช้จริง (3) ข้อความบนจอ/ปกตรวจกับ research เท่าบท (4) ตรวจฟอนต์ตัวเลข/อังกฤษไม่ตกเป็น serif (5) คลังเพลง CC สำรอง (เพลง CC BY ที่ยืนยันแล้วใช้หมด; เหน็บชาซ้ำ The Gallant Tailor กับวอมแบต)
+- 2026-12-03 เพิ่ม host ใน env "Github": www.jamendo.com, api.jamendo.com, www.nhs.uk, www.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, www.ninds.nih.gov (pixabay.com/music 403 = Cloudflare ฝั่งเว็บ ไม่ใช่ proxy)
 - ✅ ลบชุด 2 บนเครื่องแล้ว (ห้อง Footage, 16.2 GB, RC12 sha ตรง FINAL ก่อนลบ) C: ว่าง 85 → 101 GB
 
 ## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
