@@ -1,0 +1,44 @@
+{
+  "template": "brainrot-v3",
+  "palette": "mono-yellow",
+  "font": "kanit",
+  "caption": "stroke",
+  "opening": "midstory",
+  "cover": "tilt",
+  "transition": "whip",
+  "music_mood": "quirky",
+  "voice": "liam",
+  "tts_model": "eleven_v3",
+  "atempo": 1.2,
+  "pause_max": 0.2,
+  "pause_db": -35,
+  "vo_lufs": -18,
+  "cover_palette": "ocean-teal",
+  "fx": {
+    "text": [
+      "slam",
+      "typewriter"
+    ],
+    "hit": [
+      "scalein"
+    ],
+    "impact": "punch",
+    "cut": [
+      "whip",
+      "glitch"
+    ],
+    "ramp": "off",
+    "beat": "edge",
+    "sticker": [
+      "burst",
+      "badge"
+    ],
+    "camera": "pan",
+    "frame": "full"
+  },
+  "music_file": null,
+  "cover_text": null,
+  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน",
+  "caption_spec": "ผู้ใช้สั่ง (ห้อง #5, 2026-12-02): Style: vertical social captions. 1080x1920, all content inside the middle 80% of the frame. Black #000 and white #fff with yellow #ffe600 for the one highlighted word per caption and pink #ff2e63 for emphasis stamps. Captions are 1 to 4 words, chunky with a thick outline, popping in on each beat with a 6 frame scale overshoot. The first second must work with the sound off.",
+  "accent2_override": "#FF2E63"
+}
