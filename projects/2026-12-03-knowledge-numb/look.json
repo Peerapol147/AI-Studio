@@ -40,5 +40,94 @@
   "cover_text": "ขาชาเพราะเลือด? ผิด!",
   "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน",
   "caption_spec": "ผู้ใช้สั่ง (ห้อง #5, 2026-12-02): Style: vertical social captions. 1080x1920, all content inside the middle 80% of the frame. Black #000 and white #fff with yellow #ffe600 for the one highlighted word per caption and pink #ff2e63 for emphasis stamps. Captions are 1 to 4 words, chunky with a thick outline, popping in on each beat with a 6 frame scale overshoot. The first second must work with the sound off.",
-  "accent2_override": "#FF2E63"
+  "accent2_override": "#FF2E63",
+  "covers": [
+    {
+      "id": "a",
+      "layout": "hero",
+      "lines": [
+        "ขาชา",
+        "*ไม่ใช่เลือด*"
+      ],
+      "draft": [
+        "อาการขาชา ไม่ได้เกิดจากเลือดไม่ไปเลี้ยง"
+      ],
+      "badge": "รู้ไหม?",
+      "tags": [
+        {
+          "text": "ประสาทโดนกด",
+          "tone": "white"
+        }
+      ],
+      "photos": {
+        "hero": "manfloor",
+        "bg": "blood"
+      },
+      "grade": "teal-orange",
+      "pos": {
+        "bg": "50% 50%",
+        "blur": 4,
+        "tags": [
+          {
+            "right": 50,
+            "top": 1560
+          }
+        ],
+        "arrow": {
+          "from": [
+            820,
+            1540
+          ],
+          "to": [
+            400,
+            1250
+          ],
+          "bend": -0.3
+        }
+      },
+      "edge_checked": true
+    },
+    {
+      "id": "b",
+      "layout": "zoom",
+      "lines": [
+        "ตัวการอยู่",
+        "*ตรงนี้*"
+      ],
+      "draft": [
+        "ตัวการจริงของอาการชา อยู่ตรงจุดที่ขาทับกัน"
+      ],
+      "badge": "นั่งไขว่ห้าง?",
+      "tags": [],
+      "photos": {
+        "hero": "crossleg",
+        "bg": "nerves",
+        "zoom": "crossleg"
+      },
+      "grade": "cold",
+      "pos": {
+        "bg": "50% 50%",
+        "ring": {
+          "left": 470,
+          "top": 1110,
+          "width": 420,
+          "height": 420
+        },
+        "zoom": "42% 53%",
+        "zoomScale": 2.2,
+        "arrow": {
+          "from": [
+            480,
+            1200
+          ],
+          "to": [
+            290,
+            1180
+          ],
+          "bend": 0.45
+        }
+      },
+      "edge_checked": true
+    }
+  ]
 }

@@ -1,0 +1,254 @@
+[
+ {
+  "t": 0.98,
+  "type": "movement",
+  "desc": "wipe into blame",
+  "gain": -24
+ },
+ {
+  "t": 1.44,
+  "type": "appear",
+  "desc": "sticker ผิดตัว!",
+  "gain": -18
+ },
+ {
+  "t": 2.0,
+  "type": "movement",
+  "desc": "zoom into culprit",
+  "gain": -24
+ },
+ {
+  "t": 2.66,
+  "type": "hover_or_small_ui",
+  "desc": "focus",
+  "gain": -20
+ },
+ {
+  "t": 3.6,
+  "type": "movement",
+  "desc": "whip into kneel",
+  "gain": -24
+ },
+ {
+  "t": 4.3,
+  "type": "movement",
+  "desc": "whip into toilet",
+  "gain": -24
+ },
+ {
+  "t": 4.78,
+  "type": "appear",
+  "desc": "sticker ไถเพลิน",
+  "gain": -18
+ },
+ {
+  "t": 5.52,
+  "type": "movement",
+  "desc": "cut accent whip",
+  "gain": -24
+ },
+ {
+  "t": 6.22,
+  "type": "reveal",
+  "desc": "shake",
+  "gain": -16
+ },
+ {
+  "t": 7.16,
+  "type": "error_or_tech",
+  "desc": "cut accent glitch",
+  "gain": -22
+ },
+ {
+  "t": 7.62,
+  "type": "movement",
+  "desc": "cut accent whip",
+  "gain": -24
+ },
+ {
+  "t": 8.48,
+  "type": "error_or_tech",
+  "desc": "cut accent glitch",
+  "gain": -22
+ },
+ {
+  "t": 9.18,
+  "type": "appear",
+  "desc": "sticker แค่ตัวรอง",
+  "gain": -18
+ },
+ {
+  "t": 9.92,
+  "type": "movement",
+  "desc": "zoom into nerve",
+  "gain": -24
+ },
+ {
+  "t": 10.5,
+  "type": "appear",
+  "desc": "sticker สายไฟของร่างกาย",
+  "gain": -18
+ },
+ {
+  "t": 11.1,
+  "type": "movement",
+  "desc": "cut accent whip",
+  "gain": -24
+ },
+ {
+  "t": 11.9,
+  "type": "movement",
+  "desc": "whip into fast",
+  "gain": -24
+ },
+ {
+  "t": 12.9,
+  "type": "reveal",
+  "desc": "impact punch",
+  "gain": -16
+ },
+ {
+  "t": 13.7,
+  "type": "movement",
+  "desc": "whip into sit",
+  "gain": -24
+ },
+ {
+  "t": 14.34,
+  "type": "movement",
+  "desc": "zoom into press",
+  "gain": -24
+ },
+ {
+  "t": 15.0,
+  "type": "reveal",
+  "desc": "impact punch",
+  "gain": -16
+ },
+ {
+  "t": 15.24,
+  "type": "appear",
+  "desc": "sticker กด!",
+  "gain": -18
+ },
+ {
+  "t": 15.9,
+  "type": "movement",
+  "desc": "zoom into brain",
+  "gain": -24
+ },
+ {
+  "t": 16.1,
+  "type": "error_or_tech",
+  "desc": "glitch",
+  "gain": -22
+ },
+ {
+  "t": 16.78,
+  "type": "error_or_tech",
+  "desc": "cut accent glitch",
+  "gain": -22
+ },
+ {
+  "t": 17.64,
+  "type": "movement",
+  "desc": "whip into standup",
+  "gain": -24
+ },
+ {
+  "t": 17.82,
+  "type": "appear",
+  "desc": "sticker ฟื้นแล้ว!",
+  "gain": -18
+ },
+ {
+  "t": 18.4,
+  "type": "appear",
+  "desc": "sticker สวิตช์เปิด",
+  "gain": -18
+ },
+ {
+  "t": 19.24,
+  "type": "movement",
+  "desc": "wipe into fire",
+  "gain": -24
+ },
+ {
+  "t": 20.2,
+  "type": "appear",
+  "desc": "sticker จี๊ดๆ!",
+  "gain": -18
+ },
+ {
+  "t": 20.92,
+  "type": "movement",
+  "desc": "whip into needle",
+  "gain": -24
+ },
+ {
+  "t": 21.16,
+  "type": "appear",
+  "desc": "sticker โอ๊ย!",
+  "gain": -18
+ },
+ {
+  "t": 21.8,
+  "type": "movement",
+  "desc": "slide into english",
+  "gain": -24
+ },
+ {
+  "t": 22.76,
+  "type": "hover_or_small_ui",
+  "desc": "focus",
+  "gain": -20
+ },
+ {
+  "t": 23.72,
+  "type": "movement",
+  "desc": "cut accent whip",
+  "gain": -24
+ },
+ {
+  "t": 24.26,
+  "type": "reveal",
+  "desc": "impact shake",
+  "gain": -16
+ },
+ {
+  "t": 24.88,
+  "type": "movement",
+  "desc": "whip into doctor",
+  "gain": -24
+ },
+ {
+  "t": 25.66,
+  "type": "reveal",
+  "desc": "impact punch",
+  "gain": -16
+ },
+ {
+  "t": 26.58,
+  "type": "appear",
+  "desc": "sticker อย่าปล่อยไว้",
+  "gain": -18
+ },
+ {
+  "t": 27.3,
+  "type": "movement",
+  "desc": "wipe into cta",
+  "gain": -24
+ },
+ {
+  "t": 27.8,
+  "type": "reveal",
+  "desc": "impact punch",
+  "gain": -16
+ },
+ {
+  "t": 28.6,
+  "type": "appear",
+  "desc": "sticker คอมเมนต์เลย",
+  "gain": -18
+ }
+]

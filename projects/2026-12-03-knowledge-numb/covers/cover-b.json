@@ -1,0 +1,105 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "nerves",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-03-knowledge-numb/covers/photos/nerves.jpg",
+   "natural_w": 1280,
+   "natural_h": 967,
+   "scale": 2.0682523267838677,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": -14.015625,
+   "y": 700,
+   "w": 768.046875,
+   "h": 1220,
+   "font_px": 16,
+   "overflow": false,
+   "role": "crossleg",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-03-knowledge-numb/covers/photos/crossleg-cut.png",
+   "natural_w": 588,
+   "natural_h": 934,
+   "scale": 1.306202168367347,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 470,
+   "y": 1110,
+   "w": 420,
+   "h": 420,
+   "font_px": 16,
+   "overflow": false,
+   "role": "crossleg",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-03-knowledge-numb/covers/photos/crossleg.jpg",
+   "natural_w": 833,
+   "natural_h": 1280,
+   "scale": 1.0352941469556574,
+   "loaded": true
+  },
+  {
+   "kind": "text",
+   "text": "ตัวการอยู่",
+   "x": 226.57217407226562,
+   "y": 195.0843963623047,
+   "w": 626.2120361328125,
+   "h": 174,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ตรงนี้",
+   "x": 352.43756103515625,
+   "y": 383.1624755859375,
+   "w": 375.52801513671875,
+   "h": 160.5,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "นั่งไขว่ห้าง?",
+   "x": 53.008975982666016,
+   "y": 48.81778335571289,
+   "w": 312.0601806640625,
+   "h": 108.36444091796875,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/AI-Studio/projects/2026-12-03-knowledge-numb/look.json",
+  "lines": [
+   "ตัวการอยู่",
+   "*ตรงนี้*"
+  ],
+  "palette": "ocean-teal",
+  "font": "kanit",
+  "vars": {
+   "--bg": "#04202B",
+   "--bg2": "#0E6E80",
+   "--ink": "#03141B",
+   "--text": "#FFFFFF",
+   "--accent": "#5CF2E3",
+   "--accent2": "#FFB547",
+   "--panel": "#08323F",
+   "--font": "'Kanit'",
+   "--tw": "900"
+  }
+ }
+}

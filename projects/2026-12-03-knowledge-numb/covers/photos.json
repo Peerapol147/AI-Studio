@@ -1,0 +1,90 @@
+{
+ "photos": [
+  {
+   "role": "manfloor",
+   "file": "photos/manfloor.jpg",
+   "source": "pixabay",
+   "id": "2734073",
+   "page": "https://pixabay.com/photos/man-depressed-sitting-on-the-floor-2734073/",
+   "title": "Sad man sitting on floor overhead photo",
+   "author": "HolgersFotografie",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 960,
+   "note": "A hero: man sitting on the floor holding his legs",
+   "cutout": "photos/manfloor-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    350,
+    25,
+    1000,
+    960
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.0,
+   "touch": [
+    "bottom"
+   ]
+  },
+  {
+   "role": "blood",
+   "file": "photos/blood.jpg",
+   "source": "pixabay",
+   "id": "4256710",
+   "page": "https://pixabay.com/photos/red-blood-cells-blood-vessel-4256710/",
+   "title": "Red blood cells in blood vessel illustration",
+   "author": "Vector8DIY",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 720,
+   "note": "A bg: blood cells in a vessel"
+  },
+  {
+   "role": "nerves",
+   "file": "photos/nerves.jpg",
+   "source": "pixabay",
+   "id": "2945315",
+   "page": "https://pixabay.com/photos/texture-background-light-synapses-2945315/",
+   "title": "Abstract neural network, Photo",
+   "author": "garten-gg",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 967,
+   "note": "B bg: nerve fibres"
+  },
+  {
+   "role": "crossleg",
+   "file": "photos/crossleg.jpg",
+   "source": "pixabay",
+   "id": "4957739",
+   "page": "https://pixabay.com/photos/pose-young-woman-woman-hat-4957739/",
+   "title": "Relaxed woman in colorful style, photo",
+   "author": "Sunriseforever",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 833,
+   "height": 1280,
+   "note": "B hero: woman on a chair, legs crossed",
+   "cutout": "photos/crossleg-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    141,
+    234,
+    729,
+    1168
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.0,
+   "touch": []
+  }
+ ]
+}

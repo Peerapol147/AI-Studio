@@ -1,0 +1,99 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "blood",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-03-knowledge-numb/covers/photos/blood.jpg",
+   "natural_w": 1280,
+   "natural_h": 720,
+   "scale": 2.7777777777777777,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": 95.078125,
+   "y": 640,
+   "w": 889.828125,
+   "h": 1280,
+   "font_px": 16,
+   "overflow": false,
+   "role": "manfloor",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-03-knowledge-numb/covers/photos/manfloor-cut.png",
+   "natural_w": 650,
+   "natural_h": 935,
+   "scale": 1.3689663461538462,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "ประสาทโดนกด",
+   "x": 597.4773559570312,
+   "y": 1545.10546875,
+   "w": 434.99835205078125,
+   "h": 115.7890625,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ขาชา",
+   "x": 374.6502380371094,
+   "y": 243.8444366455078,
+   "w": 330.0715026855469,
+   "h": 84,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ไม่ใช่เลือด",
+   "x": 217.75404357910156,
+   "y": 412.9589538574219,
+   "w": 644.9107055664062,
+   "h": 126,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "รู้ไหม?",
+   "x": 52.79789733886719,
+   "y": 53.65220260620117,
+   "w": 201.54483032226562,
+   "h": 98.69558715820312,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/AI-Studio/projects/2026-12-03-knowledge-numb/look.json",
+  "lines": [
+   "ขาชา",
+   "*ไม่ใช่เลือด*"
+  ],
+  "palette": "ocean-teal",
+  "font": "kanit",
+  "vars": {
+   "--bg": "#04202B",
+   "--bg2": "#0E6E80",
+   "--ink": "#03141B",
+   "--text": "#FFFFFF",
+   "--accent": "#5CF2E3",
+   "--accent2": "#FFB547",
+   "--panel": "#08323F",
+   "--font": "'Kanit'",
+   "--tw": "900"
+  }
+ }
+}
