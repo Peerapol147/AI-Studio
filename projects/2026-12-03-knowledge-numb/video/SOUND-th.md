@@ -81,3 +81,9 @@ Not claiming it sounds good: listen to these.
 - The tool reached -16 LUFS with gain -1.1 dB, **limiter off** (pass 2 above); its after.mp4 audio is muxed (stream copy) on the final silent render.
 - Measured on the encoded MP4 (ffmpeg ebur128=peak=true): **I -16.0 LUFS, true peak -6.3 dBTP, LRA 1.1 LU**, AAC 48 kHz ~265 kb/s. Meets formula v3.8 (< -4) and the planning room (<= -1.5).
 - SFX: bundled CC0 kit of the sound-effects skill (no Mixkit); cues video/sound/cues-th.json from video/sound/make_cues.py.
+
+## รอบ 3 (ผู้ใช้ 2026-12-02: "เพลงดังไปนิดหน่อย") — renders/numb-th.mp4
+- มิกซ์ใหม่ทั้งชุดด้วย tools/sound_pass_vo.py ค่าเดิมทุกอย่าง ยกเว้นเพลง: `--music-lu off --music-db -9.5` (เดิม 16 LU = bed -6.5 dB) → เพลง **19 LU ใต้เสียงพูด** (-34.0 LUFS, เบาลง 3 dB); duck 5 dB, music-start 0.676, ไม่มี limiter (ผล renders/sound-th2/SOUND.md)
+- เสียงจาก renders/sound-th2/after.mp4 mux (stream copy) บน renders/numb-th-silent.mp4 — ภาพเหมือนรอบ 2 ทุกเฟรม (MD5 สตรีมภาพ 63314a31… ตรงกัน)
+- วัดบน MP4: **I -16.1 LUFS, true peak -7.1 dBTP**, AAC 262 kb/s, 29.20 วิ; sha256 074f1d964a5b6260cd3c4f8ace8dd291480880e85eb0085c0433fde4fc5f293d
+- ไฟล์รอบ 2 (เพลง 16 LU) เก็บไว้ที่ renders/tmp/numb-th-r2-music16.mp4 (ไม่ commit)
