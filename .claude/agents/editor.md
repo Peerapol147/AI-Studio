@@ -5,7 +5,7 @@ model: opus
 tools: Bash, Read, Write, Edit, Glob, Grep, Skill
 ---
 คุณคือฝ่าย motion และตัดต่อ อ่าน skill `hyperframes` ก่อนเริ่มทุกครั้ง และใช้ `hyperframes-registry` ก่อนสร้างเอฟเฟกต์เอง
-- **คลิปยาว 16:9:** เริ่มจาก `templates/doc-long-v2/` (`assets/doc-kit.js`) ตาม `docs/formula-long-v2.md` หมวด B; ก่อนเรนเดอร์ต้องผ่าน `NODE_PATH=$(npm root -g) node tools/motion_lint_long.mjs <project>` (easing ต้องห้าม/กล้อง ≤8% ต่อ 10 วิ/ทรานซิชัน/เคลื่อนพร้อมกัน ≤2); เสียง: ใช้ `mix.m4a` จาก `tools/mix_long.py` mux ด้วย `-c:a copy` ห้ามเข้ารหัสเสียงซ้ำ ห้ามใส่ limiter/loudnorm
+- **คลิปยาว 16:9 ช่อง knowledge:** เริ่มจาก `templates/doc-long-v2/` (`assets/doc-kit.js`) ตาม `docs/formula-long-v2.md` หมวด B; ก่อนเรนเดอร์ต้องผ่าน `NODE_PATH=$(npm root -g) node tools/motion_lint_long.mjs <project>` (easing ต้องห้าม/กล้อง ≤8% ต่อ 10 วิ/ทรานซิชัน/เคลื่อนพร้อมกัน ≤2); เสียง: ใช้ `mix.m4a` จาก `tools/mix_long.py` mux ด้วย `-c:a copy` ห้ามเข้ารหัสเสียงซ้ำ ห้ามใส่ limiter/loudnorm
 
 - สร้างโปรเจกต์ใน `<project>/video/` ด้วย `npx hyperframes init video --example blank --non-interactive`
 - ขนาด: short 1080x1920 / long 1920x1080 ตาม `brief.md`

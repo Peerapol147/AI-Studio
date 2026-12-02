@@ -2,51 +2,51 @@
  "p1-draft": {
   "seq_ratio_vs_user": 0.882,
   "ngram3_cos_vs_user": 0.891,
-  "style_dist_vs_user_passage": 0.467,
-  "style_dist_vs_user_profile": 0.655,
+  "style_dist_vs_user_passage": 0.509,
+  "style_dist_vs_user_profile": 0.703,
   "ครับ/1000": 0.0
  },
  "p1-new": {
   "seq_ratio_vs_user": 0.846,
   "ngram3_cos_vs_user": 0.869,
   "style_dist_vs_user_passage": 0.508,
-  "style_dist_vs_user_profile": 0.338,
+  "style_dist_vs_user_profile": 0.314,
   "ครับ/1000": 11.17
  },
  "p1-v2": {
   "seq_ratio_vs_user": 0.889,
   "ngram3_cos_vs_user": 0.91,
-  "style_dist_vs_user_passage": 0.324,
-  "style_dist_vs_user_profile": 0.264,
+  "style_dist_vs_user_passage": 0.361,
+  "style_dist_vs_user_profile": 0.307,
   "ครับ/1000": 5.31
  },
  "p1-user": {
-  "style_dist_vs_user_profile": 0.405,
+  "style_dist_vs_user_profile": 0.382,
   "ครับ/1000": 4.87
  },
  "p2-draft": {
   "seq_ratio_vs_user": 0.9,
   "ngram3_cos_vs_user": 0.913,
-  "style_dist_vs_user_passage": 0.506,
-  "style_dist_vs_user_profile": 0.68,
+  "style_dist_vs_user_passage": 0.543,
+  "style_dist_vs_user_profile": 0.738,
   "ครับ/1000": 0.0
  },
  "p2-new": {
   "seq_ratio_vs_user": 0.883,
   "ngram3_cos_vs_user": 0.899,
   "style_dist_vs_user_passage": 0.398,
-  "style_dist_vs_user_profile": 0.343,
+  "style_dist_vs_user_profile": 0.322,
   "ครับ/1000": 7.75
  },
  "p2-v2": {
   "seq_ratio_vs_user": 0.886,
   "ngram3_cos_vs_user": 0.91,
-  "style_dist_vs_user_passage": 0.263,
-  "style_dist_vs_user_profile": 0.316,
+  "style_dist_vs_user_passage": 0.262,
+  "style_dist_vs_user_profile": 0.293,
   "ครับ/1000": 4.63
  },
  "p2-user": {
-  "style_dist_vs_user_profile": 0.357,
+  "style_dist_vs_user_profile": 0.339,
   "ครับ/1000": 3.19
  }
 }

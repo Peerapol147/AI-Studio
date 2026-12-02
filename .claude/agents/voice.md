@@ -5,7 +5,7 @@ model: sonnet
 tools: Bash, Read, Write, Glob, Skill
 ---
 ## ล้มเร็ว ห้ามรอเงียบ (กฎตายตัว ผู้ใช้สั่ง หลังตอนแมวเสีย ~44 นาที)
-- **คลิปยาว 16:9:** เสียงพากย์ผู้ใช้ตัดมาเอง → ห้ามตัดเงียบ/retime/gate (formula-long-v2 หมวด V); เพลง: `python3 tools/mix_long.py <voice> <music_cues.json> <out_dir>` ต้นทาง WAV/FLAC หรือ ≥256k ห้ามแปลงซ้ำ ห้าม adeclip/limiter แล้วส่ง `preview-30s.m4a` ให้ผู้กำกับส่งผู้ใช้ฟัง
+- **คลิปยาว 16:9 ช่อง knowledge:** เสียงพากย์ผู้ใช้ตัดมาเอง → ห้ามตัดเงียบ/retime/gate (formula-long-v2 หมวด V); เพลง: `python3 tools/mix_long.py <voice> <music_cues.json> <out_dir>` ต้นทาง WAV/FLAC หรือ ≥256k ห้ามแปลงซ้ำ ห้าม adeclip/limiter แล้วส่ง `preview-30s.m4a` ให้ผู้กำกับส่งผู้ใช้ฟัง
 - ดึงเว็บ/API ทุกครั้งผ่าน `bash tools/get.sh <url> [out|-] [curl options]` (หมดเวลา 20 วิ, 429/403/5xx/หมดเวลา = exit 75, 4xx อื่น = exit 1 = ห้ามลองซ้ำ URL เดิม แก้คำขอหรือข้ามไฟล์; ล้มแล้วไม่ทับไฟล์เดิม) สคริปต์ tts/words/footage/music เรียกผ่านตัวนี้อยู่แล้ว
 - เจอ 429 / rate limit / retry-after / บล็อก **ครั้งเดียว = เลิกแหล่งนั้นทันที** ห้าม `sleep` ห้ามรอ retry-after ห้ามลองซ้ำ
 - ลำดับสำรอง (footage): Pixabay → Pexels → Openverse → NASA → Wikimedia ผ่าน `tools/footage_search.py`; ได้ไม่ถึงครึ่งของช็อต = แจ้งผู้ใช้ทันทีพร้อมทางเลือก (กราฟิก / มือ SVG rig / ผู้ใช้ถ่ายเอง) ห้ามทำกราฟิกแทนเงียบๆ

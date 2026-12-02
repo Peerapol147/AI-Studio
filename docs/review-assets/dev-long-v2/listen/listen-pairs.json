@@ -1,0 +1,18 @@
+{
+ "speech_window": [
+  15.61,
+  35.61
+ ],
+ "music_window": [
+  1.5,
+  11.5
+ ],
+ "before-kodak-chain": {
+  "music_only_gain_changes_over_40dBs": 656,
+  "music_only_gain_range_db": 38.1
+ },
+ "after-new-chain": {
+  "music_only_gain_changes_over_40dBs": 0,
+  "music_only_gain_range_db": 4.6
+ }
+}

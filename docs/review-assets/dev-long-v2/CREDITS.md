@@ -2,11 +2,11 @@
 
 ไฟล์ในโฟลเดอร์นี้เป็นตัวอย่างทดสอบ (ไม่ใช่คลิปเผยแพร่)
 
-## เพลง (อยู่ในไฟล์ `music-in-mix-*.m4a`, `music-only-*.m4a`, `B/motion-*.mp4`)
+## เพลง (อยู่ในไฟล์ `listen/music-in-mix-*.m4a`, `listen/music-only-*.m4a`, `B/motion-*.mp4`)
 - "Upbeat Corporate" by Soundrider/Dope — Jamendo https://www.jamendo.com/track/1670486 — **CC BY 3.0** (https://creativecommons.org/licenses/by/3.0/)
   ตัดช่วง ปรับระดับ duck และผสมกับเสียงพูด (ดัดแปลง)
 
-## เสียงพูด (ใน `music-in-mix-*.m4a`)
+## เสียงพูด (ใน `listen/music-in-mix-*.m4a`)
 - เสียงสังเคราะห์ ElevenLabs จาก `projects/2026-11-17-knowledge-nature/video/assets/vo-th.mp3` (เครดิตเดิมใน `projects/2026-11-17-knowledge-nature/assets/CREDITS.md`)
 
 ## ภาพ (ใน `B/motion-*.mp4` เท่านั้น — ไม่ commit ไฟล์ภาพเดี่ยว)

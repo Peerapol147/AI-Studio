@@ -9,13 +9,17 @@
 2. ด่านใหม่ **M0-M5** (`tools/audio_gate_long.py`) FAIL ห่วงโซ่ Kodak (M1/M2/M3/M5) และ PASS ห่วงโซ่ใหม่ (`tools/mix_long.py`: float, duck แบบเส้น gain ช้า, ไม่มี limiter บนเพลง/มิกซ์, TP −1.76 dBTP หลังถอด AAC) + ตัวอย่างเพลงในมิกซ์ 30 วิให้ผู้ใช้ฟังก่อนเรนเดอร์ (บังคับ)
 3. **Motion**: กล้อง Kodak กระชากต้นช็อต (ยอด 28-71% ต่อ 10 วิ เกณฑ์ 12.6%), ทรานซิชันลูกเล่น 3.2/นาที, ทุกช็อตเคลื่อน, การ์ดลอย+แผงกล่องทองซ้ำ → แม่แบบ `templates/doc-long-v2/` + `doc-kit.js` + ตัวตรวจ `tools/motion_lint_long.mjs` (ก่อน FAIL V1-V4 / หลัง PASS)
 4. **บท**: ผู้ใช้ "เติม" ไม่ "เขียนใหม่" (คงคำร่าง ≥80% ใน 81% ของบรรทัด) ด้วยน้ำเสียงผู้เล่าสุภาพ "ครับ" (0.1→4.6 ต่อ 1,000 ตัวอักษร), "เนี่ย", "กลับ", ปฏิกิริยาสั้นๆ; ตัด teaser/บทท้าย/คำถามชวนเมนต์ → กติกา C0-C12 + พรอมพ์เกลาคลิปยาว
-5. ทดสอบบทแบบ blind (agent ไม่เห็นฉบับผู้ใช้): รอบ 2 ระยะสไตล์ถึงฉบับผู้ใช้ลด 31-48% (0.467→0.324, 0.506→0.263) แต่ความเหมือนตัวอักษรเท่าเดิม (±0.01) — ดู "จุดที่ยังไม่แน่ใจ"
+5. ทดสอบบทแบบ blind (agent ไม่เห็นฉบับผู้ใช้): รอบ 2 ระยะสไตล์ถึงฉบับผู้ใช้ลด 29-52% (0.509→0.361, 0.543→0.262; regex แก้ตามห้องตรวจ) แต่ความเหมือนตัวอักษรเท่าเดิม (±0.01) — ตัววัดสไตล์เป็น "รายงาน" ไม่ใช่ด่าน
+
+**รอบแก้ตามห้องตรวจอิสระ (2026-12-02): ดูหัวข้อท้ายไฟล์** — R1 (เพลงกระโดดที่รอยต่อหลาย cue) แก้แล้ว + Y1-Y9 + Z1-Z10
 
 ## ไฟล์ตัวอย่าง (ฟัง/ดูได้เลย)
 | ไฟล์ | คืออะไร |
 |---|---|
-| `docs/review-assets/dev-long-v2/music-in-mix-30s-before-kodak-chain.m4a` | เพลงในมิกซ์ 30 วิ ห่วงโซ่ Kodak (จำลอง) — 10 วิเพลงล้วนช่วงดังสุด + 20 วิพูดทับ |
-| `docs/review-assets/dev-long-v2/music-in-mix-30s-after-new-chain.m4a` | ช่วงเดียวกัน ห่วงโซ่ใหม่ (AAC 192k ทั้งคู่) |
+| `docs/review-assets/dev-long-v2/listen/music-only-20s-before-kodak-chain.m4a` | **เพลงอย่างเดียว** 20 วิ ช่วงพูดเว้นวรรคถี่ ห่วงโซ่ Kodak (จำลอง) — ความดังเท่ากัน −20 LUFS → ต่างแค่การยก/กด/ความเพี้ยน (ฟังคู่นี้ก่อน) |
+| `docs/review-assets/dev-long-v2/listen/music-only-20s-after-new-chain.m4a` | ช่วงเดียวกัน ห่วงโซ่ใหม่ |
+| `docs/review-assets/dev-long-v2/listen/music-in-mix-30s-before-kodak-chain.m4a` | มิกซ์ 30 วิ: เพลงล้วน 10 วิ + พูดทับ 20 วิ (ช่วงที่ gain ของ Kodak ขยับเร็วบ่อยสุด) |
+| `docs/review-assets/dev-long-v2/listen/music-in-mix-30s-after-new-chain.m4a` | ช่วงเดียวกัน ห่วงโซ่ใหม่ (AAC 320k ทุกไฟล์) |
 | `docs/review-assets/dev-long-v2/B/motion-before.mp4` · `contact-before.jpg` | motion แบบ Kodak บนภาพชุดเดียวกัน 36 วิ |
 | `docs/review-assets/dev-long-v2/B/motion-after.mp4` · `contact-after.jpg` | motion สารคดี v2 36 วิ |
 | `docs/review-assets/dev-long-v2/C/script-test.md` | บทวางเทียบ: ร่างเดิม / ผู้ใช้ / รอบ 1 / รอบ 2 + ตัวเลข |
@@ -100,7 +104,7 @@ qa-independent ของ Kodak ก็วัดแบบเดียวกัน 
 | "นะครับ" / "นะ" ห้วน | 0 / 1.05 | 1.66 / 0.22 | "จำ Brownie ไว้นะ" → "อยากให้ทุกคนจำ Brownie ไว้นะครับ" |
 | "เนี่ย" หลังหัวเรื่อง | 0 | 1.55 | "หนี้เนี่ย มากกว่าทรัพย์สินที่มีอยู่", "Fujifilm เนี่ยเจอปัญหาเดียวกัน" |
 | ปฏิกิริยา/ความเห็นผู้เล่า | 0 | 0.55 (ซะงั้น ×3, เอาซะเลย, แท้ๆ) + มุก | "…เก็บไว้ในลิ้นชักตัวเองซะงั้น", "เงินก้อนเดียวที่มันไม่คุ้มค่าเอาซะเลย", "เป็นงูกินหางเลยครับ" |
-| คำหักมุม/อธิบาย | กลับ 0.58, ก็คือ 0.23, โดย 0 | 1.77, 1.10, 0.77 | "แต่ Kodak กลับต่อราคา", "แปลง่ายๆ ก็คือ", "โดยในปี 2004…" |
+| คำหักมุม/อธิบาย | กลับ 0.58 (ไม่นับ "กลับมา/ไป": 0.35), ก็คือ 0.23, โดย 0 | 1.77 (ไม่นับ "กลับมา/ไป": 1.10), 1.10, 0.77 | "แต่ Kodak กลับต่อราคา", "แปลง่ายๆ ก็คือ", "โดยในปี 2004…" |
 | ป้ายพาคนดู | — | เพิ่มเอง | "แต่ช้าก่อนนะครับ", "ลองนึกภาพตามนะครับ", "ฟังทุกอย่างแล้วเนี่ย" |
 | motif | "นี่คือพลาดครั้งแรก/ที่สอง/ที่สาม" | "กุญแจแห่งความผิดพลาดครั้งที่ 1/2/3" ทุกครั้ง | — |
 | คำถามกับคนดู | คำถามชวนเมนต์ท้ายคลิป | ตัดทิ้ง; ใช้คำถามวาทศิลป์แทน | "…แฮปปี้เอ็นดิ้งใช่ไหมครับ", "Kodak พลาดตรงไหนครับ" |
@@ -114,8 +118,8 @@ qa-independent ของ Kodak ก็วัดแบบเดียวกัน 
 - agent ใหม่ ไม่เห็นฉบับผู้ใช้ ห้ามเปิดไฟล์ ได้แค่พรอมพ์ + ร่าง
 | ช่วง | ร่างเดิม | รอบ 1 | **รอบ 2** | ผู้ใช้ |
 |---|---|---|---|---|
-| P1 ระยะสไตล์ถึงฉบับผู้ใช้ (น้อย=ใกล้) | 0.467 | 0.508 | **0.324** | 0 |
-| P2 ระยะสไตล์ถึงฉบับผู้ใช้ | 0.506 | 0.398 | **0.263** | 0 |
+| P1 ระยะสไตล์ถึงฉบับผู้ใช้ (น้อย=ใกล้; regex รอบแก้) | 0.509 | 0.508 | **0.361** | 0 |
+| P2 ระยะสไตล์ถึงฉบับผู้ใช้ | 0.543 | 0.398 | **0.262** | 0 |
 | P1 ความเหมือนตัวอักษร seq / 3-gram | 0.882 / 0.891 | 0.846 / 0.869 | **0.889 / 0.910** | 1 |
 | P2 ความเหมือนตัวอักษร | 0.900 / 0.913 | 0.883 / 0.899 | **0.886 / 0.910** | 1 |
 | "ครับ" ต่อ 1,000 (P1/P2) | 0 / 0 | 11.2 / 7.8 | **5.3 / 4.6** | 4.9 / 3.2 |
@@ -135,13 +139,15 @@ qa-independent ของ Kodak ก็วัดแบบเดียวกัน 
 | `tools/motion_lint_long.mjs` | ตัวตรวจ motion V1-V5 |
 | `tools/script_style_long.py` | วัดน้ำเสียงบทเทียบโปรไฟล์ผู้ใช้ |
 | `templates/doc-long-v2/` | แม่แบบ HyperFrames สารคดี + `assets/doc-kit.js` + block registry count-up, lt-kicker-name |
-| `tests/test_longaudio.py`, `tests/test_motion_lint_long.py`, `tests/test_script_style_long.py` | 14 เทสต์ใหม่ |
+| `tests/test_longaudio.py`, `tests/test_motion_lint_long.py`, `tests/test_script_style_long.py` | 19 เทสต์ใหม่ (รวมรอบแก้) |
+| `requirements.txt`, `tools/fetch_pixabay_stills.py`, `docs/qa-long.md`, `docs/review-assets/dev-long-v2/CREDITS.md`, `…/A/make_listen_pairs.py` | รอบแก้ตามห้องตรวจ |
 | `.claude/skills/make-clip/SKILL.md`, `.claude/agents/{editor,reviewer,voice}.md` | เพิ่มบรรทัดชี้คลิปยาว → formula-long-v2 |
 | `docs/review-assets/dev-long-v2/` | ตัวอย่างเสียง/วิดีโอ, contact sheet, ผลวัด, สคริปต์จำลอง Kodak, โปรเจกต์ "ก่อน" |
 
 ## เทสต์ + ผล
-- `python3 -m pytest -q tests/test_longaudio.py tests/test_script_style_long.py tests/test_motion_lint_long.py` → **14 passed**
-- ทั้งชุด `python3 -m pytest -q --ignore=tests/browser` → **187 passed, 2 skipped** (3:53)
+- (เครื่องใหม่: `pip install -r requirements.txt` ก่อน — ไม่ติดตั้ง = เทสต์เสียงถูก skip พร้อมข้อความ ไม่ล้ม)
+- `python3 -m pytest -q tests/test_longaudio.py tests/test_script_style_long.py tests/test_motion_lint_long.py` → **19 passed**
+- ทั้งชุด `python3 -m pytest -q --ignore=tests/browser` → **192 passed, 2 skipped** (4:08)
 - `audio_gate_long.py`: Kodak 128k = FAIL (M1, M2, M3, M5) · Kodak 320k = FAIL (M2, M3, M5) · ใหม่ = PASS M1-M5, M0 WAIT
 - `motion_lint_long.mjs`: ก่อน = FAIL V1-V4 · หลัง = PASS
 - `hyperframes check` แม่แบบ: 0 error
@@ -156,3 +162,32 @@ qa-independent ของ Kodak ก็วัดแบบเดียวกัน 
 7. motion: ตัวอย่าง "ก่อน" สร้างใหม่ใน HyperFrames ตามโค้ด Kodak (ไม่ใช่ไฟล์ Kodak จริง เพราะฟุตเทจ/mp4 ไม่อยู่บน branch); แม่แบบยังไม่มีแผนที่ที่ใช้ได้ออฟไลน์ (registry us-map โหลด topojson จากเน็ต — ตัดออก)
 8. qa-long.md อยู่ branch `claude/content-strategy` — formula อ้างถึงและระบุข้อที่แก้ แต่ไม่ได้แก้ไฟล์นั้น (ห้องวางแผนตัดสินว่าจะรวมอย่างไร)
 9. ลิงก์ awesomeclaude.ai ที่ผู้ใช้ส่ง: เครื่องนี้เปิดไม่ได้ (DNS) — ใช้ PDF ที่ผู้ใช้แนบแทน
+
+---
+
+## รอบแก้ตามห้องตรวจอิสระ (`origin/claude/review-long-v2:docs/review-long-v2.md`) — ก่อน → หลัง
+
+| ข้อ | ปัญหา | แก้ | ก่อน | หลัง (รันซ้ำด้วยกรณีทดสอบของห้องตรวจ) |
+|---|---|---|---|---|
+| 🔴 R1 | `mix()` หลาย cue: gain ต่อช่วงคูณหางครอสเฟด → เพลงกระโดด; `gain_db` ถูก normalize ทับ | ตั้งระดับ**ต่อ cue ก่อนรวม** ใน `place_music(target=…)` แล้วบวก `gain_db`; ด่านวางต้นทางซ้ำด้วย `cue_gain_db` เดียวกัน | `two-cues.json`: M2 FAIL slew max 537.8 dB/วิ, SDR<30 14 หน้าต่าง; cue 2 ใส่ −6 ได้ +9.3 | M2 **PASS** slew p99.9 18.8 / max 26.9, SDR<30 0, pump 0 · cue gain [−10.67, −1.63] (= normalize +4.4 −6 ✅) · ระดับที่ 30.0 วิ ขึ้น 17.3 dB เท่ากับต้นทางเป๊ะ (= จังหวะกลองของเพลง ไม่ใช่มิกซ์) · เทสต์ใหม่ 2 cue ต่างกัน 15 dB + gain_db −6 PASS |
+| Y1 | lint วัดแค่ `.cam` → ซูม/หมุน `<img>` ข้างในหลุด; ข้อความสไลด์ผ่าน | V2 วัด scale/x/y/rotation ของ**ทุก element ที่มี tween**; หมุนภาพ = FAIL; V6 ข้อความเลื่อน >40 px = FAIL | `escape-cam` → V1-V5 PASS | `escape-cam` → **V2 FAIL** · สไลด์ข้อความ 400 px → **V6 FAIL** · แม่แบบยัง PASS · แบบ Kodak เพิ่ม V6 FAIL |
+| Y2 | lint ไม่โหลด sub-composition; แม่แบบแถม block ที่ใช้ back.out/power4.out | V7: เจอ `data-composition-src` = FAIL; ลบ `lt-kicker-name.html`, `count-up.html` ออกจากแม่แบบ (+ hyperframes.json/lock) ใช้ `DK.lowerThird`/`DK.countUp` | `escape-subcomp` → PASS | `escape-subcomp` → **V7 FAIL** · แม่แบบไม่มี compositions/ แล้ว · CLAUDE.md แม่แบบมีบรรทัดกติกาบนสุด |
+| Y3 | `probe()` อ่าน bitrate วิดีโอใน mp4; เกณฑ์ 250 | `ffprobe -select_streams a:0` (mp4 ไม่ fallback ไปบิตเรตรวม); เกณฑ์ ≥256 | `motion-after.mp4` → h264 578 kbps | → aac (สตรีมเสียง) · M4 ≥256 |
+| Y4 | เทสต์ล้มในเครื่องไม่มี scipy/soundfile | `requirements.txt` + `pytest.importorskip(..., reason="pip install -r requirements.txt")` | 7 failed | ไม่มีโมดูล = skip พร้อมเหตุผล · มีโมดูล = 19 passed |
+| Y5 | M1 ไม่เตือนมาสเตอร์ยอดแตก; ตัวอย่าง 192k และช่วงที่เลือกฟังแล้วอาจไม่ต่าง | M1 **WARN** เมื่อยอดแบน >500/นาที (ให้เปลี่ยนเพลง); `preview()` 320k; ทำคู่ฟังใหม่ด้วยเสียงพูดมีช่องหายใจ 0.35-1.0 วิ + เลือกช่วงที่ gain Kodak ขยับเร็วบ่อยสุด + ไฟล์**เพลงอย่างเดียว**ความดังเท่ากัน (`A/make_listen_pairs.py`) | M1 PASS (ยอดแบน 3,921/นาที) · 10 วิแรก std 2.6/2.6 dB เกือบเท่ากัน | M1 WARN "เปลี่ยนเพลง" · คู่ฟังใหม่ `listen/`: เพลงอย่างเดียว Kodak gain ขยับ >40 dB/วิ **656 ครั้งใน 20 วิ, แกว่ง 38.1 dB** vs ใหม่ **0 ครั้ง, 4.6 dB** · ด่านกรณีนี้: Kodak M2 slew max 1,510 dB/วิ pump 113/นาที FAIL / ใหม่ 27.0 dB/วิ pump 0 PASS |
+| Y6 | style_distance ≤0.40 ตีตกบทผู้ใช้เอง | เป็น**รายงาน ไม่ใช่ด่าน** (formula + docstring) | ผู้ใช้ P1 0.405 = "ไม่ผ่าน" | ไม่มีเกณฑ์ผ่าน/ตก · ใช้รายการ far |
+| Y7 | formula/agents อ้าง `docs/qa-long.md` ที่ไม่มีบน branch | คัดลอกจาก `claude/content-strategy` (มีหัวบอกที่มา + formula ชนะเมื่อขัด) | ไม่มีไฟล์ | `docs/qa-long.md` 65 บรรทัด |
+| Y8 | เพลง CC BY ไม่มีเครดิตข้างไฟล์; ภาพ Pixabay เดี่ยว commit 2 ชุด | `docs/review-assets/dev-long-v2/CREDITS.md`; ภาพ Pixabay **ไม่ commit** (`.gitignore`) → `stills.json` (ID/ผู้ถ่าย/หน้า) + `tools/fetch_pixabay_stills.py` (API, ข้ามภาพ AI) | 8 ไฟล์ภาพใน git | 0 ไฟล์ภาพ · ทดสอบโหลดผ่าน API ได้ครบ 4 ภาพ |
+| Y9 | S0/M0 เพิ่มจุดรอผู้ใช้ | ห้องวางแผนตัดสิน: คงไว้ (ผู้ใช้ขอเอง) · สถานะ formula = ร่างรอบแก้ → ถาวรหลังผ่านตรวจรอบ 2 | — | หัว formula แก้แล้ว |
+| Z1 | `align()` ช้า O(n·192k) | cumsum (สูตรของห้องตรวจ) + เลือกยอด xcorr ที่ใกล้ 0 เมื่อมีหลายยอดเท่ากัน (เพลงเป็นคาบ) | ด่าน 60 วิ ~30-40 วิ | ด่าน 60 วิ 4.4 วิ |
+| Z3 | dissolve 20.5 วิ ข้อความซ้อน; "ปี" ขึ้นก่อนตัวเลข | `DK.out` ให้ข้อความช็อตเก่าออกก่อน dissolve; `DK.countUp(..., box)` ขึ้นทั้งกล่องพร้อมกัน | ซ้อน 20.5-21.1 วิ | เฟรม 20.2-20.95 วิ: "37 ปี" ออกก่อน ไม่ซ้อน (เรนเดอร์ `B/motion-after.mp4` ใหม่) |
+| Z4 | gradient | formula: ห้าม gradient บนตัวกราฟิก/กล่อง, เงาไล่บนภาพใต้ป้ายได้ | | |
+| Z5 | regex นับ ชนะ/กลับมา/ภูเขา/มันฝรั่ง | แก้ regex + คำนวณโปรไฟล์ใหม่ (นะห้วน 0.22→0.11, กลับ 1.77→1.10) | | ตารางทดสอบ C คำนวณใหม่: P1 0.509→0.361, P2 0.543→0.262 |
+| Z6 | บรรทัดใน agents ไม่ระบุช่อง | "คลิปยาว 16:9 ช่อง knowledge" + formula ระบุ football ยังไม่มีสูตรคลิปยาว | | |
+| Z7 | C10 ขัด yt-hook-scripter | formula: C10 ชนะ cold-open payoff tease สำหรับคลิปยาวช่องนี้ | | |
+| Z8 | "ผู้ชายไทย ~28" ใน repo สาธารณะ | "ผู้ชายไทยวัยทำงาน" | | |
+| Z9 | ข้อความ "ไม่มี limiter" | M3: "ไม่มี limiter ที่กดเกิน ~0.5 dB" (SDR ≥50) | | |
+| Z10 | ทำดรอปตั้งใจที่ผ่านด่านไม่ได้ | cue `drops` (ramp ≥0.15 วิ) → ประกาศ skip zone ให้ M2 | ดรอป −12 dB 50 ms FAIL ทุกกรณี | ประกาศ = PASS (เทสต์), ไม่ประกาศ = FAIL (เทสต์) |
+| Z2, Z11 | (ยืนยันแล้ว / ไฟล์ซ้ำ) | ภาพชุดซ้ำออกจาก git แล้ว (Y8); m4a 192k เดิม 2 ไฟล์ลบ แทนด้วย `listen/` 4 ไฟล์ 320k | | |
+
+ยังไม่ได้ทำ/ข้อจำกัดเพิ่ม: คู่ฟังยังเป็นเพลงทดสอบ (ไม่ใช่เพลง Kodak); ห้องนี้ยังฟังด้วยหูไม่ได้ — ผู้ใช้ฟังคู่ `listen/music-only-20s-*` ก่อน
