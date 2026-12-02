@@ -128,3 +128,9 @@
 - C11 = 0 · C5 2.8% · C10 เฟดอิน 8.2 dB · G1 เสียงพูดเริ่ม 4.44 วิ · G2 10 คัตใน 10 วิแรก
 - ซับเวลาไฟล์ส่ง: `edit/subs_rc12.srt` (313 คิว รวม cold open) · upload.md ใหม่ (12:25, บทตามไทม์ไลน์ V3)
 - **ถัดไป:** ห้อง Footage ส่ง "ผ่าน" → ย้าย v1/v2/RC เข้า `Godak\old\` → `Godak\KODAK-FINAL.mp4` (= RC12 ทุกไบต์) + cover-a/b + upload.md
+
+## 🎬 DONE v3 — 2026-12-02 13:55
+- QA อิสระ RC12 (ห้อง Footage, qa-independent.md @3f604ec): **ผ่าน** · D7 ตรวจคิวที่ถูกตั้งธงทีละคิวกับเสียงจริง ไม่มีคิวช้าจริง
+- **ไฟล์: `C:\Users\PC\Desktop\Godak\KODAK-FINAL.mp4`** (= RC12 ทุกไบต์ sha256 `42ff78d8…0d0efa`, 1.70 GB, 12:25) + `cover-a.png` `cover-b.png` `upload.md` ข้างกัน
+- ของเก่าย้าย (ไม่ลบ) เข้า `Godak\old\`: final (v1), final-v2, RC12, preview ทั้งหมด
+- ⚠ ผู้ใช้ควรฟังทั้งคลิปก่อนอัป (ห้องตัดต่อฟังด้วยหูไม่ได้) · เพลง Pixabay อาจโดน Content ID claim → dispute แนบ license (upload.md)
