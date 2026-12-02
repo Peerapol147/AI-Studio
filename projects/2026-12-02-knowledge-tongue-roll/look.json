@@ -1,0 +1,44 @@
+{
+  "template": "brainrot-v3",
+  "palette": "mint-paper",
+  "font": "prompt",
+  "caption": "pop",
+  "opening": "number",
+  "cover": "stack",
+  "transition": "wipe",
+  "music_mood": "playful",
+  "voice": "liam",
+  "tts_model": "eleven_v3",
+  "atempo": 1.2,
+  "pause_max": 0.2,
+  "pause_db": -35,
+  "vo_lufs": -18,
+  "cover_palette": "mono-yellow",
+  "fx": {
+    "text": [
+      "bounce",
+      "typewriter",
+      "slam"
+    ],
+    "hit": [
+      "pop"
+    ],
+    "impact": "glitch",
+    "cut": [
+      "kick",
+      "whip"
+    ],
+    "ramp": "on",
+    "beat": "pulse",
+    "sticker": [
+      "tag",
+      "burst",
+      "badge"
+    ],
+    "camera": "push",
+    "frame": "card"
+  },
+  "music_file": null,
+  "cover_text": null,
+  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน"
+}
