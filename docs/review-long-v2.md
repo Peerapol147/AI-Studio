@@ -155,3 +155,40 @@ grep URL ใน html/js ของแม่แบบ → ไม่มี (ไม�
 - เทสต์: ดู Y4 (เดิม 173 ผ่าน ไม่ถอย; ใหม่ 14 ผ่านหลังติดตั้ง scipy/soundfile)
 - ความลับ: `git grep` คำว่า api_key/secret/token/password ในไฟล์ที่เปลี่ยน → ไม่พบ ✅
 - make-clip / agents: อ้าง `templates/doc-long-v2/`, `tools/motion_lint_long.mjs`, `tools/mix_long.py`, `tools/audio_gate_long.py`, `docs/formula-long-v2.md`, `tools/words.sh` → มีจริงทุกไฟล์ ยกเว้น `docs/qa-long.md` (Y7)
+
+---
+
+# รอบ 2 (ตรวจการแก้ของห้อง dev @ `ebdc244`: 4b6bca7, 49f0f24, ebdc244)
+
+ตรวจใน worktree แยกของ `origin/claude/dev-long-v2` @ebdc244 · รันเองทุกข้อ ไม่ใช้ตัวเลขจาก REPORT · ผลดิบ: `docs/review-assets/review-long-v2/round2/`
+
+## คำตัดสินรอบ 2: **รวมได้** ✅
+🔴 R1 แก้แล้วและยืนยันด้วยตัวเลข · 🟡 Y1-Y8 แก้ครบ · ไม่มีอะไรถอย (เครื่องสะอาด `pip install -r requirements.txt` → **197 passed, 0 skipped, 0 failed**)
+เหลือ 🟡 ใหม่ 1 ข้อ (ช่องโหว่ lint ที่แคบลงมาก ไม่บล็อก) และ ⚪ 4 ข้อ — แก้ภายหลังได้
+
+## ผลทีละข้อ
+| ข้อ | ผลรอบ 2 | หลักฐาน (รันเอง) |
+|---|---|---|
+| 🔴 R1 หลาย cue | ✅ แก้แล้ว | `two-cues.json` เดิม (cue 2 เบาลง 15 dB, `gain_db -6`, ครอสเฟด 30-32 วิ) → `cue_gain_db [-10.67, -1.63]` (= -10.67 + 15 − 6 ≈ -1.67 → **gain_db มีผลแล้ว**) · **M2 PASS** slew p99.9 18.8 / max 26.9, SDR<30 0 หน้าต่าง · ขั้นระดับ 50 ms ช่วง 28-34 วิ สูงสุด 13.4 dB = เท่าช่วงอื่นของเพลง (p99 13.8) ไม่มีกระโดด · ด่านใหม่รันกับมิกซ์**ที่มีบั๊กเดิม** ยัง FAIL (slew max 537 ที่ 29.98/32.0 วิ) = ด่านยังจับบั๊กนี้ได้ถ้ากลับมา · `drops` ที่ประกาศ (-12 dB ramp 0.15 วิ ที่ 10 วิ): stem ลดจริง -12.0 dB และ M2 PASS |
+| A ทั้งชุดหลังแก้ | ✅ ไม่ถอย | Kodak 128k: M1/M2/M3/M5 FAIL · 320k: M2/M3/M5 FAIL (M1 = WARN มาสเตอร์ยอดแตก) · ห่วงโซ่ใหม่ PASS M2-M5, M0 WAIT · ตัวอย่างค้าน: limiter 0.3 dB PASS, 1 dB/3 dB → M3 FAIL (SDR 45.1/23.3), duck เร็ว/soft clip/ดรอปไม่ประกาศ → M2 FAIL — ตรงรอบ 1 ทุกค่า |
+| Y1 lint วัดทุกภาพ | ✅ | `escape-cam` (ซูม img 40% + หมุน 3°) → **V2 FAIL** · ห่วงโซ่ "ก่อน" FAIL V1/V2/V3/V4/V6, แม่แบบ PASS ทุกข้อ |
+| Y2 sub-composition | ✅ | `escape-subcomp` → **V7 FAIL** · block `lt-kicker-name`/`count-up` ถูกลบออกจากแม่แบบ |
+| Y3 M4 อ่านเสียง | ✅ | mp4 วิดีโอ 2 Mbps + เสียง AAC 128k → `--final` **M4 FAIL kbps 133** (เดิมอ่านได้ 578 ของวิดีโอ) · เกณฑ์ ≥256 ตรงสเปก |
+| Y4 requirements | ✅ | venv ใหม่ + `requirements.txt` → 197 passed (4:38) |
+| Y5 M1 + คู่ฟัง | ✅ | เพลงทดสอบ → M1 **WARN** "ยอดแบน 3,921/นาที เปลี่ยนเพลง" (WARN ไม่ทำให้ด่านล้ม) · preview 320k · คู่ฟังใหม่ `listen/music-only-20s-*` ห้องตรวจวัดเอง (before เทียบ after ตัวอย่างต่อตัวอย่าง lag 0, ความดังเท่ากัน -20.03 LUFS ทั้งคู่): **gain แกว่ง 39.3 dB, ขยับ >40 dB/วิ 661 ครั้ง, สูงสุด 1,877 dB/วิ, SDR<30 ครบ 200/200 หน้าต่าง** (REPORT: 656 ครั้ง, 38.1 dB — ใกล้เคียง) → ความต่างวัดได้ชัดจริง ⚪ ไฟล์ "เพลงอย่างเดียว" ของ Kodak รวมการ duck ใต้เสียงพูดด้วย ซึ่งในมิกซ์จริงเสียงพูดกลบบางส่วน — ฟังเป็นตัวชี้ ไม่ใช่สิ่งที่ผู้ชมได้ยินตรงๆ |
+| Y6 style = รายงาน | ✅ | docstring/formula "รายงาน ไม่ใช่ด่าน" · Z5 regex: "ชนะ", "กลับมา", "ภูเขา" ไม่ถูกนับแล้ว |
+| Y7 qa-long.md | ✅ | คัดลอกมาจาก content-strategy ตรงทุกบรรทัด (+2 บรรทัดหัวไฟล์บอกที่มา) |
+| Y8 ลิขสิทธิ์ | ✅ | `docs/review-assets/dev-long-v2/CREDITS.md` (เพลง CC BY 3.0 + ลิงก์, เสียงพูด, ภาพ Pixabay ID/ผู้ถ่าย) · ไม่มีภาพ Pixabay เดี่ยวใน tree แล้ว (เหลือ contact sheet 2 ไฟล์ = ภาพประกอบ) · `tools/fetch_pixabay_stills.py` อ่าน key จาก env/.env ไม่มี key ในไฟล์ |
+| Y9 ขั้นรอผู้ใช้ | ⏳ ห้องวางแผน | formula ระบุ S0/M0 ชัด และสถานะ "ร่าง… ห้องวางแผนตัดสิน" → ยังต้องให้ผู้ใช้ยืนยันว่ารับ 2 จุดรอนี้ (ไม่บล็อกการรวม) |
+| Z1 align ช้า | ✅ | ด่าน 60 วิ: 4.3 วิ (เดิม >8 นาทีตอนเครื่องมีงานอื่น) |
+| Z3 ข้อความซ้อน | ✅ | เฟรม `motion-after.mp4` 13.5-14.5 และ 19.75-21.25 ทุก 0.25 วิ: ตัวเลข+หน่วย+คำอธิบายขึ้นพร้อมกัน (14.25), "37 ปี" ออกหมดก่อน 20.5 แล้วค่อย dissolve หัวข้อเส้นเวลา — ไม่ซ้อน · frame-diff: spike เฉพาะคัต 13.5 / ตัวเลขนับ 14.9 (1.1) / dip 27.97 |
+| Z4, Z6-Z10 | ✅ | formula: เงาไล่บนภาพได้, agents ระบุ "ช่อง knowledge", C10 ชนะ hook tease, "ผู้ชายไทยวัยทำงาน", M3 "~0.5 dB", `drops` ประกาศได้ |
+
+## ที่เหลือ
+- 🟡 **N1 lint ยังหลบได้ 2 ทาง (แคบกว่ารอบ 1)**: `kindOf()` นับเป็น "ภาพ" เฉพาะ element ที่เป็น/มี `<img|video|canvas>`
+  - `review-assets/review-long-v2/B/escape-bg`: div ที่ใช้ CSS `background:url(...)` ซูม 1.0→1.4 + หมุน 3° ใน 1.5 วิ → **ผ่านทุกข้อ** (จัดเป็น "shape" แล้วข้าม)
+  - `escape-textpop`: ชื่อบท scale 0.4→1.15→1 ใน 0.4 วิ (power2.out/in) → **ผ่าน** (V6 วัดแค่ x/y ของข้อความ ไม่วัด scale)
+  - แก้: นับ element ที่ `getComputedStyle().backgroundImage !== "none"` เป็นภาพ; ข้อความ scale เปลี่ยน >5% = FAIL/WARN — editor ปกติใช้ `DK.*` อยู่แล้ว จึงไม่บล็อกการรวม
+- ⚪ แม่แบบบนเครื่องใหม่: `npx hyperframes@0.10.8 check` → **1 error `missing_local_asset`** (ภาพ 4 ไฟล์ไม่ commit แล้ว) จนกว่าจะรัน `fetch_pixabay_stills.py` (ต้องมี `PIXABAY_API_KEY`) — ผลข้างเคียงที่ถูกต้องของ Y8; ควรเขียนใน formula ว่า error นี้ปกติสำหรับแม่แบบเปล่า (motion lint ยัง PASS ได้โดยไม่มีภาพ)
+- ⚪ ภาพ Pixabay ยังอยู่ใน**ประวัติ git** ของ branch (commit fe575fa) — ถ้าต้องการให้หายจาก repo สาธารณะจริง ให้รวมแบบ squash
+- ⚪ M1 WARN ไม่ทำให้ exit code ล้ม (0) — ผู้กำกับต้องอ่าน WARN เอง; ควรให้ `mix_long.py` พิมพ์เตือนตอนมิกซ์ด้วย

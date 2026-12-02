@@ -1,0 +1,34 @@
+ตัวอย่าง 30 วิ → <scratch>/new2/preview-30s.m4a (เพลงล้วนจาก 5.0 วิ · พูดทับจาก 25.5 วิ) — ส่งผู้ใช้ฟังก่อนเรนเดอร์ทั้งคลิป
+M1 WARN ต้นทางเพลง lossless ≥19 kHz หรือ lossy ≥256k (ห้ามแปลงซ้ำ) · ยอดแบน >500/นาที = มาสเตอร์แตกจากต้นทาง → เปลี่ยนเพลง: ['j.flac']
+M2 PASS เพลงเทียบต้นทาง: SDR<30 dB ≤0.5% หน้าต่าง · gain slew p99.9 ≤40 dB/s, max ≤60 · pumping ≤3/นาที
+M3 PASS มิกซ์ = stems × gain คงที่ (SDR ≥50 dB: ไม่มี limiter/clipper ที่กดเกิน ~0.5 dB)
+M4 PASS หลังถอด AAC: TP ≤ -1.5 dBTP · เกิน 1.0 = 0 · ≥256 kbps
+M5 PASS duck 5-9 dB จากช่วงไม่พูด · เสียงพูด−เพลง ขณะพูด ≥12 dB
+M0 WAIT ผู้ใช้ฟังตัวอย่างเพลงในมิกซ์ 30 วิ แล้วอนุมัติ (approvals.json ตรง sha256)
+ผล: รอผู้ใช้อนุมัติตัวอย่าง 30 วิ
+
+real	0m4.281s
+user	0m3.742s
+sys	0m1.286s
+== kodak 128
+M1 FAIL ต้นทางเพลง lossless ≥19 kHz หรือ lossy ≥256k (ห้ามแปลงซ้ำ)
+M2 FAIL เพลงเทียบต้นทาง: SDR<30 dB ≤0.5% หน้าต่าง · gain slew p99.9 ≤40 dB/s, max ≤60 · pumping ≤3/นาที
+M3 FAIL มิกซ์ = stems × gain คงที่ (SDR ≥50 dB: ไม่มี limiter/clipper ที่กดเกิน ~0.5 dB)
+M4 PASS หลังถอด AAC: TP ≤ -1.5 dBTP · เกิน 1.0 = 0 · ≥256 kbps
+M5 FAIL duck 5-9 dB จากช่วงไม่พูด · เสียงพูด−เพลง ขณะพูด ≥12 dB
+ผล: ไม่ผ่าน
+== kodak 320
+M1 WARN ต้นทางเพลง lossless ≥19 kHz หรือ lossy ≥256k (ห้ามแปลงซ้ำ) · ยอดแบน >500/นาที = มาสเตอร์แตกจากต้นทาง → เปลี่ยนเพลง: ['k1-source.mp3']
+M2 FAIL เพลงเทียบต้นทาง: SDR<30 dB ≤0.5% หน้าต่าง · gain slew p99.9 ≤40 dB/s, max ≤60 · pumping ≤3/นาที
+M3 FAIL มิกซ์ = stems × gain คงที่ (SDR ≥50 dB: ไม่มี limiter/clipper ที่กดเกิน ~0.5 dB)
+M4 PASS หลังถอด AAC: TP ≤ -1.5 dBTP · เกิน 1.0 = 0 · ≥256 kbps
+M5 FAIL duck 5-9 dB จากช่วงไม่พูด · เสียงพูด−เพลง ขณะพูด ≥12 dB
+ผล: ไม่ผ่าน
+== cx
+baseline {'M1': 'WARN', 'M2': 'PASS', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 249.4, 'max_gain_reduction_db': 0.0}
+lim03 {'M1': 'WARN', 'M2': 'PASS', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 57.8, 'max_gain_reduction_db': -0.3}
+lim1 {'M1': 'WARN', 'M2': 'PASS', 'M3': 'FAIL', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 45.1, 'max_gain_reduction_db': -1.0}
+lim3 {'M1': 'WARN', 'M2': 'PASS', 'M3': 'FAIL', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 23.3, 'max_gain_reduction_db': -3.0}
+fastduck {'M1': 'WARN', 'M2': 'FAIL', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 65, 'slew_p999': 406.5, 'slew_max': 438.1, 'pump_per_min': 102.0} | M3 {'sdr_db': 249.5, 'max_gain_reduction_db': 0.0}
+softclip {'M1': 'WARN', 'M2': 'FAIL', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 549, 'slew_p999': 554.9, 'slew_max': 579.9, 'pump_per_min': 162.0} | M3 {'sdr_db': 248.9, 'max_gain_reduction_db': 0.0}
+quietdrop {'M1': 'WARN', 'M2': 'FAIL', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 1, 'slew_p999': 182.2, 'slew_max': 332.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 249.4, 'max_gain_reduction_db': 0.0}
