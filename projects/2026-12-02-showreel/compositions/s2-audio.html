@@ -1,0 +1,116 @@
+<template>
+  <style>
+    @font-face { font-family: "ArchivoVF"; src: url("assets/fonts/Archivo-VF.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
+    @font-face { font-family: "NotoThaiVF"; src: url("assets/fonts/NotoSansThai-VF.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62.5% 100%; }
+    @font-face { font-family: "JBMonoVF"; src: url("assets/fonts/JetBrainsMono-VF.ttf") format("truetype"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; background: #0d0d12; overflow: hidden; }
+    #s2-stage { position: absolute; inset: 0; }
+    #s2-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    .s2-k { font-family: "JBMonoVF", "NotoThaiVF", monospace; }
+    #s2-ttl { position: absolute; left: 160px; top: 120px; white-space: nowrap; }
+    #s2-no { font-family: "JBMonoVF", monospace; font-size: 34px; font-weight: 700; color: #ff4a1c; letter-spacing: 0.1em; }
+    #s2-name { font-family: "NotoThaiVF", sans-serif; font-size: 96px; line-height: 130px; font-weight: 800; color: #f1ece2; }
+    #s2-hero { position: absolute; left: 160px; top: 690px; white-space: nowrap; }
+    #s2-lab { font-family: "NotoThaiVF", sans-serif; font-size: 34px; line-height: 50px; font-weight: 500; color: rgba(241, 236, 226, 0.75); }
+    #s2-num { display: inline-block; font-family: "ArchivoVF", sans-serif; font-size: 210px; line-height: 210px; color: #f1ece2;
+      font-variation-settings: "wdth" 112, "wght" 900; font-variant-numeric: tabular-nums; min-width: 560px; }
+    #s2-unit { display: inline-block; font-family: "NotoThaiVF", sans-serif; font-size: 52px; font-weight: 700; color: #f1ece2; margin-left: 16px; vertical-align: 26px; }
+    .s2-chip { position: absolute; left: 160px; top: 640px; height: 50px; padding: 0 20px; border-radius: 25px; font-family: "NotoThaiVF", sans-serif; font-size: 32px; line-height: 50px; font-weight: 700; }
+    #s2-before { border: 3px solid rgba(241, 236, 226, 0.6); color: #f1ece2; line-height: 44px; }
+    #s2-after { background: #ff4a1c; color: #0d0d12; }
+    .s2-row { position: absolute; left: 1080px; width: 680px; }
+    .s2-rl { font-family: "NotoThaiVF", sans-serif; font-size: 34px; line-height: 50px; font-weight: 600; color: #f1ece2; white-space: nowrap; }
+    .s2-rl b { font-family: "ArchivoVF", sans-serif; font-variation-settings: "wdth" 100, "wght" 800; color: #ff4a1c; font-weight: 800; }
+    .s2-track { position: relative; margin-top: 10px; width: 680px; height: 22px; background: rgba(241, 236, 226, 0.14); }
+    .s2-fill { position: absolute; left: 0; top: 0; width: 680px; height: 22px; background: #f1ece2; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="s2-audio" data-width="1920" data-height="1080">
+    <div id="s2-stage" class="clip" data-start="0" data-duration="2.786" data-track-index="0" data-layout-allow-overlap>
+      <svg id="s2-svg" viewBox="0 0 1920 1080">
+        <path id="s2-wave" fill="none" stroke="#ff4a1c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+      </svg>
+      <div id="s2-ttl">
+        <div id="s2-no">01 · เพลง</div>
+        <div id="s2-name">เพลงไม่แตกแล้ว</div>
+      </div>
+      <div class="s2-chip" id="s2-before">ก่อน</div>
+      <div class="s2-chip" id="s2-after">หลัง</div>
+      <div id="s2-hero">
+        <div><span id="s2-num">793</span><span id="s2-unit">dB/วิ</span></div>
+        <div id="s2-lab">ความชันของ gain ที่กระชากเพลง (p99.9)</div>
+      </div>
+      <div class="s2-row" id="s2-r1" style="top: 700px">
+        <div class="s2-rl">เพลงปั๊ม (pumping) <b id="s2-v1">93</b> ครั้ง/นาที</div>
+        <div class="s2-track"><div class="s2-fill" id="s2-f1"></div></div>
+      </div>
+      <div class="s2-row" id="s2-r2" style="top: 830px">
+        <div class="s2-rl">limiter กดเพลง <b id="s2-v2">3.66</b> dB</div>
+        <div class="s2-track"><div class="s2-fill" id="s2-f2"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = 0.4644;
+      const X0 = 160, X1 = 1760, Y = 470, N = 220;
+      // seeded spikes: the "before" chain slams the gain up and down
+      let seed = 793;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const spikes = []; for (let i = 0; i < N; i++) spikes.push(rnd());
+      const w = { m: 0, flat: 0, reveal: 0, t: 0 };
+      const path = document.getElementById("s2-wave");
+      function draw() {
+        let d = "";
+        const n = Math.max(2, Math.round(N * w.reveal));
+        const mid = N / 2;
+        for (let j = 0; j < N; j++) {
+          // reveal from the centre outward (the dot stretches into the line)
+          const k = Math.min(Math.abs(j - mid) / mid, 1);
+          const shown = k <= w.reveal;
+          const x = X0 + (X1 - X0) * (j / (N - 1));
+          const u = j / N * Math.PI * 2;
+          const pump = 0.35 + 0.65 * Math.abs(Math.sin(u * 3 + w.t * 9));
+          const before = (Math.sin(u * 23 + w.t * 30) * 0.6 + (spikes[j] - 0.5) * 1.6) * 150 * pump;
+          const after = Math.sin(u * 4 - w.t * 6) * 70;
+          let y = before + (after - before) * w.m;
+          y *= (1 - w.flat) * Math.min(1, w.reveal * 1.4);
+          const xx = shown ? x : 960 + (x - 960) * 0.0;
+          d += (j ? "L" : "M") + xx.toFixed(1) + " " + (Y + (shown ? y : 0)).toFixed(1);
+        }
+        path.setAttribute("d", d);
+      }
+      const tl = gsap.timeline({ paused: true });
+      // the wave lives on a clock of its own (constant speed is the point), reshaped by the tweens below
+      tl.fromTo(w, { t: 0 }, { t: 2.786, duration: 2.786, ease: "none", onUpdate: draw }, 0);
+      // the converged dot stretches into the line, outward from centre
+      tl.fromTo(w, { reveal: 0 }, { reveal: 1, duration: 0.42, ease: "expo.out", onUpdate: draw }, 0);
+      tl.fromTo("#s2-ttl", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0.08);
+      // the before number arrives
+      tl.fromTo("#s2-hero", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, B);
+      tl.fromTo("#s2-before", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, B);
+      tl.fromTo("#s2-after", { opacity: 0, scale: 0.6 }, { opacity: 0, scale: 0.6, duration: 0.01 }, 0);
+      // the new chain: the jagged wave relaxes into a clean one while 793 falls to 18.7
+      tl.to(w, { m: 1, duration: 0.7, ease: "power2.inOut", onUpdate: draw }, 2 * B);
+      const num = document.getElementById("s2-num");
+      const c = { v: 793 };
+      tl.fromTo(c, { v: 793 }, { v: 18.7, duration: 0.75, ease: "power3.inOut",
+        onUpdate: () => { num.textContent = c.v < 100 ? c.v.toFixed(1) : String(Math.round(c.v)); } }, 2 * B);
+      tl.to("#s2-num", { color: "#ff4a1c", duration: 0.3, ease: "power2.inOut" }, 2 * B + 0.4);
+      tl.to("#s2-before", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power2.in" }, 2 * B + 0.5);
+      tl.to("#s2-after", { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 2 * B + 0.6);
+      // two supporting bars drain to zero
+      tl.fromTo(["#s2-r1", "#s2-r2"], { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out", stagger: 0.08 }, 3 * B);
+      const v1 = document.getElementById("s2-v1"), v2 = document.getElementById("s2-v2");
+      const c2 = { a: 93, b: 3.66 };
+      tl.fromTo(c2, { a: 93, b: 3.66 }, { a: 0, b: 0, duration: 0.6, ease: "power2.inOut",
+        onUpdate: () => { v1.textContent = String(Math.round(c2.a)); v2.textContent = c2.b.toFixed(2).replace(/\.00$/, ""); } }, 4 * B);
+      tl.fromTo(["#s2-f1", "#s2-f2"], { scaleX: 1 }, { scaleX: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.05 }, 4 * B);
+      // hand-off: everything clears, the wave flattens into one straight line for the next chapter
+      tl.to(["#s2-ttl", "#s2-hero", "#s2-after", "#s2-r1", "#s2-r2"], { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in", stagger: 0.02 }, 5 * B);
+      tl.to(w, { flat: 1, duration: 0.4, ease: "power3.inOut", onUpdate: draw }, 5 * B);
+      tl.to("#s2-wave", { y: 170, duration: 0.4, ease: "power3.inOut" }, 5 * B);
+      draw();
+      window.__timelines["s2-audio"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoThaiVF"; src: url("assets/fonts/NotoSansThai-VF.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62.5% 100%; }
+    #root { position: absolute; inset: 0; background: #0d0d12; overflow: hidden; }
+    #s1-stage { position: absolute; inset: 0; }
+    #s1-head {
+      position: absolute; left: 0; top: 230px; width: 1920px; height: 320px; text-align: center; white-space: nowrap;
+      font-family: "NotoThaiVF", sans-serif; font-size: 230px; line-height: 320px; color: #f1ece2;
+      font-variation-settings: "wdth" 62.5, "wght" 900;
+    }
+    #s1-subwrap { position: absolute; left: 0; top: 572px; width: 1920px; height: 140px; overflow: hidden; text-align: center; }
+    #s1-sub { display: inline-block; font-family: "NotoThaiVF", sans-serif; font-size: 92px; line-height: 140px; color: #ff4a1c; font-variation-settings: "wdth" 100, "wght" 800; }
+    #s1-bar { position: absolute; left: 560px; top: 556px; width: 800px; height: 12px; background: #ff4a1c; transform-origin: 50% 50%; }
+    .s1-dot { position: absolute; top: 760px; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: #ff4a1c; }
+    .s1-dl { position: absolute; top: 820px; width: 300px; margin-left: -150px; text-align: center; font-family: "NotoThaiVF", sans-serif; font-size: 44px; line-height: 70px; font-weight: 600; color: #f1ece2; }
+  </style>
+  <div id="root" data-composition-id="s1-intro" data-width="1920" data-height="1080">
+    <div id="s1-stage" class="clip" data-start="0" data-duration="1.858" data-track-index="0" data-layout-allow-overlap>
+      <div id="s1-head">อัปเดตล่าสุด</div>
+      <div id="s1-bar"></div>
+      <div id="s1-subwrap" data-layout-allow-overflow><span id="s1-sub">ของทีมเรา</span></div>
+      <div class="s1-dot" id="s1-d1" style="left: 660px"></div>
+      <div class="s1-dot" id="s1-d2" style="left: 960px"></div>
+      <div class="s1-dot" id="s1-d3" style="left: 1260px"></div>
+      <div class="s1-dl" id="s1-l1" style="left: 660px">เพลง</div>
+      <div class="s1-dl" id="s1-l2" style="left: 960px">กล้อง</div>
+      <div class="s1-dl" id="s1-l3" style="left: 1260px">บท</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = 0.4644;
+      const tl = gsap.timeline({ paused: true });
+      // frame 0 is already a sharp, full-contrast headline; the width axis opens it up from condensed
+      tl.fromTo("#s1-head", { fontVariationSettings: '"wdth" 62.5, "wght" 900', scale: 1.05 },
+        { fontVariationSettings: '"wdth" 100, "wght" 900', scale: 1, duration: 0.42, ease: "expo.out" }, 0);
+      tl.fromTo("#s1-bar", { scaleX: 0.05 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.04);
+      // beat 1: the second line rolls up through a mask
+      tl.fromTo("#s1-sub", { yPercent: 105 }, { yPercent: 0, duration: 0.34, ease: "power4.out" }, B);
+      // beat 2: the agenda, three dots and three words, 70 ms apart
+      ["1", "2", "3"].forEach((n, i) => {
+        tl.fromTo("#s1-d" + n, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 2 * B + i * 0.07);
+        tl.fromTo("#s1-l" + n, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 2 * B + 0.03 + i * 0.07);
+      });
+      // beat 3: the text clears upward; the three dots converge into one at centre, ready to become the waveform
+      tl.to(["#s1-head", "#s1-bar"], { y: -120, opacity: 0, filter: "blur(10px)", duration: 0.24, ease: "power3.in" }, 3 * B);
+      tl.to("#s1-sub", { yPercent: -105, duration: 0.2, ease: "power3.in" }, 3 * B + 0.03);
+      tl.to(".s1-dl", { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, 3 * B);
+      tl.to("#s1-d1", { x: 300, y: -242, duration: 0.42, ease: "power3.inOut" }, 3 * B);
+      tl.to("#s1-d2", { y: -242, duration: 0.42, ease: "power3.inOut" }, 3 * B);
+      tl.to("#s1-d3", { x: -300, y: -242, duration: 0.42, ease: "power3.inOut" }, 3 * B);
+      window.__timelines["s1-intro"] = tl;
+    })();
+  </script>
+</template>
