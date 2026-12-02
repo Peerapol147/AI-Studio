@@ -53,11 +53,15 @@ def write_wav(path, x, sr=FS):
 
 
 def probe(path):
-    o = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=bit_rate,format_name:stream=codec_name,sample_rate,bit_rate",
-                        "-of", "json", path], capture_output=True, text=True, check=True).stdout
+    """สตรีมเสียงแรก (-select_streams a:0) — mp4 ไม่อ่าน bitrate ของวิดีโอ (ห้องตรวจ Y3)"""
+    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                        "format=bit_rate:stream=codec_name,sample_rate,bit_rate", "-of", "json", path],
+                       capture_output=True, text=True, check=True).stdout
     j = json.loads(o)
-    s = [x for x in j.get("streams", []) if x.get("codec_name")][0]
-    br = s.get("bit_rate") or j["format"].get("bit_rate") or 0
+    if not j.get("streams"):
+        raise ValueError(f"ไม่มีสตรีมเสียง: {path}")
+    s = j["streams"][0]
+    br = s.get("bit_rate") or (j["format"].get("bit_rate") if not path.lower().endswith((".mp4", ".mov", ".mkv")) else 0) or 0
     return {"codec": s["codec_name"], "sr": int(s.get("sample_rate", 0)), "kbps": int(br) // 1000}
 
 
@@ -231,13 +235,17 @@ def align(y, s, max_lag=4096):
     from scipy.signal import correlate
     n = min(len(y), len(s))
     h = FS
-    e = np.convolve((s[:n].mean(1)) ** 2, np.ones(4 * h), "valid")[::h // 10]
+    c2 = np.concatenate([[0.0], np.cumsum(s[:n].mean(1).astype(np.float64) ** 2)])
+    e = (c2[4 * h:] - c2[:-4 * h])[::h // 10]  # พลังงานเลื่อน 4 วิ (cumsum; ห้องตรวจ Z1)
     i = int(np.argmax(e)) * (h // 10)
     a, b = i, min(n, i + 4 * h)
     yy = y[max(0, a - max_lag):b + max_lag].mean(1)
     ss = s[a:b].mean(1)
-    c = correlate(yy, ss, mode="valid", method="fft")
-    lag = int(np.argmax(np.abs(c))) - (a - max(0, a - max_lag))
+    c = np.abs(correlate(yy, ss, mode="valid", method="fft"))
+    off = a - max(0, a - max_lag)
+    lags = np.arange(len(c)) - off
+    cand = np.where(c >= 0.99 * c.max())[0]  # เพลงที่ซ้ำเป็นคาบมีหลายยอดเท่ากัน → เลือกยอดที่ใกล้ 0 ที่สุด
+    lag = int(lags[cand[np.argmin(np.abs(lags[cand]))]])
     if lag > 0:
         s2 = np.concatenate([np.zeros((lag, s.shape[1]), s.dtype), s])[:len(s)]
     elif lag < 0:
@@ -337,17 +345,28 @@ def voice_peak_control(v, ceil_lin, hold=0.1, smooth=0.02):
     return v * g[:, None], float(20 * np.log10(g.min()))
 
 
-def place_music(cues, n, sr=FS):
-    """cues = [{file, start, end, src_offset, gain_db?, fade_in?, fade_out?}] → (bed float, skip zones, sources)
-    ครอสเฟดแบบ equal-power ตาม fade_in/fade_out ของแต่ละ cue (ทับกันที่รอยต่อ)"""
+def place_music(cues, n, sr=FS, target=None, gains=None):
+    """cues = [{file, start, end, src_offset, gain_db?, fade_in?, fade_out?, drops?}] → (bed float, skip zones, gain ต่อ cue)
+    ระดับตั้ง "ต่อ cue ก่อนรวม" (ไม่คูณหางของ cue อื่นที่ครอสเฟดซ้อนกัน):
+      target ให้มา → gain = target − LUFS(cue) + gain_db  ·  gains ให้มา → ใช้ค่านั้นตรงๆ (ด่านสร้างต้นทางซ้ำ)  ·  ไม่ให้ → gain_db
+    ครอสเฟด equal-power ตาม fade_in/fade_out · drops = [{"t": วิบนไทม์ไลน์, "db": -12, "ramp": ≥0.15, "hold": 0.4}] ดรอปตั้งใจ
+    (ramp raised-cosine ≥0.15 วิ แล้วประกาศเป็น skip zone ให้ด่าน M2)"""
     bed = np.zeros((n, 2), np.float32)
-    skip = []
-    for c in cues:
+    skip, applied = [], []
+    for i, c in enumerate(cues):
         st, en = float(c["start"]), float(c["end"])
         fi, fo = float(c.get("fade_in", 1.5)), float(c.get("fade_out", 2.0))
         x = decode(c["file"], ss=float(c.get("src_offset", 0.0)), t=en - st + 0.1)
         L = min(len(x), int((en - st) * sr), n - int(st * sr))
-        x = x[:L] * (10 ** (float(c.get("gain_db", 0.0)) / 20))
+        x = x[:L]
+        if gains is not None:
+            g = float(gains[i])
+        elif target is not None:
+            g = target - (lufs(x) if L > sr else -70.0) + float(c.get("gain_db", 0.0))
+        else:
+            g = float(c.get("gain_db", 0.0))
+        applied.append(round(g, 2))
+        x = x * (10 ** (g / 20))
         t = np.arange(L) / sr
         env = np.ones(L, np.float32)
         if fi > 0:
@@ -356,10 +375,21 @@ def place_music(cues, n, sr=FS):
         if fo > 0:
             k = t > (L / sr - fo)
             env[k] = np.minimum(env[k], np.sin(0.5 * np.pi * (L / sr - t[k]) / fo))
+        for d in c.get("drops", []):
+            r = max(0.15, float(d.get("ramp", 0.3)))
+            h, db, t0 = float(d.get("hold", 0.4)), float(d["db"]), float(d["t"]) - st
+            gd = np.zeros(L)
+            up = (t >= t0) & (t < t0 + r)
+            gd[up] = db * (0.5 - 0.5 * np.cos(np.pi * (t[up] - t0) / r))
+            gd[(t >= t0 + r) & (t < t0 + r + h)] = db
+            dn = (t >= t0 + r + h) & (t < t0 + 2 * r + h)
+            gd[dn] = db * (0.5 + 0.5 * np.cos(np.pi * (t[dn] - t0 - r - h) / r))
+            env *= (10 ** (gd / 20)).astype(np.float32)
+            skip.append((st + t0, st + t0 + 2 * r + h))
         a = int(st * sr)
         bed[a:a + L] += x * env[:, None]
         skip += [(st, st + fi), (st + L / sr - fo, st + L / sr)]
-    return bed, skip
+    return bed, skip, applied
 
 
 def mix(voice_path, cues, out_dir, sfx=None, target=TARGET_LUFS, tp_max=TP_MAX, kbps=AAC_KBPS, tail=0.0):
@@ -370,16 +400,8 @@ def mix(voice_path, cues, out_dir, sfx=None, target=TARGET_LUFS, tp_max=TP_MAX, 
     v = v * 10 ** ((VOICE_LUFS - vl) / 20)
     n = len(v) + int(tail * FS)
     v = np.concatenate([v, np.zeros((n - len(v), 2), np.float32)])
-    bed, skip = place_music(cues, n)
-    # ระดับเพลงต่อ cue: วัดเฉพาะช่วงของ cue (ก่อน duck) ให้ได้ VOICE_LUFS − BED_LU_UNDER + gain_db ที่ผู้ใช้ปรับ
-    gains = []
-    for c in cues:
-        a, b = int(float(c["start"]) * FS), int(float(c["end"]) * FS)
-        seg = bed[a:b]
-        lv = lufs(seg) if len(seg) > FS else -70
-        g = (VOICE_LUFS - BED_LU_UNDER) - lv
-        gains.append(round(g, 2))
-        bed[a:b] *= 10 ** (g / 20)
+    # ระดับเพลงต่อ cue (ตั้งก่อนรวม): ช่วงไม่พูด = VOICE_LUFS − BED_LU_UNDER แล้วบวก gain_db ของ cue
+    bed, skip, gains = place_music(cues, n, target=VOICE_LUFS - BED_LU_UNDER)
     act = voice_activity(v)
     gd = duck_curve(act, n)
     bed_d = bed * (10 ** (gd / 20))[:, None]
@@ -424,7 +446,7 @@ def mix(voice_path, cues, out_dir, sfx=None, target=TARGET_LUFS, tp_max=TP_MAX, 
 
 
 # ------------------------------------------------------------------ ตัวอย่าง 30 วิ (ด่านบังคับก่อนเรนเดอร์ทั้งคลิป)
-def preview(out_dir, dur=30.0, music_only=10.0, kbps=192):
+def preview(out_dir, dur=30.0, music_only=10.0, kbps=AAC_KBPS):
     """ตัดจาก mix.wav: ช่วงเพลงดังสุดที่ไม่มีเสียงพูด (music_only วิ) + ช่วงพูดทับเพลงที่เพลงดังสุด (ที่เหลือ) → preview-30s.m4a"""
     import soundfile as sf
     m, _ = sf.read(os.path.join(out_dir, "mix.wav"), dtype="float32")

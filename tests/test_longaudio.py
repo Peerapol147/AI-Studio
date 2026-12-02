@@ -1,10 +1,16 @@
 """tools/longaudio.py + audio_gate_long.py: ตัววัด "เพลงแตกที่หูได้ยิน" ต้องจับห่วงโซ่แบบ Kodak และปล่อยห่วงโซ่ใหม่"""
-import numpy as np
+import pathlib
+import shutil
+import sys
+
 import pytest
 
-import pathlib, sys
+np = pytest.importorskip("numpy")
+pytest.importorskip("scipy", reason="pip install -r requirements.txt (scipy, soundfile)")
+pytest.importorskip("soundfile", reason="pip install -r requirements.txt (scipy, soundfile)")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 import longaudio as LA  # noqa: E402
+import audio_gate_long as GATE  # noqa: E402
 
 FS = LA.FS
 
@@ -101,3 +107,41 @@ def test_pumping_counter():
     assert n >= 50
     n2, _ = LA.pumping(ts, -7 * (ts > 10).astype(float))
     assert n2 == 0
+
+
+def test_two_cues_crossfade_passes_m2_and_honours_gain_db(tmp_path):
+    """ห้องตรวจ R1: 2 cue ครอสเฟด ความดังต่างกัน 15 dB + gain_db -6 → เพลงต้องไม่กระโดดที่รอยต่อ (M2 PASS)"""
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg not installed")
+    import soundfile as sf
+    loud = music(40, seed=1)
+    sf.write(tmp_path / "a.wav", loud, FS, subtype="FLOAT")
+    sf.write(tmp_path / "b.wav", music(40, seed=4) * 10 ** (-15 / 20), FS, subtype="FLOAT")
+    t = np.arange(int(30 * FS)) / FS
+    v = 0.3 * np.sin(2 * np.pi * 180 * t) * ((t % 3) < 1.6) * (t > 5)  # "คำพูด" เป็นช่วงๆ
+    sf.write(tmp_path / "v.wav", np.stack([v, v], 1).astype(np.float32), FS, subtype="FLOAT")
+    cues = [{"file": str(tmp_path / "a.wav"), "start": 0, "end": 16, "src_offset": 0, "fade_in": 1.5, "fade_out": 2.0},
+            {"file": str(tmp_path / "b.wav"), "start": 14, "end": 30, "src_offset": 0, "fade_in": 2.0, "fade_out": 3.0, "gain_db": -6}]
+    out = tmp_path / "mix"
+    man = LA.mix(str(tmp_path / "v.wav"), cues, str(out))
+    # cue 2 เบากว่า 15 dB → normalize ยก ~+15 แล้ว gain_db -6 ต้องยังอยู่ (ไม่ถูก normalize ทับ)
+    assert abs((man["cue_gain_db"][1] - man["cue_gain_db"][0]) - (15 - 6)) < 1.5
+    res, _ = GATE.check(str(out))
+    r = {x["code"]: x for x in res}
+    assert r["M2"]["result"] == "PASS", r["M2"]["got"]
+    assert r["M3"]["result"] == "PASS"
+
+
+def test_declared_drop_is_skipped_by_m2(tmp_path):
+    """ห้องตรวจ Z10: ดรอปตั้งใจ (drops ใน cue, ramp ≥0.15 วิ) ต้องผ่าน M2; ดรอปที่ไม่ได้ประกาศ = FAIL"""
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg not installed")
+    import soundfile as sf
+    sf.write(tmp_path / "a.wav", music(20, seed=2), FS, subtype="FLOAT")
+    c = {"file": str(tmp_path / "a.wav"), "start": 0, "end": 20, "fade_in": 1, "fade_out": 1,
+         "drops": [{"t": 10, "db": -18, "ramp": 0.15, "hold": 0.4}]}
+    bed, skip, _ = LA.place_music([c], 20 * FS)
+    ref, _, _ = LA.place_music([{**c, "drops": []}], 20 * FS)
+    assert any(a <= 10.1 and b >= 10.6 for a, b in skip)
+    assert LA.music_report(bed, ref, skip, do_align=False)["slew_over"] == 0
+    assert LA.music_report(bed, ref, [(0, 1), (19, 20)], do_align=False)["slew_over"] > 0

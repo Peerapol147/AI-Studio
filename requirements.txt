@@ -1,0 +1,8 @@
+# เครื่องมือ Python ของ AI Studio (tools/*.py) — ffmpeg/ffprobe ต้องติดตั้งแยก
+numpy
+scipy
+soundfile
+librosa
+matplotlib
+opencv-python-headless<5
+pytest
