@@ -1,0 +1,346 @@
+{
+ "leveler": {
+  "up_windows": 46,
+  "down_windows": 23,
+  "iters": 14,
+  "max_up_db": 20.5,
+  "max_down_db": -6.3
+ },
+ "noise_fill_windows": 9,
+ "stages": {
+  "k1": {
+   "vs_master": {
+    "sdr_p1": 14.8,
+    "sdr_median": 21.9,
+    "sdr_low_windows": 597,
+    "slew_p999": 29.2,
+    "slew_max": 36.5,
+    "slew_over": 0,
+    "slew_over_at": [],
+    "pump_per_min": 0.0,
+    "pump_at": [],
+    "spec_diff_db": 0.5,
+    "hf_16k_db": -13.5,
+    "gain_range_db": [
+     -41.0,
+     0.5
+    ]
+   },
+   "vs_prev_stage": {
+    "sdr_p1": 14.8,
+    "sdr_median": 21.9,
+    "sdr_low_windows": 597,
+    "slew_p999": 29.2,
+    "slew_max": 36.5,
+    "slew_over": 0,
+    "slew_over_at": [],
+    "pump_per_min": 0.0,
+    "pump_at": [],
+    "spec_diff_db": 0.5,
+    "hf_16k_db": -13.5,
+    "gain_range_db": [
+     -41.0,
+     0.5
+    ]
+   }
+  },
+  "k2": {
+   "vs_master": {
+    "sdr_p1": 14.8,
+    "sdr_median": 21.8,
+    "sdr_low_windows": 597,
+    "slew_p999": 266.8,
+    "slew_max": 451.5,
+    "slew_over": 435,
+    "slew_over_at": [
+     17.86,
+     17.87,
+     17.88,
+     17.88,
+     17.89,
+     17.91,
+     17.91,
+     17.93
+    ],
+    "pump_per_min": 73.0,
+    "pump_at": [
+     18.1,
+     18.38,
+     18.94,
+     19.4,
+     19.83,
+     20.0,
+     20.32,
+     20.44
+    ],
+    "spec_diff_db": 1.3,
+    "hf_16k_db": -12.5,
+    "gain_range_db": [
+     -41.0,
+     0.5
+    ]
+   },
+   "vs_prev_stage": {
+    "sdr_p1": 27.4,
+    "sdr_median": 180.0,
+    "sdr_low_windows": 14,
+    "slew_p999": 267.9,
+    "slew_max": 448.5,
+    "slew_over": 375,
+    "slew_over_at": [
+     17.87,
+     17.88,
+     17.88,
+     17.89,
+     17.91,
+     17.91,
+     17.93,
+     17.99
+    ],
+    "pump_per_min": 75.0,
+    "pump_at": [
+     18.1,
+     18.39,
+     18.95,
+     19.46,
+     19.82,
+     20.0,
+     20.32,
+     20.44
+    ],
+    "spec_diff_db": 0.9,
+    "hf_16k_db": 1.0,
+    "gain_range_db": [
+     -13.2,
+     0.0
+    ]
+   }
+  },
+  "k3": {
+   "vs_master": {
+    "sdr_p1": 14.8,
+    "sdr_median": 21.8,
+    "sdr_low_windows": 594,
+    "slew_p999": 305.2,
+    "slew_max": 451.5,
+    "slew_over": 600,
+    "slew_over_at": [
+     17.86,
+     17.87,
+     17.88,
+     17.88,
+     17.89,
+     17.91,
+     17.91,
+     17.93
+    ],
+    "pump_per_min": 72.0,
+    "pump_at": [
+     18.1,
+     18.38,
+     18.94,
+     19.4,
+     19.83,
+     20.07,
+     20.32,
+     20.44
+    ],
+    "spec_diff_db": 1.6,
+    "hf_16k_db": -12.3,
+    "gain_range_db": [
+     -42.2,
+     0.5
+    ]
+   },
+   "vs_prev_stage": {
+    "sdr_p1": 30.5,
+    "sdr_median": 180.0,
+    "sdr_low_windows": 6,
+    "slew_p999": 204.7,
+    "slew_max": 295.4,
+    "slew_over": 202,
+    "slew_over_at": [
+     19.96,
+     19.98,
+     19.98,
+     19.99,
+     20.01,
+     20.02,
+     20.02,
+     20.04
+    ],
+    "pump_per_min": 2.0,
+    "pump_at": [
+     34.78,
+     36.58
+    ],
+    "spec_diff_db": 0.3,
+    "hf_16k_db": 0.2,
+    "gain_range_db": [
+     -13.2,
+     0.0
+    ]
+   }
+  },
+  "k4": {
+   "vs_master": {
+    "sdr_p1": 14.8,
+    "sdr_median": 21.6,
+    "sdr_low_windows": 594,
+    "slew_p999": 600.4,
+    "slew_max": 803.1,
+    "slew_over": 840,
+    "slew_over_at": [
+     17.86,
+     17.87,
+     17.88,
+     17.89,
+     17.91,
+     17.91,
+     17.94,
+     17.95
+    ],
+    "pump_per_min": 92.0,
+    "pump_at": [
+     18.1,
+     18.38,
+     18.93,
+     19.02,
+     19.28,
+     19.4,
+     19.83,
+     20.07
+    ],
+    "spec_diff_db": 1.6,
+    "hf_16k_db": -12.3,
+    "gain_range_db": [
+     -42.3,
+     0.8
+    ]
+   },
+   "vs_prev_stage": {
+    "sdr_p1": 17.1,
+    "sdr_median": 180.0,
+    "sdr_low_windows": 44,
+    "slew_p999": 618.2,
+    "slew_max": 822.8,
+    "slew_over": 386,
+    "slew_over_at": [
+     17.88,
+     17.89,
+     17.91,
+     17.91,
+     17.94,
+     17.95,
+     17.95,
+     17.96
+    ],
+    "pump_per_min": 32.0,
+    "pump_at": [
+     18.05,
+     19.04,
+     19.4,
+     20.35,
+     20.6,
+     22.03,
+     22.35,
+     22.7
+    ],
+    "spec_diff_db": 0.1,
+    "hf_16k_db": -0.0,
+    "gain_range_db": [
+     -6.1,
+     20.2
+    ]
+   }
+  },
+  "k5": {
+   "vs_master": {
+    "sdr_p1": 13.6,
+    "sdr_median": 21.6,
+    "sdr_low_windows": 594,
+    "slew_p999": 801.6,
+    "slew_max": 1614.4,
+    "slew_over": 845,
+    "slew_over_at": [
+     17.86,
+     17.87,
+     17.88,
+     17.89,
+     17.91,
+     17.91,
+     17.94,
+     17.95
+    ],
+    "pump_per_min": 94.0,
+    "pump_at": [
+     18.1,
+     18.38,
+     18.93,
+     19.02,
+     19.28,
+     19.4,
+     19.83,
+     20.07
+    ],
+    "spec_diff_db": 1.6,
+    "hf_16k_db": -12.3,
+    "gain_range_db": [
+     -42.3,
+     0.8
+    ]
+   },
+   "vs_prev_stage": {
+    "sdr_p1": 171.3,
+    "sdr_median": 180.0,
+    "sdr_low_windows": 6,
+    "slew_p999": 565.2,
+    "slew_max": 1426.6,
+    "slew_over": 32,
+    "slew_over_at": [
+     25.41,
+     25.41,
+     25.44,
+     25.46,
+     25.48,
+     25.48,
+     25.49,
+     25.51
+    ],
+    "pump_per_min": 4.0,
+    "pump_at": [
+     25.52,
+     25.56,
+     45.59,
+     45.64
+    ],
+    "spec_diff_db": 0.0,
+    "hf_16k_db": -0.0,
+    "gain_range_db": [
+     -28.1,
+     5.6
+    ]
+   }
+  }
+ },
+ "k6_limiter": {
+  "max_gain_reduction_db": -3.66,
+  "samples_limited": 13335,
+  "mix_vs_stems_sdr_db": 26.4,
+  "true_peak_pre_aac": -1.91,
+  "sample_peak": 0.79
+ },
+ "k7_aac": {
+  "true_peak": -1.91,
+  "overs": 0,
+  "lufs": -15.12
+ },
+ "source": {
+  "mp3_kbps": 128,
+  "hf_cutoff_master": 21316.0,
+  "hf_cutoff_mp3": 16717.0,
+  "flat_tops_master": 6088,
+  "flat_tops_mp3": 99,
+  "mp3_decoded_overs": 150
+ }
+}

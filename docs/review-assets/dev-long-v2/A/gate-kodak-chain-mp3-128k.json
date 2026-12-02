@@ -1,0 +1,87 @@
+[
+ {
+  "code": "M1",
+  "result": "FAIL",
+  "rule": "ต้นทางเพลง lossless ≥19 kHz หรือ lossy ≥256k (ห้ามแปลงซ้ำ)",
+  "got": {
+   "k1-source.mp3": {
+    "codec": "mp3",
+    "kbps": 128,
+    "hf_cutoff": 16717,
+    "ok": false,
+    "flat_tops_90s": 98,
+    "decoded_overs_90s": 145
+   }
+  }
+ },
+ {
+  "code": "M2",
+  "result": "FAIL",
+  "rule": "เพลงเทียบต้นทาง: SDR<30 dB ≤0.5% หน้าต่าง · gain slew p99.9 ≤40 dB/s, max ≤60 · pumping ≤3/นาที",
+  "got": {
+   "sdr_p1": 16.4,
+   "sdr_median": 48.6,
+   "sdr_low_windows": 57,
+   "slew_p999": 792.7,
+   "slew_max": 1438.1,
+   "slew_over": 798,
+   "slew_over_at": [
+    17.87,
+    17.88,
+    17.89,
+    17.91,
+    17.91,
+    17.94,
+    17.95,
+    17.95
+   ],
+   "pump_per_min": 93.0,
+   "pump_at": [
+    18.1,
+    18.39,
+    18.93,
+    19.02,
+    19.28,
+    19.46,
+    19.82,
+    20.07
+   ],
+   "spec_diff_db": 1.1,
+   "hf_16k_db": 1.2,
+   "gain_range_db": [
+    -41.5,
+    -6.7
+   ]
+  }
+ },
+ {
+  "code": "M3",
+  "result": "FAIL",
+  "rule": "มิกซ์ = stems × gain คงที่ (SDR ≥50 dB: ไม่มี limiter/clipper)",
+  "got": {
+   "sdr_db": 26.4,
+   "max_gain_reduction_db": -3.66
+  }
+ },
+ {
+  "code": "M4",
+  "result": "PASS",
+  "rule": "หลังถอด AAC: TP ≤ -1.5 dBTP · เกิน 1.0 = 0 · ≥256 kbps",
+  "got": {
+   "file": "mix.m4a",
+   "true_peak": -1.91,
+   "overs": 0,
+   "kbps": 325,
+   "lufs": -15.12
+  }
+ },
+ {
+  "code": "M5",
+  "result": "FAIL",
+  "rule": "duck 5-9 dB จากช่วงไม่พูด · เสียงพูด−เพลง ขณะพูด ≥12 dB",
+  "got": {
+   "duck_depth_db": 11.8,
+   "speech_minus_music_db": 16.9
+  }
+ }
+]

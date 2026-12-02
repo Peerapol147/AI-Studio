@@ -1,0 +1,42 @@
+{
+ "spec": "formula-long-v2 A",
+ "voice": "<scratch>/voice-tl.wav",
+ "voice_lufs_in": -19.79,
+ "cues": [
+  {
+   "file": "<scratch>/music/j1670486.flac",
+   "start": 0,
+   "end": 60,
+   "src_offset": 28,
+   "fade_in": 1.5,
+   "fade_out": 3.5
+  }
+ ],
+ "cue_gain_db": [
+  -10.66
+ ],
+ "master_gain_db": 3.56,
+ "tp_cut_db": 0.63,
+ "duck": {
+  "depth": 7.0,
+  "lookahead": 0.25,
+  "attack": 0.4,
+  "release": 1.2,
+  "hold": 0.7
+ },
+ "fade_zones": [
+  [
+   0.0,
+   1.5
+  ],
+  [
+   56.5,
+   60.0
+  ]
+ ],
+ "aac_kbps": 320,
+ "voice_peak_gr_db": -5.38,
+ "lufs": -15.65,
+ "true_peak_aac": -1.76,
+ "overs_aac": 0
+}
