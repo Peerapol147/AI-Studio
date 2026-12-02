@@ -4,13 +4,13 @@
  "duration": 22.741,
  "inputs": {
   "shots.json": "68fe88bdc5833a9e96f4b5fe5f76a8122ebabc537a36ceac4344c78409796178",
-  "footage.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "footage.json": "8b9c03a688ec8cb9f2a6d55b0e91c43ae621e5e3e167177fdea877b07470fc77",
   "assets/audio/words.json": "81880ae44546b55ed104cbb0d1ae9a2f1e3a27f0b7348480e52b39594a99bd7c"
  },
  "shots": [
   {
    "id": "hook",
-   "src": null,
+   "src": "assets/footage/roll-flikr.jpg",
    "cue": "ลองห่อลิ้น",
    "word_at": 0.06,
    "start": 0.0,
@@ -20,7 +20,7 @@
   },
   {
    "id": "learn",
-   "src": null,
+   "src": "assets/footage/pixabay-215470-v.mp4",
    "cue": "ที่เรียนมา",
    "word_at": 1.32,
    "start": 1.24,
@@ -30,7 +30,7 @@
   },
   {
    "id": "gene",
-   "src": null,
+   "src": "assets/footage/pixabay-174944-v.mp4",
    "cue": "เพราะยีน",
    "word_at": 2.14,
    "start": 2.06,
@@ -40,7 +40,7 @@
   },
   {
    "id": "notrue",
-   "src": null,
+   "src": "assets/footage/pixabay-2284170.jpg",
    "cue": "ไม่จริงนะ",
    "word_at": 3.02,
    "start": 2.94,
@@ -50,7 +50,7 @@
   },
   {
    "id": "book",
-   "src": null,
+   "src": "assets/footage/pixabay-143683-v.mp4",
    "cue": "ตำราหลายเล่ม",
    "word_at": 3.68,
    "start": 3.6,
@@ -60,7 +60,7 @@
   },
   {
    "id": "can",
-   "src": null,
+   "src": "assets/footage/roll-closeup-wm.jpg",
    "cue": "ใครมียีนเด่น",
    "word_at": 4.82,
    "start": 4.74,
@@ -70,7 +70,7 @@
   },
   {
    "id": "cant",
-   "src": null,
+   "src": "assets/footage/pixabay-822441.jpg",
    "cue": "ใครไม่มี",
    "word_at": 6.12,
    "start": 6.04,
@@ -80,7 +80,7 @@
   },
   {
    "id": "twins",
-   "src": null,
+   "src": "assets/footage/pixabay-835170.jpg",
    "cue": "แต่พอไปดู",
    "word_at": 7.74,
    "start": 7.66,
@@ -110,7 +110,7 @@
   },
   {
    "id": "split",
-   "src": null,
+   "src": "assets/footage/roll-closeup-wm.jpg",
    "cue": "คนหนึ่งห่อได้",
    "word_at": 11.2,
    "start": 11.12,
@@ -120,7 +120,7 @@
   },
   {
    "id": "inventor",
-   "src": null,
+   "src": "assets/footage/pixabay-2141259.jpg",
    "cue": "ขนาดคนที่เสนอ",
    "word_at": 13.0,
    "start": 12.92,
@@ -130,7 +130,7 @@
   },
   {
    "id": "wrote",
-   "src": null,
+   "src": "assets/footage/pixabay-50826-v.mp4",
    "cue": "ยังเขียนทีหลัง",
    "word_at": 14.46,
    "start": 14.38,
@@ -140,7 +140,7 @@
   },
   {
    "id": "shy",
-   "src": null,
+   "src": "assets/footage/pixabay-666803.jpg",
    "cue": "อายที่ตำรา",
    "word_at": 15.62,
    "start": 15.54,
@@ -150,7 +150,7 @@
   },
   {
    "id": "practice",
-   "src": null,
+   "src": "assets/footage/pixabay-4100298.jpg",
    "cue": "แล้วบางคน",
    "word_at": 17.24,
    "start": 17.16,
@@ -160,7 +160,7 @@
   },
   {
    "id": "kids",
-   "src": null,
+   "src": "assets/footage/pixabay-840784.jpg",
    "cue": "เด็กๆ",
    "word_at": 18.68,
    "start": 18.6,
@@ -170,7 +170,7 @@
   },
   {
    "id": "cta",
-   "src": null,
+   "src": "assets/footage/roll-man.jpg",
    "cue": "ห่อได้ไหม",
    "word_at": 19.84,
    "start": 19.76,
@@ -180,7 +180,7 @@
   },
   {
    "id": "comment",
-   "src": null,
+   "src": "assets/footage/pixabay-387303-v.mp4",
    "cue": "เมนต์บอกหน่อย",
    "word_at": 20.42,
    "start": 20.34,
@@ -190,7 +190,7 @@
   },
   {
    "id": "loop",
-   "src": null,
+   "src": "assets/footage/roll-flikr.jpg",
    "cue": "ลองห่อลิ้นอีกที",
    "word_at": 21.86,
    "start": 21.78,

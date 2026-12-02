@@ -1,1 +1,54 @@
-{}
+{
+ "hook": {
+  "src": "assets/footage/roll-flikr.jpg"
+ },
+ "learn": {
+  "src": "assets/footage/pixabay-215470-v.mp4"
+ },
+ "gene": {
+  "src": "assets/footage/pixabay-174944-v.mp4"
+ },
+ "notrue": {
+  "src": "assets/footage/pixabay-2284170.jpg"
+ },
+ "book": {
+  "src": "assets/footage/pixabay-143683-v.mp4"
+ },
+ "can": {
+  "src": "assets/footage/roll-closeup-wm.jpg"
+ },
+ "cant": {
+  "src": "assets/footage/pixabay-822441.jpg"
+ },
+ "twins": {
+  "src": "assets/footage/pixabay-835170.jpg"
+ },
+ "split": {
+  "src": "assets/footage/roll-closeup-wm.jpg",
+  "src_right": "assets/footage/pixabay-4813443.jpg"
+ },
+ "inventor": {
+  "src": "assets/footage/pixabay-2141259.jpg"
+ },
+ "wrote": {
+  "src": "assets/footage/pixabay-50826-v.mp4"
+ },
+ "shy": {
+  "src": "assets/footage/pixabay-666803.jpg"
+ },
+ "practice": {
+  "src": "assets/footage/pixabay-4100298.jpg"
+ },
+ "kids": {
+  "src": "assets/footage/pixabay-840784.jpg"
+ },
+ "cta": {
+  "src": "assets/footage/roll-man.jpg"
+ },
+ "comment": {
+  "src": "assets/footage/pixabay-387303-v.mp4"
+ },
+ "loop": {
+  "src": "assets/footage/roll-flikr.jpg"
+ }
+}

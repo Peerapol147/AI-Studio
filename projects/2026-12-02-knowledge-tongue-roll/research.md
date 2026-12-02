@@ -25,4 +25,4 @@
 ## ด่านหัวข้อ
 ตัวเลขว้าว: ฝาแฝดแท้ 7 คู่ จาก 33 คู่ ห่อลิ้นได้คนเดียว (21%) ✅
 เดิมพัน: สิ่งที่คนไทยหลายคนจำมาจากวิชาวิทย์ว่า "ห่อลิ้นไม่ได้ = ไม่มียีน ไปตลอด" ผิด — ลองกับลิ้นตัวเองได้ทันที และคนที่ห่อไม่ได้อาจฝึกได้
-ภาพ: PICS_PENDING
+ภาพ: assets/footage/roll-flikr.jpg, assets/footage/roll-closeup-wm.jpg, assets/footage/roll-man.jpg, assets/footage/pixabay-835170.jpg
