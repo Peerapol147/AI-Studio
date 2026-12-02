@@ -9,6 +9,7 @@ branch ของห้องวางแผน: `claude/content-strategy` (`git 
 - Short ห่อลิ้น: ส่งไฟล์ให้ผู้ใช้แล้ว (ตรวจรอบ 2 ผ่าน 7.5/10, ปก A หลัก) ผู้ใช้กำลังเลือกชื่อคลิปในห้อง Short; ห้องตรวจห่อลิ้น archive แล้ว
 - archive ห้องตัดต่อ Kodak `session_016zMkaNiw1gsnwp11Q3BmpG` แล้ว
 - เปิดห้อง dev **long-v2** `session_016zMkaQC4SHwkQu7VU9jk5y (ห้องแรก SD529 หายไป เปิดใหม่ 07:36)` → branch `claude/dev-long-v2`: (A) หาสาเหตุเพลงแตกด้วยตัวเลข + ห่วงโซ่ใหม่ + ด่านวัดที่ FAIL กับ Kodak เดิม + ตัวอย่างฟัง 30 วิ (B) กติกา motion สารคดี + lint + ตัวอย่าง 30-45 วิ (C) กติกาบทจากการเทียบร่างเรา vs ฉบับผู้ใช้เกลา Kodak; ผลรวม `docs/formula-long-v2.md` + `docs/dev-long-v2-REPORT.md` → ต่อไป: เปิดห้องตรวจอิสระ (ห้ามเป็นห้อง dev) → ผู้ใช้ฟัง/ดูตัวอย่าง → ff stoic-cray
+- dev long-v2 เสร็จ @fe575fa (สาเหตุเพลงแตก = leveler 50 ms/sidechain pump/อุดรูนอยส์/alimiter ไม่ใช่ AAC; ด่าน M0-M5; motion lint V1-V5 + templates/doc-long-v2; บทคลิปยาวผู้ใช้ใช้ "ครับ" แบบผู้เล่า ไม่ใช่ "นะ" แบบ Short) → ส่งตัวอย่าง before/after เพลง 30 วิ + motion 36 วิ ให้ผู้ใช้แล้ว (รอผู้ใช้ฟัง = M0) → ห้องตรวจอิสระ `session_016zMkaNokEiAg5vYFdfzhA1` → branch `claude/review-long-v2` (`docs/review-long-v2.md`); ห้องลูกส่งข้อความกลับไม่ได้ (ห้อง #5 ยกระดับอุปกรณ์แล้ว) → อ่าน branch เอง; ⚠ qa-long.md ยังไม่ได้รวมกับ formula-long-v2
 - ✅ ลบชุด 2 บนเครื่องแล้ว (ห้อง Footage, 16.2 GB, RC12 sha ตรง FINAL ก่อนลบ) C: ว่าง 85 → 101 GB
 
 ## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
