@@ -1,0 +1,202 @@
+{
+ "lang": "th",
+ "lead": 0.08,
+ "duration": 22.741,
+ "inputs": {
+  "shots.json": "68fe88bdc5833a9e96f4b5fe5f76a8122ebabc537a36ceac4344c78409796178",
+  "footage.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "assets/audio/words.json": "81880ae44546b55ed104cbb0d1ae9a2f1e3a27f0b7348480e52b39594a99bd7c"
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "src": null,
+   "cue": "ลองห่อลิ้น",
+   "word_at": 0.06,
+   "start": 0.0,
+   "beat": "hook",
+   "end": 1.24,
+   "dur": 1.24
+  },
+  {
+   "id": "learn",
+   "src": null,
+   "cue": "ที่เรียนมา",
+   "word_at": 1.32,
+   "start": 1.24,
+   "beat": "hook",
+   "end": 2.06,
+   "dur": 0.82
+  },
+  {
+   "id": "gene",
+   "src": null,
+   "cue": "เพราะยีน",
+   "word_at": 2.14,
+   "start": 2.06,
+   "beat": "hook",
+   "end": 2.94,
+   "dur": 0.88
+  },
+  {
+   "id": "notrue",
+   "src": null,
+   "cue": "ไม่จริงนะ",
+   "word_at": 3.02,
+   "start": 2.94,
+   "beat": "hook",
+   "end": 3.6,
+   "dur": 0.66
+  },
+  {
+   "id": "book",
+   "src": null,
+   "cue": "ตำราหลายเล่ม",
+   "word_at": 3.68,
+   "start": 3.6,
+   "beat": "setup",
+   "end": 4.74,
+   "dur": 1.14
+  },
+  {
+   "id": "can",
+   "src": null,
+   "cue": "ใครมียีนเด่น",
+   "word_at": 4.82,
+   "start": 4.74,
+   "beat": "setup",
+   "end": 6.04,
+   "dur": 1.3
+  },
+  {
+   "id": "cant",
+   "src": null,
+   "cue": "ใครไม่มี",
+   "word_at": 6.12,
+   "start": 6.04,
+   "beat": "setup",
+   "end": 7.66,
+   "dur": 1.62
+  },
+  {
+   "id": "twins",
+   "src": null,
+   "cue": "แต่พอไปดู",
+   "word_at": 7.74,
+   "start": 7.66,
+   "beat": "reveal",
+   "end": 9.34,
+   "dur": 1.68
+  },
+  {
+   "id": "pairs",
+   "src": null,
+   "cue": "สามสิบสามคู่",
+   "word_at": 9.42,
+   "start": 9.34,
+   "beat": "reveal",
+   "end": 10.34,
+   "dur": 1.0
+  },
+  {
+   "id": "seven",
+   "src": null,
+   "cue": "มีตั้งเจ็ดคู่",
+   "word_at": 10.42,
+   "start": 10.34,
+   "beat": "reveal",
+   "end": 11.12,
+   "dur": 0.78
+  },
+  {
+   "id": "split",
+   "src": null,
+   "cue": "คนหนึ่งห่อได้",
+   "word_at": 11.2,
+   "start": 11.12,
+   "beat": "reveal",
+   "end": 12.92,
+   "dur": 1.8
+  },
+  {
+   "id": "inventor",
+   "src": null,
+   "cue": "ขนาดคนที่เสนอ",
+   "word_at": 13.0,
+   "start": 12.92,
+   "beat": "twist",
+   "end": 14.38,
+   "dur": 1.46
+  },
+  {
+   "id": "wrote",
+   "src": null,
+   "cue": "ยังเขียนทีหลัง",
+   "word_at": 14.46,
+   "start": 14.38,
+   "beat": "twist",
+   "end": 15.54,
+   "dur": 1.16
+  },
+  {
+   "id": "shy",
+   "src": null,
+   "cue": "อายที่ตำรา",
+   "word_at": 15.62,
+   "start": 15.54,
+   "beat": "twist",
+   "end": 17.16,
+   "dur": 1.62
+  },
+  {
+   "id": "practice",
+   "src": null,
+   "cue": "แล้วบางคน",
+   "word_at": 17.24,
+   "start": 17.16,
+   "beat": "share",
+   "end": 18.6,
+   "dur": 1.44
+  },
+  {
+   "id": "kids",
+   "src": null,
+   "cue": "เด็กๆ",
+   "word_at": 18.68,
+   "start": 18.6,
+   "beat": "share",
+   "end": 19.76,
+   "dur": 1.16
+  },
+  {
+   "id": "cta",
+   "src": null,
+   "cue": "ห่อได้ไหม",
+   "word_at": 19.84,
+   "start": 19.76,
+   "beat": "cta",
+   "end": 20.34,
+   "dur": 0.58
+  },
+  {
+   "id": "comment",
+   "src": null,
+   "cue": "เมนต์บอกหน่อย",
+   "word_at": 20.42,
+   "start": 20.34,
+   "beat": "cta",
+   "end": 21.78,
+   "dur": 1.44
+  },
+  {
+   "id": "loop",
+   "src": null,
+   "cue": "ลองห่อลิ้นอีกที",
+   "word_at": 21.86,
+   "start": 21.78,
+   "beat": "loop",
+   "end": 22.741,
+   "dur": 0.961
+  }
+ ]
+}
