@@ -1,3 +1,9 @@
+> **แม่แบบคลิปยาว v2 (AI Studio, ช่อง knowledge) — กติกาเหนือข้อความด้านล่าง:** `docs/formula-long-v2.md` หมวด B
+> - ใช้ `assets/doc-kit.js` (DK.*) ใน `index.html` หน้าเดียว — **ห้าม `data-composition-src`** (ตัวตรวจ `tools/motion_lint_long.mjs` มองไม่เห็น = V7 FAIL)
+> - block จาก registry ส่วนใหญ่ใช้ back.out/expo/power3-4.out (ผิด B8) → ถ้าจะใช้ ให้ย้ายโค้ดเข้า index.html แล้วเปลี่ยน ease ก่อน
+> - ภาพ Pixabay ไม่อยู่ใน git: `python3 tools/fetch_pixabay_stills.py templates/doc-long-v2/assets/stills` (อ่าน `stills.json`)
+> - ก่อนเรนเดอร์: `NODE_PATH=$(npm root -g) node tools/motion_lint_long.mjs <project>` ต้องผ่าน
+
 # HyperFrames Composition Project
 
 This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS and seekable

@@ -10,16 +10,5 @@
     "autoProxy": true
   },
   "authoringSkill": "hyperframes",
-  "registryItems": [
-    {
-      "name": "count-up",
-      "type": "hyperframes:component",
-      "target": "compositions/components/count-up.html"
-    },
-    {
-      "name": "lt-kicker-name",
-      "type": "hyperframes:block",
-      "target": "compositions/lt-kicker-name.html"
-    }
-  ]
+  "registryItems": []
 }

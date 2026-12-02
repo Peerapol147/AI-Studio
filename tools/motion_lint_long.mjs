@@ -6,9 +6,10 @@
 // exit 0 = PASS ทุกข้อ, 1 = FAIL
 //
 // V1 easing: อนุญาต sine.* power1.* power2.* power3.inOut none/linear — ห้าม back/elastic/bounce/expo/circ/power4/steps/rough/slow/ฟังก์ชันเอง
-// V2 กล้อง (.cam หรือ data.role=camera): เฉลี่ยต่อช็อต ≤8% ต่อ 10 วิ, ยอดทันที (เกลี่ย 0.3 วิ) ≤12.6% ต่อ 10 วิ (= sine.inOut ที่ 8%)
+// V2 ทุก element ที่มีภาพและมี tween (รวม .cam), ห้ามหมุนภาพ: เฉลี่ยต่อช็อต ≤8% ต่อ 10 วิ, ยอดทันที (เกลี่ย 0.3 วิ) ≤12.6% ต่อ 10 วิ (= sine.inOut ที่ 8%)
 // V3 ทรานซิชัน: [data-transition] ที่ไม่ใช่ cut/dissolve ต้องอยู่ที่ data-chapter (บทละ 1) รวม ≤ จำนวนบท + 1/นาที; dissolve ≤0.8 วิ
 // V4 เคลื่อนพร้อมกัน ≤2 กลุ่ม (กล้อง+ทรานซิชัน = 1 กลุ่ม "เฟรม", กราฟิกแต่ละ group = 1)
+// V6 ข้อความ (มีตัวหนังสือ ไม่มีภาพ) เลื่อน >40 px = FAIL · V7 เจอ data-composition-src = FAIL (ไม่ได้ตรวจ)
 // V5 มีช็อตนิ่ง (ไม่มีกล้อง) ≥1 ใน 6 ช็อต — WARN ถ้าทุกช็อตเคลื่อน (ไม่ FAIL)
 import fs from "node:fs";
 import path from "node:path";
@@ -43,17 +44,22 @@ const data = await page.evaluate(({ FPS }) => {
   }));
   const shots = [...document.querySelectorAll("[data-transition]")].map((e) => ({ id: e.id, start: parseFloat(e.dataset.start), dur: parseFloat(e.dataset.duration),
     transition: e.dataset.transition, chapter: e.dataset.chapter || null }));
-  const cams = [...document.querySelectorAll(".cam")].map((e) => e.id).filter(Boolean);
+  // วัด transform ของ "ทุก element ที่มี tween" + ทุก .cam (ห้องตรวจ Y1: ซูม <img> ข้างในตรงๆ ต้องโดนวัด)
+  const els = new Set([...document.querySelectorAll(".cam")]);
+  tl.getChildren(true, true, false).forEach((t) => t.targets().forEach((x) => { if (x && x.nodeType === 1) els.add(x); }));
+  const kindOf = (el) => (el.matches("img,video,canvas") || el.querySelector("img,video,canvas") ? "image" : el.textContent.trim() ? "text" : "shape");
+  const label = (el) => (el.id ? "#" + el.id : (el.parentElement && el.parentElement.id ? "#" + el.parentElement.id + " > " : "") + el.tagName.toLowerCase());
+  const list = [...els].map((el, i) => ({ el, name: label(el) + (els.size > 0 ? "" : ""), kind: kindOf(el) }));
   const samples = {};
-  cams.forEach((c) => (samples[c] = []));
+  list.forEach((o, i) => { if (samples[o.name]) o.name += "#" + i; samples[o.name] = { kind: o.kind, s: [] }; });
   for (let f = 0; f <= Math.round(dur * FPS); f++) {
     tl.seek(f / FPS, false);
-    for (const c of cams) {
-      const el = document.getElementById(c);
-      samples[c].push([+gsap.getProperty(el, "scale"), +gsap.getProperty(el, "x"), +gsap.getProperty(el, "y")]);
+    for (const o of list) {
+      samples[o.name].s.push([+gsap.getProperty(o.el, "scale"), +gsap.getProperty(o.el, "x"), +gsap.getProperty(o.el, "y"), +gsap.getProperty(o.el, "rotation")]);
     }
   }
-  return { dur, tweens, shots, samples };
+  const subcomps = [...document.querySelectorAll("[data-composition-src]")].map((e) => e.getAttribute("data-composition-src"));
+  return { dur, tweens, shots, samples, subcomps };
 }, { FPS });
 await browser.close();
 
@@ -68,30 +74,41 @@ put("V1", bad.length === 0, "easing สารคดี: sine/power1-2/power3.inO
 // V2
 const camRep = [];
 let worstPeak = 0, worstAvg = 0;
-for (const [c, s] of Object.entries(data.samples)) {
-  const shot = data.shots.find((sh) => document_has(c, sh.id)) || null;
+const rotated = [], slid = [];
+for (const [c, o] of Object.entries(data.samples)) {
+  const s = o.s;
+  if (o.kind === "text") {  // ข้อความ: ห้ามสไลด์เข้า/ลอย (B6) — เลื่อนเกิน 40 px จากตำแหน่งต้นหรือท้าย = FAIL
+    const d = Math.min(Math.max(...s.map((v) => Math.hypot(v[1] - s[0][1], v[2] - s[0][2]))),
+                       Math.max(...s.map((v) => Math.hypot(v[1] - s[s.length - 1][1], v[2] - s[s.length - 1][2]))));
+    if (d > 40) slid.push(`${c}: ${Math.round(d)} px`);
+    continue;
+  }
+  if (o.kind !== "image") continue;
+  const rmax = Math.max(...s.map((v) => Math.abs(v[3])));
+  if (rmax > 0.01) rotated.push(`${c}: ${rmax.toFixed(2)}°`);
   const rate = [];
   for (let i = 1; i < s.length; i++) {
     const ds = Math.abs(s[i][0] - s[i - 1][0]) / ((s[i][0] + s[i - 1][0]) / 2);
     const dp = Math.hypot(s[i][1] - s[i - 1][1], s[i][2] - s[i - 1][2]) / 1920;
     rate.push(Math.max(ds, dp) * FPS * 10); // สัดส่วนต่อ 10 วิ
   }
+  const moving = rate.filter((r) => r > 1e-4);
+  if (!moving.length) continue;
   const k = Math.round(0.3 * FPS);
   const sm = rate.map((_, i) => { const a = rate.slice(Math.max(0, i - k), i + 1); return a.reduce((x, y) => x + y, 0) / a.length; });
   const peak = Math.max(0, ...sm);
-  const moving = rate.filter((r) => r > 1e-4);
   const sc = s.map((v) => v[0]);
   const span = Math.max(...sc) / Math.min(...sc) - 1;
   const mvT = moving.length / FPS;
-  const avg = mvT > 0 ? Math.max(span, ...[0]) / mvT * 10 : 0;
   const panSpan = Math.hypot(Math.max(...s.map((v) => v[1])) - Math.min(...s.map((v) => v[1])), Math.max(...s.map((v) => v[2])) - Math.min(...s.map((v) => v[2]))) / 1920;
-  const avg2 = mvT > 0 ? Math.max(avg, panSpan / mvT * 10) : 0;
+  const avg2 = Math.max(span, panSpan) / mvT * 10;
   worstPeak = Math.max(worstPeak, peak);
   worstAvg = Math.max(worstAvg, avg2);
-  camRep.push({ cam: c, เคลื่อน_วิ: +mvT.toFixed(2), เฉลี่ย_ต่อ10วิ: +(avg2 * 100).toFixed(1) + "%", ยอด_ต่อ10วิ: +(peak * 100).toFixed(1) + "%" });
+  camRep.push({ ภาพ: c, เคลื่อน_วิ: +mvT.toFixed(2), เฉลี่ย_ต่อ10วิ: +(avg2 * 100).toFixed(1) + "%", ยอด_ต่อ10วิ: +(peak * 100).toFixed(1) + "%" });
 }
-function document_has(cam, shotId) { return cam.startsWith(shotId); }
-put("V2", worstAvg <= 0.08 + 1e-3 && worstPeak <= 0.126, "กล้องเฉลี่ย ≤8%/10 วิ · ยอดทันที ≤12.6%/10 วิ", camRep);
+put("V2", worstAvg <= 0.08 + 1e-3 && worstPeak <= 0.126 && rotated.length === 0,
+  "ทุกภาพที่มี tween (ไม่ใช่แค่ .cam): เฉลี่ย ≤8%/10 วิ · ยอดทันที ≤12.6%/10 วิ · ห้ามหมุนภาพ", { ภาพ: camRep, หมุน: rotated });
+put("V6", slid.length === 0, "ข้อความห้ามสไลด์/ลอยเกิน 40 px (เข้าด้วย opacity/เบลอ)", { เลื่อน: slid });
 // V3
 const fancy = data.shots.filter((s) => !["cut", "dissolve"].includes(s.transition));
 const offChapter = fancy.filter((s) => !s.chapter);
@@ -122,6 +139,8 @@ const camShots = new Set(data.tweens.filter((t) => t.role === "camera").flatMap(
 const still = data.shots.filter((s) => !camShots.has("#" + s.id + "cam"));
 put("V5", still.length >= Math.ceil(data.shots.length / 6), "มีช็อตนิ่ง ≥1 ใน 6 (ไม่ใช่ทุกช็อตต้องเคลื่อน)", { ช็อตนิ่ง: still.map((s) => s.id), ทั้งหมด: data.shots.length }, true);
 if (errs.length) put("V0", false, "หน้าไม่มี error", errs.slice(0, 5));
+// ห้องตรวจ Y2: ตัวตรวจไม่โหลด sub-composition → เจอ = FAIL (ใช้ doc-kit ใน index.html แทน)
+put("V7", data.subcomps.length === 0, "ไม่มี data-composition-src ที่ตัวตรวจมองไม่เห็น", { พบ: data.subcomps });
 
 for (const r of res) console.log(`${r.code} ${r.result.padEnd(4)} ${r.rule}\n     ${JSON.stringify(r.got)}`);
 const fail = res.some((r) => r.result === "FAIL");

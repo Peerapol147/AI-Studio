@@ -64,7 +64,7 @@
       <!-- 3 ห้องแล็บ: แพนช้า + ตัวเลข · คัตตรง -->
       <div id="s3" class="shot clip" data-start="13.5" data-duration="7.6" data-track-index="0" data-transition="cut" style="z-index:3">
         <div class="cam" id="s3cam"><img src="assets/stills/S26-photo-lab-prints.jpg" alt="" style="filter:brightness(.38)" /></div>
-        <div class="stat"><span class="num" id="n1">0</span><span class="unit">ปี</span><div class="cap">จากกล้องดิจิทัลตัวแรกของ Kodak (1975) ถึงวันยื่นล้มละลาย (2012)</div></div>
+        <div class="stat" id="st1"><span class="num" id="n1">0</span><span class="unit">ปี</span><div class="cap">จากกล้องดิจิทัลตัวแรกของ Kodak (1975) ถึงวันยื่นล้มละลาย (2012)</div></div>
       </div>
       <!-- 4 เส้นเวลา บนกระดาษ · dissolve -->
       <div id="s4" class="shot clip paper" data-start="20.5" data-duration="7.9" data-track-index="1" data-transition="dissolve" data-hold="true" style="z-index:4">
@@ -95,7 +95,8 @@
       DK.dissolve(tl, "#s2", 7.0, 0.6);
       DK.quote(tl, "#q1", 8.0, 5.0);
       DK.kenBurns(tl, "#s3cam", 13.5, 7.6, { from: 1.08, to: 1.08, x: -70 });
-      DK.countUp(tl, "#n1", 14.6, 1.8, 0, 37);
+      DK.countUp(tl, "#n1", 14.6, 1.8, 0, 37, undefined, "num", "#st1");
+      DK.out(tl, "#st1", 20.0, 0.4);
       DK.dissolve(tl, "#s4", 20.5, 0.6);
       DK.timeline(tl, "#tl1", 21.3, { draw: 1.8, gap: 1.0, marker: true });
       DK.dip(tl, "#black", 27.9, 0.5, 0.0);

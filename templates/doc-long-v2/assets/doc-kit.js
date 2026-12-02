@@ -28,7 +28,12 @@
         data: { role: "camera", group: "camera" } }, t);
     },
 
-    /** cross-dissolve สั้น: ช็อตใหม่ (inSel) ทับช็อตเก่า d วิ */
+    /** ข้อความ/กราฟิกออก (ก่อน dissolve ให้ข้อความช็อตเก่าออกก่อน ไม่ซ้อนกับของช็อตใหม่) */
+    out(tl, sel, t, d = 0.3, g = "out") {
+      tl.to(sel, { opacity: 0, duration: d, ease: ease("power2.in"), data: { group: g } }, t);
+    },
+
+    /** cross-dissolve สั้น: ช็อตใหม่ (inSel) ทับช็อตเก่า d วิ — ข้อความบนช็อตเก่าต้องออกก่อน (DK.out) */
     dissolve(tl, inSel, t, d = 0.6) {
       if (d > 0.8) throw new Error("doc-kit dissolve: ยาวเกิน 0.8 วิ");
       tl.fromTo(inSel, { opacity: 0 }, { opacity: 1, duration: d, ease: ease(DK.EASE.fade), data: { role: "transition", group: "transition" } }, t);
@@ -50,10 +55,11 @@
     },
 
     /** ตัวเลขวิ่ง (แนวคิดจาก registry count-up) — นับแบบ power2.inOut แล้วนิ่ง */
-    countUp(tl, sel, t, d, from, to, fmt = (v) => Math.round(v).toLocaleString("th-TH"), g = "num") {
+    countUp(tl, sel, t, d, from, to, fmt = (v) => Math.round(v).toLocaleString("th-TH"), g = "num", box = null) {
+      // box = กล่องที่มีตัวเลข+หน่วย+คำอธิบาย → ขึ้นพร้อมกัน (หน่วยไม่ขึ้นก่อนตัวเลข: ห้องตรวจ Z3)
       const o = { v: from };
       const el = () => document.querySelector(sel);
-      tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: ease("power2.out"), data: { group: g } }, t - 0.35);
+      tl.fromTo(box || sel, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: ease("power2.out"), data: { group: g } }, t - 0.35);
       tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease("power2.inOut"), data: { group: g, target: sel },
         onUpdate: () => { const e = el(); if (e) e.textContent = fmt(o.v); } }, t);
     },
