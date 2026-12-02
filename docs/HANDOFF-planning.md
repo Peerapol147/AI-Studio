@@ -5,6 +5,12 @@
 สายห้องวางแผน: Content `session_016zMkaNsKYFpyNCmuargtH6` → Creative #1 `session_016zMkaQgYTDMQ6GkBLuLqSX` → #2 (ปิด) → #3 `session_016zMkaQZ2mFG1JvcQgmgnZP` (ผู้ใช้จะลบ) → #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS`
 branch ของห้องวางแผน: `claude/content-strategy` (`git pull origin claude/content-strategy` ก่อนเริ่ม; push ด้วย `git push origin HEAD:claude/content-strategy`)
 
+## 0+. ห้อง Creative #5 `session_016zMkaSypa2fBioHGjF4jF7` (2026-12-02)
+- Short ห่อลิ้น: ส่งไฟล์ให้ผู้ใช้แล้ว (ตรวจรอบ 2 ผ่าน 7.5/10, ปก A หลัก) ผู้ใช้กำลังเลือกชื่อคลิปในห้อง Short; ห้องตรวจห่อลิ้น archive แล้ว
+- archive ห้องตัดต่อ Kodak `session_016zMkaNiw1gsnwp11Q3BmpG` แล้ว
+- เปิดห้อง dev **long-v2** `session_016zMkaSD529aNT22bLhpjNV` → branch `claude/dev-long-v2`: (A) หาสาเหตุเพลงแตกด้วยตัวเลข + ห่วงโซ่ใหม่ + ด่านวัดที่ FAIL กับ Kodak เดิม + ตัวอย่างฟัง 30 วิ (B) กติกา motion สารคดี + lint + ตัวอย่าง 30-45 วิ (C) กติกาบทจากการเทียบร่างเรา vs ฉบับผู้ใช้เกลา Kodak; ผลรวม `docs/formula-long-v2.md` + `docs/dev-long-v2-REPORT.md` → ต่อไป: เปิดห้องตรวจอิสระ (ห้ามเป็นห้อง dev) → ผู้ใช้ฟัง/ดูตัวอย่าง → ff stoic-cray
+- ค้าง: ถามผู้ใช้แล้วว่าให้ห้อง Footage ลบชุด 2 ได้เลยไหม (รอคำตอบ)
+
 ## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
 
 **Kodak คลิปยาว = อัปแล้ว ✅** (`C:\Users\PC\Desktop\Godak\KODAK-FINAL.mp4` sha 42ff78d8…, 12:26, RC12, ผ่าน qa.py + QA อิสระ @3f604ec branch claude/ep-2026-11-29-kodak-long)
