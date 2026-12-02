@@ -1,0 +1,120 @@
+{
+ "grade": "eq=contrast=1.06:saturation=1.08:brightness=0.01",
+ "plates": {
+  "hook": {
+   "src": "assets/footage/roll-flikr.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.51,
+   "vf": "unsharp=7:7:1.1:5:5:0.0"
+  },
+  "learn": {
+   "src": "assets/footage/pixabay-215470-v.mp4",
+   "ss": 2.0,
+   "size": "full",
+   "cx": 0.55
+  },
+  "gene": {
+   "src": "assets/footage/pixabay-174944-v.mp4",
+   "ss": 5.0,
+   "size": "full"
+  },
+  "notrue": {
+   "src": "assets/footage/pixabay-2284170.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.43,
+   "vf": "unsharp=7:7:1.1:5:5:0.0"
+  },
+  "book": {
+   "src": "assets/footage/pixabay-143683-v.mp4",
+   "ss": 1.1,
+   "size": "full"
+  },
+  "can": {
+   "src": "assets/footage/roll-closeup-wm.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.46,
+   "vf": "unsharp=7:7:1.1:5:5:0.0"
+  },
+  "cant": {
+   "src": "assets/footage/pixabay-822441.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.55
+  },
+  "twins": {
+   "src": "assets/footage/pixabay-835170.jpg",
+   "ss": 0,
+   "size": "full",
+   "fit": "contain",
+   "cy": 0.42,
+   "fg_scale": 1.3,
+   "vf": "unsharp=7:7:1.1:5:5:0.0"
+  },
+  "pairsbg": {
+   "src": "assets/footage/pixabay-835170.jpg",
+   "ss": 0,
+   "size": "full",
+   "vf": "boxblur=40:3,eq=brightness=-0.32:saturation=0.55"
+  },
+  "splitl": {
+   "src": "assets/footage/roll-closeup-wm.jpg",
+   "ss": 0,
+   "size": "half",
+   "cy": 0.42,
+   "vf": "unsharp=7:7:1.1:5:5:0.0"
+  },
+  "splitr": {
+   "src": "assets/footage/pixabay-4813443.jpg",
+   "ss": 0,
+   "size": "half",
+   "cy": 0.38
+  },
+  "inventor": {
+   "src": "assets/footage/pixabay-2141259.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.36
+  },
+  "wrote": {
+   "src": "assets/footage/pixabay-50826-v.mp4",
+   "ss": 3.0,
+   "size": "full",
+   "cx": 0.3
+  },
+  "shy": {
+   "src": "assets/footage/pixabay-666803.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.55
+  },
+  "practice": {
+   "src": "assets/footage/pixabay-4100298.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.22
+  },
+  "kids": {
+   "src": "assets/footage/pixabay-840784.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.5
+  },
+  "cta": {
+   "src": "assets/footage/roll-man.jpg",
+   "ss": 0,
+   "size": "full",
+   "cx": 0.5,
+   "vf": "unsharp=7:7:1.1:5:5:0.0"
+  },
+  "comment": {
+   "src": "assets/footage/pixabay-387303-v.mp4",
+   "ss": 1.0,
+   "size": "full",
+   "cx": 0.55
+  }
+ },
+ "notes": "loop = the hook plate (hook.jpg) played back to the frame-0 scale, no plate of its own; pairs + seven = one graphic (twin-pair grid, 33 -> 7) over pairsbg; split = splitl (rolled) / splitr (flat)"
+}

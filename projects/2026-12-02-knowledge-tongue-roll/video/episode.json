@@ -1,0 +1,299 @@
+{
+ "title": [
+  "ห่อลิ้นได้ไหม?"
+ ],
+ "kicker": "7 ใน 33",
+ "caps": [
+  "ลอง*ห่อลิ้น*ดู",
+  "ตอนนี้เลย",
+  "ที่เรียนมาว่า",
+  "ห่อได้เพราะ",
+  "*ยีนตัวเดียว*",
+  "*ไม่จริง*นะ",
+  "ตำราหลายเล่ม",
+  "สอนว่า",
+  "ใครมี*ยีนเด่น*",
+  "ก็*ห่อได้*",
+  "ใครไม่มี",
+  "ก็ห่อไม่ได้",
+  "ไปตลอด",
+  "แต่พอไปดู",
+  "*ฝาแฝดแท้*",
+  "ที่ยีนเหมือนกัน",
+  "สามสิบสามคู่",
+  "มีตั้ง*เจ็ดคู่*",
+  "ที่คนนึงห่อได้|ที่คนหนึ่งห่อได้",
+  "อีกคน*ห่อไม่ได้*",
+  "ขนาดคนที่เสนอ",
+  "เรื่องนี้คนแรก",
+  "ยังเขียนทีหลัง",
+  "เลยว่า",
+  "*อาย*ที่ตำรา",
+  "ยังสอนแบบนี้อยู่",
+  "แล้วบางคน",
+  "ก็*ฝึก*จนห่อได้",
+  "*เด็กๆ* ฝึกง่าย",
+  "กว่าอีก",
+  "*ห่อได้*ไหม",
+  "*เมนต์*บอกหน่อย",
+  "ใครยังไม่ได้",
+  "ลอง*ห่อลิ้น*อีกทีสิ"
+ ],
+ "plates": {
+  "hook": {
+   "src": "assets/hook.jpg",
+   "parallax": [
+    0.5,
+    0.72,
+    0.45
+   ]
+  },
+  "learn": "assets/learn.mp4",
+  "gene": "assets/gene.mp4",
+  "notrue": {
+   "src": "assets/notrue.jpg",
+   "parallax": [
+    0.48,
+    0.4,
+    0.38
+   ]
+  },
+  "book": "assets/book.mp4",
+  "can": {
+   "src": "assets/can.jpg",
+   "parallax": [
+    0.42,
+    0.47,
+    0.4
+   ]
+  },
+  "cant": {
+   "src": "assets/cant.jpg",
+   "parallax": [
+    0.5,
+    0.5,
+    0.45
+   ]
+  },
+  "twins": {
+   "src": "assets/twins.jpg",
+   "parallax": [
+    0.5,
+    0.42,
+    0.46
+   ]
+  },
+  "pairs": "graphic",
+  "seven": "graphic",
+  "split": {
+   "split": [
+    "assets/splitl.jpg",
+    "assets/splitr.jpg"
+   ],
+   "labels": [
+    "ม้วนเป็นหลอด",
+    "ลิ้นแบน"
+   ]
+  },
+  "inventor": {
+   "src": "assets/inventor.jpg",
+   "parallax": [
+    0.45,
+    0.4,
+    0.4
+   ]
+  },
+  "wrote": "assets/wrote.mp4",
+  "shy": {
+   "src": "assets/shy.jpg",
+   "parallax": [
+    0.5,
+    0.45,
+    0.4
+   ]
+  },
+  "practice": {
+   "src": "assets/practice.jpg",
+   "parallax": [
+    0.5,
+    0.4,
+    0.38
+   ]
+  },
+  "kids": {
+   "src": "assets/kids.jpg",
+   "parallax": [
+    0.5,
+    0.45,
+    0.42
+   ]
+  },
+  "cta": {
+   "src": "assets/cta.jpg",
+   "parallax": [
+    0.5,
+    0.5,
+    0.42
+   ]
+  },
+  "comment": "assets/comment.mp4",
+  "loop": {
+   "src": "assets/hook.jpg",
+   "parallax": [
+    0.5,
+    0.72,
+    0.45
+   ]
+  }
+ },
+ "enter": {
+  "gene": "zoom",
+  "notrue": "flash",
+  "can": "zoom",
+  "twins": "whip",
+  "seven": "flash",
+  "inventor": "whip"
+ },
+ "fx": [
+  {
+   "at": "ตอนนี้เลย",
+   "do": "focus",
+   "x": 0.49,
+   "y": 0.75,
+   "r": 160,
+   "dur": 0.75
+  },
+  {
+   "at": "*ยีนตัวเดียว*",
+   "do": "sticker",
+   "icon": "dna",
+   "dur": 0.75
+  },
+  {
+   "at": "*ไม่จริง*นะ",
+   "do": "shake"
+  },
+  {
+   "at": "ตำราหลายเล่ม",
+   "do": "sticker",
+   "icon": "graduation-cap",
+   "label": "วิชาวิทย์",
+   "dur": 1.0
+  },
+  {
+   "at": "ใครมี*ยีนเด่น*",
+   "do": "focus",
+   "x": 0.45,
+   "y": 0.45,
+   "r": 210,
+   "dur": 1.15,
+   "zoom": 1.18
+  },
+  {
+   "at": "ใครไม่มี",
+   "do": "sticker",
+   "icon": "x",
+   "label": "ม้วนไม่ขึ้น",
+   "dur": 1.4
+  },
+  {
+   "at": "ที่ยีนเหมือนกัน",
+   "do": "sticker",
+   "icon": "users",
+   "label": "ยีนเหมือนเป๊ะ",
+   "dur": 0.62,
+   "x": 0.5,
+   "y": 0.16
+  },
+  {
+   "at": "สามสิบสามคู่",
+   "do": "counter",
+   "to": 33,
+   "label": "คู่แฝดแท้",
+   "y": 0.1,
+   "dur": 1.0
+  },
+  {
+   "at": "มีตั้ง*เจ็ดคู่*",
+   "do": "counter",
+   "from": 33,
+   "to": 7,
+   "label": "คู่ที่ห่อต่างกัน",
+   "y": 0.1,
+   "dur": 0.72
+  },
+  {
+   "at": "ขนาดคนที่เสนอ",
+   "do": "sticker",
+   "icon": "microscope",
+   "label": "งานปี 1940",
+   "dur": 1.3,
+   "x": 0.24,
+   "y": 0.42
+  },
+  {
+   "at": "ยังเขียนทีหลัง",
+   "do": "sticker",
+   "icon": "calendar",
+   "label": "เขียนปี 1965",
+   "dur": 1.05
+  },
+  {
+   "at": "ยังสอนแบบนี้อยู่",
+   "do": "sticker",
+   "icon": "triangle-alert",
+   "label": "ตำราผิด",
+   "dur": 0.95,
+   "x": 0.22,
+   "y": 0.13
+  },
+  {
+   "at": "แล้วบางคน",
+   "do": "sticker",
+   "icon": "trending-up",
+   "label": "ซ้อมได้",
+   "dur": 1.3,
+   "x": 0.82,
+   "y": 0.15
+  },
+  {
+   "at": "*เด็กๆ* ฝึกง่าย",
+   "do": "sticker",
+   "icon": "star",
+   "label": "ยิ่งเด็กยิ่งง่าย",
+   "dur": 1.05,
+   "x": 0.74,
+   "y": 0.12
+  },
+  {
+   "at": "*ห่อได้*ไหม",
+   "do": "sticker",
+   "icon": "circle-check",
+   "label": "ทำได้",
+   "x": 0.24,
+   "y": 0.13,
+   "dur": 0.52
+  },
+  {
+   "at": "*ห่อได้*ไหม",
+   "do": "sticker",
+   "icon": "circle-x",
+   "label": "ทำไม่ได้",
+   "x": 0.76,
+   "y": 0.13,
+   "dur": 0.4,
+   "delay": 0.12
+  },
+  {
+   "at": "*เมนต์*บอกหน่อย",
+   "do": "sticker",
+   "icon": "message-circle",
+   "label": "พิมพ์มาเลย",
+   "dur": 1.2
+  }
+ ],
+ "vo": "assets/vo-th.mp3",
+ "icons": [
+  "user"
+ ]
+}

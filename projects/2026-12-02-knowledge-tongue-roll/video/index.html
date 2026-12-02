@@ -1,0 +1,487 @@
+<!doctype html>
+<!-- GENERATED: edit index.html.tpl / episode.json / ../look.json, then run `python3 build_index.py` -->
+<!-- look: mint-paper / prompt / pop / number / stack / wipe -->
+<html lang="th"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<link rel="stylesheet" href="fonts/fonts.css"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{--bg:#E8F5EE;--bg2:#9ED9C0;--ink:#0F2A22;--text:#FFFFFF;--accent:#00A878;--accent2:#FF5D73;--panel:#FFFFFF;--paneltext:#0F2A22;--font:'Prompt';--tw:900;--cw:700}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--font),sans-serif;background:var(--bg)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 40%}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;opacity:0;background:radial-gradient(ellipse at 50% 38%,var(--bg2) 0%,var(--bg) 100%)}
+.kb{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.vid{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.gslot{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.vig{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;z-index:40;pointer-events:none}
+/* ---- hook title (Y 240-700 band); opening variants ---- */
+#tshade{position:absolute;left:0;top:0;width:1080px;height:880px;opacity:0;z-index:45;
+  background:linear-gradient(rgba(0,0,0,.62) 0%,rgba(0,0,0,.4) 55%,rgba(0,0,0,0) 100%)}
+#title{position:absolute;left:60px;top:250px;width:960px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:14px;transform-origin:50% 40%}
+#title .tl{font-weight:var(--tw);line-height:1.42;white-space:nowrap;color:var(--text);text-align:center;
+  -webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;stroke-linejoin:round;text-shadow:0 10px 0 rgba(0,0,0,.4)}
+#title em{font-style:normal;color:var(--accent)}
+/* Thai: upper vowel + tone mark stack ~1.07-1.25 em above the baseline (ทั้ง, เพิ่ง). A highlight plate is an
+   inline-block of line-height 1.12 so it does not hang into the next line (stomach-growl frame 0 bug) */
+#title .tl em{display:inline-block;line-height:1.12;padding-top:.38em;padding-bottom:.24em}
+.op-midstory #title{top:250px}
+.op-midstory #title{gap:14px}
+.op-midstory #title .tl{-webkit-text-stroke:0;color:var(--ink);background:var(--accent);padding:.16em 26px 0;border-radius:18px;text-shadow:none}
+.op-midstory #title em{color:var(--text);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+/* pov: kicker + question centred like every other opening (itch 2026-11-27: left-aligned 65 px read as a small corner note) */
+.kick{font-weight:var(--tw);white-space:nowrap;line-height:1}
+.kick.pov{margin-bottom:10px}   /* its look = .lab (fx.css): the same box as the captions */
+/* frame-0 title layouts (look.json "cover" axis; the uploaded A/B covers are cover.html, separate) */
+.cv-card #title{background:var(--panel);border-radius:44px;box-shadow:0 0 0 9px var(--ink),0 26px 60px rgba(0,0,0,.5);padding:34px 40px 40px}
+.cv-card #title .tl{-webkit-text-stroke:0;color:var(--paneltext);text-shadow:none}
+.cv-card #title em{color:var(--ink);background:var(--accent);padding:.38em 16px .24em;border-radius:16px}
+/* midstory + card: the line already sits on an accent plate -> ink text, highlighted word inverted (accent on ink), no stroke */
+.op-midstory.cv-card #title .tl{color:var(--ink)}
+.op-midstory.cv-card #title em{-webkit-text-stroke:0;color:var(--accent);background:var(--ink);padding:.38em 16px .24em;border-radius:16px}
+.cv-tilt #title{gap:30px;padding:0 16px}
+/* tilt has no highlight plate (underline only; midstory keeps its line plates + 1.42): a tighter 1.26 line keeps 3-line titles big; title_fit.js checks the marks */
+.cv-tilt:not(.op-midstory) #title .tl{line-height:1.26}
+.cv-tilt #title .tl:nth-of-type(odd){transform:rotate(-3deg)}
+.cv-tilt #title .tl:nth-of-type(even){transform:rotate(2.5deg)}
+.cv-tilt #title .tl em{padding:0 0 4px;background:none;border-bottom:16px solid var(--accent);color:var(--text)}
+.kick.num{font-size:170px;color:var(--accent);-webkit-text-stroke:24px var(--ink);paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.4)}
+/* ---- captions: centred X 510, Y ~1130-1250 (safe X 120-900 / Y 1100-1300) ---- */
+#caps{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:60;pointer-events:none}
+.cap{position:absolute;left:10px;width:1000px;top:1190px;height:0;text-align:center}
+.cap>span{position:absolute;left:0;width:1000px;bottom:-52px;display:block;font-weight:var(--cw);line-height:1.18;white-space:nowrap;transform-origin:50% 80%;color:#fff}
+.cap em{font-style:normal}
+.cap-stroke .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
+.cap-stroke .cap em{color:var(--accent)}
+.cap-box .cap>span{left:50%;width:auto;transform-origin:50% 80%;padding:6px 30px 12px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--ink);color:var(--paneltext)}
+.cap-box .cap em{color:var(--accent);background:none}   /* one box colour per line (review round 4: 27.0 s) */
+.cap-pop .cap>span{-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.cap-pop .cap em{display:inline-block;color:var(--ink);-webkit-text-stroke:0;background:var(--accent);padding:0 18px;border-radius:16px;transform:rotate(-2deg)}
+.cap-underline .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
+.cap-underline .cap em{display:inline-block;line-height:1.05;padding-bottom:8px;border-bottom:18px solid var(--accent);border-radius:4px}
+/* ---- motion v3.8 (fx.css, inlined by build_index.py) ---- */
+/* Motion v3.8 (user 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก"). Inlined by build_index.py.
+   Colours only from the look's CSS variables (no new hex), so every effect follows look.json. */
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 768px}
+/* 2.5D parallax of a still: blurred background layer + sharp subject layer (soft elliptic mask) moving apart */
+.plx{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.plx-bg{filter:blur(4px) brightness(.82) saturate(1.08)}
+/* split screen: two halves slide in from opposite sides, accent divider, optional labels */
+.half{position:absolute;left:0;width:1080px;height:960px;overflow:hidden}
+.half.h0{top:0}.half.h1{top:960px}
+.half-m{position:absolute;left:0;top:0;width:1080px;height:960px;object-fit:cover}
+.half-div{position:absolute;left:0;top:950px;width:1080px;height:20px;background:var(--accent);box-shadow:0 0 0 7px var(--ink),0 0 40px var(--accent)}
+.half-lab{position:absolute;left:90px;top:190px}
+.h1 .half-lab{left:auto;right:90px;top:auto;bottom:200px}
+/* labels sit inside the camera push (<= 1.22x about the centre) and away from the caption band */
+/* overlay layer: above the picture, below the hook title (50) and the captions (60) */
+#fxl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:52;pointer-events:none}
+#gbars{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;mix-blend-mode:difference}
+#gbars i{position:absolute;left:0;width:1080px;height:40px;background:#fff}
+#edge{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;box-shadow:inset 0 0 140px 34px var(--accent)}
+.fdim{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.fring{position:absolute;left:0;top:0;opacity:0;overflow:visible}
+.fring circle{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;
+  filter:drop-shadow(0 0 16px var(--accent)) drop-shadow(0 0 3px var(--ink))}
+.ctr{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;opacity:0;transform-origin:50% 50%}
+.ctr-num{font-weight:900;font-size:220px;line-height:1.05;color:var(--accent);-webkit-text-stroke:26px var(--ink);paint-order:stroke fill;
+  text-shadow:0 16px 0 rgba(0,0,0,.4);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctr-num small{font-size:.48em;margin-left:.06em}
+.ctr-lab{margin-top:10px}
+/* stickers: a glossy icon badge (gradient + highlight + white die-cut ring), or a die-cut photo; never flat clip art */
+.stk{position:absolute;width:0;height:0;opacity:0}
+.stk-badge{position:absolute;left:-112px;top:-112px;width:224px;height:224px;border-radius:50%;color:var(--ink);
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 34%),linear-gradient(150deg,var(--accent) 10%,var(--accent2) 95%);
+  box-shadow:0 0 0 13px #fff,0 0 0 20px var(--ink),0 26px 44px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.stk-badge svg{width:124px;height:124px;stroke-width:2.3;filter:drop-shadow(0 4px 0 rgba(255,255,255,.35))}
+.stk-photo{position:absolute;left:-160px;top:-160px;width:320px;height:320px;border-radius:40px;overflow:hidden;
+  box-shadow:0 0 0 14px #fff,0 0 0 20px var(--ink),0 28px 46px rgba(0,0,0,.55)}
+.stk-photo img{width:100%;height:100%;object-fit:cover}
+.stk-lab{position:absolute;left:0;top:140px;transform:translateX(-50%)}
+/* kinetic captions: every word is its own box (build_index.py splits at spaces and *highlight* edges) */
+.cap .w{font-style:normal;display:inline-block;transform-origin:50% 80%}
+/* sticker styles (look.json fx.sticker, rotated per episode; user 2026-11-30 "เปลี่ยนรูปเฉยๆ มันก็น่าเบื่อ") */
+.sty-tag .stk-badge{border-radius:40px;transform:rotate(-8deg);background:var(--panel);color:var(--accent);
+  box-shadow:0 0 0 11px var(--accent),0 0 0 18px var(--ink),0 24px 40px rgba(0,0,0,.5)}
+.stk.sty-burst{filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}
+.sty-burst .stk-badge{border-radius:0;box-shadow:none;width:260px;height:260px;left:-130px;top:-130px;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 30%),var(--accent);
+  clip-path:polygon(50% 0%,59% 18%,79% 7%,78% 28%,98% 30%,85% 47%,100% 62%,80% 68%,85% 90%,65% 82%,50% 100%,37% 83%,15% 91%,20% 69%,0% 62%,15% 47%,2% 30%,22% 28%,21% 7%,41% 18%)}
+.sty-burst .stk-lab{top:150px}
+/* framed shots (look.json fx.frame, every 3rd body shot): picture in a frame over the look's backdrop = layout change */
+.sc.framed{background:radial-gradient(ellipse at 50% 40%,var(--bg2) 0%,var(--bg) 75%)}
+.sc.framed::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 18px,rgba(255,255,255,0) 18px 40px)}
+.frm{position:absolute;overflow:hidden}
+.frm .vid,.frm .plx,.frm .half-m{width:100%;height:100%}
+.frm-card{left:90px;top:300px;width:900px;height:1240px;border-radius:56px;box-shadow:0 0 0 10px var(--ink),0 40px 80px rgba(0,0,0,.55);transform:rotate(-2deg)}
+.frm-polaroid{left:110px;top:280px;width:860px;height:1150px;border:26px solid #fff;border-bottom-width:120px;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotate(3deg)}
+.frm-tv{left:70px;top:330px;width:940px;height:1180px;border-radius:70px;border:22px solid var(--accent);box-shadow:0 0 0 10px var(--ink),0 0 60px var(--accent),0 40px 80px rgba(0,0,0,.6)}
+/* ONE label system (review round 4, user "ฟอนต์บางช็อตไม่เข้า": 4 label styles were mixed). Every label = the caption
+   style of the look (box looks: the caption's panel box; stroke looks: white text + black stroke like the captions),
+   only the colour may change (.acc). One size. Thai only (build_index.py check_labels). */
+.lab{display:inline-block;font-family:var(--font),sans-serif;font-weight:var(--cw);font-size:58px;line-height:1.18;white-space:nowrap;
+  color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill;background:none;box-shadow:none;border-radius:0;padding:0}
+.lab.acc{color:var(--accent)}
+.cap-box .lab{color:var(--paneltext);-webkit-text-stroke:0;background:var(--panel);box-shadow:0 0 0 6px var(--ink);
+  border-radius:26px;padding:4px 30px 12px}
+.cap-box .lab.acc{color:var(--ink);background:var(--accent)}
+
+/* ---- EPISODE CSS (editor adds the episode's own graphics styles here) ---- */
+/* tongue-roll: ONE twin-pair grid across shots pairs + seven (33 identical-twin pairs -> the 7 that differ light up) */
+#tg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:2}
+#tg .tg-bg{position:absolute;left:-40px;top:-40px;width:1160px;height:2000px;background:url(assets/pairsbg.jpg) center/cover}
+#tg .tg-tint{position:absolute;inset:0;background:radial-gradient(ellipse 620px 520px at 50% 46%,color-mix(in srgb,var(--accent) 38%,transparent) 0%,transparent 100%),
+  linear-gradient(180deg,color-mix(in srgb,var(--ink) 55%,transparent) 0%,color-mix(in srgb,var(--ink) 30%,transparent) 50%,color-mix(in srgb,var(--ink) 80%,transparent) 100%)}
+#tg .tg-floor{position:absolute;left:-540px;top:1020px;width:2160px;height:1300px;transform-origin:50% 0;transform:perspective(700px) rotateX(62deg);
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,transparent) 0 3px,transparent 3px 120px),
+  repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent) 45%,transparent) 0 3px,transparent 3px 120px);opacity:.55;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 70%)}
+#tg .tg-bok{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent) 0%,transparent 70%)}
+#tg .tg-bok.b2{background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 45%,transparent) 0%,transparent 70%)}
+#tg-grid{position:absolute;left:60px;top:528px;width:960px;height:562px;display:grid;grid-template-columns:repeat(6,150px);grid-auto-rows:82px;
+  column-gap:12px;row-gap:14px;justify-content:center;transform-origin:50% 50%}
+#tg-grid .pr{display:flex;align-items:center;justify-content:center;gap:4px;border-radius:24px;color:var(--ink);opacity:0;
+  background:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--bg) 85%,#fff) 100%);
+  box-shadow:0 0 0 4px var(--ink),0 12px 18px rgba(0,0,0,.45)}
+#tg-grid .pr:nth-child(31){grid-column:2}
+#tg-grid .pr svg{width:58px;height:58px;stroke-width:2.6}
+#tg-grid .pr.lit svg.b{color:var(--accent2)}
+/* split: keep the lower label out of the bottom 20 % (Shorts/TikTok buttons) */
+.h1 .half-lab{top:40px;bottom:auto}
+</style></head><body>
+<div id="root" class="cap-pop op-number cv-stack" data-composition-id="main" data-start="0" data-duration="22.733" data-width="1080" data-height="1920"
+ data-motion-blur="on" data-motion-blur-events="on">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-user" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="ic-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-dna" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 16 1.5 1.5" /> <path d="m14 8-1.5-1.5" /> <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /> <path d="m16.5 10.5 1 1" /> <path d="m17 6-2.891-2.891" /> <path d="M2 15c6.667-6 13.333 0 20-6" /> <path d="m20 9 .891.891" /> <path d="M3.109 14.109 4 15" /> <path d="m6.5 12.5 1 1" /> <path d="m7 18 2.891 2.891" /> <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /></symbol>
+<symbol id="ic-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="ic-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-microscope" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="ic-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="ic-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-trending-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="ic-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="ic-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-circle-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="ic-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+<!-- v3.8 RGB split (glitch): red and green/blue channels pushed apart, dx set per frame by fx.js -->
+<filter id="rgbx" x="-4%" y="0" width="108%" height="100%" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+<feOffset id="rgbR" in="r" dx="0" dy="0" result="r2"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="gb"/>
+<feOffset id="rgbG" in="gb" dx="0" dy="0" result="gb2"/>
+<feBlend in="r2" in2="gb2" mode="screen"/>
+</filter>
+</defs></svg>
+<div id="stage" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="cam" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="scenes" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;isolation:isolate">
+  <div class="sc" id="sh-hook"><div class="kb" id="kb-hook"><div class="plx"><img class="vid plx-bg" id="pb-hook" src="assets/hook.jpg" alt=""/><img class="vid plx-fg" id="pf-hook" src="assets/hook.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 486px 608px at 50.0% 72.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 486px 608px at 50.0% 72.0%,#000 55%,transparent 100%);transform-origin:50.0% 72.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-learn"><div class="kb" id="kb-learn"><video id="v-learn" class="clip vid" data-start="1.24" data-duration="0.94" data-media-start="0" data-track-index="2" muted playsinline src="assets/learn.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-gene"><div class="kb" id="kb-gene"><video id="v-gene" class="clip vid" data-start="2.06" data-duration="1.0" data-media-start="0" data-track-index="1" muted playsinline src="assets/gene.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-notrue"><div class="kb" id="kb-notrue"><div class="plx"><img class="vid plx-bg" id="pb-notrue" src="assets/notrue.jpg" alt=""/><img class="vid plx-fg" id="pf-notrue" src="assets/notrue.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 410px 513px at 48.0% 40.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 410px 513px at 48.0% 40.0%,#000 55%,transparent 100%);transform-origin:48.0% 40.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-book"><div class="kb" id="kb-book"><video id="v-book" class="clip vid" data-start="3.6" data-duration="1.26" data-media-start="0" data-track-index="1" muted playsinline src="assets/book.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-can"><div class="kb" id="kb-can"><div class="plx"><img class="vid plx-bg" id="pb-can" src="assets/can.jpg" alt=""/><img class="vid plx-fg" id="pf-can" src="assets/can.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 432px 540px at 42.0% 47.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 432px 540px at 42.0% 47.0%,#000 55%,transparent 100%);transform-origin:42.0% 47.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc framed" id="sh-cant"><div class="kb" id="kb-cant"><div class="frm frm-card"><div class="plx"><img class="vid plx-bg" id="pb-cant" src="assets/cant.jpg" alt=""/><img class="vid plx-fg" id="pf-cant" src="assets/cant.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 486px 608px at 50.0% 50.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 486px 608px at 50.0% 50.0%,#000 55%,transparent 100%);transform-origin:50.0% 50.0%"/></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-twins"><div class="kb" id="kb-twins"><div class="plx"><img class="vid plx-bg" id="pb-twins" src="assets/twins.jpg" alt=""/><img class="vid plx-fg" id="pf-twins" src="assets/twins.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 497px 621px at 50.0% 42.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 497px 621px at 50.0% 42.0%,#000 55%,transparent 100%);transform-origin:50.0% 42.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-pairs"><div class="kb" id="kb-pairs"><div class="gslot" id="g-pairs"></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-seven"><div class="kb" id="kb-seven"><div class="gslot" id="g-seven"></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-split"><div class="kb" id="kb-split"><div class="half h0" id="half-split-0"><img class="vid half-m" src="assets/splitl.jpg" alt=""/><div class="half-lab lab">ม้วนเป็นหลอด</div></div><div class="half h1" id="half-split-1"><img class="vid half-m" src="assets/splitr.jpg" alt=""/><div class="half-lab lab">ลิ้นแบน</div></div><div class="half-div"></div></div><div class="vig"></div></div>
+  <div class="sc framed" id="sh-inventor"><div class="kb" id="kb-inventor"><div class="frm frm-card"><div class="plx"><img class="vid plx-bg" id="pb-inventor" src="assets/inventor.jpg" alt=""/><img class="vid plx-fg" id="pf-inventor" src="assets/inventor.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 432px 540px at 45.0% 40.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 432px 540px at 45.0% 40.0%,#000 55%,transparent 100%);transform-origin:45.0% 40.0%"/></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-wrote"><div class="kb" id="kb-wrote"><video id="v-wrote" class="clip vid" data-start="14.38" data-duration="1.28" data-media-start="0" data-track-index="1" muted playsinline src="assets/wrote.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-shy"><div class="kb" id="kb-shy"><div class="plx"><img class="vid plx-bg" id="pb-shy" src="assets/shy.jpg" alt=""/><img class="vid plx-fg" id="pf-shy" src="assets/shy.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 432px 540px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 432px 540px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc framed" id="sh-practice"><div class="kb" id="kb-practice"><div class="frm frm-card"><div class="plx"><img class="vid plx-bg" id="pb-practice" src="assets/practice.jpg" alt=""/><img class="vid plx-fg" id="pf-practice" src="assets/practice.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 410px 513px at 50.0% 40.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 410px 513px at 50.0% 40.0%,#000 55%,transparent 100%);transform-origin:50.0% 40.0%"/></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-kids"><div class="kb" id="kb-kids"><div class="plx"><img class="vid plx-bg" id="pb-kids" src="assets/kids.jpg" alt=""/><img class="vid plx-fg" id="pf-kids" src="assets/kids.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 454px 567px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 454px 567px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-cta"><div class="kb" id="kb-cta"><div class="plx"><img class="vid plx-bg" id="pb-cta" src="assets/cta.jpg" alt=""/><img class="vid plx-fg" id="pf-cta" src="assets/cta.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 454px 567px at 50.0% 50.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 454px 567px at 50.0% 50.0%,#000 55%,transparent 100%);transform-origin:50.0% 50.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-comment"><div class="kb" id="kb-comment"><video id="v-comment" class="clip vid" data-start="20.34" data-duration="1.56" data-media-start="0" data-track-index="2" muted playsinline src="assets/comment.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-loop"><div class="kb" id="kb-loop"><div class="plx"><img class="vid plx-bg" id="pb-loop" src="assets/hook.jpg" alt=""/><img class="vid plx-fg" id="pf-loop" src="assets/hook.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 486px 608px at 50.0% 72.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 486px 608px at 50.0% 72.0%,#000 55%,transparent 100%);transform-origin:50.0% 72.0%"/></div></div><div class="vig"></div></div>
+</div>
+<!-- captions/title: motion blur off (review round 5: moving words left a doubled ghost "ไม่ได้ ไม่ได้", 15.4 s) -->
+<!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
+<div id="tg" data-layout-allow-overflow data-layout-allow-overlap><div class="tg-bg"></div><div class="tg-tint"></div><div class="tg-floor"></div><i class="tg-bok" style="left:60px;top:240px;width:260px;height:260px"></i><i class="tg-bok" style="left:780px;top:380px;width:320px;height:320px"></i><i class="tg-bok b2" style="left:120px;top:1180px;width:220px;height:220px"></i><i class="tg-bok" style="left:860px;top:1300px;width:280px;height:280px"></i><i class="tg-bok" style="left:420px;top:140px;width:180px;height:180px"></i><i class="tg-bok b2" style="left:640px;top:1500px;width:240px;height:240px"></i>
+<div id="tg-grid"><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div><div class="pr"><svg class="a" viewBox="0 0 24 24"><use href="#ic-user"/></svg><svg class="b" viewBox="0 0 24 24"><use href="#ic-user"/></svg></div></div></div>
+<div id="flash"></div>
+</div>
+</div>
+<div id="fxl" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="gbars"><i></i><i></i><i></i></div>
+<div id="edge"></div>
+<div class="fdim" id="fx0" style="background:radial-gradient(circle at 529px 1440px,rgba(0,0,0,0) 168px,rgba(0,0,0,.58) 304px)"></div>
+<svg class="fring" id="fr0" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="529" cy="1440" r="160" pathLength="100"/></svg>
+<div class="stk sty-tag" id="fx1" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-dna"/></svg></div></div>
+<div class="stk sty-burst" id="fx3" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-graduation-cap"/></svg></div><div class="stk-lab lab">วิชาวิทย์</div></div>
+<div class="fdim" id="fx4" style="background:radial-gradient(circle at 486px 864px,rgba(0,0,0,0) 220px,rgba(0,0,0,.58) 399px)"></div>
+<svg class="fring" id="fr4" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="486" cy="864" r="210" pathLength="100"/></svg>
+<div class="stk sty-badge" id="fx5" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-x"/></svg></div><div class="stk-lab lab">ม้วนไม่ขึ้น</div></div>
+<div class="stk sty-tag" id="fx6" style="left:540px;top:307px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></div><div class="stk-lab lab">ยีนเหมือนเป๊ะ</div></div>
+<div class="ctr" id="fx7" style="top:192px"><div class="ctr-num"><b id="cn7">0</b><small></small></div><div class="ctr-lab lab">คู่แฝดแท้</div></div>
+<div class="ctr" id="fx8" style="top:192px"><div class="ctr-num"><b id="cn8">33</b><small></small></div><div class="ctr-lab lab">คู่ที่ห่อต่างกัน</div></div>
+<div class="stk sty-burst" id="fx9" style="left:259px;top:806px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-microscope"/></svg></div><div class="stk-lab lab">งานปี 1940</div></div>
+<div class="stk sty-badge" id="fx10" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></div><div class="stk-lab lab">เขียนปี 1965</div></div>
+<div class="stk sty-tag" id="fx11" style="left:238px;top:250px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-triangle-alert"/></svg></div><div class="stk-lab lab">ตำราผิด</div></div>
+<div class="stk sty-burst" id="fx12" style="left:886px;top:288px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-trending-up"/></svg></div><div class="stk-lab lab">ซ้อมได้</div></div>
+<div class="stk sty-badge" id="fx13" style="left:799px;top:230px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-star"/></svg></div><div class="stk-lab lab">ยิ่งเด็กยิ่งง่าย</div></div>
+<div class="stk sty-tag" id="fx14" style="left:259px;top:250px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-circle-check"/></svg></div><div class="stk-lab lab">ทำได้</div></div>
+<div class="stk sty-burst" id="fx15" style="left:821px;top:250px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-circle-x"/></svg></div><div class="stk-lab lab">ทำไม่ได้</div></div>
+<div class="stk sty-badge" id="fx16" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-message-circle"/></svg></div><div class="stk-lab lab">พิมพ์มาเลย</div></div>
+</div>
+<div id="tshade"></div>
+<div id="title" data-motion-blur="off">
+<div class="kick num" style="font-size:220px">7 ใน 33</div>
+<div class="tl" style="font-size:118px">ห่อลิ้นได้ไหม?</div>
+</div>
+<div id="caps" data-motion-blur="off">
+  <div id="c0" class="clip cap" data-start="0.06" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="0.06">ลอง</i><i class="w hit" data-t="0.18"><em>ห่อลิ้น</em></i><i class="w" data-t="0.44">ดู</i></span></div>
+  <div id="c1" class="clip cap" data-start="0.56" data-duration="0.76" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="0.56">ตอนนี้เลย</i></span></div>
+  <div id="c2" class="clip cap" data-start="1.32" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="1.32">ที่เรียนมาว่า</i></span></div>
+  <div id="c3" class="clip cap" data-start="1.82" data-duration="0.48" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="1.82">ห่อได้เพราะ</i></span></div>
+  <div id="c4" class="clip cap" data-start="2.3" data-duration="0.72" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="2.3"><em>ยีนตัวเดียว</em></i></span></div>
+  <div id="c5" class="clip cap" data-start="3.02" data-duration="0.66" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="3.02"><em>ไม่จริง</em></i><i class="w" data-t="3.34">นะ</i></span></div>
+  <div id="c6" class="clip cap" data-start="3.68" data-duration="0.66" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="3.68">ตำราหลายเล่ม</i></span></div>
+  <div id="c7" class="clip cap" data-start="4.34" data-duration="0.48" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="4.34">สอนว่า</i></span></div>
+  <div id="c8" class="clip cap" data-start="4.82" data-duration="0.68" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="4.82">ใครมี</i><i class="w hit" data-t="5.14"><em>ยีนเด่น</em></i></span></div>
+  <div id="c9" class="clip cap" data-start="5.5" data-duration="0.62" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="5.5">ก็</i><i class="w hit" data-t="5.6"><em>ห่อได้</em></i></span></div>
+  <div id="c10" class="clip cap" data-start="6.12" data-duration="0.52" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="6.12">ใครไม่มี</i></span></div>
+  <div id="c11" class="clip cap" data-start="6.64" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="6.64">ก็ห่อไม่ได้</i></span></div>
+  <div id="c12" class="clip cap" data-start="7.14" data-duration="0.6" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="7.14">ไปตลอด</i></span></div>
+  <div id="c13" class="clip cap" data-start="7.74" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="7.74">แต่พอไปดู</i></span></div>
+  <div id="c14" class="clip cap" data-start="8.24" data-duration="0.52" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="8.24"><em>ฝาแฝดแท้</em></i></span></div>
+  <div id="c15" class="clip cap" data-start="8.76" data-duration="0.66" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="8.76">ที่ยีนเหมือนกัน</i></span></div>
+  <div id="c16" class="clip cap" data-start="9.42" data-duration="1.0" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="9.42">สามสิบสามคู่</i></span></div>
+  <div id="c17" class="clip cap" data-start="10.42" data-duration="0.66" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="10.42">มีตั้ง</i><i class="w hit" data-t="10.62"><em>เจ็ดคู่</em></i></span></div>
+  <div id="c18" class="clip cap" data-start="11.08" data-duration="0.88" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="11.08">ที่คนนึงห่อได้</i></span></div>
+  <div id="c19" class="clip cap" data-start="11.96" data-duration="1.04" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="11.96">อีกคน</i><i class="w hit" data-t="12.26"><em>ห่อไม่ได้</em></i></span></div>
+  <div id="c20" class="clip cap" data-start="13.0" data-duration="0.66" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="13.0">ขนาดคนที่เสนอ</i></span></div>
+  <div id="c21" class="clip cap" data-start="13.66" data-duration="0.8" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="13.66">เรื่องนี้คนแรก</i></span></div>
+  <div id="c22" class="clip cap" data-start="14.46" data-duration="0.54" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="14.46">ยังเขียนทีหลัง</i></span></div>
+  <div id="c23" class="clip cap" data-start="15.0" data-duration="0.62" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="15.0">เลยว่า</i></span></div>
+  <div id="c24" class="clip cap" data-start="15.62" data-duration="0.599" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="15.62"><em>อาย</em></i><i class="w" data-t="15.9">ที่ตำรา</i></span></div>
+  <div id="c25" class="clip cap" data-start="16.219" data-duration="1.021" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="16.219">ยังสอนแบบนี้อยู่</i></span></div>
+  <div id="c26" class="clip cap" data-start="17.24" data-duration="0.44" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="17.24">แล้วบางคน</i></span></div>
+  <div id="c27" class="clip cap" data-start="17.68" data-duration="1.0" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="17.68">ก็</i><i class="w hit" data-t="17.8"><em>ฝึก</em></i><i class="w" data-t="17.94">จนห่อได้</i></span></div>
+  <div id="c28" class="clip cap" data-start="18.68" data-duration="0.62" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="18.68"><em>เด็กๆ</em></i> <i class="w" data-t="19.0">ฝึกง่าย</i></span></div>
+  <div id="c29" class="clip cap" data-start="19.3" data-duration="0.54" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="19.3">กว่าอีก</i></span></div>
+  <div id="c30" class="clip cap" data-start="19.84" data-duration="0.58" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="19.84"><em>ห่อได้</em></i><i class="w" data-t="20.08">ไหม</i></span></div>
+  <div id="c31" class="clip cap" data-start="20.42" data-duration="0.72" data-track-index="20"><span style="font-size:88px"><i class="w hit" data-t="20.42"><em>เมนต์</em></i><i class="w" data-t="20.62">บอกหน่อย</i></span></div>
+  <div id="c32" class="clip cap" data-start="21.14" data-duration="0.72" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="21.14">ใครยังไม่ได้</i></span></div>
+  <div id="c33" class="clip cap" data-start="21.86" data-duration="0.873" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="21.86">ลอง</i><i class="w hit" data-t="22.02"><em>ห่อลิ้น</em></i><i class="w" data-t="22.28">อีกทีสิ</i></span></div>
+</div>
+<audio id="vo" class="clip" data-start="0" data-duration="22.733" data-track-index="30" data-volume="1" src="assets/vo-th.mp3"></audio>
+<audio id="music" class="clip" data-start="0" data-duration="22.733" data-track-index="31" data-volume="0.1" data-media-start="7.794" src="assets/music-jamendo-1670486.mp3"></audio>
+</div>
+
+<script>
+/* Brainrot v3: closed-form motion, everything a function of t (seek-safe). Look (palette/font/caption/opening/
+   transition) comes from look.json via CSS variables + classes. Camera: every shot moves at the speed of its real
+   length (s.cam from build_index.py camera(): short cut = faster push; hook/twist stronger), never a still frame. */
+(function(){
+const D={"dur": 22.733, "capt": [0.06, 0.56, 1.32, 1.82, 2.3, 3.02, 3.68, 4.34, 4.82, 5.5, 6.12, 6.64, 7.14, 7.74, 8.24, 8.76, 9.42, 10.42, 11.08, 11.96, 13.0, 13.66, 14.46, 15.0, 15.62, 16.219, 17.24, 17.68, 18.68, 19.3, 19.84, 20.42, 21.14, 21.86], "sc": [{"id": "hook", "a": 0.0, "b": 1.24, "beat": "hook", "still": true, "cam": {"k0": 1.06, "k1": 1.1994, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "push"}, "k": "none", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "learn", "a": 1.24, "b": 2.06, "beat": "hook", "still": false, "cam": {"k0": 1.06, "k1": 1.19, "r0": 0.8, "r1": -0.8, "dr": 14, "pan": 24, "mode": "push"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "gene", "a": 2.06, "b": 2.94, "beat": "hook", "still": false, "cam": {"k0": 1.06, "k1": 1.19, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "push"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "notrue", "a": 2.94, "b": 3.6, "beat": "hook", "still": false, "cam": {"k0": 1.06, "k1": 1.19, "r0": 0.8, "r1": -0.8, "dr": 14, "pan": 24, "mode": "push"}, "k": "flash", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "book", "a": 3.6, "b": 4.74, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.1442, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "wipe", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "can", "a": 4.74, "b": 6.04, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.149, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "zoom", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "cant", "a": 6.04, "b": 7.66, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.1586, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": true}, {"id": "twins", "a": 7.66, "b": 9.34, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.1604, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "whip", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "pairs", "a": 9.34, "b": 10.34, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "cut", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "seven", "a": 10.34, "b": 11.12, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "flash", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "split", "a": 11.12, "b": 12.92, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.164, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "cut", "kind": "split", "plx": false, "split": true, "framed": false}, {"id": "inventor", "a": 12.92, "b": 14.38, "beat": "twist", "still": false, "cam": {"k0": 1.06, "k1": 1.2079, "r0": 0.8, "r1": -0.8, "dr": 14, "pan": 24, "mode": "pull"}, "k": "whip", "kind": "still", "plx": true, "split": false, "framed": true}, {"id": "wrote", "a": 14.38, "b": 15.54, "beat": "twist", "still": false, "cam": {"k0": 1.06, "k1": 1.1962, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "push"}, "k": "wipe", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "shy", "a": 15.54, "b": 17.16, "beat": "twist", "still": false, "cam": {"k0": 1.06, "k1": 1.2142, "r0": 0.8, "r1": -0.8, "dr": 14, "pan": 24, "mode": "push"}, "k": "zoom", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "practice", "a": 17.16, "b": 18.6, "beat": "share", "still": false, "cam": {"k0": 1.04, "k1": 1.1532, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "whip", "kind": "still", "plx": true, "split": false, "framed": true}, {"id": "kids", "a": 18.6, "b": 19.76, "beat": "share", "still": false, "cam": {"k0": 1.04, "k1": 1.1448, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "zoom", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "cta", "a": 19.76, "b": 20.34, "beat": "cta", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "wipe", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "comment", "a": 20.34, "b": 21.78, "beat": "cta", "still": false, "cam": {"k0": 1.04, "k1": 1.1532, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "loop", "a": 21.78, "b": 22.733, "beat": "loop", "still": true, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "match", "kind": "still", "plx": true, "split": false, "framed": false}], "hookEnd": 3.6, "capStyle": [["bounce", "pop"], ["bounce", "pop"], ["typewriter", "pop"], ["typewriter", "pop"], ["slam", "pop"], ["bounce", "pop"], ["typewriter", "pop"], ["typewriter", "pop"], ["slam", "pop"], ["slam", "pop"], ["bounce", "pop"], ["bounce", "pop"], ["bounce", "pop"], ["typewriter", "pop"], ["typewriter", "pop"], ["typewriter", "pop"], ["slam", "pop"], ["bounce", "pop"], ["bounce", "pop"], ["typewriter", "pop"], ["slam", "pop"], ["slam", "pop"], ["bounce", "pop"], ["bounce", "pop"], ["typewriter", "pop"], ["typewriter", "pop"], ["slam", "pop"], ["slam", "pop"], ["bounce", "pop"], ["bounce", "pop"], ["typewriter", "pop"], ["slam", "pop"], ["slam", "pop"], ["bounce", "pop"]], "punch": [11.96], "impacts": [{"t": 5.5, "kind": "glitch"}, {"t": 8.24, "kind": "glitch"}, {"t": 11.96, "kind": "punch"}, {"t": 17.68, "kind": "glitch"}], "punchFeel": {"amp": 0.099, "decay": 7.59}, "fx": {"text": ["bounce", "typewriter", "slam"], "hit": ["pop"], "impact": "glitch", "cut": ["kick", "whip"], "ramp": "on", "beat": "pulse", "sticker": ["tag", "burst", "badge"], "camera": "push", "frame": "card", "_seed": 279}, "events": [{"do": "focus", "x": 0.49, "y": 0.75, "r": 160, "dur": 0.75, "t": 0.56}, {"do": "sticker", "icon": "dna", "dur": 0.75, "t": 2.3}, {"do": "shake", "t": 3.02, "dur": 0.5}, {"do": "sticker", "icon": "graduation-cap", "label": "วิชาวิทย์", "dur": 1.0, "t": 3.68}, {"do": "focus", "x": 0.45, "y": 0.45, "r": 210, "dur": 1.15, "zoom": 1.18, "t": 4.82}, {"do": "sticker", "icon": "x", "label": "ม้วนไม่ขึ้น", "dur": 1.4, "t": 6.12}, {"do": "sticker", "icon": "users", "label": "ยีนเหมือนเป๊ะ", "dur": 0.62, "x": 0.5, "y": 0.16, "t": 8.76}, {"do": "counter", "to": 33, "label": "คู่แฝดแท้", "y": 0.1, "dur": 1.0, "t": 9.42}, {"do": "counter", "from": 33, "to": 7, "label": "คู่ที่ห่อต่างกัน", "y": 0.1, "dur": 0.72, "t": 10.42}, {"do": "sticker", "icon": "microscope", "label": "งานปี 1940", "dur": 1.3, "x": 0.24, "y": 0.42, "t": 13.0}, {"do": "sticker", "icon": "calendar", "label": "เขียนปี 1965", "dur": 1.05, "t": 14.46}, {"do": "sticker", "icon": "triangle-alert", "label": "ตำราผิด", "dur": 0.95, "x": 0.22, "y": 0.13, "t": 16.219}, {"do": "sticker", "icon": "trending-up", "label": "ซ้อมได้", "dur": 1.3, "x": 0.82, "y": 0.15, "t": 17.24}, {"do": "sticker", "icon": "star", "label": "ยิ่งเด็กยิ่งง่าย", "dur": 1.05, "x": 0.74, "y": 0.12, "t": 18.68}, {"do": "sticker", "icon": "circle-check", "label": "ทำได้", "x": 0.24, "y": 0.13, "dur": 0.52, "t": 19.84}, {"do": "sticker", "icon": "circle-x", "label": "ทำไม่ได้", "x": 0.76, "y": 0.13, "dur": 0.4, "delay": 0.12, "t": 19.96}, {"do": "sticker", "icon": "message-circle", "label": "พิมพ์มาเลย", "dur": 1.2, "t": 20.42}], "cutfx": [{"t": 6.04, "kind": "kick"}, {"t": 9.34, "kind": "whip"}, {"t": 11.12, "kind": "kick"}, {"t": 20.34, "kind": "whip"}], "beats": {"start": 7.794, "beats": [0.24, 0.751, 1.239, 1.749, 2.237, 2.748, 3.235, 3.746, 4.234, 4.745, 5.232, 5.743, 6.231, 6.742, 7.229, 7.74, 8.251, 8.762, 9.273, 9.76, 10.248, 10.759, 11.27, 11.757, 12.245, 12.756, 13.266, 13.754, 14.242, 14.753, 15.263, 15.751, 16.262, 16.749, 17.26, 17.748, 18.259, 18.746, 19.257, 19.745, 20.256, 20.743, 21.254, 21.742, 22.253], "down": [0.24, 2.237, 4.234, 6.231, 8.251, 10.248, 12.245, 14.242, 16.262, 18.259, 20.256, 22.253], "bpm": 117.5}, "look": {"palette": "mint-paper", "font": "prompt", "caption": "pop", "opening": "number", "cover": "stack", "transition": "wipe"}}, DUR=D.dur, CAPT=D.capt, SC=D.sc, TR=D.look.transition;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)}, eio=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
+const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
+  return 1-Math.exp(-z*w*tau)*(Math.cos(wd*tau)+z*w/wd*Math.sin(wd*tau));} return 1-Math.exp(-w*tau)*(1+w*tau);};
+const $=id=>document.getElementById(id), f2=v=>v.toFixed(2);
+const FASTB={hook:1,twist:1};
+const XF=0.12, MASK=0.24, ZXF=0.3;   // ZXF: a zoom reads as a zoom, not a flicker (review round 4)
+// entry of shot s = s.k from build_index.py cut_kind(): the look's transition inside hook/twist and wherever the beat
+// changes, a HARD cut inside one beat (v3.7, brainrot-v2 feel; was a 0.1 s crossfade), a 0.1 s match into the loop seam
+SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1);});
+function sceneState(s,t){
+  if(t<s.a) return null;
+  const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1,clip='';
+  if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
+  else if(s.k==='zoom'){o=eio(u/0.24); sc=1+0.3*(1-eo(u/ZXF));}   // slower fade-in: the old shot's rush stays visible else if(s.k==='match') o=eio(u/0.1);
+  // v3.8 mask reveals: diagonal wipe / iris circle from the middle (the outgoing shot stays under it until covered)
+  else if(s.k==='wipe'&&u<MASK){const x=f2(-500+2080*eo(u/MASK)); clip=`polygon(0px 0px,${x}px 0px,${f2(+x-500)}px 1920px,0px 1920px)`;}
+  else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
+  if(nx){ if(nx.k==='flash'||nx.k==='cut'){ if(t>=end) return null; }
+    else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:nx.k==='zoom'?ZXF:XF)) return null;
+      if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16);
+      // v3.8 zoom-through: the outgoing shot rushes into the screen while the next one lands from 1.3x
+      if(t>=end&&nx.k==='zoom'){ sc=1+0.8*eio((t-end)/ZXF); } } }   // polish: rushes in without fading out
+  return {o,tx,ty,sc,clip};
+}
+function scenes(t){
+  let fl=0;
+  SC.forEach(s=>{const r=sceneState(s,t);
+    if(s.k==='flash'&&t>=s.a&&t<s.a+0.067) fl=1-(t-s.a)/0.067;
+    if(!r){s.el.style.opacity='0';return;}
+    s.el.style.opacity=r.o.toFixed(4); s.el.style.transform=`translate(${f2(r.tx)}px,${f2(r.ty)}px) scale(${r.sc.toFixed(4)})`;
+    s.el.style.clipPath=r.clip;
+    const uu=clamp((t-s.a)/Math.max(0.3,s.b-s.a));
+    if(s.beat==='hook'&&s.still){ s.kb.style.transform=`scale(${lerp(1.0,1.06,uu).toFixed(5)})`; shotFx(s,t,uu); return; }
+    if(s.beat==='loop'){ s.kb.style.transform=`scale(${lerp(1.06,1.0,uu).toFixed(5)})`; shotFx(s,t,1-uu); return; } // ends on the frame-0 scale
+    // push fast off the cut (2.2x mean), ease out but keep >= 40 % speed to the next cut; drift (sin/cos) never stops
+    const c=s.cam, ue=D.fx.ramp==='on'?rampU(uu):0.4*uu+0.6*eo(uu), rr=lerp(c.r0,c.r1,uu);
+    let k=lerp(c.k0,c.k1,ue), dx=c.dr*Math.sin(t*1.7+s.a), dy=0.8*c.dr*Math.cos(t*1.3+s.a)-c.pan*(uu-0.5);
+    // v3.8 camera variety (fx.camera): pull out / pan left-right / rise, not only push (scale keeps the plate edge out)
+    if(c.mode==='pull') k=lerp(c.k1,c.k0,ue);
+    else if(c.mode==='panL'||c.mode==='panR'){ k=1.17; dx+=(c.mode==='panL'?1:-1)*150*(ue-0.5); }
+    else if(c.mode==='rise'){ k=1.14; dy+=200*(0.5-ue); }
+    s.kb.style.transform=`translate(${f2(dx)}px,${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`;
+    shotFx(s,t,uu);
+  });
+  $('flash').style.opacity=f2(clamp(fl));
+  // zoom punch on key words (brainrot v2): damped scale kick of the picture layer only (title/captions stay put)
+  let p=0; D.punch.forEach(a=>{const u=t-a; if(u>=0&&u<0.8) p+=D.punchFeel.amp*Math.exp(-u*D.punchFeel.decay)*(1+Math.cos(u*13))/2;});  // >= 0: never shrinks below the frame
+  p+=beatPulse(t);
+  $('stage').style.transform=`scale(${(1+p).toFixed(4)})`;
+}
+// hook title: full from frame 0 (no fade-in), breathes, leaves at the end of the hook, springs back for the loop seam
+function title(t){
+  const he=D.hookEnd, back=DUR-0.3;
+  let v=1; if(t>=he&&t<back) v=1-clamp((t-he)/0.12); if(t>=back) v=S(t-back,22,0.7);
+  const br=1+0.02*(1-Math.cos(t*Math.PI*2/1.6));
+  $('title').style.opacity=f2(clamp(v)); $('tshade').style.opacity=f2(clamp(v));
+  $('title').style.transform=`scale(${(br*(0.9+0.1*clamp(v))).toFixed(4)})`;
+}
+// captions: spring in on the word; last chunk clears before the loop seam
+const capEls=CAPT.map((s,i)=>$('c'+i).querySelector('span'));
+const BOX=document.getElementById('root').classList.contains('cap-box');
+function captions(t){
+  let i=-1; for(let k=0;k<CAPT.length;k++) if(t>=CAPT[k]) i=k;
+  if(i<0) return; const a=S(t-CAPT[i],30,0.6), fade=i===CAPT.length-1?1-clamp((t-(DUR-0.17))/0.1):1;
+  capEls[i].style.opacity=f2(fade);
+  const tr=`translateY(${f2(16*(1-a))}px) scale(${(0.94+0.06*a).toFixed(4)})`;   // near-constant size (review round 4)
+  capEls[i].style.transform=BOX?`translateX(-50%) ${tr}`:tr;
+  capWords(i,t);
+}
+// EPISODE MOTION: editor adds functions of t for the episode graphics and calls them in render()
+// tongue-roll: one twin-pair grid lives in shot pairs, then moves (same element) into shot seven: 33 pairs pop in with
+// the counter, then on the flash the 7 pairs where one twin rolls and the other cannot light up and the rest fade
+const TG=$('tg'), TGG=$('tg-grid'), PRS=[...TGG.children], SPA=SC.find(s=>s.id==='pairs'), SSE=SC.find(s=>s.id==='seven');
+const LIT=[2,8,13,16,21,26,31];
+PRS.forEach((p,k)=>{ if(LIT.includes(k)) p.dataset.lit='1'; });
+function episode(t){
+  if(!SPA||!SSE) return;
+  const host=t<SSE.a?$('sh-pairs'):$('sh-seven');
+  if(TG.parentNode!==host) host.insertBefore(TG,host.querySelector('.vig'));
+  const u=t-SPA.a, v=t-SSE.a, span=(SC[SC.indexOf(SSE)+1]||{a:DUR}).a-SPA.a;
+  TG.querySelector('.tg-bg').style.transform=`translate(${f2(-24*clamp(u/span))}px,${f2(10*Math.sin(u*1.3))}px) scale(${(1.04+0.05*clamp(u/span)).toFixed(4)})`;
+  TG.querySelector('.tg-floor').style.backgroundPosition=`0px ${f2(u*90)}px`;
+  [...TG.querySelectorAll('.tg-bok')].forEach((b,k)=>{b.style.transform=`translate(${f2(18*Math.sin(u*1.1+k))}px,${f2(-30*u-6*k*Math.cos(u+k))}px)`; b.style.opacity=f2(0.55+0.35*Math.sin(u*2+k));});
+  TGG.style.transform=`scale(${(1+0.035*clamp(u/span)).toFixed(4)}) rotate(${f2(-1.2+1.2*clamp(u/span))}deg)`;
+  PRS.forEach((p,k)=>{
+    const a=S(u-0.02-k*0.0135,18,0.55), lit=p.dataset.lit==='1', w=v-LIT.indexOf(k)*0.035;
+    const on=v>=0?S(w,20,0.5):0, fade=v>=0?eo(v/0.25):0;
+    let sc=0.4+0.6*a, op=clamp((u-0.02-k*0.0135)/0.06), y=3*Math.sin(u*3+k*0.7);
+    if(lit){ sc*=1+0.16*on; p.classList.toggle('lit',on>0.5);
+      p.style.background=on>0.5?'var(--accent)':''; p.style.color=on>0.5?'var(--text)':'';
+      p.style.boxShadow=on>0.5?`0 0 0 5px var(--ink),0 0 ${f2(30+12*Math.sin(v*9))}px var(--accent),0 12px 18px rgba(0,0,0,.45)`:'';
+      p.style.zIndex='2'; }
+    else { op*=1-0.75*fade; sc*=1-0.08*fade; }
+    p.style.opacity=f2(op); p.style.transform=`translateY(${f2(y)}px) scale(${sc.toFixed(4)})`;
+  });
+}
+// MOTION v3.8 (fx.js, inlined by build_index.py): kinetic words, impacts, cut accents, focus/counter/sticker, parallax
+/* ---- Motion v3.8 (fx.js), inlined into the main IIFE by build_index.py: uses D, DUR, SC, CAPT, clamp, lerp, eo, eio,
+   S, $, f2 from the template. Every value is a function of t only (seek-safe, any frame renders on its own).
+   D.fx = look.json "fx" {text, hit, impact, cut, ramp, beat}; D.events = episode.json "fx"; D.impacts = strong words;
+   D.cutfx = an accent per hard cut; D.beats = tools/beats.py grid on the clip clock (or null). */
+const FXD=D.fx||{}, EV=D.events||[], IMP=D.impacts||[], CUTFX=D.cutfx||[];
+const ei=x=>{x=clamp(x);return x*x*x;};
+const hash=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v);};
+// speed ramp: 55 % of the push in the first 30 % of the shot, slow middle, accelerate into the next cut
+function rampU(u){ if(u<0.3) return 0.55*eo(u/0.3); if(u<0.8) return 0.55+0.15*(u-0.3)/0.5; return 0.7+0.3*ei((u-0.8)/0.2); }
+// per shot: parallax layers of a still, split-screen halves
+function shotFx(s,t,uu){
+  if(s.plx){ const bg=$('pb-'+s.id), fg=$('pf-'+s.id), sg=(SC.indexOf(s)%2?1:-1), d=uu;
+    bg.style.transform=`translate(${f2(-30*sg*d)}px,${f2(12*d)}px) scale(${(1.06+0.02*d).toFixed(4)})`;
+    fg.style.transform=`translate(${f2(38*sg*d)}px,${f2(-16*d)}px) scale(${(1.06+0.09*d).toFixed(4)})`; }
+  if(s.split){ const u=t-s.a;
+    for(let k=0;k<2;k++){ const h=$(`half-${s.id}-${k}`); if(!h) continue;
+      const a=SC.indexOf(s)===0?1:S(u-0.09*k,20,0.78);
+      h.style.transform=`translateX(${f2((k?1:-1)*1080*(1-a))}px)`;
+      h.firstElementChild.style.transform=`scale(${(1.03+0.07*uu).toFixed(4)}) translateY(${f2((k?-1:1)*14*uu)}px)`; } }
+}
+// beat pulse / edge glow on the music grid (tools/beats.py)
+function beatPulse(t){
+  const B=D.beats; if(!B) return 0; let p=0, e=0;
+  if(FXD.beat==='pulse'){ for(const b of B.beats){const u=t-b; if(u>=0&&u<0.35) p+=0.007*Math.exp(-u*10);}
+                          for(const b of B.down){const u=t-b; if(u>=0&&u<0.4) p+=0.012*Math.exp(-u*9);} }
+  if(FXD.beat==='edge'){ for(const b of B.down){const u=t-b; if(u>=0&&u<0.5) e=Math.max(e,Math.exp(-u*7));}
+                         for(const b of B.beats){const u=t-b; if(u>=0&&u<0.25) e=Math.max(e,0.45*Math.exp(-u*12));} }
+  $('edge').style.opacity=f2(0.6*e); return p;
+}
+// camera layer: shake / glitch impacts, cut accents, focus zoom
+function camFx(t){
+  let tx=0,ty=0,rot=0,sc=1,blur=0,rgb=0,bars=0,ox=540,oy=768;
+  const shake=(u,amp)=>{const a=Math.exp(-u*9); tx+=amp*a*Math.sin(u*72); ty+=0.65*amp*a*Math.cos(u*61); rot+=0.05*amp*a*Math.sin(u*55);};
+  const glitch=(u,len)=>{ if(u>=len) return; const v=1-u/len; rgb=Math.max(rgb,v); bars=Math.max(bars,v); tx+=34*v*(hash(Math.floor(t*30),3)-0.5)*2; };
+  for(const m of IMP){ const u=t-m.t; if(u<0||u>0.7) continue; if(m.kind==='shake') shake(u,24); if(m.kind==='glitch') glitch(u,0.18); }
+  for(const e of EV){ const u=t-e.t; if(u<0||u>e.dur) continue;
+    if(e.do==='shake') shake(u,e.amp||28); if(e.do==='glitch') glitch(u,e.dur);
+    if(e.do==='focus'){ const z=e.zoom||1.32, inn=S(u,9,0.95), out=u>e.dur-0.3?eo((u-(e.dur-0.3))/0.3):0;
+      sc*=1+(z-1)*inn*(1-out); ox=(e.x??0.5)*1080; oy=(e.y??0.4)*1920; } }
+  for(const c of CUTFX){ const u=t-c.t; if(u<0||u>0.35) continue;
+    if(c.kind==='kick') sc*=1+0.12*(1-S(u,26,0.9));
+    if(c.kind==='blur'&&u<0.16) blur=Math.max(blur,16*(1-eo(u/0.16)));
+    if(c.kind==='glitch') glitch(u,0.1);
+    if(c.kind==='whip'&&u<0.18){ tx+=190*(1-eo(u/0.18)); blur=Math.max(blur,12*(1-eo(u/0.18))); } }
+  const cam=$('cam'); cam.style.transformOrigin=`${f2(ox)}px ${f2(oy)}px`;
+  cam.style.transform=`translate(${f2(tx)}px,${f2(ty)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+  const f=[]; if(blur>0.3) f.push(`blur(${f2(blur)}px)`); if(rgb>0.02) f.push('url(#rgbx)');
+  cam.style.filter=f.length?f.join(' '):'none';
+  $('rgbR').setAttribute('dx',f2(16*rgb)); $('rgbG').setAttribute('dx',f2(-16*rgb));
+  const g=$('gbars'); g.style.opacity=bars>0.02?'1':'0';
+  if(bars>0.02) [...g.children].forEach((b,i)=>{const r=hash(Math.floor(t*30),i+1); b.style.top=f2(r*1820)+'px';
+    b.style.height=f2(16+70*hash(i+7,Math.floor(t*30)))+'px'; b.style.opacity=f2(0.9*bars);});
+}
+// overlays: focus dim + ring, counters, stickers
+const fmt=(v,e)=>{const dec=Math.max(...[e.to,e.from||0].map(x=>(String(x).split('.')[1]||'').length));
+  return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:e.group!==false});};
+function overlays(t){
+  EV.forEach((e,i)=>{ const el=$('fx'+i); if(!el) return; const u=t-e.t, on=u>=0&&u<e.dur;
+    if(e.do==='focus'){ const r=$('fr'+i); if(!on){el.style.opacity='0'; r.style.opacity='0'; return;}
+      const out=u>e.dur-0.25?clamp((u-(e.dur-0.25))/0.25):0;
+      el.style.opacity=f2(eo(u/0.35)*(1-out)); r.style.opacity=f2(clamp(u/0.08)*(1-out));
+      r.firstElementChild.style.strokeDashoffset=f2(100*(1-eo(u/0.45)));
+      r.style.transform=`rotate(${f2(-90+40*u)}deg)`; r.style.transformOrigin=`${f2((e.x??0.5)*1080)}px ${f2((e.y??0.4)*1920)}px`; return; }
+    if(!on){ el.style.opacity='0'; return; }
+    const out=u>e.dur-0.2?clamp((u-(e.dur-0.2))/0.2):0;
+    if(e.do==='counter'){ const cd=Math.min(0.9,e.dur*0.45), a=S(u,16,0.5), land=u>=cd?0.1*Math.exp(-(u-cd)*9):0;
+      el.style.opacity=f2(clamp(u/0.06)*(1-out));
+      el.style.transform=`translateY(${f2(-50*(1-a)-30*out)}px) scale(${(0.55+0.45*a+land).toFixed(4)}) rotate(${f2(-4*(1-a))}deg)`;
+      $('cn'+i).textContent=fmt(lerp(e.from||0,e.to,eo(u/cd)),e); }
+    if(e.do==='sticker'){ const a=S(u,17,0.38), rot=(e.rot??-9)*(1-a)+4*Math.sin(u*4.5)*Math.exp(-u*0.8);
+      el.style.opacity=f2(clamp(u/0.05)*(1-out));
+      el.style.transform=`translateY(${f2(10*Math.sin(u*3.6))}px) scale(${(a*(1-0.7*out)).toFixed(4)}) rotate(${f2(rot)}deg)`; } });
+}
+// kinetic captions: each word enters on its own spoken time with the look's text motion (hit words: fx.hit)
+const capWordEls=CAPT.map((_,i)=>[...$('c'+i).querySelectorAll('.w')].map(el=>({el,t:+el.dataset.t,hit:el.classList.contains('hit')})));
+function wordMotion(mode,u){
+  switch(mode){
+    case 'pop': {const a=S(u,26,0.42); return {o:clamp(u/0.04),tf:`scale(${(0.88+0.12*a).toFixed(4)})`};}   // near full size, small overshoot
+    case 'bounce': {const a=S(u,26,0.62); return {o:clamp(u/0.05),tf:`translateY(${f2(-22*(1-a))}px)`};}   // polish: a small drop that stays inside the caption box (was -110 px: words floated out of / under the box)
+    case 'typewriter': {const p=clamp(u/0.16); return {o:p>0?1:0,clip:`inset(-60% ${f2(100*(1-p))}% -60% -8%)`};}
+    case 'slam': {const k=1+0.3*Math.exp(-u*17); return {o:clamp(u/0.03),tf:`scale(${k.toFixed(4)}) translateY(${f2(8*Math.exp(-u*12)*Math.sin(u*60))}px)`};}
+    case 'scalein': {const a=eo(u/0.2); return {o:clamp(u/0.06),tf:`scale(${(0.9+0.1*a).toFixed(4)})`,blur:6*(1-a)};}
+  }
+  return {o:1};
+}
+function capWords(i,t){
+  capWordEls[i].forEach((w,k)=>{
+    const u=t-(k===0?CAPT[i]:w.t)+0.03;
+    // a word not spoken yet takes no room (box captions grew an empty tail: demo v3.8); the line grows word by word
+    if(u<0){ w.el.style.display='none'; return; }
+    w.el.style.display='';
+    const cs=(D.capStyle||[])[i]||[FXD.text,FXD.hit], m=wordMotion(w.hit?cs[1]:cs[0],u);   // style rotates per shot
+    const wig=w.hit?` rotate(${f2(5*Math.exp(-u*5)*Math.sin(u*22))}deg)`:'';
+    w.el.style.opacity=f2(m.o); w.el.style.transform=(m.tf||'')+wig;
+    w.el.style.clipPath=m.clip||''; w.el.style.filter=m.blur>0.3?`blur(${f2(m.blur)}px)`:'';
+  });
+}
+function fxRender(t){ camFx(t); overlays(t); }
+
+function render(t){ scenes(t); title(t); captions(t); fxRender(t); episode(t); }
+const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
+const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:22.733,duration:22.733,ease:'none'},0);
+render(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render(proxy._t));
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+})();
+</script>
+</body></html>

@@ -7,7 +7,10 @@ and where it was cut, the reviewer had to match them by eye").
 Reads <project>/video/plates.json:
   {"grade": "eq=contrast=1.08:saturation=1.12",          # optional, applied to every plate (the look's grade)
    "plates": {"<name>": {"src": "assets/footage/pixabay-123.mp4", "ss": 2.0, "dur": 1.8 | null,
-                         "size": "full" | "half", "vf": "<extra ffmpeg filter>", "flip": false}}}
+                         "size": "full" | "half", "vf": "<extra ffmpeg filter>", "flip": false,
+                         "cx": 0.5, "cy": 0.5,          # optional crop centre (fraction of the source; default centre)
+                         "fit": "cover" | "contain", "fg_scale": 1.0}}}  # contain: the whole picture across the width on a blurred,
+                                                        # darkened copy of itself (wide stills: two faces far apart)
   name = file name in video/assets/ (<name>.mp4 for video sources, <name>.jpg for stills); dur null = the shot of the
   same id in assets/audio/shots-th.json + 0.6 s (or 2.0 s).
 Writes video/assets/<name>.mp4|jpg (1080x1920 or 1080x960, 30 fps) and prints the table. --check only reports:
@@ -59,9 +62,19 @@ def main(argv=None):
             if L is not None and ss + d > L + 0.05:
                 warns.append(f'{name}: {p["src"]} is {L:.1f} s, cannot fill {d:.1f} s from {ss} s (pick an earlier ss)')
         size = '1080:960' if p.get('size') == 'half' else '1080:1920'
-        vf = ','.join(x for x in [('hflip' if p.get('flip') else ''),
-                                   f'scale={size}:force_original_aspect_ratio=increase', f'crop={size}',
-                                   p.get('vf', ''), grade] if x)
+        cx, cy = float(p.get('cx', 0.5)), float(p.get('cy', 0.5))
+        crop = f"crop={size}:'max(0,min(iw-ow,iw*{cx}-ow/2))':'max(0,min(ih-oh,ih*{cy}-oh/2))'"
+        if p.get('fit') == 'contain':
+            W, H = size.split(':')
+            base = ','.join(x for x in [('hflip' if p.get('flip') else ''), 'split[pa][pb]'] if x)
+            fw = round(int(W) * float(p.get('fg_scale', 1.0)) / 2) * 2     # >1: crop the picture's sides a little
+            vf = (f'{base};[pa]scale={size}:force_original_aspect_ratio=increase,crop={size},boxblur=60:3,'
+                  f'eq=brightness=-0.22:saturation=0.8[pbg];[pb]scale={fw}:-2[pfg];'
+                  f'[pbg][pfg]overlay=(W-w)/2:(H-h)*{cy}' + ''.join(',' + x for x in [p.get('vf', ''), grade] if x))
+        else:
+            vf = ','.join(x for x in [('hflip' if p.get('flip') else ''),
+                                       f'scale={size}:force_original_aspect_ratio=increase', crop,
+                                       p.get('vf', ''), grade] if x)
         out = proj / 'video' / 'assets' / (f'{name}.mp4' if is_video(src) else f'{name}.jpg')
         rows.append((name, p['src'], ss if is_video(src) else '-', round(d, 2) if is_video(src) else '-', p.get('size', 'full'), out.name))
         if a.check or (only and name not in only):
