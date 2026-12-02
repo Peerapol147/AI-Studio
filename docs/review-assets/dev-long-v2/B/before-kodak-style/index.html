@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- "ก่อน": จำลองลักษณะ motion ของ Kodak RC12 (edit/assemble.py + graphics/g/*.html) บนภาพชุดเดียวกับ "หลัง"
+         rampU (ดัน 55% ใน 30% แรก แล้วเร่งเข้าคัต) ทุกช็อต · การ์ดภาพลอยบนพื้นเบลอ + เงา · whip/zoom/flash ทุกรอยต่อ
+         แผงกราฟิกสไลด์จากขวา 0.35 วิ power3.out · ป้าย back.out (ค่าเดิมของ registry) · impact shake ที่การ์ดบท
+         ใช้เป็นหลักฐานเท่านั้น ห้ามใช้ทำคลิป -->
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plex Thai"; src: url("assets/fonts/ibm-plex-sans-thai-thai-600-normal.woff2") format("woff2"); font-weight: 600; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Plex Thai"; src: url("assets/fonts/ibm-plex-sans-thai-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Prompt"; src: url("assets/fonts/prompt-thai-700-normal.woff2") format("woff2"); font-weight: 700; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Prompt"; src: url("assets/fonts/prompt-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Plex Thai"; color: #fff; }
+      .shot { position: absolute; inset: 0; overflow: hidden; background: #000; }
+      .cam { position: absolute; inset: 0; }
+      .cam > img.full { width: 100%; height: 100%; object-fit: cover; }
+      .bgblur { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(22px) brightness(.55) saturate(.7); }
+      .card { position: absolute; left: 288px; top: 142px; width: 1344px; height: 756px; object-fit: cover; box-shadow: 0 30px 80px rgba(0,0,0,.7); border: 6px solid #f3ead8; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.75) 100%); }
+      .panel { position: absolute; right: 120px; top: 260px; width: 760px; padding: 40px; background: rgba(20,18,16,.92); border-radius: 18px; border: 2px solid #e8b23a; }
+      .panel .big { font-family: "Prompt"; font-size: 64px; color: #e8b23a; }
+      .panel .sm { font-size: 30px; margin-top: 10px; }
+      .lbl { position: absolute; left: 140px; bottom: 170px; padding: 14px 26px; background: #e8b23a; color: #111; font-family: "Prompt"; font-size: 46px; border-radius: 10px; }
+      .num { position: absolute; left: 160px; top: 300px; font-family: "Prompt"; font-size: 240px; color: #e8b23a; text-shadow: 0 0 40px rgba(232,178,58,.6); }
+      .tlp { position: absolute; inset: 0; background: #15130f; }
+      .box { position: absolute; top: 420px; width: 330px; height: 220px; border-radius: 16px; background: #26221b; border: 2px solid #e8b23a; text-align: center; padding-top: 40px; }
+      .box b { font-family: "Prompt"; font-size: 64px; color: #e8b23a; display: block; }
+      .box span { font-size: 30px; }
+      .ch { position: absolute; inset: 0; background: #0b0a09; padding: 380px 0 0 180px; }
+      .ch .n { position: absolute; right: 160px; top: 260px; font-family: "Prompt"; font-size: 420px; color: rgba(232,178,58,.18); }
+      .ch .t { font-family: "Prompt"; font-size: 96px; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36" data-width="1920" data-height="1080">
+      <div id="s1" class="shot clip" data-start="0" data-duration="7.15" data-track-index="0" data-transition="cut" style="z-index:1">
+        <div class="cam" id="s1cam"><img class="bgblur" src="assets/stills/S04p-kodak-brownie-box.jpg" alt="" /><img class="card" id="s1card" src="assets/stills/S04p-kodak-brownie-box.jpg" alt="" /></div>
+        <div class="vig"></div>
+        <div class="lbl" id="lb1">ปี 1900 · Brownie $1</div>
+      </div>
+      <div id="s2" class="shot clip" data-start="7" data-duration="6.65" data-track-index="1" data-transition="whip" style="z-index:2">
+        <div class="cam" id="s2cam"><img class="full" src="assets/stills/S27-photo-album.jpg" alt="" /></div>
+        <div class="vig"></div>
+        <div class="panel" id="p1"><div class="big">“คุณแค่กดปุ่ม”</div><div class="sm">ที่เหลือเราจัดการเอง · Kodak 1888</div></div>
+      </div>
+      <div id="s3" class="shot clip" data-start="13.5" data-duration="7.15" data-track-index="0" data-transition="zoom" style="z-index:3">
+        <div class="cam" id="s3cam"><img class="full" src="assets/stills/S26-photo-lab-prints.jpg" alt="" style="filter:brightness(.5)" /></div>
+        <div class="vig"></div>
+        <div class="num" id="n1">0</div>
+        <div class="panel" id="p2" style="top:620px"><div class="sm">ปี จากกล้องดิจิทัลตัวแรก ถึงวันล้มละลาย</div></div>
+      </div>
+      <div id="s4" class="shot clip" data-start="20.5" data-duration="8.05" data-track-index="1" data-transition="flash" style="z-index:4">
+        <div class="cam tlp" id="s4cam">
+          <div class="box" id="b1" style="left:120px"><b>1888</b><span>กล้อง Kodak</span></div>
+          <div class="box" id="b2" style="left:560px"><b>1900</b><span>Brownie</span></div>
+          <div class="box" id="b3" style="left:1000px"><b>1975</b><span>ต้นแบบดิจิทัล</span></div>
+          <div class="box" id="b4" style="left:1440px"><b>2012</b><span>ล้มละลาย</span></div>
+        </div>
+      </div>
+      <div id="s5" class="shot clip" data-start="28.4" data-duration="3.05" data-track-index="0" data-transition="whip" style="z-index:5">
+        <div class="cam ch" id="s5cam"><div class="n">02</div><div class="t" id="cht">ขายกล้องถูก ฟันกำไรที่ฟิล์ม</div></div>
+      </div>
+      <div id="s6" class="shot clip" data-start="31.3" data-duration="4.7" data-track-index="1" data-transition="zoom" style="z-index:6">
+        <div class="cam" id="s6cam"><img class="full" src="assets/stills/S20a-film-roll.jpg" alt="" /></div>
+        <div class="vig"></div>
+      </div>
+      <div id="flash" class="clip" data-start="0" data-duration="36" data-track-index="2"></div>
+    </div>
+    <script>
+      // rampU (Kodak assemble.ramp): 55% ใน 30% แรก (sin ease-out) · ช้ากลาง · 15% สุดท้ายเร่ง (pow2) เข้าคัต
+      const rampU = (u) => (u < 0.3 ? 0.55 * Math.sin((u / 0.3) * Math.PI / 2) : u < 0.85 ? 0.55 + 0.30 * (u - 0.3) / 0.55 : 0.85 + 0.15 * Math.pow((u - 0.85) / 0.15, 2));
+      const tl = gsap.timeline({ paused: true });
+      const push = (sel, t, d, z1) => tl.fromTo(sel, { scale: 1 }, { scale: z1, duration: d, ease: rampU, data: { role: "camera", group: "camera" } }, t);
+      const whipIn = (sel, t) => tl.fromTo(sel, { x: 1920, filter: "blur(30px)" }, { x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", data: { role: "transition", group: "transition" } }, t);
+      const zoomIn = (sel, t) => tl.fromTo(sel, { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "expo.out", data: { role: "transition", group: "transition" } }, t);
+      // 1 การ์ดลอย: พื้นหลัง ramp-push + การ์ด parallax +4%
+      push("#s1cam", 0, 7.15, 1.08);
+      tl.fromTo("#s1card", { scale: 1 }, { scale: 1.04, duration: 7.15, ease: "none", data: { group: "card" } }, 0);
+      tl.fromTo("#lb1", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)", data: { group: "label" } }, 1.2);
+      // 2 whip เข้า + แผงสไลด์จากขวา
+      whipIn("#s2", 7.0);
+      push("#s2cam", 7.0, 6.65, 1.08);
+      tl.fromTo("#p1", { x: 900 }, { x: 0, duration: 0.35, ease: "power3.out", data: { group: "panel" } }, 8.0);
+      // 3 zoom-through + ตัวนับวิ่ง + แผง
+      zoomIn("#s3", 13.5);
+      push("#s3cam", 13.5, 7.15, 1.08);
+      const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: 37, duration: 1.2, ease: "expo.out", data: { group: "num", target: "#n1" }, onUpdate: () => (document.querySelector("#n1").textContent = Math.round(o.v)) }, 14.2);
+      tl.fromTo("#n1", { scale: 1.4 }, { scale: 1, duration: 0.5, ease: "back.out(1.7)", data: { group: "numpop" } }, 14.2);
+      tl.fromTo("#p2", { x: 900 }, { x: 0, duration: 0.35, ease: "power3.out", data: { group: "panel" } }, 14.4);
+      // 4 แฟลชขาว + กล่องเด้งทีละกล่อง (เทมเพลตแผงมืดกล่องทอง)
+      tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, immediateRender: false, duration: 0.3, ease: "power2.out", data: { role: "transition", group: "transition" } }, 20.5);
+      push("#s4cam", 20.5, 8.05, 1.08);
+      ["#b1", "#b2", "#b3", "#b4"].forEach((b, i) => tl.fromTo(b, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)", data: { group: "box" + i } }, 21.0 + i * 0.25));
+      // 5 whip เข้าการ์ดบท + impact shake (amp 18 px, หายใน 0.6 วิ)
+      whipIn("#s5", 28.4);
+      push("#s5cam", 28.4, 3.05, 1.08);
+      tl.fromTo("#cht", { x: 0 }, { x: 18, duration: 0.6, ease: (p) => Math.sin(p * 40) * (1 - p), data: { group: "shake" } }, 28.7);
+      // 6 zoom-through + ramp-push
+      zoomIn("#s6", 31.3);
+      push("#s6cam", 31.3, 4.7, 1.08);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
