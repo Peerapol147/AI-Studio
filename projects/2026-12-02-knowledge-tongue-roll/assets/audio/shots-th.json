@@ -4,7 +4,7 @@
  "duration": 22.741,
  "inputs": {
   "shots.json": "68fe88bdc5833a9e96f4b5fe5f76a8122ebabc537a36ceac4344c78409796178",
-  "footage.json": "8b9c03a688ec8cb9f2a6d55b0e91c43ae621e5e3e167177fdea877b07470fc77",
+  "footage.json": "821044f9ffc466e2481b870c6db947879931761a6faf2eb89241585ca16a8f4a",
   "assets/audio/words.json": "81880ae44546b55ed104cbb0d1ae9a2f1e3a27f0b7348480e52b39594a99bd7c"
  },
  "shots": [
@@ -150,7 +150,7 @@
   },
   {
    "id": "practice",
-   "src": "assets/footage/pixabay-4100298.jpg",
+   "src": "assets/footage/pixabay-840784.jpg",
    "cue": "แล้วบางคน",
    "word_at": 17.24,
    "start": 17.16,
@@ -160,7 +160,7 @@
   },
   {
    "id": "kids",
-   "src": "assets/footage/pixabay-840784.jpg",
+   "src": "assets/footage/pixabay-4813443.jpg",
    "cue": "เด็กๆ",
    "word_at": 18.68,
    "start": 18.6,

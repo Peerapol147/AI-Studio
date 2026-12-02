@@ -23,8 +23,8 @@
 - John H. McDonald, University of Delaware: Myths of Human Genetics — Tongue rolling https://udel.edu/~mcdonald/mythtongueroll.html
 - Wikipedia: Tongue rolling https://en.wikipedia.org/wiki/Tongue_rolling
 
-เครดิตภาพ: Wikimedia Commons — Gideon Tsang "Rolled tongue" (CC BY-SA 2.0), Todd Dailey "Tongue rolling man" (CC BY-SA 2.0), Z33333t "Tongue rolled" (CC BY-SA 4.0) (ครอปและปรับสี); Pixabay (Pixabay Content License) — AdinaVoicu, balakirphoto, 1045373, Pezibear, luvqs, rickey123, justamonster, mintchipdesigns, AttilaPergel, gustavorezende, Vacampbe, raitton, AntoMes (ลิงก์ทุกรายการใน assets/CREDITS.md)
-COVER_CREDITS_PENDING
+เครดิตภาพ: Wikimedia Commons — Gideon Tsang "Rolled tongue" (CC BY-SA 2.0), Todd Dailey "Tongue rolling man" (CC BY-SA 2.0), Z33333t "Tongue rolled" (CC BY-SA 4.0) (ครอปและปรับสี); Pixabay (Pixabay Content License) — AdinaVoicu, balakirphoto, 1045373, Pezibear, luvqs, rickey123, mintchipdesigns, AttilaPergel, gustavorezende, Vacampbe, raitton, AntoMes (ลิงก์ทุกรายการใน assets/CREDITS.md)
+เครดิตภาพปก: ใช้ภาพชุดเดียวกับในคลิป (Gideon Tsang CC BY-SA 2.0, Z33333t CC BY-SA 4.0, Pixabay: AdinaVoicu, 1045373, gustavorezende) — ตัดพื้นหลัง ครอป ปรับสี ตัดต่อรวมภาพ
 เพลง: "Upbeat Corporate" by Soundrider/Dope (CC BY 3.0 https://creativecommons.org/licenses/by/3.0/) https://www.jamendo.com/track/1670486
 เสียงพากย์สร้างด้วย AI (ElevenLabs)
 

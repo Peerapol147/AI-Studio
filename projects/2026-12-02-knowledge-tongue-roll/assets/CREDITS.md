@@ -9,7 +9,6 @@
 - pixabay-215470-v.mp4: Vacampbe (Pixabay Content License) https://pixabay.com/videos/id-215470/
 - pixabay-2284170.jpg: rickey123 (Pixabay Content License) https://pixabay.com/photos/warning-angry-be-careful-finger-2284170/
 - pixabay-387303-v.mp4: raitton (Pixabay Content License) https://pixabay.com/videos/id-387303/
-- pixabay-4100298.jpg: justamonster (Pixabay Content License) https://pixabay.com/photos/man-shave-bald-aftershave-vest-4100298/
 - pixabay-4813443.jpg: balakirphoto (Pixabay Content License) https://pixabay.com/photos/kids-funny-tongue-emotions-4813443/
 - pixabay-50826-v.mp4: AntoMes (Pixabay Content License) https://pixabay.com/videos/id-50826/
 - pixabay-666803.jpg: mintchipdesigns (Pixabay Content License) https://pixabay.com/photos/boy-facepalm-child-youth-666803/
