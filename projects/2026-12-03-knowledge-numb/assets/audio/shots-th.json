@@ -1,0 +1,262 @@
+{
+ "lang": "th",
+ "lead": 0.08,
+ "duration": 29.209,
+ "inputs": {
+  "shots.json": "702037840e7b6701f571d094e68a46fd95ccc9e09252378aaedc6d675ebf4b9f",
+  "footage.json": null,
+  "assets/audio/words.json": "ebafcd7530e234d9a3700281d175bc3b55507e078fb5160feb82258e94d5240a"
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "src": null,
+   "cue": "เป็นเหน็บ",
+   "word_at": 0.0,
+   "start": 0.0,
+   "beat": "hook",
+   "end": 0.98,
+   "dur": 0.98
+  },
+  {
+   "id": "blame",
+   "src": null,
+   "cue": "อย่าเพิ่งโทษ",
+   "word_at": 1.06,
+   "start": 0.98,
+   "beat": "hook",
+   "end": 2.0,
+   "dur": 1.02
+  },
+  {
+   "id": "culprit",
+   "src": null,
+   "cue": "ตัวการจริง",
+   "word_at": 2.08,
+   "start": 2.0,
+   "beat": "hook",
+   "end": 3.6,
+   "dur": 1.6
+  },
+  {
+   "id": "kneel",
+   "src": null,
+   "cue": "นั่งพับเพียบ",
+   "word_at": 3.68,
+   "start": 3.6,
+   "beat": "setup",
+   "end": 4.3,
+   "dur": 0.7
+  },
+  {
+   "id": "toilet",
+   "src": null,
+   "cue": "นั่งส้วม",
+   "word_at": 4.38,
+   "start": 4.3,
+   "beat": "setup",
+   "end": 5.52,
+   "dur": 1.22
+  },
+  {
+   "id": "wobble",
+   "src": null,
+   "cue": "ลุกมา",
+   "word_at": 5.6,
+   "start": 5.52,
+   "beat": "setup",
+   "end": 7.16,
+   "dur": 1.64
+  },
+  {
+   "id": "think",
+   "src": null,
+   "cue": "หลายคนคิด",
+   "word_at": 7.24,
+   "start": 7.16,
+   "beat": "setup",
+   "end": 7.62,
+   "dur": 0.46
+  },
+  {
+   "id": "vessel",
+   "src": null,
+   "cue": "เลือดไม่ไปเลี้ยง",
+   "word_at": 7.7,
+   "start": 7.62,
+   "beat": "setup",
+   "end": 8.48,
+   "dur": 0.86
+  },
+  {
+   "id": "partly",
+   "src": null,
+   "cue": "ก็มีส่วน",
+   "word_at": 8.56,
+   "start": 8.48,
+   "beat": "setup",
+   "end": 9.92,
+   "dur": 1.44
+  },
+  {
+   "id": "nerve",
+   "src": null,
+   "cue": "ในขาเรามี",
+   "word_at": 10.0,
+   "start": 9.92,
+   "beat": "explain",
+   "end": 11.1,
+   "dur": 1.18
+  },
+  {
+   "id": "signal",
+   "src": null,
+   "cue": "ส่งสัญญาณ",
+   "word_at": 11.18,
+   "start": 11.1,
+   "beat": "explain",
+   "end": 11.9,
+   "dur": 0.8
+  },
+  {
+   "id": "fast",
+   "src": null,
+   "cue": "เร็วเกิน",
+   "word_at": 11.98,
+   "start": 11.9,
+   "beat": "explain",
+   "end": 13.7,
+   "dur": 1.8
+  },
+  {
+   "id": "sit",
+   "src": null,
+   "cue": "แต่พอนั่งทับ",
+   "word_at": 13.78,
+   "start": 13.7,
+   "beat": "reveal",
+   "end": 14.34,
+   "dur": 0.64
+  },
+  {
+   "id": "press",
+   "src": null,
+   "cue": "เส้นประสาทโดนกด",
+   "word_at": 14.42,
+   "start": 14.34,
+   "beat": "reveal",
+   "end": 15.9,
+   "dur": 1.56
+  },
+  {
+   "id": "brain",
+   "src": null,
+   "cue": "ไปไม่ถึงสมอง",
+   "word_at": 15.98,
+   "start": 15.9,
+   "beat": "reveal",
+   "end": 16.78,
+   "dur": 0.88
+  },
+  {
+   "id": "numb",
+   "src": null,
+   "cue": "ขาเลยชา",
+   "word_at": 16.86,
+   "start": 16.78,
+   "beat": "reveal",
+   "end": 17.64,
+   "dur": 0.86
+  },
+  {
+   "id": "standup",
+   "src": null,
+   "cue": "พอลุกปุ๊บ",
+   "word_at": 17.72,
+   "start": 17.64,
+   "beat": "twist",
+   "end": 19.24,
+   "dur": 1.6
+  },
+  {
+   "id": "fire",
+   "src": null,
+   "cue": "ยิงสัญญาณ",
+   "word_at": 19.32,
+   "start": 19.24,
+   "beat": "twist",
+   "end": 20.92,
+   "dur": 1.68
+  },
+  {
+   "id": "needle",
+   "src": null,
+   "cue": "โดนเข็มทิ่ม",
+   "word_at": 21.0,
+   "start": 20.92,
+   "beat": "twist",
+   "end": 21.8,
+   "dur": 0.88
+  },
+  {
+   "id": "english",
+   "src": null,
+   "cue": "ฝรั่งถึงเรียก",
+   "word_at": 21.88,
+   "start": 21.8,
+   "beat": "share",
+   "end": 23.72,
+   "dur": 1.92
+  },
+  {
+   "id": "pins",
+   "src": null,
+   "cue": "เข็มหมุดกับเข็ม",
+   "word_at": 23.8,
+   "start": 23.72,
+   "beat": "share",
+   "end": 24.88,
+   "dur": 1.16
+  },
+  {
+   "id": "doctor",
+   "src": null,
+   "cue": "แต่ถ้าชาบ่อย",
+   "word_at": 24.96,
+   "start": 24.88,
+   "beat": "share",
+   "end": 27.3,
+   "dur": 2.42
+  },
+  {
+   "id": "cta",
+   "src": null,
+   "cue": "วันนี้เป็นเหน็บ",
+   "word_at": 27.38,
+   "start": 27.3,
+   "beat": "cta",
+   "end": 27.82,
+   "dur": 0.52
+  },
+  {
+   "id": "count",
+   "src": null,
+   "cue": "กี่รอบแล้ว",
+   "word_at": 27.9,
+   "start": 27.82,
+   "beat": "cta",
+   "end": 28.52,
+   "dur": 0.7
+  },
+  {
+   "id": "loop",
+   "src": null,
+   "cue": "เมนต์บอกหน่อย",
+   "word_at": 28.6,
+   "start": 28.52,
+   "beat": "loop",
+   "end": 29.209,
+   "dur": 0.689
+  }
+ ]
+}
