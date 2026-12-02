@@ -5,7 +5,7 @@
 
 ## YouTube Shorts
 ชื่อ (แบบคนพิมพ์เอง):
-1. **นั่งนานจนเป็นเหน็บ ไม่ได้โทษเลือดอย่างเดียวนะ 🦵** (แนะนำ: ขัดกับที่เชื่อ + คำค้น "เป็นเหน็บ")
+1. **นั่งนานจนเป็นเหน็บ ไม่ใช่เพราะเลือดอย่างเดียวนะ 🦵** (แนะนำ: ขัดกับที่เชื่อ + คำค้น "เป็นเหน็บ")
 2. ขาชาตอนนั่งส้วมเล่นมือถือ ตัวการจริงคือไอ้นี่ 😂
 3. ทำไมเป็นเหน็บแล้วซ่าเหมือนโดนเข็มทิ่ม
 
@@ -13,7 +13,7 @@
 นั่งพับเพียบ นั่งส้วมเล่นมือถือ ลุกมาขาชาไปหมด 🦵 หลายคนคิดว่าเลือดไม่ไปเลี้ยง จริงๆ เลือดมีส่วนบ้าง แต่ตัวหลักคือเส้นประสาทในขาโดนกด
 
 - ตอนโดนทับ สัญญาณจากขาไปสมองได้ไม่ปกติ ขาเลยชา พอเอาแรงกดออก เส้นประสาทกลับมาทำงาน เลยซ่าเหมือนเข็มทิ่ม
-- เส้นประสาทขาของผู้ใหญ่ส่งสัญญาณได้ราว 41-50 เมตรต่อวินาที (เกิน 150 กม./ชม.)
+- เส้นประสาทขาของผู้ใหญ่ส่งสัญญาณได้ราว 50 เมตรต่อวินาที (ประมาณ 180 กม./ชม. — ในคลิปพูดแบบปัดลงว่าเกิน 150)
 - ฝรั่งเรียกอาการนี้ว่า pins and needles (ศัพท์แพทย์ paresthesia)
 - ถ้าชาบ่อยทั้งที่ไม่ได้ทับอะไร หรือชาไม่หาย ไปหาหมอนะ (คลิปนี้ไม่ใช่คำแนะนำทางการแพทย์)
 
@@ -25,7 +25,7 @@
 - NBC News: What makes our feet fall asleep? https://www.nbcnews.com/news/amp/wbna3076701
 - ค่าความเร็วนำสัญญาณประสาท: Wikipedia "Nerve conduction velocity" (ตาราง peripheral nerves) https://en.wikipedia.org/wiki/Nerve_conduction_velocity
 
-เครดิตภาพ: Pixabay (Pixabay Content License) — Ahsan-Ashraf, Alexandra_Koch, Amorn_mimi, Brett_Hondow, GDJ, Hassas_Arts, MabelAmber, Masvill, Matias_Luge, Milius007, Surprising_Media, Tilixia-Summer, chayka1270, conte_public, dep377, guvo59, jeviniya, motionstock, mrdjrlawrence, olenchic, raitton, u_3lkoxbah4k, u_ewmg9mu7q4 (ครอปและปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md)
+เครดิตภาพ: Pixabay (Pixabay Content License) — Ahsan-Ashraf, Alexas_Fotos, Amorn_mimi, Brett_Hondow, GDJ, Hassas_Arts, MabelAmber, Matias_Luge, MichaelRaab, Milius007, Tilixia-Summer, chayka1270, conte_public, dep377, guvo59, jeviniya, motionstock, mrdjrlawrence, olenchic, raitton, u_3lkoxbah4k, u_ewmg9mu7q4 (ครอปและปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md)
 เครดิตภาพปก: Pixabay — HolgersFotografie, Vector8DIY, garten-gg, Sunriseforever (ตัดพื้นหลัง ครอป ปรับสี ตัดต่อรวมภาพ)
 เพลง: "The Gallant Tailor - Funny theme 1" by Razvan Veina (CC BY 3.0 https://creativecommons.org/licenses/by/3.0/) https://www.jamendo.com/track/623907
 เสียงพากย์สร้างด้วย AI (ElevenLabs)
