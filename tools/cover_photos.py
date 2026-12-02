@@ -173,10 +173,56 @@ def _photos(project):
     return f, (json.loads(f.read_text()) if f.exists() else {'photos': []})
 
 
+def local_hit(project, rel):
+    """local:assets/footage/<file>: a photo the footage step already downloaded and credited (Wikimedia 429 on the
+    cover step, tongue-roll 2026-12-02). Licence/author/page from <project>/assets/credits/footage.json (the line
+    "- <file>: <author> (<licence>) <page>"); refused when the file has no credit line or a licence outside the list."""
+    rel, _, at = rel.partition('@')                  # local:assets/footage/x.mp4@3.5 = the frame at 3.5 s
+    f = project / rel
+    cred = project / 'assets' / 'credits' / 'footage.json'
+    if not f.exists() or not cred.exists():
+        sys.exit(f'local:{rel}: file or {cred} missing')
+    line = json.loads(cred.read_text()).get(rel.removeprefix('assets/'), '')
+    m = re.match(r'-\s*\S+:\s*(.*?)\s*\(([^)]+)\)\s*(\S+)?', line)
+    if not m:
+        sys.exit(f'local:{rel}: no credit line in {cred}')
+    author, lic, page = m.group(1), m.group(2), m.group(3) or ''
+    if not (WIKI_OK.search(lic.strip()) or 'pixabay content license' in lic.lower()):
+        sys.exit(f'local:{rel}: licence {lic!r} not allowed')
+    return {'source': 'local', 'id': rel, 'page': page, 'title': f.name, 'author': author, 'license': lic,
+            'ai': ai_flag(f.name, line), 'ai_check': 'footage step credit line checked (title/description words)',
+            'path': f, 'at': at}
+
+
 def get(project, role, ref, note=''):
     src, _, id_ = ref.partition(':')
+    if src == 'local' and id_:
+        h = local_hit(project, id_)
+        if h['ai'] == 'ai':
+            sys.exit(f'{ref}: labelled AI generated')
+        d = project / 'covers' / 'photos'
+        d.mkdir(parents=True, exist_ok=True)
+        out = d / f'{role}.jpg'
+        from PIL import Image
+        if h['at']:                                     # a video: one frame, full size
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', h['at'], '-i', str(h['path']), '-frames:v', '1',
+                            '-q:v', '2', str(out)], check=True)
+            src_im = out
+        else:
+            src_im = h['path']
+        with Image.open(src_im) as im:
+            im.convert('RGB').save(out, quality=95)
+            w, hh = im.size
+        f, data = _photos(project)
+        data['photos'] = [p for p in data['photos'] if p.get('role') != role]
+        data['photos'].append({'role': role, 'file': f'photos/{role}.jpg', 'source': 'local', 'id': id_,
+                               'page': h['page'], 'title': h['title'], 'author': h['author'], 'license': h['license'],
+                               'ai': h['ai'], 'ai_check': h['ai_check'], 'width': w, 'height': hh, 'note': note})
+        f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        print(f'{out} {w}x{hh} {h["license"]} by {h["author"]} (local copy){"  (small)" if max(w, hh) < 1280 else ""}')
+        return 0
     if src not in SOURCES or not id_:
-        sys.exit(f'use <source>:<id> with source in {list(SOURCES)}')
+        sys.exit(f'use <source>:<id> with source in {list(SOURCES)} or local:assets/footage/<file>')
     with one_at_a_time():
         hits = SOURCES[src](id_=id_)
     if not hits:
@@ -339,7 +385,7 @@ def restore(project):
     for p in list(data['photos']):
         if (project / 'covers' / p['file']).exists() and (not p.get('cutout') or (project / 'covers' / p['cutout']).exists()):
             continue
-        if p.get('source') not in SOURCES:
+        if p.get('source') not in SOURCES and p.get('source') != 'local':
             print(f'{p["role"]}: source {p.get("source")!r} cannot be fetched again: put the file back by hand', file=sys.stderr)
             bad = 1
             continue

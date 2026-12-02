@@ -40,5 +40,97 @@
   },
   "music_file": "music-jamendo-1670486.mp3",
   "cover_text": "ห่อลิ้นได้ไหม?",
-  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน"
+  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน",
+  "covers": [
+    {
+      "id": "a",
+      "layout": "hero",
+      "lines": [
+        "ห่อลิ้นไม่ขึ้น",
+        "เพราะ*ขาดยีน*?"
+      ],
+      "draft": [
+        "ห่อลิ้นไม่ได้ = ไม่มียีน?"
+      ],
+      "badge": "รู้ไหม?",
+      "tags": [
+        {
+          "text": "ตำราสอนผิด",
+          "tone": "red"
+        }
+      ],
+      "photos": {
+        "hero": "kid",
+        "bg": "dna"
+      },
+      "grade": "teal-orange",
+      "pos": {
+        "hero": {
+          "left": -160,
+          "top": 540,
+          "width": 1400,
+          "height": 1380
+        },
+        "bg": "60% 50%",
+        "blur": 5,
+        "tags": [
+          {
+            "right": 80,
+            "top": 640
+          }
+        ],
+        "arrow": {
+          "from": [
+            900,
+            760
+          ],
+          "to": [
+            735,
+            1585
+          ],
+          "bend": -0.25
+        }
+      },
+      "edge_checked": true
+    },
+    {
+      "id": "b",
+      "layout": "versus",
+      "lines": [
+        "แฝดแท้",
+        "*ห่อได้คนเดียว*"
+      ],
+      "draft": [
+        "ฝาแฝดแท้ ยีนเหมือนกัน แต่ห่อลิ้นได้แค่คนเดียว"
+      ],
+      "badge": "7 ใน 33 คู่",
+      "tags": [
+        {
+          "text": "ม้วนเป็นหลอด",
+          "tone": "hot"
+        },
+        {
+          "text": "ลิ้นแบน",
+          "tone": "cold"
+        }
+      ],
+      "photos": {
+        "hero": "twins",
+        "bg": "rolled",
+        "bg2": "flat"
+      },
+      "grade": "cold-hot",
+      "pos": {
+        "hero": {
+          "left": -100,
+          "top": 700,
+          "width": 1280,
+          "height": 1220
+        },
+        "bg": "50% 45%",
+        "bg2": "50% 40%"
+      },
+      "edge_checked": true
+    }
+  ]
 }

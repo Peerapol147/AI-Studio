@@ -65,7 +65,7 @@ from cutout_edge import FRINGE  # noqa: E402  (edge ring in the old backdrop col
 ART_SCORE = 0.47         # art_score above this = clip-art/cartoon, not a photo
 HERO_FLAT = 0.5          # share of flat tiles inside the hero's opaque area = flat fills, not a photo
 UPSCALE_WARN, UPSCALE_ERR = 2.0, 3.0
-SOURCES = ('pixabay', 'smithsonian', 'wikimedia')
+SOURCES = ('pixabay', 'smithsonian', 'wikimedia', 'local')   # local = a footage file credited in assets/credits/footage.json (cover_photos.py get local:...)
 # written/formal words that the spoken-Thai pass (style.md "ขั้นเกลาภาษาพูด") removes
 FORMAL = ('ซึ่ง', 'ดังนั้น', 'อย่างไร', 'เพราะเหตุใด', 'หรือไม่', 'ท่าน', 'จึง', 'มิได้', 'ทั้งนี้', 'อนึ่ง', 'บ่งบอก')
 SMALL = 200

@@ -1,0 +1,125 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -200,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "font_px": 16,
+   "overflow": false,
+   "role": "rolled",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/covers/photos/rolled.jpg",
+   "natural_w": 527,
+   "natural_h": 703,
+   "scale": 2.731152204836415,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 200,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "font_px": 16,
+   "overflow": false,
+   "role": "flat",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/covers/photos/flat.jpg",
+   "natural_w": 1280,
+   "natural_h": 855,
+   "scale": 2.245614035087719,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": -100,
+   "y": 1132,
+   "w": 1280,
+   "h": 788,
+   "font_px": 16,
+   "overflow": false,
+   "role": "twins",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/covers/photos/twins-cut.png",
+   "natural_w": 1280,
+   "natural_h": 788,
+   "scale": 1,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "ม้วนเป็นหลอด",
+   "x": 48.03330612182617,
+   "y": 1679.222900390625,
+   "w": 418.02716064453125,
+   "h": 107.55419921875,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "tag",
+   "text": "ลิ้นแบน",
+   "x": 779.9194946289062,
+   "y": 1683.5692138671875,
+   "w": 252.16107177734375,
+   "h": 98.861572265625,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "แฝดแท้",
+   "x": 298.2843322753906,
+   "y": 196.8289337158203,
+   "w": 482.7763366699219,
+   "h": 123,
+   "font_px": 146,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ห่อได้คนเดียว",
+   "x": 119.35150146484375,
+   "y": 404.03173828125,
+   "w": 841.7337646484375,
+   "h": 123,
+   "font_px": 146,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "7 ใน 33 คู่",
+   "x": 52.950706481933594,
+   "y": 50.1523551940918,
+   "w": 281.55169677734375,
+   "h": 105.69528198242188,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/look.json",
+  "lines": [
+   "แฝดแท้",
+   "*ห่อได้คนเดียว*"
+  ],
+  "palette": "mono-yellow",
+  "font": "prompt",
+  "vars": {
+   "--bg": "#101010",
+   "--bg2": "#3A3A3A",
+   "--ink": "#000000",
+   "--text": "#FFFFFF",
+   "--accent": "#FFE600",
+   "--accent2": "#FFFFFF",
+   "--panel": "#1E1E1E",
+   "--font": "'Prompt'",
+   "--tw": "900"
+  }
+ }
+}
