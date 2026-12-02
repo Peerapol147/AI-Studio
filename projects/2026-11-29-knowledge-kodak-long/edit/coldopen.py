@@ -23,6 +23,7 @@ V0, V1 = 24.24, 33.46  # ช่วงเสียง (เวลา voice_v2) ท
 NV = round((V1 - V0) * FPS)  # 277 เฟรม
 NT, NR = 75, 25  # การ์ดชื่อเรื่อง 2.5 วิ, กรอย้อน 0.84 วิ
 PRE, A04T, A04L = 132, 51.90, 4.25  # ผู้ใช้: เปิดด้วยโฆษณา Kodak 1976 + จิงเกิล "…the times of your life" (A04 51.90–56.15 จบวลีพอดี, ห้อง Footage ถอดเนื้อร้อง) ไม่มีตัวหนังสือ → scratch → เสียงผู้ใช้ 4.4 วิ
+VLEAD = 8  # เฟรม: เสียงพูด/ซับ cold open วางที่ PRE - VLEAD (span มีเงียบนำ ~0.3 วิ)
 GRADE = "eq=saturation=0.95:contrast=1.06,colorbalance=rs=0.04:gs=0.01:bs=-0.05"
 CLIPS = [  # หลังจิงเกิล: ประโยค 1–2 = ข่าวล้มละลาย 2012 (8) · "ก็คือกล้องดิจิทัล" = ดิจิทัล/มือถือ (8)
     ("A10", 18, (.08, .08, .84, .84)), ("lib/L38_ap_bankruptcy", 10, (.08, .08, .84, .84)), ("lib/L48_vox_digital_headlines", 12, (0, .1, .9, .9)),
@@ -67,7 +68,10 @@ run([FF, "-v", "error", "-y", "-ss", str(A04T), "-i", f"{FOOT}/A04.mp4", "-filte
      f"zoompan=z='1.0+0.04*on/{PRE}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps=30,fade=t=in:d=0.35,vignette=PI/4,format=yuv420p[v]",
      "-map", "[v]", "-frames:v", str(PRE), "-an", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", pre])
 open(f"{OD}/m.txt", "w").write("".join(f"file '{p}'\n" for p in [pre] + parts))
-run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OD}/m.txt", "-c", "copy", f"{OD}/montage.mp4"])
+_ins = [pre] + parts  # concat demuxer ทิ้งเฟรม (timestamp ชิ้นสั้นซ้อนกัน → 200/409) → concat filter รีเซ็ตเวลาทีละชิ้น
+_fc = "".join(f"[{k}:v]setpts=PTS-STARTPTS,setsar=1[c{k}];" for k in range(len(_ins))) + "".join(f"[c{k}]" for k in range(len(_ins))) +     f"concat=n={len(_ins)}:v=1:a=0,setpts=N/(30*TB),format=yuv420p[v]"
+run([FF, "-v", "error", "-y"] + sum([["-i", x] for x in _ins], []) + ["-filter_complex", _fc, "-map", "[v]", "-r", "30",
+     "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", f"{OD}/montage.mp4"])
 # ---- 2 การ์ดชื่อเรื่อง
 g = os.path.join(H, "graphics")
 run([FF, "-v", "error", "-y", "-ss", "2", "-i", f"{FOOT}/lib/L23_film_coating.mp4", "-c:v", "libvpx-vp9", "-ss", "0.3", "-i", f"{g}/out/g-title.webm",
@@ -90,14 +94,14 @@ run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OD}/rw.txt"
      "-filter_complex", "[0:v]fps=30,rgbashift=rh=10:bh=-10,eq=saturation=0.6:brightness=-0.08,noise=alls=25:allf=t[b];"
      "[1:v]format=rgba[y];[b][y]overlay=eof_action=repeat,format=yuv420p[v]",
      "-map", "[v]", "-frames:v", str(NR), "-r", "30", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", f"{OD}/rewind.mp4"])
-json.dump({"montage_frames": PRE + NV, "pre_frames": PRE, "title_frames": NT, "rewind_frames": NR, "frames": PRE + NV + NT + NR,
+json.dump({"montage_frames": PRE + NV, "pre_frames": PRE, "voice_frame": PRE - VLEAD, "title_frames": NT, "rewind_frames": NR, "frames": PRE + NV + NT + NR,
            "seconds": (PRE + NV + NT + NR) / FPS,
            "voice_span_v2": [V0, V1], "cuts": [PRE + c for c in cuts], "impact_frame": PRE + cuts[IMPACT]}, open(f"{OD}/cold.json", "w"), indent=1)
 
 # ---- เสียง (float, ระดับเดียวกับ stem หลักก่อน gain สุดท้าย) — sound design ตามช็อต (ห้องวางแผน/ผู้ใช้)
 SR = 48000
 N = round((PRE + NV + NT + NR) / FPS * SR)
-P0 = PRE / FPS  # เสียงพูดเริ่ม
+P0 = PRE / FPS  # คัตกระแทก/ข่าว (เสียงพูดวางที่ PRE - VLEAD)
 TI = P0  # scratch → เสียงผู้ใช้ + ข่าว
 TT = P0 + NV / FPS  # การ์ดชื่อเรื่อง
 TR = TT + NT / FPS  # กรอย้อน
@@ -125,7 +129,7 @@ f = int(0.015 * SR)
 vv[:f] *= ramp(f)
 vv[-f:] *= ramp(f, False)
 voice = np.zeros((N, 2), np.float32)
-a0 = int(P0 * SR)
+a0 = int((PRE - VLEAD) / FPS * SR)  # span มีเงียบนำ ~0.3 วิ → วางก่อน 8 เฟรม ให้คำแรกเข้า ~4.43 วิ (G1 ≤4.5)
 voice[a0:a0 + len(vv)] = vv[:N - a0]
 bed = np.zeros((N, 2), np.float32)
 # 1) จิงเกิล A04 (เสียงต้นฉบับโฆษณา 1976) เต็มๆ 4.25 วิ ไม่มีเสียงพูดทับ → ตัดขาดด้วย record scratch ที่หาง "life"

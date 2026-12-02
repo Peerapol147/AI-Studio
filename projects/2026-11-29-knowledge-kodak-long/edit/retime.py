@@ -14,7 +14,7 @@ FOOT = "C:/Users/PC/Downloads/footage/kodak"
 SRC = f"{FOOT}/render/a/voice_smooth.wav"  # = voice_clean + เฟด 8 ms ที่ขอบช่วงศูนย์ดิจิทัล (assemble.voice_smooth)
 D = json.load(open(os.path.join(H, "shots.json"), encoding="utf-8"))
 SH = D["shots"]
-LIM_SENT, LIM_PARA, LIM_CH = 0.30, 0.35, 0.70  # row ของซับ = บรรทัดบท (164 บรรทัด) ไม่ใช่ย่อหน้า → ขึ้นบรรทัดใหม่ ≤0.35
+LIM_SENT, LIM_PARA, LIM_CH = 0.30, 0.35, 0.66  # CH 0.66 (เผื่อวัด C7 ≤0.70: RC12 รอบแรกวัดได้ 0.73)  # row ของซับ = บรรทัดบท (164 บรรทัด) ไม่ใช่ย่อหน้า → ขึ้นบรรทัดใหม่ ≤0.35
 XF = 0.015
 
 x, sr = sf.read(SRC, dtype="float32", always_2d=True)
@@ -78,7 +78,7 @@ pieces, pos = [], 0
 for c in cuts:
     a, b = int(c["t"] * sr), int((c["t"] + c["len"]) * sr)
     pieces.append(x[pos:a])
-    pos = b
+    pos = b - f  # ชิ้นถัดไปเริ่มก่อนจุดตัด f (ยังอยู่ในช่องเงียบ) → ครอสเฟดไม่กินเวลาเพิ่ม (เดิม 207 รอย × 15 ms = ซับ/ภาพช้าสะสม 3.1 วิ)
 pieces.append(x[pos:])
 out = pieces[0]
 ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None]
@@ -88,6 +88,25 @@ for p in pieces[1:]:
         out = np.concatenate([out[:-f], mid, p[f:]])
     else:
         out = np.concatenate([out, p])
+# room tone แทนศูนย์ดิจิทัล (noise gate ของ voice_clean ตัดลมหายใจ/ท้ายคำเป็น 0 → รูกลางประโยค 124+ จุด)
+# เติมทุกช่วงที่เป็นศูนย์ ≥5 ms ด้วย noise กรองต่ำ -60 dBFS RMS ครอสเฟด 10 ms (เสียงพูดเดิมไม่แตะ)
+z = (np.abs(out).max(1) < 1e-6)
+mask = np.zeros(len(out), np.float32)
+i, N = 0, len(out)
+dz = np.flatnonzero(np.diff(np.concatenate([[0], z.astype(np.int8), [0]])))
+for a_, b_ in zip(dz[::2], dz[1::2]):
+    if b_ - a_ >= int(0.005 * sr):
+        mask[a_:b_] = 1
+r = int(0.01 * sr)
+k_ = np.ones(r, np.float32) / r
+mask = np.minimum(np.convolve(mask, k_, "same"), 1) * z  # ramp เข้าในช่วงศูนย์เท่านั้น ไม่ทับเสียงพูด
+rng = np.random.default_rng(1975)
+nz = rng.standard_normal((N, out.shape[1])).astype(np.float32)
+bb = np.ones(int(sr / 2500), np.float32)
+nz = np.stack([np.convolve(nz[:, c], bb / len(bb), "same") for c in range(nz.shape[1])], 1)
+nz *= 10 ** (-60 / 20) / (np.sqrt(np.mean(nz ** 2)) + 1e-12)
+out = out + nz * mask[:, None]
+print("room tone:", round(float(mask.sum()) / sr, 1), "วิ ที่เคยเป็นศูนย์")
 sf.write(f"{FOOT}/render/a/voice_v2.wav", out, sr, subtype="FLOAT")
 removed = sum(c["len"] for c in cuts)
 v_end = round(len(out) / sr, 3)

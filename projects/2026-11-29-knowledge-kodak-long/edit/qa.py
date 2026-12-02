@@ -32,6 +32,7 @@ if A.V3:  # RC12: cold open หน้าคลิป + ช่วง SPAN (s006/s
     def mp(t):
         return t if t <= _s0 else (t - SP if t >= _s1 else _s0)
     _cp = lambda x: json.loads(json.dumps(x))
+    SH_ALL = A.SH
     A.SH = [dict(_cp(s), start=mp(s["start"]), end=mp(s["end"])) for s in A.SH if s["id"] not in A.SKIP]
     for s in A.SH:
         s["dur"] = round(s["end"] - s["start"], 3)
@@ -127,7 +128,7 @@ def checks_A(st):
         f"v:0 {vd:.3f} · a:0 {ad:.3f} · ผลรวมชิ้น {nseg:.3f} · เป้า {VEND_:.3f} (intro {OFF:.0f} + เสียงพูด {VOICE_END} + จอท้าย {VEND - VOICE_END:.0f} วิ)")
     ids = []
     for x in LIST:
-        if x["shot"] == "intro":
+        if x["shot"] in ("intro", "cold"):
             continue
         if not ids or ids[-1] != x["shot"]:
             ids.append(x["shot"])
@@ -150,11 +151,15 @@ def checks_A(st):
     put("A3", not off and not vis, "เวลาเริ่มทุกช็อตตรง shots.json ±2 เฟรม + ภาพกลางช็อตตรง seg",
         f"เวลาไม่ตรง {off[:6]} · ภาพไม่ตรง {vis[:6]} (ตรวจ {len(A.SH)} ช็อต)")
     pl = json.load(open(os.path.join(H, "plates.json"), encoding="utf-8"))
+    _sh = A.SH
+    if A.V3:
+        A.SH = SH_ALL
     sf_ = A.seg_frames()
+    A.SH = _sh
     stale = [p["id"] for p, n, t in sf_ if not A.seg_ok(p, n + t)]
     old = []
     for x in LIST:
-        if x["shot"] == "intro":
+        if x["shot"] in ("intro", "cold"):
             continue
         sp = f"{A.R}/seg/{x['shot']}.mp4"
         if os.path.getmtime(x["file"]) < os.path.getmtime(sp):
@@ -439,7 +444,8 @@ def checks_D():
     # D3 ซับไม่ชนกราฟ/ป้าย: alpha ของกราฟิก (หลังยก) ในกล่องซับ y885-975 + ป้าย (bbox) ไม่ทับกล่องซับ
     pl = json.load(open(os.path.join(H, "plates.json"), encoding="utf-8"))
     bad = []
-    for p, s in zip(pl, A.SH):
+    _pid = {p_["id"]: p_ for p_ in pl}
+    for p, s in ((_pid[s_["id"]], s_) for s_ in A.SH):
         if p["layer"] not in ("panel", "full"):
             continue
         sh = p.get("gshift", 0)
@@ -524,6 +530,120 @@ def manual(code, title):
         put(code, False, title, f"ยังไม่มีผลดูตา/ฟังใน review/manual-{TAG}.json")
 
 
+def mp4_cues():
+    """คิวซับในเวลาไฟล์ส่ง (+OFF) · V3: รวม 3 คิว cold open (ช่วง SPAN วางที่ pre_frames)"""
+    out = [(a + OFF, b + OFF, t) for a, b, t in CUES]
+    if A.V3:
+        p0 = A.COLD.get("voice_frame", A.COLD["pre_frames"]) / A.FPS
+        s0, s1 = A.F(A.SPAN[0]) / A.FPS, A.F(A.SPAN[1]) / A.FPS
+        srt = open(os.path.join(H, "subs_v2.srt"), encoding="utf-8").read().replace(chr(13), "")
+        for blk in re.split(r"\n\s*\n", srt):
+            m = re.search(r"(\d\d):(\d\d):(\d\d),(\d+) --> (\d\d):(\d\d):(\d\d),(\d+)\n(.*)", blk, re.S)
+            if m:
+                g = m.groups()
+                a = int(g[0]) * 3600 + int(g[1]) * 60 + int(g[2]) + int(g[3]) / 1000
+                b = int(g[4]) * 3600 + int(g[5]) * 60 + int(g[6]) + int(g[7]) / 1000
+                if s0 - 0.05 < a < s1 - 0.05:
+                    out.append((a - s0 + p0, min(b, s1) - s0 + p0, g[8].strip()))
+    return sorted(out)
+
+
+def checks_S():
+    """D7 ซับตรง onset คำจริง (faster-whisper large-v3 บนเสียงในไฟล์ส่ง) · C11 รูเสียงกลางประโยค (ทั้งคลิป)"""
+    import difflib
+    mc = mp4_cues()
+    _T = lambda t: f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{int(t % 60):02d},{int(round((t - int(t)) * 1000)) % 1000:03d}"
+    open(os.path.join(H, f"subs_{TAG.lower()}.srt"), "w", encoding="utf-8").write(  # ซับในเวลาไฟล์ส่งจริง (ให้ห้องตรวจอิสระ/อัปโหลด)
+        "".join(f"{i + 1}{chr(10)}{_T(a)} --> {_T(b)}{chr(10)}{t}{chr(10)}{chr(10)}" for i, (a, b, t) in enumerate(mc)))
+    wav = f"{A.R}/qa_d7.wav"
+    subprocess.run([FF, "-v", "error", "-y", "-i", MP4, "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
+    import hashlib
+    sha = hashlib.sha256(open(wav, "rb").read()).hexdigest()
+    cj, cs_ = f"{A.R}/qa_d7_{TAG}.words.json", f"{A.R}/qa_d7_{TAG}.sha"
+    if "--d7" in sys.argv and os.path.exists(cs_) and open(cs_).read().strip() == sha:
+        # เสียงไฟล์ส่งเหมือนรอบวัดก่อนทุกไบต์ (แก้แค่ภาพซับ) → ใช้เวลาคำชุดเดิม (whisper CPU ยาวไม่ deterministic)
+        print("D7: เสียงเดิม sha", sha[:12], "→ ใช้เวลาคำชุดเดิม", cj)
+        segs = [type("Sg", (), {"words": [type("W", (), {"start": x["s"], "end": x["e"], "word": x["w"]})() for x in json.load(open(cj, encoding="utf-8"))]})()]
+        WhisperModel = None
+    else:
+        from faster_whisper import WhisperModel
+    try:
+        if WhisperModel is None:
+            raise StopIteration
+        if os.environ.get("WHISPER_CPU"):
+            raise RuntimeError("cpu")
+        md = WhisperModel("large-v3", device="cuda", compute_type="float16")
+        segs, _ = md.transcribe(wav, language="th", word_timestamps=True, vad_filter=False, beam_size=5)
+        segs = list(segs)
+    except StopIteration:
+        pass
+    except Exception:  # เครื่องนี้ไม่มี cublas → CPU int8
+        md = None
+        import gc
+        gc.collect()
+        md = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=8)
+        segs, _ = md.transcribe(wav, language="th", word_timestamps=True, vad_filter=False, beam_size=1, temperature=0.0)
+        segs = list(segs)
+    open(cs_, "w").write(sha)
+    json.dump([{"s": round(w.start, 3), "e": round(w.end, 3), "w": w.word} for sg in segs for w in (sg.words or [])],
+              open(f"{A.R}/qa_d7_{TAG}.words.json", "w", encoding="utf-8"), ensure_ascii=False)  # เวลาคำที่ D7 ใช้ (ให้ห้องตรวจอิสระเทียบได้)
+    TH = re.compile(r"[฀-๿A-Za-z0-9]")
+    ch = []
+    for sg in segs:
+        for w in sg.words or []:
+            cs = [c for c in w.word.lower() if TH.match(c)]
+            for k, c in enumerate(cs):
+                ch.append((c, w.start + (w.end - w.start) * k / max(1, len(cs)), w.end))
+    cs, owner = [], []
+    for i, (a, b, t) in enumerate(mc):
+        for c in t.lower():
+            if TH.match(c):
+                cs.append(c)
+                owner.append(i)
+    sm = difflib.SequenceMatcher(None, "".join(cs), "".join(c[0] for c in ch), autojunk=False)
+    hit = {}
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            hit[a + k] = b + k
+    offs, late, early = [], [], []
+    for i, (a, b, t) in enumerate(mc):
+        ks = [k for k, o in enumerate(owner) if o == i]
+        m_ = [k for k in ks if k in hit]
+        if not ks or len(m_) < 0.5 * len(ks) or m_[0] - ks[0] > 2:
+            continue
+        on = ch[hit[m_[0]]][1]
+        o = a - on
+        offs.append(o)
+        if o > 0.20:
+            late.append((round(a, 2), round(o, 2), t[:18]))
+        if o < -0.30:
+            early.append((round(a, 2), round(o, 2), t[:18]))
+    offs = np.array(offs)
+    med = float(np.median(np.abs(offs))) if len(offs) else 99
+    put("D7", len(offs) >= 0.8 * len(mc) and med <= 0.10 and not late,
+        "เวลาซับ: onset คำจริง (faster-whisper บนเสียงไฟล์ส่ง) มัธยฐาน |offset| ≤0.10 · ไม่มีคิวช้า >0.20",
+        f"วัดได้ {len(offs)}/{len(mc)} คิว · มัธยฐาน |offset| {med:.3f} · มัธยฐาน offset {float(np.median(offs)):+.3f} · ช้า>0.20 {len(late)} {late[:8]} · เร็ว<-0.30 {len(early)} {early[:5]}")
+    # C11
+    mx, sr = sf.read(f"{A.R}/mix.wav", dtype="float32", always_2d=True)
+    vs, _ = sf.read(f"{A.R}/stem-voice.wav", dtype="float32", always_2d=True)
+    w = int(0.05 * sr)
+    k = len(mx) // w
+    md_ = 20 * np.log10(np.sqrt(np.mean(mx[:k * w].mean(1).reshape(k, w) ** 2, axis=1)) + 1e-9)
+    zero = np.abs(vs[:, 0]) < 1e-7
+    zi = np.flatnonzero(np.diff(np.concatenate([[0], zero.astype(np.int8), [0]])))
+    holes, dips = [], []
+    for a, b, t in mc:
+        for z0, z1 in zip(zi[::2], zi[1::2]):
+            if z1 - z0 >= int(0.02 * sr) and a * sr < z0 and z1 < b * sr:
+                holes.append(round(z0 / sr, 2))
+        i0, i1 = int(a / 0.05), min(k, int(b / 0.05))
+        for i in range(i0, i1):
+            if md_[i] < -35:
+                dips.append(round(i * 0.05, 2))
+    put("C11", not holes and not dips, "รูเสียง: ไม่มีศูนย์ดิจิทัล ≥20 ms กลางประโยค · มิกซ์ไม่ดิ่ง < -35 dB (50 ms) ขณะอยู่ในประโยค (ทั้งคลิป)",
+        f"ศูนย์ดิจิทัล {len(holes)} {holes[:8]} · มิกซ์ < -35 ในประโยค {len(dips)} หน้าต่าง {dips[:12]}")
+
+
 def checks_G():
     """RC12 cold open: เสียงผู้ใช้เข้า ≤4.5 วิ · คัต ≥8 ใน 10 วิแรก (วัดจากไฟล์จริง)"""
     if not A.V3:
@@ -543,9 +663,27 @@ if __name__ == "__main__":
     if not os.path.exists(MP4):
         raise SystemExit(f"ไม่มี {MP4}")
     st = stream_info()
+    if "--d7" in sys.argv:  # รอบแก้ซับอย่างเดียว (เสียง/ภาพอื่นเดิม): A1-A5 + D7 + C11 แล้วแทนแถวใน qa-<TAG>.md เดิม
+        checks_A(st)
+        checks_D()
+        checks_S()
+        qp = os.path.join(OUT, f"qa-{TAG}.md")
+        L = open(qp, encoding="utf-8").read().split(chr(10))
+        for c, (ok, t, d) in res.items():
+            for i, l in enumerate(L):
+                if l.startswith(f"| {c} |"):
+                    L[i] = f"| {c} | {'PASS' if ok is True else 'WARN' if ok == 'warn' else 'FAIL'} | {t} | {str(d).replace('|', '/')[:900]} |"
+        nf = [l.split("|")[1].strip() for l in L if l.startswith("| ") and "| FAIL |" in l]
+        for i, l in enumerate(L):
+            if l.startswith("**ผล:"):
+                L[i] = f"**ผล: {'ผ่านทุกข้อ' if not nf else 'ไม่ผ่าน: ' + ', '.join(nf)}** (A1-A5/D7/C11 วัดใหม่รอบแก้ซับ --d7)"
+        open(qp, "w", encoding="utf-8").write(chr(10).join(L))
+        print("d7:", {k: v[0] for k, v in res.items()}, "FAIL:", nf)
+        raise SystemExit(0)
     if "--quick" in sys.argv:  # รอบแก้: A1-A5 + D (ซับ/ชน) + C5 เท่านั้น ไม่ทำ contact sheet — qa เต็มครั้งเดียวก่อนส่ง
         checks_A(st)
         checks_D()
+        checks_S()
         print("quick:", {k: v[0] for k, v in res.items()})
         raise SystemExit(0)
     checks_A(st)
@@ -555,7 +693,8 @@ if __name__ == "__main__":
     checks_B()
     checks_E()
     checks_G()
-    order = [f"{c}{i}" for c, n in (("A", 5), ("B", 8), ("C", 10), ("D", 6), ("E", 3), ("F", 4)) for i in range(1, n + 1)]
+    checks_S()
+    order = [f"{c}{i}" for c, n in (("A", 5), ("B", 8), ("C", 11), ("D", 7), ("E", 3), ("F", 4)) + ((("G", 2),) if A.V3 else ()) for i in range(1, n + 1)]
     nf = [c for c in order if c not in res or res[c][0] is False]
     lines = [f"# QA {TAG} — ห้องตัดต่อ (docs/qa-long.md ครบ A1-F4)", "", f"ไฟล์: `{MP4}`", "",
              f"**ผล: {'ผ่านทุกข้อ' if not nf else 'ไม่ผ่าน: ' + ', '.join(nf)}**", "", "| รหัส | ผล | ข้อ | รายละเอียด |", "|---|---|---|---|"]

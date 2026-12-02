@@ -34,8 +34,8 @@ if V2:  # เวลาบทตาม voice_v2 (ตัด air) + intro 1 วิ 
         mp = lambda t: 0.0 if t == 0 else tm(t) + 1.0
     CH = [(mp(t), n) for t, n in CH]
 VER = "v3" if V3 else ("v2" if V2 else "")
-FINAL = f"kodak-long-final-{VER}.mp4" if VER else "kodak-long-final.mp4"
-DUR = {"v3": 744.0, "v2": 736.3}.get(VER, 776.83)
+FINAL = "KODAK-FINAL.mp4" if V3 else (f"kodak-long-final-{VER}.mp4" if VER else "kodak-long-final.mp4")
+DUR = {"v3": 745.67, "v2": 736.3}.get(VER, 776.83)
 
 
 def ts(t):

@@ -36,7 +36,7 @@
   "tone": "name",
   "dur": 2.23,
   "_out": "out/label-05.webm",
-  "_at": 43.81,
+  "_at": 43.77,
   "_shot": "s011"
  },
  {
@@ -44,7 +44,7 @@
   "tone": "year",
   "dur": 2.23,
   "_out": "out/label-06.webm",
-  "_at": 43.81,
+  "_at": 43.77,
   "_shot": "s011"
  },
  {
@@ -52,7 +52,7 @@
   "tone": "warn",
   "dur": 2.9,
   "_out": "out/label-07.webm",
-  "_at": 56.35,
+  "_at": 56.31,
   "_shot": "s015"
  },
  {
@@ -60,7 +60,7 @@
   "tone": "year",
   "dur": 2.9,
   "_out": "out/label-08.webm",
-  "_at": 61.13,
+  "_at": 61.09,
   "_shot": "s016"
  },
  {
@@ -68,7 +68,7 @@
   "tone": "year",
   "dur": 2.9,
   "_out": "out/label-09.webm",
-  "_at": 89.95,
+  "_at": 89.91,
   "_shot": "s022"
  },
  {
@@ -76,7 +76,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-10.webm",
-  "_at": 91.705,
+  "_at": 91.665,
   "_shot": "s022"
  },
  {
@@ -84,7 +84,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-11.webm",
-  "_at": 152.575,
+  "_at": 152.495,
   "_shot": "s036"
  },
  {
@@ -92,7 +92,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-12.webm",
-  "_at": 162.545,
+  "_at": 162.465,
   "_shot": "s038"
  },
  {
@@ -100,7 +100,7 @@
   "tone": "name",
   "dur": 2.24,
   "_out": "out/label-13.webm",
-  "_at": 192.07,
+  "_at": 191.95,
   "_shot": "s045"
  },
  {
@@ -108,7 +108,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-14.webm",
-  "_at": 194.88,
+  "_at": 194.76,
   "_shot": "s046"
  },
  {
@@ -116,7 +116,7 @@
   "tone": "year",
   "dur": 2.9,
   "_out": "out/label-15.webm",
-  "_at": 246.695,
+  "_at": 246.575,
   "_shot": "s057"
  },
  {
@@ -124,7 +124,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-16.webm",
-  "_at": 271.72,
+  "_at": 271.56,
   "_shot": "s062"
  },
  {
@@ -132,7 +132,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-17.webm",
-  "_at": 276.99,
+  "_at": 276.83,
   "_shot": "s063"
  },
  {
@@ -140,7 +140,7 @@
   "tone": "place",
   "dur": 2.9,
   "_out": "out/label-18.webm",
-  "_at": 310.87,
+  "_at": 310.67,
   "_shot": "s071"
  },
  {
@@ -148,7 +148,7 @@
   "tone": "fuji",
   "dur": 2.9,
   "_out": "out/label-19.webm",
-  "_at": 325.76,
+  "_at": 325.56,
   "_shot": "s074"
  },
  {
@@ -156,7 +156,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-20.webm",
-  "_at": 356.18,
+  "_at": 355.94,
   "_shot": "s082"
  },
  {
@@ -164,7 +164,7 @@
   "tone": "year",
   "dur": 2.9,
   "_out": "out/label-21.webm",
-  "_at": 423.17,
+  "_at": 422.89,
   "_shot": "s096"
  },
  {
@@ -172,7 +172,7 @@
   "tone": "year",
   "dur": 2.9,
   "_out": "out/label-22.webm",
-  "_at": 506.875,
+  "_at": 506.555,
   "_shot": "s112"
  },
  {
@@ -180,7 +180,7 @@
   "tone": "fuji",
   "dur": 2.9,
   "_out": "out/label-23.webm",
-  "_at": 533.535,
+  "_at": 533.175,
   "_shot": "s117"
  },
  {
@@ -188,7 +188,7 @@
   "tone": "fuji",
   "dur": 2.9,
   "_out": "out/label-24.webm",
-  "_at": 541.205,
+  "_at": 540.845,
   "_shot": "s119"
  },
  {
@@ -196,7 +196,7 @@
   "tone": "fuji",
   "dur": 2.9,
   "_out": "out/label-25.webm",
-  "_at": 585.08,
+  "_at": 584.72,
   "_shot": "s128"
  },
  {
@@ -204,7 +204,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-26.webm",
-  "_at": 635.77,
+  "_at": 635.37,
   "_shot": "s140"
  },
  {
@@ -212,7 +212,7 @@
   "tone": "name",
   "dur": 2.9,
   "_out": "out/label-27.webm",
-  "_at": 659.29,
+  "_at": 658.89,
   "_shot": "s145"
  },
  {
@@ -220,7 +220,7 @@
   "tone": "year",
   "dur": 2.9,
   "_out": "out/label-28.webm",
-  "_at": 678.33,
+  "_at": 677.89,
   "_shot": "s150"
  }
 ]
