@@ -1,0 +1,139 @@
+[
+ {
+  "t": 0.02,
+  "type": "movement",
+  "desc": "letters rise into MOTION"
+ },
+ {
+  "t": 0.464,
+  "type": "movement",
+  "desc": "width axis stretches the word"
+ },
+ {
+  "t": 0.929,
+  "type": "movement",
+  "desc": "letters whip out"
+ },
+ {
+  "t": 1.393,
+  "type": "appear",
+  "desc": "rings merge, fill into the volt disc"
+ },
+ {
+  "t": 1.858,
+  "type": "reveal",
+  "desc": "DROP: disc punch + shockwave"
+ },
+ {
+  "t": 2.322,
+  "type": "appear",
+  "desc": "morph circle -> square"
+ },
+ {
+  "t": 2.786,
+  "type": "appear",
+  "desc": "morph square -> triangle"
+ },
+ {
+  "t": 3.251,
+  "type": "appear",
+  "desc": "morph triangle -> bar"
+ },
+ {
+  "t": 3.745,
+  "type": "hover_or_small_ui",
+  "desc": "bar 1 grows"
+ },
+ {
+  "t": 3.865,
+  "type": "hover_or_small_ui",
+  "desc": "bar 3 grows"
+ },
+ {
+  "t": 3.985,
+  "type": "hover_or_small_ui",
+  "desc": "bar 5 grows"
+ },
+ {
+  "t": 4.2,
+  "type": "typing",
+  "desc": "trend line draws, dots pop"
+ },
+ {
+  "t": 5.058,
+  "type": "movement",
+  "desc": "zoom through the hero bar"
+ },
+ {
+  "t": 5.573,
+  "type": "reveal",
+  "desc": "volt world, layers arrive"
+ },
+ {
+  "t": 6.873,
+  "type": "movement",
+  "desc": "camera squares up, layers fly past"
+ },
+ {
+  "t": 7.43,
+  "type": "reveal",
+  "desc": "bone disc bursts into particles"
+ },
+ {
+  "t": 8.344,
+  "type": "build_up",
+  "desc": "particles collapse to a point",
+  "dur": 0.48
+ },
+ {
+  "t": 9.288,
+  "type": "scene_cut",
+  "desc": "dot shoots right (EASE)"
+ },
+ {
+  "t": 9.752,
+  "type": "click",
+  "desc": "cut TIMING"
+ },
+ {
+  "t": 10.217,
+  "type": "click",
+  "desc": "cut SPACING"
+ },
+ {
+  "t": 10.449,
+  "type": "click",
+  "desc": "cut RHYTHM"
+ },
+ {
+  "t": 10.681,
+  "type": "click",
+  "desc": "cut CONTRAST"
+ },
+ {
+  "t": 10.913,
+  "type": "click",
+  "desc": "cut CRAFT"
+ },
+ {
+  "t": 11.146,
+  "type": "build_up",
+  "desc": "construction riser into the end card",
+  "dur": 1.858
+ },
+ {
+  "t": 11.61,
+  "type": "movement",
+  "desc": "square swings in"
+ },
+ {
+  "t": 12.134,
+  "type": "appear",
+  "desc": "triangle lands, circle fills"
+ },
+ {
+  "t": 13.003,
+  "type": "reveal",
+  "desc": "END CARD slam"
+ }
+]

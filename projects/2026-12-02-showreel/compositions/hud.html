@@ -1,0 +1,73 @@
+<template>
+  <style>
+    @font-face { font-family: "JBMonoVF"; src: url("assets/fonts/JetBrainsMono-VF.ttf") format("truetype"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #hud-all { position: absolute; inset: 0; color: #f1ece2; font-family: "JBMonoVF", monospace; font-size: 28px; font-weight: 600; letter-spacing: 0.14em; }
+    .hud-t { position: absolute; white-space: nowrap; }
+    #hud-chap { left: 120px; top: 78px; height: 38px; width: 520px; overflow: hidden; }
+    .hud-c { position: absolute; left: 0; top: 0; opacity: 0; }
+    #hud-brand { right: 120px; top: 80px; }
+    #hud-bpm { left: 120px; bottom: 80px; }
+    #hud-tc { right: 120px; bottom: 80px; font-variant-numeric: tabular-nums; }
+    .hud-k { position: absolute; width: 28px; height: 28px; border-color: currentColor; border-style: solid; border-width: 0; }
+    #hud-grain {
+      position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; opacity: 0.07;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    #hud-grainwrap { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1920" data-height="1080">
+    <div id="hud-grainwrap" class="clip" data-start="0" data-duration="15" data-track-index="0" data-layout-ignore><div id="hud-grain"></div></div>
+    <div id="hud-all" class="clip" data-start="0" data-duration="13.003" data-track-index="1" data-layout-allow-overlap>
+      <div class="hud-t" id="hud-chap" data-layout-allow-overflow>
+        <div class="hud-c" id="hud-c1">01 / TYPE</div>
+        <div class="hud-c" id="hud-c2">02 / SHAPE</div>
+        <div class="hud-c" id="hud-c3">03 / DATA</div>
+        <div class="hud-c" id="hud-c4">04 / DEPTH</div>
+        <div class="hud-c" id="hud-c5">05 / PARTICLES</div>
+        <div class="hud-c" id="hud-c6">06 / RHYTHM</div>
+        <div class="hud-c" id="hud-c7">07 / FORM</div>
+      </div>
+      <div class="hud-t" id="hud-brand">MOTION REEL — 2026</div>
+      <div class="hud-t" id="hud-bpm">129 BPM · 30 FPS</div>
+      <div class="hud-t" id="hud-tc">00:00:00:00</div>
+      <div class="hud-k" style="left: 60px; top: 50px; border-left-width: 3px; border-top-width: 3px"></div>
+      <div class="hud-k" style="right: 60px; top: 50px; border-right-width: 3px; border-top-width: 3px"></div>
+      <div class="hud-k" style="left: 60px; bottom: 50px; border-left-width: 3px; border-bottom-width: 3px"></div>
+      <div class="hud-k" style="right: 60px; bottom: 50px; border-right-width: 3px; border-bottom-width: 3px"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const starts = [0, 1.858, 3.715, 5.573, 7.43, 9.288, 11.146];
+      starts.forEach((t, i) => {
+        const id = "#hud-c" + (i + 1);
+        tl.fromTo(id, { opacity: 1, yPercent: i ? 160 : 0 }, { opacity: 1, yPercent: 0, duration: 0.24, ease: "expo.out", immediateRender: i === 0 }, i ? t + 0.07 : 0);
+        if (i < starts.length - 1) tl.to(id, { yPercent: -160, duration: 0.12, ease: "power3.in" }, starts[i + 1] - 0.05);
+      });
+      // HUD ink follows the ground: night on light grounds, bone on dark ones
+      const NIGHT = "#0d0d12", BONE = "#f1ece2";
+      [[0, BONE], [5.573, NIGHT], [7.62, BONE], [9.752, NIGHT], [10.448, BONE], [10.913, NIGHT], [11.146, BONE]].forEach(([t, c]) =>
+        tl.set("#hud-all", { color: c }, t));
+      tl.to("#hud-all", { opacity: 0, duration: 0.2, ease: "power2.in" }, 12.78);
+      // frame-accurate timecode
+      const tc = document.getElementById("hud-tc");
+      const pad = (n) => String(n).padStart(2, "0");
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: 15, duration: 15, ease: "none", onUpdate: () => {
+        const f = Math.min(449, Math.floor(clock.t * 30 + 1e-6));
+        tc.textContent = "00:00:" + pad(Math.floor(f / 30)) + ":" + pad(f % 30);
+      } }, 0);
+      // film grain re-seeded 12 times a second (seeded hash, no CSS animation)
+      const grain = document.getElementById("hud-grain");
+      const g = { t: 0 };
+      tl.fromTo(g, { t: 0 }, { t: 15, duration: 15, ease: "none", onUpdate: () => {
+        const k = Math.floor(g.t * 12);
+        const h = (n) => { let x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+        grain.style.transform = "translate(" + ((h(k) - 0.5) * 30).toFixed(2) + "%," + ((h(k + 99) - 0.5) * 30).toFixed(2) + "%)";
+      } }, 0);
+      window.__timelines["hud"] = tl;
+    })();
+  </script>
+</template>
