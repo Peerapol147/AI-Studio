@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- doc-long-v2: ตัวอย่างสารคดี 36 วิ ใช้ assets/doc-kit.js (docs/formula-long-v2.md หมวด B) -->
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/doc-kit.js"></script>
+    <style>
+      @font-face { font-family: "Plex Thai"; src: url("../../../../../templates/doc-long-v2/assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Plex Thai"; src: url("../../../../../templates/doc-long-v2/assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Plex Thai"; src: url("../../../../../templates/doc-long-v2/assets/fonts/ibm-plex-sans-thai-thai-600-normal.woff2") format("woff2"); font-weight: 600; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Plex Thai"; src: url("../../../../../templates/doc-long-v2/assets/fonts/ibm-plex-sans-thai-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Prompt"; src: url("../../../../../templates/doc-long-v2/assets/fonts/prompt-thai-700-normal.woff2") format("woff2"); font-weight: 700; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Prompt"; src: url("../../../../../templates/doc-long-v2/assets/fonts/prompt-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      :root { --ground: #0e0d0b; --paper: #efe9dc; --ink: #f4efe6; --muted: #b9b0a0; --accent: #e8b23a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Plex Thai", sans-serif; color: var(--ink); }
+      .shot { position: absolute; inset: 0; overflow: hidden; background: var(--ground); }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      /* ป้ายล่าง: ไม่มีการ์ด/กล่อง — ตัวหนังสือบนเงาไล่ล่าง */
+      .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+      .lt { position: absolute; left: 150px; bottom: 150px; display: flex; flex-direction: column; gap: 12px; }
+      .lt-kicker { font-size: 30px; font-weight: 600; color: var(--accent); letter-spacing: .06em; }
+      .lt-name { font-family: "Prompt"; font-size: 58px; font-weight: 700; line-height: 1.15; }
+      .lt-base { height: 3px; width: 520px; background: var(--accent); transform-origin: 0 50%; }
+      .quote { position: absolute; right: 150px; top: 300px; width: 860px; padding-left: 36px; border-left: 3px solid var(--accent); }
+      .q-line { font-family: "Prompt"; font-size: 60px; font-weight: 700; line-height: 1.3; }
+      .q-src { margin-top: 26px; font-size: 30px; color: #e2dacb; }
+      .stat { position: absolute; left: 150px; top: 330px; }
+      .stat .num { font-family: "Prompt"; font-size: 220px; font-weight: 700; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .stat .unit { font-family: "Prompt"; font-size: 64px; font-weight: 700; color: var(--accent); margin-left: 18px; }
+      .stat .cap { margin-top: 18px; font-size: 32px; color: var(--ink); max-width: 760px; }
+      .paper { background: var(--paper); color: #1d1a16; }
+      .tl-wrap { position: absolute; left: 200px; right: 200px; top: 520px; height: 200px; }
+      .tl-line { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #1d1a16; transform-origin: 0 50%; }
+      .tick { position: absolute; top: -10px; width: 260px; margin-left: -130px; text-align: center; }
+      .tick .dot { width: 22px; height: 22px; border-radius: 50%; background: #1d1a16; margin: 0 auto; }
+      .tick .yr { font-family: "Prompt"; font-size: 52px; font-weight: 700; margin-top: 18px; }
+      .tick .what { font-size: 30px; color: #3d372f; margin-top: 4px; }
+      .tl-marker { position: absolute; top: -26px; left: 0; width: 6px; height: 56px; margin-left: -3px; background: #c4472f; }
+      .tl-title { position: absolute; left: 200px; top: 300px; font-family: "Prompt"; font-size: 64px; font-weight: 700; }
+      .ch { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-left: 200px; background: var(--ground); }
+      .ch-k { font-size: 30px; color: var(--accent); letter-spacing: .08em; }
+      .ch-t { font-family: "Prompt"; font-size: 84px; font-weight: 700; margin-top: 14px; }
+      #black { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36" data-width="1920" data-height="1080">
+      <!-- 1 Brownie: Ken Burns 1.00→1.04 ใน 7 วิ + ป้ายล่าง -->
+      <div id="s1" class="shot clip" data-start="0" data-duration="7.6" data-track-index="0" data-transition="cut" style="z-index:1">
+        <div class="cam" id="s1cam"><img src="../../../../../templates/doc-long-v2/assets/stills/S04p-kodak-brownie-box.jpg" alt="" /></div>
+        <div class="shade"></div>
+        <div class="lt" id="lt1"><div class="lt-kicker">ปี 1900</div><div class="lt-name">Brownie ขายแค่ 1 ดอลลาร์</div><div class="lt-base"></div></div>
+      </div>
+      <!-- 2 อัลบั้ม: ช็อตนิ่ง (ไม่มีกล้อง) + คำพูดอ้างอิง · เข้าด้วย dissolve 0.6 -->
+      <div id="s2" class="shot clip" data-start="7" data-duration="6.5" data-track-index="1" data-transition="dissolve" data-hold="true" style="z-index:2">
+        <div class="cam" id="s2cam"><img src="../../../../../templates/doc-long-v2/assets/stills/S27-photo-album.jpg" alt="" style="filter:brightness(.55)" /></div>
+        <div class="quote" id="q1"><div class="q-line">“คุณแค่กดปุ่ม</div><div class="q-line">ที่เหลือเราจัดการเอง”</div><div class="q-src">สโลแกนโฆษณา Kodak ปี 1888</div></div>
+      </div>
+      <!-- 3 ห้องแล็บ: แพนช้า + ตัวเลข · คัตตรง -->
+      <div id="s3" class="shot clip" data-start="13.5" data-duration="7.6" data-track-index="0" data-transition="cut" style="z-index:3">
+        <div class="cam" id="s3cam"><img src="../../../../../templates/doc-long-v2/assets/stills/S26-photo-lab-prints.jpg" alt="" style="filter:brightness(.38)" /></div>
+        <div class="stat"><span class="num" id="n1">0</span><span class="unit">ปี</span><div class="cap">จากกล้องดิจิทัลตัวแรกของ Kodak (1975) ถึงวันยื่นล้มละลาย (2012)</div></div>
+      </div>
+      <!-- 4 เส้นเวลา บนกระดาษ · dissolve -->
+      <div id="s4" class="shot clip paper" data-start="20.5" data-duration="7.9" data-track-index="1" data-transition="dissolve" data-hold="true" style="z-index:4">
+        <div class="tl-title">Kodak ใน 4 วันสำคัญ</div>
+        <div class="tl-wrap" id="tl1">
+          <div class="tl-line"></div>
+          <div class="tick" style="left:0px"><div class="dot"></div><div class="yr">1888</div><div class="what">กล้อง Kodak ตัวแรก</div></div>
+          <div class="tick" style="left:506px"><div class="dot"></div><div class="yr">1900</div><div class="what">Brownie 1 ดอลลาร์</div></div>
+          <div class="tick" style="left:1012px"><div class="dot"></div><div class="yr">1975</div><div class="what">กล้องดิจิทัลต้นแบบ</div></div>
+          <div class="tick" style="left:1520px"><div class="dot"></div><div class="yr">2012</div><div class="what">ยื่นล้มละลาย</div></div>
+          <div class="tl-marker"></div>
+        </div>
+      </div>
+      <!-- 5 เปลี่ยนบท: dip ดำ (ลูกเล่นเดียว) + ชื่อบทนิ่ง -->
+      <div id="s5" class="shot clip" data-start="28.4" data-duration="3.4" data-track-index="0" data-transition="dip" data-chapter="2" style="z-index:5">
+        <div class="ch" id="ch2"><div class="ch-k">บทที่ 2</div><div class="ch-t">ขายกล้องถูก ฟันกำไรที่ฟิล์ม</div></div>
+      </div>
+      <!-- 6 ม้วนฟิล์ม: ซูมออกช้า · dissolve -->
+      <div id="s6" class="shot clip" data-start="31.2" data-duration="4.8" data-track-index="1" data-transition="dissolve" style="z-index:6">
+        <div class="cam" id="s6cam"><img src="../../../../../templates/doc-long-v2/assets/stills/S20a-film-roll.jpg" alt="" /></div>
+      </div>
+      <div id="black" class="clip" data-start="0" data-duration="36" data-track-index="2"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      DK.kenBurns(tl, "#s1cam", 0, 7.6, { from: 1.0, to: 1.05 });
+      DK.lowerThird(tl, "#lt1", 1.2, 5.4);
+      tl.fromTo("#s6cam img", { scale: 1.0, rotation: 0 }, { scale: 1.4, rotation: 3, duration: 1.5, ease: "power2.inOut" }, 32.5);
+      
+      DK.dissolve(tl, "#s2", 7.0, 0.6);
+      DK.quote(tl, "#q1", 8.0, 5.0);
+      DK.kenBurns(tl, "#s3cam", 13.5, 7.6, { from: 1.08, to: 1.08, x: -70 });
+      DK.countUp(tl, "#n1", 14.6, 1.8, 0, 37);
+      DK.dissolve(tl, "#s4", 20.5, 0.6);
+      DK.timeline(tl, "#tl1", 21.3, { draw: 1.8, gap: 1.0, marker: true });
+      DK.dip(tl, "#black", 27.9, 0.5, 0.0);
+      DK.chapter(tl, "#ch2", 28.6, 2.6);
+      DK.dissolve(tl, "#s6", 31.2, 0.6);
+      DK.kenBurns(tl, "#s6cam", 31.2, 4.8, { from: 1.035, to: 1.0 });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

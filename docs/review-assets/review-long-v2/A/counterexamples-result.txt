@@ -1,0 +1,7 @@
+baseline {'M1': 'PASS', 'M2': 'PASS', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 249.6, 'max_gain_reduction_db': 0.0}
+fastduck {'M1': 'PASS', 'M2': 'FAIL', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 65, 'slew_p999': 407.1, 'slew_max': 438.5, 'pump_per_min': 102.0} | M3 {'sdr_db': 249.6, 'max_gain_reduction_db': 0.0}
+lim03 {'M1': 'PASS', 'M2': 'PASS', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 57.8, 'max_gain_reduction_db': -0.3}
+lim1 {'M1': 'PASS', 'M2': 'PASS', 'M3': 'FAIL', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 45.2, 'max_gain_reduction_db': -1.0}
+lim3 {'M1': 'PASS', 'M2': 'PASS', 'M3': 'FAIL', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 0, 'slew_p999': 18.7, 'slew_max': 26.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 23.4, 'max_gain_reduction_db': -3.0}
+quietdrop {'M1': 'PASS', 'M2': 'FAIL', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 1, 'slew_p999': 182.2, 'slew_max': 332.9, 'pump_per_min': 0.0} | M3 {'sdr_db': 249.5, 'max_gain_reduction_db': 0.0}
+softclip {'M1': 'PASS', 'M2': 'FAIL', 'M3': 'PASS', 'M4': 'PASS', 'M5': 'PASS'} | M2 {'sdr_low_windows': 549, 'slew_p999': 554.9, 'slew_max': 579.9, 'pump_per_min': 162.0} | M3 {'sdr_db': 249.0, 'max_gain_reduction_db': 0.0}
