@@ -12,6 +12,9 @@ branch ของห้องวางแผน: `claude/content-strategy` (`git 
 - dev long-v2 เสร็จ @fe575fa (สาเหตุเพลงแตก = leveler 50 ms/sidechain pump/อุดรูนอยส์/alimiter ไม่ใช่ AAC; ด่าน M0-M5; motion lint V1-V5 + templates/doc-long-v2; บทคลิปยาวผู้ใช้ใช้ "ครับ" แบบผู้เล่า ไม่ใช่ "นะ" แบบ Short) → ส่งตัวอย่าง before/after เพลง 30 วิ + motion 36 วิ ให้ผู้ใช้แล้ว (รอผู้ใช้ฟัง = M0) → ห้องตรวจอิสระ `session_016zMkaNokEiAg5vYFdfzhA1` → branch `claude/review-long-v2` (`docs/review-long-v2.md`); ห้องลูกส่งข้อความกลับไม่ได้ (ห้อง #5 ยกระดับอุปกรณ์แล้ว) → อ่าน branch เอง; ⚠ qa-long.md ยังไม่ได้รวมกับ formula-long-v2
 - ElevenLabs คีย์ใหม่ (ผู้ใช้ใส่ 2026-12-02 ผ่าน request_credential): free 0/10,000 ตัว ยังใช้เชิงพาณิชย์ไม่ได้
 - พรอมพ์ซับ Shorts ที่ผู้ใช้สั่งเก็บ: `docs/prompts/caption-style-shorts.md` → ใส่ใน brief ห้อง Short ทุกครั้ง (หมุนเป็น 1 look)
+- Showreel 15 วิ `session_016zMkaNzvSNuv7c6HHae6Q1` (claude/showreel-2026-12-02) v1 6/10 ส่งแล้ว, v2 เล่าอัปเดต long-v2 กำลังทำ
+- Short เหน็บชา `session_016zMkaRghQtw3hxG3DBqyad` (claude/ep-2026-12-03-numb) ผู้ใช้อนุมัติ; ซับสไตล์ใหม่ + ห้องตรวจอิสระก่อนส่ง
+- ห้องตรวจ long-v2 รอบ 2 กำลังตรวจ dev @ebdc244
 - ✅ ลบชุด 2 บนเครื่องแล้ว (ห้อง Footage, 16.2 GB, RC12 sha ตรง FINAL ก่อนลบ) C: ว่าง 85 → 101 GB
 
 ## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
