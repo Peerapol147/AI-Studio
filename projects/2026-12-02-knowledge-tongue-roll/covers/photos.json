@@ -77,34 +77,19 @@
    ]
   },
   {
-   "role": "rolled",
-   "file": "photos/rolled.jpg",
+   "role": "dna2",
+   "file": "photos/dna2.jpg",
    "source": "local",
-   "id": "assets/footage/roll-closeup-wm.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Tongue_rolled.jpg",
-   "title": "roll-closeup-wm.jpg",
-   "author": "Z33333t",
-   "license": "CC BY-SA 4.0",
-   "ai": "ok",
-   "ai_check": "footage step credit line checked (title/description words)",
-   "width": 527,
-   "height": 703,
-   "note": ""
-  },
-  {
-   "role": "flat",
-   "file": "photos/flat.jpg",
-   "source": "local",
-   "id": "assets/footage/pixabay-822441.jpg",
-   "page": "https://pixabay.com/photos/tongue-human-child-person-face-822441/",
-   "title": "pixabay-822441.jpg",
-   "author": "1045373",
+   "id": "assets/footage/pixabay-174944-v.mp4@18",
+   "page": "https://pixabay.com/videos/id-174944/",
+   "title": "pixabay-174944-v.mp4",
+   "author": "gustavorezende",
    "license": "Pixabay Content License",
    "ai": "ok",
    "ai_check": "footage step credit line checked (title/description words)",
-   "width": 1280,
-   "height": 855,
-   "note": ""
+   "width": 2560,
+   "height": 1440,
+   "note": "ปก B ฝั่งขวา: DNA (ยีนชุดเดียวกัน)"
   }
  ]
 }

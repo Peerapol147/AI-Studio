@@ -29,14 +29,17 @@
   "book": {
    "src": "assets/footage/pixabay-143683-v.mp4",
    "ss": 1.1,
-   "size": "full"
+   "size": "full",
+   "vf": "eq=contrast=1.35:brightness=-0.06:saturation=1.25:gamma=0.9,unsharp=5:5:0.8"
   },
   "can": {
    "src": "assets/footage/roll-closeup-wm.jpg",
    "ss": 0,
    "size": "full",
-   "cx": 0.46,
-   "vf": "unsharp=7:7:1.1:5:5:0.0"
+   "fit": "contain",
+   "fg_scale": 0.8,
+   "cy": 0.42,
+   "vf": "unsharp=7:7:1.0:5:5:0.0"
   },
   "cant": {
    "src": "assets/footage/pixabay-822441.jpg",
@@ -67,10 +70,11 @@
    "vf": "unsharp=7:7:1.1:5:5:0.0"
   },
   "splitr": {
-   "src": "assets/footage/pixabay-4813443.jpg",
+   "src": "assets/footage/pixabay-822441.jpg",
    "ss": 0,
    "size": "half",
-   "cy": 0.38
+   "cx": 0.55,
+   "cy": 0.45
   },
   "inventor": {
    "src": "assets/footage/pixabay-2141259.jpg",
@@ -91,13 +95,13 @@
    "cx": 0.55
   },
   "practice": {
-   "src": "assets/footage/pixabay-4100298.jpg",
+   "src": "assets/footage/pixabay-840784.jpg",
    "ss": 0,
    "size": "full",
-   "cx": 0.22
+   "cx": 0.42
   },
   "kids": {
-   "src": "assets/footage/pixabay-840784.jpg",
+   "src": "assets/footage/pixabay-4813443.jpg",
    "ss": 0,
    "size": "full",
    "cx": 0.5
@@ -106,15 +110,18 @@
    "src": "assets/footage/roll-man.jpg",
    "ss": 0,
    "size": "full",
-   "cx": 0.5,
-   "vf": "unsharp=7:7:1.1:5:5:0.0"
+   "fit": "contain",
+   "fg_scale": 1.0,
+   "cy": 0.4,
+   "vf": "unsharp=7:7:1.0:5:5:0.0"
   },
   "comment": {
    "src": "assets/footage/pixabay-387303-v.mp4",
    "ss": 1.0,
    "size": "full",
-   "cx": 0.55
+   "cx": 0.55,
+   "vf": "eq=brightness=0.10:contrast=1.3:gamma=1.35:saturation=1.15"
   }
  },
- "notes": "loop = the hook plate (hook.jpg) played back to the frame-0 scale, no plate of its own; pairs + seven = one graphic (twin-pair grid, 33 -> 7) over pairsbg; split = splitl (rolled) / splitr (flat)"
+ "notes": "loop = the hook plate (hook.jpg) played back to the frame-0 scale; pairs + seven = one graphic over pairsbg; split = splitl (rolled, roll-closeup) / splitr (flat, 822441); can/cta = card on a blurred copy (sharper than a 2-3x blow-up)"
 }

@@ -173,7 +173,10 @@ def load_shots():
 
 
 TL = load_shots()
-DUR = round(math.floor(TL['duration'] * 30) / 30, 3)
+# episode.json "tail": silent seconds after the last word (review tongue-roll Y8: "สิ" ended 30 ms before the file);
+# the loop shot just runs longer and still lands on the frame-0 scale at the very end
+TAIL = float(EP.get('tail', 0) or 0) if 'EP' in globals() else 0.0
+DUR = round(math.floor((TL['duration'] + TAIL) * 30) / 30, 3)
 SHOTS = TL['shots']
 for s in SHOTS:
     if s.get('beat') not in BEATS:

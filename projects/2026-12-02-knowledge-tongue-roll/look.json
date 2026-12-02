@@ -39,7 +39,7 @@
     "frame": "card"
   },
   "music_file": "music-jamendo-1670486.mp3",
-  "cover_text": "ห่อลิ้นได้ไหม?",
+  "cover_text": "แฝดแท้ ห่อลิ้นได้คนเดียว!?",
   "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน",
   "covers": [
     {
@@ -55,8 +55,8 @@
       "badge": "รู้ไหม?",
       "tags": [
         {
-          "text": "ตำราสอนผิด",
-          "tone": "red"
+          "text": "ฝึกได้นะ",
+          "tone": "white"
         }
       ],
       "photos": {
@@ -104,20 +104,11 @@
         "ฝาแฝดแท้ ยีนเหมือนกัน แต่ห่อลิ้นได้แค่คนเดียว"
       ],
       "badge": "7 ใน 33 คู่",
-      "tags": [
-        {
-          "text": "ม้วนเป็นหลอด",
-          "tone": "hot"
-        },
-        {
-          "text": "ลิ้นแบน",
-          "tone": "cold"
-        }
-      ],
+      "tags": [],
       "photos": {
         "hero": "twins",
-        "bg": "rolled",
-        "bg2": "flat"
+        "bg": "dna",
+        "bg2": "dna2"
       },
       "grade": "cold-hot",
       "pos": {
@@ -127,8 +118,8 @@
           "width": 1280,
           "height": 1220
         },
-        "bg": "50% 45%",
-        "bg2": "50% 40%"
+        "bg": "40% 50%",
+        "bg2": "60% 50%"
       },
       "edge_checked": true
     }

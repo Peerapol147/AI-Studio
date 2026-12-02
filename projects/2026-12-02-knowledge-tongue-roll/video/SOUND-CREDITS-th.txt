@@ -1,0 +1,12 @@
+Sound effects
+"Whoosh" by qubodup (Freesound), CC0 1.0 - https://freesound.org/people/qubodup/sounds/60013/
+"Impact impactsoft heavy 000" by Kenney (kenney.nl), CC0 1.0 - https://kenney.nl/assets/impact-sounds
+"POP SFX Neutral" by ethernel0 (Freesound), CC0 1.0 - https://freesound.org/people/ethernel0/sounds/776016/
+"Swoosh v2" by migoreng1 (Freesound), CC0 1.0 - https://freesound.org/people/migoreng1/sounds/786514/
+"Pop in sfx" by Sadiquecat (Freesound), CC0 1.0 - https://freesound.org/people/Sadiquecat/sounds/824189/
+"Impact impactsoft heavy 001" by Kenney (kenney.nl), CC0 1.0 - https://kenney.nl/assets/impact-sounds
+"Interface confirmation 002" by Kenney (kenney.nl), CC0 1.0 - https://kenney.nl/assets/interface-sounds
+"Plop" by Breviceps (Freesound), CC0 1.0 - https://freesound.org/people/Breviceps/sounds/447910/
+
+Music
+"Upbeat Corporate" by Soundrider/Dope https://www.jamendo.com/track/1670486 (fade in 0.3 s / out 0.8 s), CC BY 3.0

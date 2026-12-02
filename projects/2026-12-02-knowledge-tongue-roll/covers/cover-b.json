@@ -11,11 +11,11 @@
    "h": 1920,
    "font_px": 16,
    "overflow": false,
-   "role": "rolled",
-   "src": "file:///home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/covers/photos/rolled.jpg",
-   "natural_w": 527,
-   "natural_h": 703,
-   "scale": 2.731152204836415,
+   "role": "dna",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/covers/photos/dna.jpg",
+   "natural_w": 2560,
+   "natural_h": 1440,
+   "scale": 1.3333333333333333,
    "loaded": true
   },
   {
@@ -27,11 +27,11 @@
    "h": 1920,
    "font_px": 16,
    "overflow": false,
-   "role": "flat",
-   "src": "file:///home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/covers/photos/flat.jpg",
-   "natural_w": 1280,
-   "natural_h": 855,
-   "scale": 2.245614035087719,
+   "role": "dna2",
+   "src": "file:///home/user/AI-Studio/projects/2026-12-02-knowledge-tongue-roll/covers/photos/dna2.jpg",
+   "natural_w": 2560,
+   "natural_h": 1440,
+   "scale": 1.3333333333333333,
    "loaded": true
   },
   {
@@ -49,26 +49,6 @@
    "natural_h": 788,
    "scale": 1,
    "loaded": true
-  },
-  {
-   "kind": "tag",
-   "text": "ม้วนเป็นหลอด",
-   "x": 48.03330612182617,
-   "y": 1679.222900390625,
-   "w": 418.02716064453125,
-   "h": 107.55419921875,
-   "font_px": 60,
-   "overflow": false
-  },
-  {
-   "kind": "tag",
-   "text": "ลิ้นแบน",
-   "x": 779.9194946289062,
-   "y": 1683.5692138671875,
-   "w": 252.16107177734375,
-   "h": 98.861572265625,
-   "font_px": 60,
-   "overflow": false
   },
   {
    "kind": "text",
