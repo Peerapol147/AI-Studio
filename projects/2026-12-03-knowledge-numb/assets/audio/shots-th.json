@@ -3,14 +3,14 @@
  "lead": 0.08,
  "duration": 29.209,
  "inputs": {
-  "shots.json": "702037840e7b6701f571d094e68a46fd95ccc9e09252378aaedc6d675ebf4b9f",
-  "footage.json": null,
+  "shots.json": "51cd6796103834722858d0c96502f687599a591af8dc191a1b60c4fe28e3deff",
+  "footage.json": "5e2332f03bd3952dc656a639e5a37d6f60a6344322236800130d71b68be49dae",
   "assets/audio/words.json": "ebafcd7530e234d9a3700281d175bc3b55507e078fb5160feb82258e94d5240a"
  },
  "shots": [
   {
    "id": "hook",
-   "src": null,
+   "src": "assets/footage/pixabay-2399974.jpg",
    "cue": "เป็นเหน็บ",
    "word_at": 0.0,
    "start": 0.0,
@@ -20,7 +20,7 @@
   },
   {
    "id": "blame",
-   "src": null,
+   "src": "assets/footage/pixabay-354150.mp4",
    "cue": "อย่าเพิ่งโทษ",
    "word_at": 1.06,
    "start": 0.98,
@@ -30,7 +30,7 @@
   },
   {
    "id": "culprit",
-   "src": null,
+   "src": "assets/footage/pixabay-3135710.jpg",
    "cue": "ตัวการจริง",
    "word_at": 2.08,
    "start": 2.0,
@@ -40,7 +40,7 @@
   },
   {
    "id": "kneel",
-   "src": null,
+   "src": "assets/footage/pixabay-7010908.jpg",
    "cue": "นั่งพับเพียบ",
    "word_at": 3.68,
    "start": 3.6,
@@ -50,7 +50,7 @@
   },
   {
    "id": "toilet",
-   "src": null,
+   "src": "assets/footage/pixabay-6345728.jpg",
    "cue": "นั่งส้วม",
    "word_at": 4.38,
    "start": 4.3,
@@ -60,17 +60,18 @@
   },
   {
    "id": "wobble",
-   "src": null,
+   "src": "assets/footage/pixabay-192850.mp4",
    "cue": "ลุกมา",
    "word_at": 5.6,
    "start": 5.52,
    "beat": "setup",
    "end": 7.16,
-   "dur": 1.64
+   "dur": 1.64,
+   "media_start": 1.42
   },
   {
    "id": "think",
-   "src": null,
+   "src": "assets/footage/pixabay-203252.mp4",
    "cue": "หลายคนคิด",
    "word_at": 7.24,
    "start": 7.16,
@@ -80,7 +81,7 @@
   },
   {
    "id": "vessel",
-   "src": null,
+   "src": "assets/footage/pixabay-26799.mp4",
    "cue": "เลือดไม่ไปเลี้ยง",
    "word_at": 7.7,
    "start": 7.62,
@@ -90,7 +91,7 @@
   },
   {
    "id": "partly",
-   "src": null,
+   "src": "assets/footage/pixabay-57691.mp4",
    "cue": "ก็มีส่วน",
    "word_at": 8.56,
    "start": 8.48,
@@ -100,7 +101,7 @@
   },
   {
    "id": "nerve",
-   "src": null,
+   "src": "assets/footage/pixabay-7485672.png",
    "cue": "ในขาเรามี",
    "word_at": 10.0,
    "start": 9.92,
@@ -110,7 +111,7 @@
   },
   {
    "id": "signal",
-   "src": null,
+   "src": "assets/footage/pixabay-362487.mp4",
    "cue": "ส่งสัญญาณ",
    "word_at": 11.18,
    "start": 11.1,
@@ -120,7 +121,7 @@
   },
   {
    "id": "fast",
-   "src": null,
+   "src": "assets/footage/pixabay-128506.mp4",
    "cue": "เร็วเกิน",
    "word_at": 11.98,
    "start": 11.9,
@@ -130,7 +131,7 @@
   },
   {
    "id": "sit",
-   "src": null,
+   "src": "assets/footage/pixabay-3320600.jpg",
    "cue": "แต่พอนั่งทับ",
    "word_at": 13.78,
    "start": 13.7,
@@ -140,7 +141,7 @@
   },
   {
    "id": "press",
-   "src": null,
+   "src": "assets/footage/pixabay-3320600.jpg",
    "cue": "เส้นประสาทโดนกด",
    "word_at": 14.42,
    "start": 14.34,
@@ -150,7 +151,7 @@
   },
   {
    "id": "brain",
-   "src": null,
+   "src": "assets/footage/pixabay-143567.mp4",
    "cue": "ไปไม่ถึงสมอง",
    "word_at": 15.98,
    "start": 15.9,
@@ -160,7 +161,7 @@
   },
   {
    "id": "numb",
-   "src": null,
+   "src": "assets/footage/pixabay-4052367.jpg",
    "cue": "ขาเลยชา",
    "word_at": 16.86,
    "start": 16.78,
@@ -170,7 +171,7 @@
   },
   {
    "id": "standup",
-   "src": null,
+   "src": "assets/footage/pixabay-132941.mp4",
    "cue": "พอลุกปุ๊บ",
    "word_at": 17.72,
    "start": 17.64,
@@ -180,7 +181,7 @@
   },
   {
    "id": "fire",
-   "src": null,
+   "src": "assets/footage/pixabay-314346.mp4",
    "cue": "ยิงสัญญาณ",
    "word_at": 19.32,
    "start": 19.24,
@@ -190,7 +191,7 @@
   },
   {
    "id": "needle",
-   "src": null,
+   "src": "assets/footage/pixabay-9398.mp4",
    "cue": "โดนเข็มทิ่ม",
    "word_at": 21.0,
    "start": 20.92,
@@ -200,7 +201,7 @@
   },
   {
    "id": "english",
-   "src": null,
+   "src": "assets/footage/pixabay-7201500.jpg",
    "cue": "ฝรั่งถึงเรียก",
    "word_at": 21.88,
    "start": 21.8,
@@ -210,7 +211,7 @@
   },
   {
    "id": "pins",
-   "src": null,
+   "src": "assets/footage/pixabay-1358849.jpg",
    "cue": "เข็มหมุดกับเข็ม",
    "word_at": 23.8,
    "start": 23.72,
@@ -220,7 +221,7 @@
   },
   {
    "id": "doctor",
-   "src": null,
+   "src": "assets/footage/pixabay-143376.mp4",
    "cue": "แต่ถ้าชาบ่อย",
    "word_at": 24.96,
    "start": 24.88,
@@ -230,7 +231,7 @@
   },
   {
    "id": "cta",
-   "src": null,
+   "src": "assets/footage/pixabay-3781174.jpg",
    "cue": "วันนี้เป็นเหน็บ",
    "word_at": 27.38,
    "start": 27.3,
@@ -240,7 +241,7 @@
   },
   {
    "id": "count",
-   "src": null,
+   "src": "assets/footage/pixabay-7949522.jpg",
    "cue": "กี่รอบแล้ว",
    "word_at": 27.9,
    "start": 27.82,
@@ -250,7 +251,7 @@
   },
   {
    "id": "loop",
-   "src": null,
+   "src": "assets/footage/pixabay-387303.mp4",
    "cue": "เมนต์บอกหน่อย",
    "word_at": 28.6,
    "start": 28.52,
