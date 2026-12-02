@@ -5,6 +5,38 @@
 สายห้องวางแผน: Content `session_016zMkaNsKYFpyNCmuargtH6` → Creative #1 `session_016zMkaQgYTDMQ6GkBLuLqSX` → #2 (ปิด) → #3 `session_016zMkaQZ2mFG1JvcQgmgnZP` (ผู้ใช้จะลบ) → #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS`
 branch ของห้องวางแผน: `claude/content-strategy` (`git pull origin claude/content-strategy` ก่อนเริ่ม; push ด้วย `git push origin HEAD:claude/content-strategy`)
 
+## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
+
+**Kodak คลิปยาว = อัปแล้ว ✅** (`C:\Users\PC\Desktop\Godak\KODAK-FINAL.mp4` sha 42ff78d8…, 12:26, RC12, ผ่าน qa.py + QA อิสระ @3f604ec branch claude/ep-2026-11-29-kodak-long)
+**ฟีดแบ็กผู้ใช้หลังอัป (สำคัญที่สุด ใช้กับงานต่อไปทั้งหมด):**
+1. **เพลงยังแตก** แม้ qa วัด clip=0 → ตัววัดไม่ตรงกับหูผู้ใช้ — ต้องหาสาเหตุจริงก่อนคลิปถัดไป (สงสัย: ไฟล์ Pixabay mp3 คุณภาพต่ำ/ถูก re-encode หลายรอบ, leveler 50 ms/limiter ทำ distortion, adeclip, AAC ตอนส่ง, intermod จาก duck เร็ว) → ใช้เพลงต้นทางคุณภาพสูง (wav/320k), ห่วงโซ่ float, compressor/limiter เบา, เทียบสเปกตรัม/THD กับต้นทาง, และ**ให้ผู้ใช้ฟังตัวอย่างเพลงในมิกซ์ 30 วิก่อนเรนเดอร์ทั้งคลิป**
+2. **ครั้งหน้าผู้ใช้ตัดต่อเสียงพากย์มาเอง** → ไม่ต้องทำขั้นตัด air/retime เสียง; รับไฟล์เสียงที่ตัดแล้วไปทำภาพ/ซับ/เพลงเลย
+3. **ฟุตเทจดีมาก** (โหลดจริงผ่านห้อง Footage + Pixabay + Commons) และการนำเสนอใช้ได้ → รักษาสูตรนี้
+4. **Motion ยังดูเป็น AI** → ต้องสมูทและมืออาชีพขึ้น: easing ธรรมชาติ (ไม่เด้ง/ไม่สั่นทุกช็อต), ลดลูกเล่นต่อช็อต, Ken Burns ช้านุ่ม, ทรานซิชันน้อยลงแต่มีเหตุผล, motion graphics แบบสารคดีจริง (อ้างอิง Vox/Johnny Harris/ช่องไทยสายธุรกิจ) — ควรเปิด dev+review รอบ "motion pro" ก่อนคลิปถัดไป
+5. **บทขาดความเป็นมนุษย์มาก** ผู้ใช้ต้องเกลาเอง → บทต้องเขียนแบบคนเล่า (มีความเห็น/มุก/คำถามกับคนดู/ประสบการณ์ร่วม/จังหวะพูด) ไม่ใช่ภาษาสรุปข้อมูล; ส่งร่างบทให้ผู้ใช้ก่อนเสมอ
+6. ผู้ใช้หงุดหงิดเรื่อง **ช้า/เปลือง token/เปลืองไฟ** (Kodak ใช้ ~30 ชม.; RC 12 รอบ) → วางสเปกให้ครบก่อนเริ่ม ใช้ docs/qa-long.md ตั้งแต่ RC1, แก้เฉพาะ seg, ห้ามวนรอบเต็ม, ปิดห้อง/โปรเซสเมื่อเสร็จ
+
+**ห้องที่ยังเปิด (ต้องจัดการ):**
+- ห้องตัดต่อ Kodak `session_016zMkaNiw1gsnwp11Q3BmpG` (bridge env AI-Studio, เครื่องผู้ใช้) — งานจบแล้ว ควร archive (ส่งข้อความกลับคลาวด์ไม่ได้ → อ่าน edit/STATUS.md)
+- ห้อง Footage (fork) `session_016zMkaSh8jMLgRENVPCG4Ya` (CLI บนเครื่องผู้ใช้, ส่งข้อความกลับได้) — ทีมโหลดฟุตเทจ+ผู้ตรวจอิสระที่ดีที่สุด เก็บไว้ใช้ต่อ
+- ห้อง Short ใหม่ `session_016zMkaPnCjk7CW9cCo8xtwA` (คลาวด์, branch claude/ep-2026-12-02-short, หัวข้อ "ห่อลิ้น") — ห้องตรวจอิสระ `session_016zMkaRP5FnkVog3FjKGDja` ตีกลับรอบ 1 (ปก B มีชื่อเด็กจริง, ปก A "ตำราสอนผิด") และห้องค้างรอผู้ใช้กดอนุญาต send_message — ติดตามให้จบ
+- ห้อง "คอมพิวเตอร์ช้า" `session_016zMkaSdaB1Da2miHdPnooT` (ผู้ใช้เปิดเอง)
+- ผู้ใช้ต้อง archive เองบนเครื่อง (cloud ทำไม่ได้): "ไอ้ขี้แพ้เป็นมวย EP.1 (ลอง Fable)", "การ์ตูนนักมวยตำนาน…(ทดสอบการ์ดจอ)", "หารือ: วิธีทำคลิปยาว"
+
+**ค้าง:**
+- ลบชุด 2 บนเครื่องผู้ใช้ (ผู้ใช้อนุมัติไว้ว่าลบหลัง FINAL): `Downloads\footage\kodak\render\seg\` 8.4 GB, `build-cache\` 1.7 GB, `cold\`, `stem-*.wav`, `Godak\old\` (v1, v2, previews, RC12 ซ้ำกับ FINAL — เช็ก sha ก่อน) — **ข้อความสั่งถูกขัดจังหวะ ยังไม่ได้ส่ง** → ถามผู้ใช้สั้นๆ ก่อนส่งให้ห้อง Footage ทำ. ห้ามแตะ KODAK-FINAL, ไฟล์อัดต้นฉบับ, work\, ฟุตเทจดิบ
+- ดิสก์ C: ว่าง ~96 GB; ส่วนใหญ่เป็นเกมผู้ใช้ (Yostar 93 GB, Riot 34, Roblox 12) + `C:\Users\PC\AI-Studio\video-tools` 43 GB (ComfyUI) — ของผู้ใช้ ห้ามลบเอง
+- formula-long: สรุปสูตรคลิปยาวถาวรจาก Kodak (docs/qa-long.md มีด่านครบแล้ว A-F, C7-C11, D7) + ข้อ 1-5 ข้างบน → dev+review แล้วให้ผู้ใช้ยืนยันก่อนรวม
+- ElevenLabs เหลือ ~1,287 ตัว (≈1 Short) free tier ใช้เชิงพาณิชย์ไม่ได้
+
+**วิธีทำงานที่ได้ผล/บทเรียน (จาก Kodak):**
+- เครื่องผู้ใช้: list_computer_folders = not_available ทุกโฟลเดอร์ แต่ **create_session บน bridge env** (list_environments: Godak/AI-Studio/footage/Downloads) ใช้ได้; ห้องบน bridge ที่สร้างจากคลาวด์ส่งข้อความกลับคลาวด์ไม่ได้ (อ่านไฟล์สถานะ/branch แทน) และ "ข้ามการขออนุญาต" ใช้ไม่ได้; ห้อง CLI ที่ผู้ใช้เปิดเอง (Footage fork) ส่งกลับได้
+- ผู้ใช้อนุญาต trust แล้ว (ห้องวางแผนส่งข้อความเข้าห้องบนเครื่องได้)
+- ห้ามเชื่อ "ผ่าน" ของห้องใด — ห้องวางแผนเปิดอ่าน qa/โค้ดเอง (เคยพลาด: qa.py ไม่มีด่านที่สั่ง 2 รอบ, final-v2 ซับช้า drift 3 วิ)
+- whisper ต้อง temperature=0 ไม่งั้นเวลาคำไม่คงที่ → D7 วน
+- เครื่องมือส่งไฟล์จากห้องบนเครื่องจำกัด 30 MiB; ตัวย่อให้ใช้ AAC ≥160k (64k ทำเสียงแตกหลอก)
+- ไม่มี OneDrive/Drive ซิงก์บนเครื่องผู้ใช้ → ส่งไฟล์ใหญ่ออกจากเครื่องไม่ได้
+
 ## 1. บทบาท + วิธีคุยกับผู้ใช้
 - วางแผน content/creative จากสถิติ; ทำคลิป = เปิดห้องแยกทุกครั้ง (`create_session`, repo https://github.com/Peerapol147/AI-Studio, revision `claude/stoic-cray-6z2ajs`, model claude-opus-5-5) พร้อม brief เต็ม + รายชื่อ skills ต่อขั้น (ผู้ใช้สั่ง)
 - **ผู้ใช้มอบอำนาจ creative ให้ห้องวางแผนตัดสินเอง (2026-11-23 "จัดการตามความเหมาะสม")** และสั่ง "แก้เองเลย" สำหรับบั๊กแม่แบบ → ห้องวางแผนแก้โค้ดแม่แบบเองได้ แต่ **ต้องมีห้องตรวจอิสระก่อนรวม** (ห้องที่แก้ห้ามตรวจงานตัวเอง) แล้ว fast-forward `claude/stoic-cray-6z2ajs` เอง (`git push origin origin/<dev-branch>:refs/heads/claude/stoic-cray-6z2ajs` หลังเช็ก ancestor)
