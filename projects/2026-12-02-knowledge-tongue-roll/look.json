@@ -38,7 +38,7 @@
     "camera": "push",
     "frame": "card"
   },
-  "music_file": null,
-  "cover_text": null,
+  "music_file": "music-jamendo-1670486.mp3",
+  "cover_text": "ห่อลิ้นได้ไหม?",
   "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน"
 }
