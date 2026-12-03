@@ -1,0 +1,442 @@
+{
+ "lead": 0.08,
+ "topic": {
+  "th": "มีห้าเรื่อง"
+ },
+ "pace": "คลิปยาวสายข้อมูล: ตัดเฉลี่ย ~1.8-2.2 วิ ภาพจริงเกือบทุกช็อต + กราฟิกตัวเลข/ป้ายความแน่นอน/ที่มามุมจอ; ช็อตอันดับเป็นจุดเปลี่ยนช่วง (whip)",
+ "long_reason": "ผู้ใช้สั่ง 2026-12-03 (ผ่านห้องวางแผน Creative #5): คลิปเกิน 1 นาทีได้ จัดอันดับ 5 เรื่องปี 2027 ~90-150 วิ",
+ "topic_exception": "ผู้ใช้สั่ง 2026-12-03 ผ่านห้องวางแผน Creative #5: จัดอันดับ 5 ข้อ ยาว 90-150 วิ (ยกเว้นกฎ 4 ข้อพอดี/20-40 วิ); หัวข้อขึ้นบนจอเฟรม 0",
+ "shots": [
+  {
+   "id": "hook",
+   "beat": "hook",
+   "cue": {
+    "th": "ปีหน้า"
+   },
+   "need": "total solar eclipse diamond ring / corona, dramatic sky going dark (NASA video preferred) — frame 0 must stop the scroll"
+  },
+  {
+   "id": "five",
+   "beat": "hook",
+   "cue": {
+    "th": "มีห้าเรื่อง"
+   },
+   "need": "NASA rocket launch (SLS Artemis I launch video, public domain)"
+  },
+  {
+   "id": "friends",
+   "beat": "hook",
+   "cue": {
+    "th": "ต้องรู้ก่อนเพื่อน"
+   },
+   "need": "Asian teenagers looking at a phone together, surprised/laughing"
+  },
+  {
+   "id": "tease",
+   "beat": "hook",
+   "cue": {
+    "th": "ข้อหนึ่งเนี่ย"
+   },
+   "need": "scorching sun / heat haze over city, person wiping sweat"
+  },
+  {
+   "id": "r5",
+   "beat": "setup",
+   "cue": {
+    "th": "อันดับห้า"
+   },
+   "need": "football stadium at night, aerial or wide, floodlights (NO broadcast/highlight, NO club/league logos)"
+  },
+  {
+   "id": "ac_saudi",
+   "beat": "explain",
+   "cue": {
+    "th": "เอเชียนคัพที่ซาอุ"
+   },
+   "need": "Riyadh skyline (Kingdom Centre) day or night"
+  },
+  {
+   "id": "ac_delay",
+   "beat": "explain",
+   "cue": {
+    "th": "โดนเลื่อน"
+   },
+   "need": "calendar pages flipping / tearing off calendar"
+  },
+  {
+   "id": "ac_dates",
+   "beat": "explain",
+   "cue": {
+    "th": "ยี่สิบสามธันวา"
+   },
+   "need": "GRAPHIC: date card old 7 ม.ค.–5 ก.พ. 2027 crossed → 23 ธ.ค. 2027–21 ม.ค. 2028",
+   "footage": false
+  },
+  {
+   "id": "ac_fifa",
+   "beat": "explain",
+   "cue": {
+    "th": "รอฟีฟ่า"
+   },
+   "need": "hand stamping a document / waiting / office paperwork (no FIFA logo)"
+  },
+  {
+   "id": "ac_thai",
+   "beat": "explain",
+   "cue": {
+    "th": "ส่วนไทย"
+   },
+   "need": "Thai flag waving close-up, or Thai fans with flags (no club logos)"
+  },
+  {
+   "id": "ac_group",
+   "beat": "explain",
+   "cue": {
+    "th": "ญี่ปุ่น"
+   },
+   "need": "GRAPHIC: group F table with flags Japan, Qatar, Thailand, Indonesia (self-made, flags only)",
+   "footage": false
+  },
+  {
+   "id": "ac_tired",
+   "beat": "explain",
+   "cue": {
+    "th": "กลุ่มนี้เหนื่อย"
+   },
+   "need": "exhausted amateur football player on grass, breathing hard (generic, not a match broadcast)"
+  },
+  {
+   "id": "ac_r16",
+   "beat": "explain",
+   "cue": {
+    "th": "ได้ที่สาม"
+   },
+   "need": "football hitting the back of a net / ball rolling into goal (generic)"
+  },
+  {
+   "id": "r4",
+   "beat": "setup",
+   "cue": {
+    "th": "อันดับสี่"
+   },
+   "need": "NASA SLS Artemis rocket on launch pad (photo or video)"
+  },
+  {
+   "id": "art_moon",
+   "beat": "explain",
+   "cue": {
+    "th": "เหยียบดวงจันทร์"
+   },
+   "need": "Apollo astronaut boot print / astronaut walking on the Moon (NASA archive)"
+  },
+  {
+   "id": "art_no",
+   "beat": "twist",
+   "cue": {
+    "th": "แต่ไม่ใช่"
+   },
+   "need": "full Moon close-up (telescope) — editor stamps 'ไม่ใช่'"
+  },
+  {
+   "id": "art_crew",
+   "beat": "explain",
+   "cue": {
+    "th": "นักบินอวกาศสี่คน"
+   },
+   "need": "official NASA Artemis III crew photo (Bresnik, Parmitano, Douglas, Rubio) or astronauts in Orion suits"
+  },
+  {
+   "id": "art_orbit",
+   "beat": "explain",
+   "cue": {
+    "th": "บินวนรอบโลก"
+   },
+   "need": "Earth from orbit video (ISS footage, NASA)"
+  },
+  {
+   "id": "art_14",
+   "beat": "explain",
+   "cue": {
+    "th": "สิบสี่วัน"
+   },
+   "need": "spacecraft window view of Earth / Earth night lights from orbit"
+  },
+  {
+   "id": "art_orion",
+   "beat": "explain",
+   "cue": {
+    "th": "ยานโอไรออน"
+   },
+   "need": "NASA Orion spacecraft in space"
+  },
+  {
+   "id": "art_landers",
+   "beat": "explain",
+   "cue": {
+    "th": "ยานลงจอด"
+   },
+   "need": "NASA renderings of SpaceX Starship HLS and Blue Origin Blue Moon lander"
+  },
+  {
+   "id": "art_iv",
+   "beat": "explain",
+   "cue": {
+    "th": "อาร์ทิมิสโฟร์"
+   },
+   "need": "lunar surface / Moon south pole (NASA LRO)"
+  },
+  {
+   "id": "art_delay",
+   "beat": "explain",
+   "cue": {
+    "th": "มีสิทธิ์เลื่อน"
+   },
+   "need": "rocket on pad at night with lights / countdown clock at Kennedy"
+  },
+  {
+   "id": "r3",
+   "beat": "setup",
+   "cue": {
+    "th": "อันดับสาม"
+   },
+   "need": "young creator filming themselves with phone and ring light"
+  },
+  {
+   "id": "ypp_feb",
+   "beat": "explain",
+   "cue": {
+    "th": "ยูทูบจะอัปเดต"
+   },
+   "need": "YouTube app/logo on a smartphone screen (brand allowed this episode)"
+  },
+  {
+   "id": "ypp_money",
+   "beat": "explain",
+   "cue": {
+    "th": "หาเงินจากช่อง"
+   },
+   "need": "money / coins / hand counting cash"
+  },
+  {
+   "id": "ypp_studio",
+   "beat": "explain",
+   "cue": {
+    "th": "ยูทูบสตูดิโอ"
+   },
+   "need": "laptop with video analytics dashboard, creator at desk"
+  },
+  {
+   "id": "ypp_accept",
+   "beat": "explain",
+   "cue": {
+    "th": "กดยอมรับ"
+   },
+   "need": "finger tapping a button on a phone / clicking mouse (editor overlays 'ยอมรับ' button graphic)"
+  },
+  {
+   "id": "ypp_deadline",
+   "beat": "explain",
+   "cue": {
+    "th": "สามสิบเอ็ดมกรา"
+   },
+   "need": "GRAPHIC: deadline card 31 ม.ค. 2027 → มีผล 1 ก.พ. 2027",
+   "footage": false
+  },
+  {
+   "id": "ypp_rumor",
+   "beat": "explain",
+   "cue": {
+    "th": "ข่าวลือ"
+   },
+   "need": "people whispering / gossip, or hands scrolling news on phone"
+  },
+  {
+   "id": "ypp_no",
+   "beat": "twist",
+   "cue": {
+    "th": "ยังไม่มีนะ"
+   },
+   "need": "person shaking head / 'no' gesture with hand"
+  },
+  {
+   "id": "r2",
+   "beat": "setup",
+   "cue": {
+    "th": "อันดับสอง"
+   },
+   "need": "partial solar eclipse sequence (NASA video/photos)"
+  },
+  {
+   "id": "ecl_dark",
+   "beat": "reveal",
+   "cue": {
+    "th": "ฟ้าจะมืดกลางวัน"
+   },
+   "need": "time-lapse sky going dark during totality, crowd watching eclipse with glasses"
+  },
+  {
+   "id": "ecl_623",
+   "beat": "reveal",
+   "cue": {
+    "th": "หกนาทียี่สิบสาม"
+   },
+   "need": "total eclipse corona close-up (NASA) — counter 6:23 overlay"
+  },
+  {
+   "id": "ecl_egypt",
+   "beat": "explain",
+   "cue": {
+    "th": "แถวอียิปต์"
+   },
+   "need": "Luxor temple / Karnak / Valley of the Kings, Egypt"
+  },
+  {
+   "id": "ecl_2114",
+   "beat": "explain",
+   "cue": {
+    "th": "ไม่มีครั้งไหนนานกว่านี้"
+   },
+   "need": "GRAPHIC: timeline 2027 → 2114",
+   "footage": false
+  },
+  {
+   "id": "ecl_2009",
+   "beat": "twist",
+   "cue": {
+    "th": "ปีสองพันเก้า"
+   },
+   "need": "photo of the 22 July 2009 total solar eclipse (Wikimedia/NASA)"
+  },
+  {
+   "id": "ecl_thai",
+   "beat": "explain",
+   "cue": {
+    "th": "ส่วนไทย"
+   },
+   "need": "Bangkok skyline at sunset"
+  },
+  {
+   "id": "ecl_partial",
+   "beat": "explain",
+   "cue": {
+    "th": "เห็นแค่เสี้ยวเดียว"
+   },
+   "need": "partial eclipse crescent sun at sunset"
+  },
+  {
+   "id": "ecl_fly",
+   "beat": "explain",
+   "cue": {
+    "th": "บินไปเอง"
+   },
+   "need": "airplane taking off at sunset"
+  },
+  {
+   "id": "r1",
+   "beat": "setup",
+   "cue": {
+    "th": "อันดับหนึ่ง"
+   },
+   "need": "blazing sun close-up / heat shimmer"
+  },
+  {
+   "id": "heat_all",
+   "beat": "explain",
+   "cue": {
+    "th": "โดนทุกคน"
+   },
+   "need": "crowded hot city street, people with umbrellas against sun (Asia/Bangkok if possible)"
+  },
+  {
+   "id": "heat_nino",
+   "beat": "explain",
+   "cue": {
+    "th": "เอลนีโญตอนนี้แรงมาก"
+   },
+   "need": "NOAA/NASA sea surface temperature anomaly map of Pacific El Niño"
+  },
+  {
+   "id": "heat_noaa",
+   "beat": "explain",
+   "cue": {
+    "th": "น้ำทะเลกลางแปซิฟิก"
+   },
+   "need": "Pacific ocean aerial waves"
+  },
+  {
+   "id": "heat_25",
+   "beat": "reveal",
+   "cue": {
+    "th": "สองจุดห้าองศา"
+   },
+   "need": "thermometer rising in sun"
+  },
+  {
+   "id": "heat_met",
+   "beat": "explain",
+   "cue": {
+    "th": "ของอังกฤษ"
+   },
+   "need": "London skyline / Big Ben"
+  },
+  {
+   "id": "heat_record",
+   "beat": "reveal",
+   "cue": {
+    "th": "ร้อนที่สุด"
+   },
+   "need": "drought cracked earth / heat wave"
+  },
+  {
+   "id": "heat_2024",
+   "beat": "explain",
+   "cue": {
+    "th": "แซงปี"
+   },
+   "need": "GRAPHIC: bar 2024 vs 2027 (คาดการณ์) — no invented numbers, only order",
+   "footage": false
+  },
+  {
+   "id": "heat_forecast",
+   "beat": "explain",
+   "cue": {
+    "th": "อันนี้คือคาดการณ์"
+   },
+   "need": "satellite view of Earth weather / weather radar"
+  },
+  {
+   "id": "heat_fan",
+   "beat": "share",
+   "cue": {
+    "th": "ตุนพัดลม"
+   },
+   "need": "electric fan spinning close-up"
+  },
+  {
+   "id": "cta",
+   "beat": "cta",
+   "cue": {
+    "th": "ห้าข้อนี้"
+   },
+   "need": "GRAPHIC: 5 tiles recap using plates of each item",
+   "footage": false
+  },
+  {
+   "id": "cta_type",
+   "beat": "cta",
+   "cue": {
+    "th": "พิมพ์เลข"
+   },
+   "need": "thumb typing a comment on a phone"
+  },
+  {
+   "id": "loop",
+   "beat": "loop",
+   "cue": {
+    "th": "มาเลย"
+   },
+   "need": "(plays hook plate to frame 0)",
+   "footage": false
+  }
+ ]
+}
