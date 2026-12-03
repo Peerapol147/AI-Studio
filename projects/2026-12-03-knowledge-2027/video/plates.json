@@ -1,0 +1,246 @@
+{
+ "grade": "eq=contrast=1.06:saturation=1.12",
+ "plates": {
+  "hook": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/E05.webm",
+   "ss": 9.0,
+   "dur": 2.9
+  },
+  "five": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/N-five-KSC-20221116--MH-FMX-01-0001-Artemis_1_slowmo_liftoff-331459.mp4",
+   "ss": 41.0
+  },
+  "friends": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-146063.mp4",
+   "ss": 3.0
+  },
+  "tease": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-222120.mp4",
+   "ss": 4.0
+  },
+  "r5": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-239964.mp4",
+   "ss": 2.0
+  },
+  "ac_saudi": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-107359.mp4",
+   "ss": 9.0
+  },
+  "ac_delay": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-197974.mp4",
+   "ss": 0.5
+  },
+  "ac_old": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-370535.mp4",
+   "ss": 0.2,
+   "vf": "split[a][b];[a]drawbox=c=0x2A1E5C:t=fill[bg];[b]colorkey=0x1EFF1E:0.32:0.12[fg];[bg][fg]overlay"
+  },
+  "ac_fifa": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-198890.mp4",
+   "ss": 5.5
+  },
+  "ac_thai": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-244977.mp4",
+   "ss": 2.0
+  },
+  "ac_tired": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-10783.mp4",
+   "ss": 9.5
+  },
+  "ac_r16": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-147704.mp4",
+   "ss": 3.0
+  },
+  "r4": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/N-r4-KSC_20260117_A2_to_39B.mp4",
+   "ss": 20.0
+  },
+  "art_name": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/jsc064753-fit.jpg"
+  },
+  "art_moon": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/commons/C03.jpg"
+  },
+  "art_no": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-296294.mp4",
+   "ss": 2.0
+  },
+  "art_crew": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/C01-fit.jpg"
+  },
+  "art_orbit": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/commons/C12.webm",
+   "ss": 22.0
+  },
+  "art_14": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/N-art_orion-GOPR1149.mp4",
+   "ss": 505.0
+  },
+  "art_orion": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/C04-fit.jpg"
+  },
+  "art_landers": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/C06-fit.jpg"
+  },
+  "art_spacex": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/C06-left.jpg"
+  },
+  "art_blue": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/commons/C05.jpg"
+  },
+  "art_iv": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/commons/C07.jpg"
+  },
+  "art_2028": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/N-art_2028-as17-134-20476.jpg"
+  },
+  "art_delay": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/N-art_delay-SLS_KSC_01282026_ART_II_at_Pad_sunset_anamorphic.mp4",
+   "ss": 9.5
+  },
+  "r3": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-164381.mp4",
+   "ss": 3.0
+  },
+  "ypp_creator": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-67823.mp4",
+   "ss": 4.0
+  },
+  "ypp_feb": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-26774.mp4",
+   "ss": 3.0
+  },
+  "ypp_money": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-20857.mp4",
+   "ss": 3.0
+  },
+  "ypp_full": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-298813.mp4",
+   "ss": 4.0
+  },
+  "ypp_studio": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-1028.mp4",
+   "ss": 2.0
+  },
+  "ypp_accept": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-3176.mp4",
+   "ss": 3.5
+  },
+  "ypp_rumor": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-736.mp4",
+   "ss": 3.0
+  },
+  "ypp_no": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-44648.mp4",
+   "ss": 1.8
+  },
+  "r2": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/C10-fit.jpg"
+  },
+  "ecl_dark": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/commons/C08.jpg"
+  },
+  "ecl_total": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/E08.jpg"
+  },
+  "ecl_623": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/E05.webm",
+   "ss": 60.0
+  },
+  "ecl_egypt": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/P-37997-c.mp4",
+   "ss": 0.2
+  },
+  "ecl_century": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-370344.mp4",
+   "ss": 20.0
+  },
+  "ecl_2009": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/C15-fit.jpg"
+  },
+  "ecl_thai": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-30450.mp4",
+   "ss": 3.0
+  },
+  "ecl_partial": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/P-370582-l.mp4",
+   "ss": 0.3
+  },
+  "ecl_evening": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-39529.mp4",
+   "ss": 3.0
+  },
+  "ecl_fly": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-176930.mp4",
+   "ss": 28.5
+  },
+  "r1": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-4753.mp4",
+   "ss": 20.0
+  },
+  "heat_all": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-113763.mp4",
+   "ss": 5.0
+  },
+  "heat_nino": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/N-heat_nino-GSFC_20170526_ElNino_m12601_3D.mp4",
+   "ss": 19.0
+  },
+  "heat_noaa": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-338904.mp4",
+   "ss": 3.0
+  },
+  "heat_warm": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/N19-fit.jpg"
+  },
+  "heat_25": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/derived/P-168788-r.mp4",
+   "ss": 0.5
+  },
+  "heat_met": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-287393.mp4",
+   "ss": 3.0
+  },
+  "heat_2027": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-8947.mp4",
+   "ss": 3.0
+  },
+  "heat_record": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-89835.mp4",
+   "ss": 3.0
+  },
+  "heat_forecast": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-359699.mp4",
+   "ss": 0.5
+  },
+  "heat_fan": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-133872.mp4",
+   "ss": 3.0
+  },
+  "cta_type": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-204527.mp4",
+   "ss": 1.0
+  },
+  "gbg_dates": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-197973.mp4",
+   "ss": 1.0,
+   "dur": 4.6
+  },
+  "gbg_group": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-208387.mp4",
+   "ss": 8.0,
+   "dur": 3.0
+  },
+  "gbg_deadline": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/pixabay/P-189989.mp4",
+   "ss": 2.0,
+   "dur": 1.9
+  },
+  "gbg_2114": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/E03.jpg"
+  },
+  "gbg_2024": {
+   "src": "C:/Users/PC/Downloads/footage/y2027/nasa/N22.jpg"
+  }
+ }
+}

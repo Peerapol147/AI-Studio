@@ -13,7 +13,8 @@
    "cue": {
     "th": "ปีหน้า"
    },
-   "need": "total solar eclipse diamond ring / corona, dramatic sky going dark (NASA video preferred) — frame 0 must stop the scroll"
+   "need": "total solar eclipse diamond ring / corona, dramatic sky going dark (NASA video preferred) — frame 0 must stop the scroll",
+   "media_start": 1.0
   },
   {
    "id": "five",

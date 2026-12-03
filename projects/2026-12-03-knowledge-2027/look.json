@@ -16,8 +16,7 @@
   "cover_palette": "sunrise-coral",
   "fx": {
     "text": [
-      "typewriter",
-      "scalein"
+      "pop"
     ],
     "hit": [
       "bounce"
@@ -39,8 +38,8 @@
     "frame": "polaroid"
   },
   "music_file": "music-jamendo-54db515f.mp3",
-  "cover_text": null,
-  "why": "look.py pick แล้วผู้กำกับแก้: palette night-violet (mono-yellow ซ้ำตอน numb) + สีซับ override ตามสเปกผู้ใช้ + caption stroke + prompt ตามสเปกซับที่ผู้ใช้สั่ง (ดำ/ขาว ไฮไลต์เหลือง #ffe600, ป้ายเน้นชมพู #ff2e63, ตัวหนาขอบหนา); เพลง upbeat 110-140 BPM ตามสูตร; footage คงสีจริง (ไม่ทำขาวดำตาม grade ของ palette) เพราะคลิปนี้ขายภาพ NASA/สุริยุปราคา",
+  "cover_text": "5 เรื่องปี 2027 ที่ต้องรู้ก่อนเพื่อน",
+  "why": "look.py pick แล้วผู้กำกับแก้: palette night-violet (mono-yellow ซ้ำตอน numb) + สีซับ override ตามสเปกผู้ใช้ + caption stroke + prompt ตามสเปกซับที่ผู้ใช้สั่ง (ดำ/ขาว ไฮไลต์เหลือง #ffe600, ป้ายเน้นชมพู #ff2e63, ตัวหนาขอบหนา); เพลง upbeat 110-140 BPM ตามสูตร; footage คงสีจริง (ไม่ทำขาวดำตาม grade ของ palette) เพราะคลิปนี้ขายภาพ NASA/สุริยุปราคา · ห้องตัดต่อ 2026-12-03: fx.text = pop เท่านั้น (fx.js ของตอนนี้แก้ pop เป็นเด้งเกิน 6 เฟรมตามสเปกซับผู้ใช้), สี --accent/--accent2 ทับเป็น #FFE600/#FF2E63 ใน EPISODE CSS",
   "overrides": {
     "stamp": "#FF2E63",
     "footage_grade": "natural color, slight contrast + saturation (Kodak-like), not black and white",
@@ -50,5 +49,82 @@
       "highlight": "#FFE600",
       "stamp": "#FF2E63"
     }
-  }
+  },
+  "covers": [
+    {
+      "id": "a",
+      "layout": "split",
+      "lines": [
+        "ฟ้ามืดกลางวัน",
+        "*6 นาที 23 วิ*"
+      ],
+      "draft": [
+        "ปี 2027 ฟ้าจะมืดกลางวันนานถึง 6 นาที 23 วินาที"
+      ],
+      "badge": "2 ส.ค. 2027",
+      "tags": [
+        {
+          "text": "อียิปต์มืดนานสุด",
+          "tone": "hot"
+        }
+      ],
+      "photos": {
+        "hero": "hero",
+        "bg": "bg",
+        "bg2": "crowd"
+      },
+      "grade": "cold-hot",
+      "pos": {
+        "bg": "50% 50%",
+        "bg2": "50% 40%",
+        "seam": 1150,
+        "arrow": {
+          "from": [
+            930,
+            1080
+          ],
+          "to": [
+            800,
+            760
+          ],
+          "bend": 0.3
+        }
+      },
+      "edge_checked": true
+    },
+    {
+      "id": "b",
+      "layout": "hero",
+      "lines": [
+        "Artemis III",
+        "*ไม่ลง* ดวงจันทร์"
+      ],
+      "draft": [
+        "ภารกิจ Artemis III ปี 2027 จะไม่ลงจอดบนดวงจันทร์"
+      ],
+      "badge": "รู้ไหม?",
+      "tags": [
+        {
+          "text": "NASA ปี 2027",
+          "tone": "cold"
+        }
+      ],
+      "photos": {
+        "hero": "hero2",
+        "bg": "earthmoon"
+      },
+      "grade": "warm",
+      "pos": {
+        "bg": "50% 50%",
+        "blur": 2,
+        "tags": [
+          {
+            "right": 50,
+            "top": 1560
+          }
+        ]
+      },
+      "edge_checked": true
+    }
+  ]
 }

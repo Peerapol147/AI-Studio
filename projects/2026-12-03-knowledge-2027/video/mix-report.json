@@ -1,0 +1,84 @@
+{
+ "voice_lufs_stereo": -15.5,
+ "bed_lufs": -34.5,
+ "bed_under_voice_lu": 19.0,
+ "duck_db": 3.0,
+ "limiter": "none",
+ "compressor": "none",
+ "final_gain_db": 0.0,
+ "mp4_lufs": -15.5,
+ "mp4_true_peak_dbtp": -1.6,
+ "aac_kbps": 256,
+ "sfx": [
+  {
+   "t": 4.14,
+   "file": "kit/whoosh.ogg",
+   "gain_db": -12
+  },
+  {
+   "t": 20.34,
+   "file": "kit/whoosh.ogg",
+   "gain_db": -12
+  },
+  {
+   "t": 39.16,
+   "file": "kit/whoosh.ogg",
+   "gain_db": -12
+  },
+  {
+   "t": 54.22,
+   "file": "kit/whoosh.ogg",
+   "gain_db": -12
+  },
+  {
+   "t": 73.48,
+   "file": "kit/whoosh.ogg",
+   "gain_db": -12
+  },
+  {
+   "t": 72.7,
+   "file": "kit/riser.ogg",
+   "gain_db": -16
+  },
+  {
+   "t": 5.96,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  },
+  {
+   "t": 12.42,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  },
+  {
+   "t": 25.24,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  },
+  {
+   "t": 38.44,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  },
+  {
+   "t": 50.16,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  },
+  {
+   "t": 74.84,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  },
+  {
+   "t": 87.76,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  },
+  {
+   "t": 93.08,
+   "file": "kit/pop.ogg",
+   "gain_db": -14
+  }
+ ]
+}

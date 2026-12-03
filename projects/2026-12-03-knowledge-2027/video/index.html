@@ -1,0 +1,821 @@
+<!doctype html>
+<!-- GENERATED: edit index.html.tpl / episode.json / ../look.json, then run `python3 build_index.py` -->
+<!-- look: night-violet / prompt / stroke / question / card / flash -->
+<html lang="th"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<link rel="stylesheet" href="fonts/fonts.css"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{--bg:#0B1026;--bg2:#3A2477;--ink:#10080A;--text:#FFFFFF;--accent:#FFE14D;--accent2:#FF6FAE;--panel:#1A1440;--paneltext:#FFFFFF;--font:'Prompt';--tw:900;--cw:700}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--font),sans-serif;background:var(--bg)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 40%}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;opacity:0;background:radial-gradient(ellipse at 50% 38%,var(--bg2) 0%,var(--bg) 100%)}
+.kb{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.vid{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.gslot{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.vig{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;z-index:40;pointer-events:none}
+/* ---- hook title (Y 240-700 band); opening variants ---- */
+#tshade{position:absolute;left:0;top:0;width:1080px;height:880px;opacity:0;z-index:45;
+  background:linear-gradient(rgba(0,0,0,.62) 0%,rgba(0,0,0,.4) 55%,rgba(0,0,0,0) 100%)}
+#title{position:absolute;left:60px;top:250px;width:960px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:14px;transform-origin:50% 40%}
+#title .tl{font-weight:var(--tw);line-height:1.42;white-space:nowrap;color:var(--text);text-align:center;
+  -webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;stroke-linejoin:round;text-shadow:0 10px 0 rgba(0,0,0,.4)}
+#title em{font-style:normal;color:var(--accent)}
+/* Thai: upper vowel + tone mark stack ~1.07-1.25 em above the baseline (ทั้ง, เพิ่ง). A highlight plate is an
+   inline-block of line-height 1.12 so it does not hang into the next line (stomach-growl frame 0 bug) */
+#title .tl em{display:inline-block;line-height:1.12;padding-top:.38em;padding-bottom:.24em}
+.op-midstory #title{top:250px}
+.op-midstory #title{gap:14px}
+.op-midstory #title .tl{-webkit-text-stroke:0;color:var(--ink);background:var(--accent);padding:.16em 26px 0;border-radius:18px;text-shadow:none}
+.op-midstory #title em{color:var(--text);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+/* pov: kicker + question centred like every other opening (itch 2026-11-27: left-aligned 65 px read as a small corner note) */
+.kick{font-weight:var(--tw);white-space:nowrap;line-height:1}
+.kick.pov{margin-bottom:10px}   /* its look = .lab (fx.css): the same box as the captions */
+/* frame-0 title layouts (look.json "cover" axis; the uploaded A/B covers are cover.html, separate) */
+.cv-card #title{background:var(--panel);border-radius:44px;box-shadow:0 0 0 9px var(--ink),0 26px 60px rgba(0,0,0,.5);padding:34px 40px 40px}
+.cv-card #title .tl{-webkit-text-stroke:0;color:var(--paneltext);text-shadow:none}
+.cv-card #title em{color:var(--ink);background:var(--accent);padding:.38em 16px .24em;border-radius:16px}
+/* midstory + card: the line already sits on an accent plate -> ink text, highlighted word inverted (accent on ink), no stroke */
+.op-midstory.cv-card #title .tl{color:var(--ink)}
+.op-midstory.cv-card #title em{-webkit-text-stroke:0;color:var(--accent);background:var(--ink);padding:.38em 16px .24em;border-radius:16px}
+.cv-tilt #title{gap:30px;padding:0 16px}
+/* tilt has no highlight plate (underline only; midstory keeps its line plates + 1.42): a tighter 1.26 line keeps 3-line titles big; title_fit.js checks the marks */
+.cv-tilt:not(.op-midstory) #title .tl{line-height:1.26}
+.cv-tilt #title .tl:nth-of-type(odd){transform:rotate(-3deg)}
+.cv-tilt #title .tl:nth-of-type(even){transform:rotate(2.5deg)}
+.cv-tilt #title .tl em{padding:0 0 4px;background:none;border-bottom:16px solid var(--accent);color:var(--text)}
+.kick.num{font-size:170px;color:var(--accent);-webkit-text-stroke:24px var(--ink);paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.4)}
+/* ---- captions: centred X 510, Y ~1130-1250 (safe X 120-900 / Y 1100-1300) ---- */
+#caps{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:60;pointer-events:none}
+.cap{position:absolute;left:10px;width:1000px;top:1190px;height:0;text-align:center}
+.cap>span{position:absolute;left:0;width:1000px;bottom:-52px;display:block;font-weight:var(--cw);line-height:1.18;white-space:nowrap;transform-origin:50% 80%;color:#fff}
+.cap em{font-style:normal}
+.cap-stroke .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
+.cap-stroke .cap em{color:var(--accent)}
+.cap-box .cap>span{left:50%;width:auto;transform-origin:50% 80%;padding:6px 30px 12px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--ink);color:var(--paneltext)}
+.cap-box .cap em{color:var(--accent);background:none}   /* one box colour per line (review round 4: 27.0 s) */
+.cap-pop .cap>span{-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.cap-pop .cap em{display:inline-block;color:var(--ink);-webkit-text-stroke:0;background:var(--accent);padding:0 18px;border-radius:16px;transform:rotate(-2deg)}
+.cap-underline .cap>span{-webkit-text-stroke:17px #000;paint-order:stroke fill}
+.cap-underline .cap em{display:inline-block;line-height:1.05;padding-bottom:8px;border-bottom:18px solid var(--accent);border-radius:4px}
+/* ---- motion v3.8 (fx.css, inlined by build_index.py) ---- */
+/* Motion v3.8 (user 2026-11-30 "ใส่ Motion ให้หลากหลาย มีลูกเล่นเยอะๆ ให้ Gen Z ดูแล้วสนุก"). Inlined by build_index.py.
+   Colours only from the look's CSS variables (no new hex), so every effect follows look.json. */
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 768px}
+/* 2.5D parallax of a still: blurred background layer + sharp subject layer (soft elliptic mask) moving apart */
+.plx{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.plx-bg{filter:blur(4px) brightness(.82) saturate(1.08)}
+/* split screen: two halves slide in from opposite sides, accent divider, optional labels */
+.half{position:absolute;left:0;width:1080px;height:960px;overflow:hidden}
+.half.h0{top:0}.half.h1{top:960px}
+.half-m{position:absolute;left:0;top:0;width:1080px;height:960px;object-fit:cover}
+.half-div{position:absolute;left:0;top:950px;width:1080px;height:20px;background:var(--accent);box-shadow:0 0 0 7px var(--ink),0 0 40px var(--accent)}
+.half-lab{position:absolute;left:90px;top:190px}
+.h1 .half-lab{left:auto;right:90px;top:auto;bottom:200px}
+/* labels sit inside the camera push (<= 1.22x about the centre) and away from the caption band */
+/* overlay layer: above the picture, below the hook title (50) and the captions (60) */
+#fxl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:52;pointer-events:none}
+#gbars{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;mix-blend-mode:difference}
+#gbars i{position:absolute;left:0;width:1080px;height:40px;background:#fff}
+#edge{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;box-shadow:inset 0 0 140px 34px var(--accent)}
+.fdim{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.fring{position:absolute;left:0;top:0;opacity:0;overflow:visible}
+.fring circle{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;
+  filter:drop-shadow(0 0 16px var(--accent)) drop-shadow(0 0 3px var(--ink))}
+.ctr{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;opacity:0;transform-origin:50% 50%}
+.ctr-num{font-weight:900;font-size:220px;line-height:1.05;color:var(--accent);-webkit-text-stroke:26px var(--ink);paint-order:stroke fill;
+  text-shadow:0 16px 0 rgba(0,0,0,.4);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctr-num small{font-size:.48em;margin-left:.06em}
+.ctr-lab{margin-top:10px}
+/* stickers: a glossy icon badge (gradient + highlight + white die-cut ring), or a die-cut photo; never flat clip art */
+.stk{position:absolute;width:0;height:0;opacity:0}
+.stk-badge{position:absolute;left:-112px;top:-112px;width:224px;height:224px;border-radius:50%;color:var(--ink);
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 34%),linear-gradient(150deg,var(--accent) 10%,var(--accent2) 95%);
+  box-shadow:0 0 0 13px #fff,0 0 0 20px var(--ink),0 26px 44px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.stk-badge svg{width:124px;height:124px;stroke-width:2.3;filter:drop-shadow(0 4px 0 rgba(255,255,255,.35))}
+.stk-photo{position:absolute;left:-160px;top:-160px;width:320px;height:320px;border-radius:40px;overflow:hidden;
+  box-shadow:0 0 0 14px #fff,0 0 0 20px var(--ink),0 28px 46px rgba(0,0,0,.55)}
+.stk-photo img{width:100%;height:100%;object-fit:cover}
+.stk-lab{position:absolute;left:0;top:140px;transform:translateX(-50%)}
+/* kinetic captions: every word is its own box (build_index.py splits at spaces and *highlight* edges) */
+.cap .w{font-style:normal;display:inline-block;transform-origin:50% 80%}
+/* sticker styles (look.json fx.sticker, rotated per episode; user 2026-11-30 "เปลี่ยนรูปเฉยๆ มันก็น่าเบื่อ") */
+.sty-tag .stk-badge{border-radius:40px;transform:rotate(-8deg);background:var(--panel);color:var(--accent);
+  box-shadow:0 0 0 11px var(--accent),0 0 0 18px var(--ink),0 24px 40px rgba(0,0,0,.5)}
+.stk.sty-burst{filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}
+.sty-burst .stk-badge{border-radius:0;box-shadow:none;width:260px;height:260px;left:-130px;top:-130px;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 30%),var(--accent);
+  clip-path:polygon(50% 0%,59% 18%,79% 7%,78% 28%,98% 30%,85% 47%,100% 62%,80% 68%,85% 90%,65% 82%,50% 100%,37% 83%,15% 91%,20% 69%,0% 62%,15% 47%,2% 30%,22% 28%,21% 7%,41% 18%)}
+.sty-burst .stk-lab{top:150px}
+/* framed shots (look.json fx.frame, every 3rd body shot): picture in a frame over the look's backdrop = layout change */
+.sc.framed{background:radial-gradient(ellipse at 50% 40%,var(--bg2) 0%,var(--bg) 75%)}
+.sc.framed::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 18px,rgba(255,255,255,0) 18px 40px)}
+.frm{position:absolute;overflow:hidden}
+.frm .vid,.frm .plx,.frm .half-m{width:100%;height:100%}
+.frm-card{left:90px;top:300px;width:900px;height:1240px;border-radius:56px;box-shadow:0 0 0 10px var(--ink),0 40px 80px rgba(0,0,0,.55);transform:rotate(-2deg)}
+.frm-polaroid{left:110px;top:280px;width:860px;height:1150px;border:26px solid #fff;border-bottom-width:120px;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotate(3deg)}
+.frm-tv{left:70px;top:330px;width:940px;height:1180px;border-radius:70px;border:22px solid var(--accent);box-shadow:0 0 0 10px var(--ink),0 0 60px var(--accent),0 40px 80px rgba(0,0,0,.6)}
+/* ONE label system (review round 4, user "ฟอนต์บางช็อตไม่เข้า": 4 label styles were mixed). Every label = the caption
+   style of the look (box looks: the caption's panel box; stroke looks: white text + black stroke like the captions),
+   only the colour may change (.acc). One size. Thai only (build_index.py check_labels). */
+.lab{display:inline-block;font-family:var(--font),sans-serif;font-weight:var(--cw);font-size:58px;line-height:1.18;white-space:nowrap;
+  color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill;background:none;box-shadow:none;border-radius:0;padding:0}
+.lab.acc{color:var(--accent)}
+.cap-box .lab{color:var(--paneltext);-webkit-text-stroke:0;background:var(--panel);box-shadow:0 0 0 6px var(--ink);
+  border-radius:26px;padding:4px 30px 12px}
+.cap-box .lab.acc{color:var(--ink);background:var(--accent)}
+
+/* ---- EPISODE CSS (editor adds the episode's own graphics styles here) ---- */
+
+/* ---- EPISODE CSS (epgfx.py): user caption spec colours ---- */
+#root{--accent:#FFE600;--accent2:#FF2E63;--stamp:#FF2E63}
+.cap{top:1150px}
+#epl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:55;pointer-events:none}
+#epl .it{position:absolute;opacity:0;white-space:nowrap;font-family:var(--font),sans-serif}
+.chip{top:300px;font-weight:900;font-size:40px;line-height:1;padding:12px 22px 14px;border-radius:16px;box-shadow:0 0 0 5px #000,0 10px 24px rgba(0,0,0,.45)}
+.chip.rank{right:170px;left:auto;background:#000;color:#fff;transform-origin:100% 0}
+.chip.cert{left:116px;transform-origin:0 0}
+.c-pink{background:#FF2E63;color:#fff}.c-white{background:#fff;color:#000}.c-yellow{background:#FFE600;color:#000}
+.src{left:0;width:1080px;text-align:center;top:378px;font-weight:700;font-size:32px;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;transform-origin:50% 50%}
+.say{left:0;width:1080px;text-align:center;top:965px;font-weight:900;font-size:64px;line-height:1.2;color:#fff;-webkit-text-stroke:15px #000;paint-order:stroke fill;transform-origin:50% 50%}
+.say em{font-style:normal;color:#FFE600}
+.say.k-stamp{left:50%;width:auto;transform-origin:50% 50%;background:#FF2E63;color:#fff;-webkit-text-stroke:0;padding:8px 34px 16px;border-radius:18px;box-shadow:0 0 0 7px #000,0 16px 30px rgba(0,0,0,.5)}
+.say.k-btn{left:50%;width:auto;background:#FFE600;color:#000;-webkit-text-stroke:0;padding:8px 40px 16px;border-radius:60px;box-shadow:0 0 0 7px #000}
+.say.k-num{font-size:150px;-webkit-text-stroke:24px #000;top:880px}
+.say.k-num em{color:#FFE600}
+.say.k-cross{color:#fff}
+.say.k-cross:after{content:'';position:absolute;left:12%;right:12%;top:52%;height:16px;background:#FF2E63;box-shadow:0 0 0 5px #000;transform:rotate(-4deg)}
+.ctr623 b{font-weight:900;color:#FFE600;font-variant-numeric:tabular-nums;font-size:120px}
+.rankcard{left:0;width:1080px;top:470px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 50%}
+.rk-n{font-weight:900;font-size:300px;line-height:1;color:#FFE600;-webkit-text-stroke:30px #000;paint-order:stroke fill;text-shadow:0 18px 0 rgba(0,0,0,.45)}
+.rk-t{margin-top:6px;font-weight:900;font-size:76px;color:#fff;background:#FF2E63;padding:6px 34px 16px;border-radius:20px;box-shadow:0 0 0 7px #000;transform:rotate(-3deg)}
+/* graphic slots */
+.gbg{position:absolute;left:-40px;top:-40px;width:1160px;height:2000px;object-fit:cover;filter:blur(16px) brightness(.55) saturate(1.2)}
+.gcard{position:absolute;left:120px;width:840px;top:540px;background:rgba(0,0,0,.78);border-radius:40px;box-shadow:0 0 0 8px #fff,0 0 0 15px #000,0 30px 60px rgba(0,0,0,.6);
+  padding:40px 40px 46px;display:flex;flex-direction:column;align-items:center;gap:22px;font-family:var(--font),sans-serif;color:#fff}
+.g-h{font-weight:900;font-size:76px;color:#FFE600}
+.g-row{position:relative;display:flex;align-items:center;gap:26px;font-weight:900;font-size:66px;white-space:nowrap}
+.g-row.small{font-size:50px;color:#fff}
+.g-k{font-size:44px;background:#fff;color:#000;padding:4px 18px 10px;border-radius:12px}
+.g-row em,.tl-ends em,.bl em{font-style:normal;color:#FFE600}
+.g-row.old{color:#ddd}
+.strike{position:absolute;left:-8px;top:52%;height:14px;width:0;background:#FF2E63;box-shadow:0 0 0 4px #000;transform:rotate(-3deg)}
+.g-arrow{font-size:90px;font-weight:900;color:#FF2E63;line-height:1}
+.grp{top:520px;gap:8px;padding:16px 40px 22px}
+.grp .g-h{font-size:60px}
+.grp .g-row{font-size:54px}
+.grp .flag{width:90px;height:60px}
+.grp .g-row{width:700px;padding:3px 24px;border-radius:20px;background:rgba(255,255,255,.08)}
+.grp .g-row.me{background:#FFE600;color:#000;box-shadow:0 0 0 6px #000}
+.flag{width:120px;height:80px;object-fit:cover;border-radius:10px;box-shadow:0 0 0 4px #000}
+.btn{display:inline-block;background:#FFE600;color:#000;padding:2px 26px 10px;border-radius:50px;box-shadow:0 0 0 5px #000}
+.tl .tl-bar{position:relative;width:740px;height:34px;border-radius:20px;background:rgba(255,255,255,.2);box-shadow:0 0 0 5px #000}
+.tl-fill{position:absolute;left:0;top:0;height:34px;width:0;border-radius:20px;background:linear-gradient(90deg,#FFE600,#FF2E63)}
+.tl-ends{width:760px;display:flex;justify-content:space-between;font-weight:900;font-size:80px}
+.bars{flex-direction:row;align-items:flex-end;justify-content:center;gap:90px;height:470px;top:520px;padding-top:90px;padding-bottom:150px}
+.bar{position:relative;width:220px;height:240px;display:flex;align-items:flex-end;justify-content:center}
+.bf{display:block;width:220px;height:0;border-radius:24px 24px 0 0;background:#fff;box-shadow:0 0 0 6px #000}
+.bf.dash{background:repeating-linear-gradient(45deg,#FF2E63 0 26px,#ff6b8f 26px 52px)}
+.bl{position:absolute;bottom:-140px;left:50%;transform:translateX(-50%);text-align:center;font-weight:900;font-size:60px;line-height:1.05;white-space:nowrap}
+.bl small{font-size:34px;font-weight:700}
+.g-note{position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:34px;font-weight:700;color:#FFE600}
+.tiles{position:absolute;left:120px;top:440px;width:840px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.tile{position:relative;width:230px;height:260px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 0 11px #000}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile b{position:absolute;left:14px;top:4px;font-size:90px;font-weight:900;color:#FFE600;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+.tile span{position:absolute;left:0;bottom:14px;width:100%;text-align:center;font-weight:900;font-size:40px;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill}
+.gp{opacity:0}
+</style></head><body>
+<div id="root" class="cap-stroke op-question cv-card" data-composition-id="main" data-start="0" data-duration="93.9" data-width="1080" data-height="1920"
+ data-motion-blur="on" data-motion-blur-events="on">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol>
+<symbol id="ic-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+<symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-flame" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol>
+<symbol id="ic-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="ic-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol>
+<symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-flag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+<symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-zap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
+<symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-trophy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+<symbol id="ic-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-circle-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="ic-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-hourglass" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol>
+<symbol id="ic-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-video" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></symbol>
+<symbol id="ic-banknote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-banknote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol>
+<symbol id="ic-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-coins" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></symbol>
+<symbol id="ic-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-chart-bar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M7 16h8" /> <path d="M7 11h12" /> <path d="M7 6h3" /></symbol>
+<symbol id="ic-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="ic-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-circle-help" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="ic-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-eye" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-compass" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="ic-droplets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-droplets" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /> <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol>
+<symbol id="ic-thermometer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-thermometer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" /></symbol>
+<symbol id="ic-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-cloud" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+<symbol id="ic-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+<!-- v3.8 RGB split (glitch): red and green/blue channels pushed apart, dx set per frame by fx.js -->
+<filter id="rgbx" x="-4%" y="0" width="108%" height="100%" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+<feOffset id="rgbR" in="r" dx="0" dy="0" result="r2"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="gb"/>
+<feOffset id="rgbG" in="gb" dx="0" dy="0" result="gb2"/>
+<feBlend in="r2" in2="gb2" mode="screen"/>
+</filter>
+</defs></svg>
+<div id="stage" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="cam" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="scenes" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;isolation:isolate">
+  <div class="sc" id="sh-hook"><div class="kb" id="kb-hook"><video id="v-hook" class="clip vid" data-start="0.0" data-duration="1.24" data-media-start="1.0" data-track-index="1" muted playsinline src="assets/hook.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-five"><div class="kb" id="kb-five"><video id="v-five" class="clip vid" data-start="1.12" data-duration="0.7" data-media-start="0" data-track-index="2" muted playsinline src="assets/five.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-friends"><div class="kb" id="kb-friends"><video id="v-friends" class="clip vid" data-start="1.7" data-duration="1.1" data-media-start="0" data-track-index="1" muted playsinline src="assets/friends.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-tease"><div class="kb" id="kb-tease"><video id="v-tease" class="clip vid" data-start="2.68" data-duration="1.7" data-media-start="0" data-track-index="2" muted playsinline src="assets/tease.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r5"><div class="kb" id="kb-r5"><video id="v-r5" class="clip vid" data-start="4.26" data-duration="0.74" data-media-start="0" data-track-index="1" muted playsinline src="assets/r5.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_saudi"><div class="kb" id="kb-ac_saudi"><video id="v-ac_saudi" class="clip vid" data-start="4.88" data-duration="1.08" data-media-start="0" data-track-index="2" muted playsinline src="assets/ac_saudi.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_delay"><div class="kb" id="kb-ac_delay"><video id="v-ac_delay" class="clip vid" data-start="5.84" data-duration="1.2" data-media-start="0" data-track-index="1" muted playsinline src="assets/ac_delay.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_old"><div class="kb" id="kb-ac_old"><video id="v-ac_old" class="clip vid" data-start="6.92" data-duration="1.48" data-media-start="0" data-track-index="2" muted playsinline src="assets/ac_old.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_dates"><div class="kb" id="kb-ac_dates"><div class="gslot" id="g-ac_dates"><img class="gbg" src="assets/gbg_dates.jpg" alt=""/>
+<div class="gcard">
+ <div class="g-row old"><span class="g-k">เดิม</span><span class="g-v">7 ม.ค.–5 ก.พ. 2027</span><i class="strike" data-t="8.280"></i></div>
+ <div class="g-row new gp" data-t="8.360"><span class="g-k">ใหม่</span><span class="g-v"><em>23 ธ.ค. 2027</em></span></div>
+</div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_end"><div class="kb" id="kb-ac_end"><div class="gslot" id="g-ac_end"><img class="gbg" src="assets/gbg_dates.jpg" alt=""/>
+<div class="gcard">
+ <div class="g-row"><span class="g-k">เริ่ม</span><span class="g-v"><em>23 ธ.ค. 2027</em></span></div>
+ <div class="g-arrow gp" data-t="9.320">↓</div>
+ <div class="g-row gp" data-t="10.040"><span class="g-k">จบ</span><span class="g-v"><em>21 ม.ค. 2028</em></span></div>
+</div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_fifa"><div class="kb" id="kb-ac_fifa"><video id="v-ac_fifa" class="clip vid" data-start="12.3" data-duration="1.48" data-media-start="0" data-track-index="1" muted playsinline src="assets/ac_fifa.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_thai"><div class="kb" id="kb-ac_thai"><video id="v-ac_thai" class="clip vid" data-start="13.66" data-duration="1.22" data-media-start="0" data-track-index="2" muted playsinline src="assets/ac_thai.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_group"><div class="kb" id="kb-ac_group"><div class="gslot" id="g-ac_group"><img class="gbg" src="assets/gbg_group.jpg" alt=""/><div class="gcard grp"><div class="g-h">กลุ่ม F</div><div class="g-row gp" data-t="14.840"><img class="flag" src="assets/flag-Japan.png" alt=""/><span class="g-v">ญี่ปุ่น</span></div><div class="g-row gp" data-t="15.280"><img class="flag" src="assets/flag-Qatar.png" alt=""/><span class="g-v">กาตาร์</span></div><div class="g-row gp me" data-t="14.760"><img class="flag" src="assets/flag-Thailand.png" alt=""/><span class="g-v">ไทย</span></div><div class="g-row gp" data-t="15.860"><img class="flag" src="assets/flag-Indonesia.png" alt=""/><span class="g-v">อินโดนีเซีย</span></div></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_tired"><div class="kb" id="kb-ac_tired"><video id="v-ac_tired" class="clip vid" data-start="17.12" data-duration="1.06" data-media-start="0" data-track-index="2" muted playsinline src="assets/ac_tired.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ac_r16"><div class="kb" id="kb-ac_r16"><video id="v-ac_r16" class="clip vid" data-start="18.06" data-duration="2.52" data-media-start="0" data-track-index="1" muted playsinline src="assets/ac_r16.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r4"><div class="kb" id="kb-r4"><video id="v-r4" class="clip vid" data-start="20.46" data-duration="1.64" data-media-start="0" data-track-index="2" muted playsinline src="assets/r4.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_name"><div class="kb" id="kb-art_name"><div class="plx"><img class="vid plx-bg" id="pb-art_name" src="assets/art_name.jpg" alt=""/><img class="vid plx-fg" id="pf-art_name" src="assets/art_name.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_moon"><div class="kb" id="kb-art_moon"><div class="plx"><img class="vid plx-bg" id="pb-art_moon" src="assets/art_moon.jpg" alt=""/><img class="vid plx-fg" id="pf-art_moon" src="assets/art_moon.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_no"><div class="kb" id="kb-art_no"><video id="v-art_no" class="clip vid" data-start="25.12" data-duration="1.94" data-media-start="0" data-track-index="1" muted playsinline src="assets/art_no.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_crew"><div class="kb" id="kb-art_crew"><div class="plx"><img class="vid plx-bg" id="pb-art_crew" src="assets/art_crew.jpg" alt=""/><img class="vid plx-fg" id="pf-art_crew" src="assets/art_crew.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_orbit"><div class="kb" id="kb-art_orbit"><video id="v-art_orbit" class="clip vid" data-start="28.04" data-duration="1.66" data-media-start="0" data-track-index="1" muted playsinline src="assets/art_orbit.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_14"><div class="kb" id="kb-art_14"><video id="v-art_14" class="clip vid" data-start="29.58" data-duration="1.44" data-media-start="0" data-track-index="2" muted playsinline src="assets/art_14.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_orion"><div class="kb" id="kb-art_orion"><div class="plx"><img class="vid plx-bg" id="pb-art_orion" src="assets/art_orion.jpg" alt=""/><img class="vid plx-fg" id="pf-art_orion" src="assets/art_orion.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_landers"><div class="kb" id="kb-art_landers"><div class="plx"><img class="vid plx-bg" id="pb-art_landers" src="assets/art_landers.jpg" alt=""/><img class="vid plx-fg" id="pf-art_landers" src="assets/art_landers.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_spacex"><div class="kb" id="kb-art_spacex"><div class="plx"><img class="vid plx-bg" id="pb-art_spacex" src="assets/art_spacex.jpg" alt=""/><img class="vid plx-fg" id="pf-art_spacex" src="assets/art_spacex.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_blue"><div class="kb" id="kb-art_blue"><div class="plx"><img class="vid plx-bg" id="pb-art_blue" src="assets/art_blue.jpg" alt=""/><img class="vid plx-fg" id="pf-art_blue" src="assets/art_blue.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_iv"><div class="kb" id="kb-art_iv"><div class="plx"><img class="vid plx-bg" id="pb-art_iv" src="assets/art_iv.jpg" alt=""/><img class="vid plx-fg" id="pf-art_iv" src="assets/art_iv.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-art_2028"><div class="kb" id="kb-art_2028"><div class="plx"><img class="vid plx-bg" id="pb-art_2028" src="assets/art_2028.jpg" alt=""/><img class="vid plx-fg" id="pf-art_2028" src="assets/art_2028.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc framed" id="sh-art_delay"><div class="kb" id="kb-art_delay"><div class="frm frm-polaroid"><video id="v-art_delay" class="clip vid" data-start="38.32" data-duration="1.08" data-media-start="0" data-track-index="1" muted playsinline src="assets/art_delay.mp4"></video></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r3"><div class="kb" id="kb-r3"><video id="v-r3" class="clip vid" data-start="39.28" data-duration="0.82" data-media-start="0" data-track-index="2" muted playsinline src="assets/r3.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_creator"><div class="kb" id="kb-ypp_creator"><video id="v-ypp_creator" class="clip vid" data-start="39.98" data-duration="2.02" data-media-start="0" data-track-index="1" muted playsinline src="assets/ypp_creator.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_feb"><div class="kb" id="kb-ypp_feb"><video id="v-ypp_feb" class="clip vid" data-start="41.88" data-duration="2.16" data-media-start="0" data-track-index="2" muted playsinline src="assets/ypp_feb.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_money"><div class="kb" id="kb-ypp_money"><video id="v-ypp_money" class="clip vid" data-start="43.92" data-duration="1.38" data-media-start="0" data-track-index="1" muted playsinline src="assets/ypp_money.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_full"><div class="kb" id="kb-ypp_full"><video id="v-ypp_full" class="clip vid" data-start="45.18" data-duration="1.12" data-media-start="0" data-track-index="2" muted playsinline src="assets/ypp_full.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_studio"><div class="kb" id="kb-ypp_studio"><video id="v-ypp_studio" class="clip vid" data-start="46.18" data-duration="1.52" data-media-start="0" data-track-index="1" muted playsinline src="assets/ypp_studio.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc framed" id="sh-ypp_accept"><div class="kb" id="kb-ypp_accept"><div class="frm frm-polaroid"><video id="v-ypp_accept" class="clip vid" data-start="47.58" data-duration="1.3" data-media-start="0" data-track-index="2" muted playsinline src="assets/ypp_accept.mp4"></video></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_deadline"><div class="kb" id="kb-ypp_deadline"><div class="gslot" id="g-ypp_deadline"><img class="gbg" src="assets/gbg_deadline.jpg" alt=""/>
+<div class="gcard">
+ <div class="g-row"><span class="g-v">กด <b class="btn">ยอมรับ</b> ก่อน</span></div>
+ <div class="g-row gp" data-t="48.760"><span class="g-v"><em>31 ม.ค. 2027</em></span></div>
+ <div class="g-row gp small" data-t="49.210"><span class="g-v">มีผล 1 ก.พ. 2027</span></div>
+</div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_rumor"><div class="kb" id="kb-ypp_rumor"><video id="v-ypp_rumor" class="clip vid" data-start="50.04" data-duration="2.8" data-media-start="0" data-track-index="2" muted playsinline src="assets/ypp_rumor.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ypp_no"><div class="kb" id="kb-ypp_no"><video id="v-ypp_no" class="clip vid" data-start="52.72" data-duration="1.74" data-media-start="0" data-track-index="1" muted playsinline src="assets/ypp_no.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r2"><div class="kb" id="kb-r2"><div class="plx"><img class="vid plx-bg" id="pb-r2" src="assets/r2.jpg" alt=""/><img class="vid plx-fg" id="pf-r2" src="assets/r2.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_dark"><div class="kb" id="kb-ecl_dark"><div class="plx"><img class="vid plx-bg" id="pb-ecl_dark" src="assets/ecl_dark.jpg" alt=""/><img class="vid plx-fg" id="pf-ecl_dark" src="assets/ecl_dark.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_total"><div class="kb" id="kb-ecl_total"><div class="plx"><img class="vid plx-bg" id="pb-ecl_total" src="assets/ecl_total.jpg" alt=""/><img class="vid plx-fg" id="pf-ecl_total" src="assets/ecl_total.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_623"><div class="kb" id="kb-ecl_623"><video id="v-ecl_623" class="clip vid" data-start="58.66" data-duration="2.48" data-media-start="0" data-track-index="1" muted playsinline src="assets/ecl_623.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_egypt"><div class="kb" id="kb-ecl_egypt"><video id="v-ecl_egypt" class="clip vid" data-start="61.02" data-duration="0.96" data-media-start="0" data-track-index="2" muted playsinline src="assets/ecl_egypt.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_2114"><div class="kb" id="kb-ecl_2114"><div class="gslot" id="g-ecl_2114"><img class="gbg" src="assets/gbg_2114.jpg" alt=""/>
+<div class="gcard tl">
+ <div class="g-h">ครั้งหน้าที่นานกว่า</div>
+ <div class="tl-bar"><i class="tl-fill" data-a="61.860" data-b="63.640"></i></div>
+ <div class="tl-ends"><span>2027</span><span class="gp" data-t="63.640"><em>2114</em></span></div>
+</div></div></div><div class="vig"></div></div>
+  <div class="sc framed" id="sh-ecl_century"><div class="kb" id="kb-ecl_century"><div class="frm frm-polaroid"><video id="v-ecl_century" class="clip vid" data-start="64.6" data-duration="1.74" data-media-start="0" data-track-index="2" muted playsinline src="assets/ecl_century.mp4"></video></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_2009"><div class="kb" id="kb-ecl_2009"><div class="plx"><img class="vid plx-bg" id="pb-ecl_2009" src="assets/ecl_2009.jpg" alt=""/><img class="vid plx-fg" id="pf-ecl_2009" src="assets/ecl_2009.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_thai"><div class="kb" id="kb-ecl_thai"><video id="v-ecl_thai" class="clip vid" data-start="67.6" data-duration="2.02" data-media-start="0" data-track-index="2" muted playsinline src="assets/ecl_thai.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_partial"><div class="kb" id="kb-ecl_partial"><video id="v-ecl_partial" class="clip vid" data-start="69.5" data-duration="1.26" data-media-start="0" data-track-index="1" muted playsinline src="assets/ecl_partial.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_evening"><div class="kb" id="kb-ecl_evening"><video id="v-ecl_evening" class="clip vid" data-start="70.64" data-duration="2.28" data-media-start="0" data-track-index="2" muted playsinline src="assets/ecl_evening.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-ecl_fly"><div class="kb" id="kb-ecl_fly"><video id="v-ecl_fly" class="clip vid" data-start="72.8" data-duration="0.92" data-media-start="0" data-track-index="1" muted playsinline src="assets/ecl_fly.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-r1"><div class="kb" id="kb-r1"><video id="v-r1" class="clip vid" data-start="73.6" data-duration="1.24" data-media-start="0" data-track-index="2" muted playsinline src="assets/r1.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_all"><div class="kb" id="kb-heat_all"><video id="v-heat_all" class="clip vid" data-start="74.72" data-duration="0.9" data-media-start="0" data-track-index="1" muted playsinline src="assets/heat_all.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_nino"><div class="kb" id="kb-heat_nino"><video id="v-heat_nino" class="clip vid" data-start="75.5" data-duration="2.24" data-media-start="0" data-track-index="2" muted playsinline src="assets/heat_nino.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_noaa"><div class="kb" id="kb-heat_noaa"><video id="v-heat_noaa" class="clip vid" data-start="77.62" data-duration="1.24" data-media-start="0" data-track-index="1" muted playsinline src="assets/heat_noaa.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_warm"><div class="kb" id="kb-heat_warm"><div class="plx"><img class="vid plx-bg" id="pb-heat_warm" src="assets/heat_warm.jpg" alt=""/><img class="vid plx-fg" id="pf-heat_warm" src="assets/heat_warm.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 389px 486px at 50.0% 45.0%,#000 55%,transparent 100%);transform-origin:50.0% 45.0%"/></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_25"><div class="kb" id="kb-heat_25"><video id="v-heat_25" class="clip vid" data-start="79.4" data-duration="1.84" data-media-start="0" data-track-index="1" muted playsinline src="assets/heat_25.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_met"><div class="kb" id="kb-heat_met"><video id="v-heat_met" class="clip vid" data-start="81.12" data-duration="1.2" data-media-start="0" data-track-index="2" muted playsinline src="assets/heat_met.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_2027"><div class="kb" id="kb-heat_2027"><video id="v-heat_2027" class="clip vid" data-start="82.2" data-duration="2.42" data-media-start="0" data-track-index="1" muted playsinline src="assets/heat_2027.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_record"><div class="kb" id="kb-heat_record"><video id="v-heat_record" class="clip vid" data-start="84.5" data-duration="1.48" data-media-start="0" data-track-index="2" muted playsinline src="assets/heat_record.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_2024"><div class="kb" id="kb-heat_2024"><div class="gslot" id="g-heat_2024"><img class="gbg" src="assets/gbg_2024.jpg" alt=""/>
+<div class="gcard bars">
+ <div class="bar b24"><i class="bf" data-a="85.860" data-h="190"></i><span class="bl">2024<br/><small>ร้อนสุดตอนนี้</small></span></div>
+ <div class="bar b27"><i class="bf dash" data-a="86.420" data-h="240"></i><span class="bl"><em>2027</em><br/><small>คาดว่าแซง?</small></span></div>
+ <div class="g-note">คาดการณ์ · ไม่มีตัวเลข</div>
+</div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_forecast"><div class="kb" id="kb-heat_forecast"><video id="v-heat_forecast" class="clip vid" data-start="87.64" data-duration="2.14" data-media-start="0" data-track-index="2" muted playsinline src="assets/heat_forecast.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-heat_fan"><div class="kb" id="kb-heat_fan"><video id="v-heat_fan" class="clip vid" data-start="89.66" data-duration="1.84" data-media-start="0" data-track-index="1" muted playsinline src="assets/heat_fan.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-cta"><div class="kb" id="kb-cta"><div class="gslot" id="g-cta"><img class="gbg" src="assets/tile2.jpg" alt=""/><div class="tiles"><div class="tile gp" data-t="91.380"><img src="assets/tile1.jpg" alt=""/><b>1</b><span>ร้อน</span></div><div class="tile gp" data-t="91.440"><img src="assets/tile2.jpg" alt=""/><b>2</b><span>คราส</span></div><div class="tile gp" data-t="91.500"><img src="assets/tile3.jpg" alt=""/><b>3</b><span>YouTube</span></div><div class="tile gp" data-t="91.560"><img src="assets/tile4.jpg" alt=""/><b>4</b><span>Artemis</span></div><div class="tile gp" data-t="91.620"><img src="assets/tile5.jpg" alt=""/><b>5</b><span>เอเชียนคัพ</span></div></div></div></div><div class="vig"></div></div>
+  <div class="sc" id="sh-cta_type"><div class="kb" id="kb-cta_type"><video id="v-cta_type" class="clip vid" data-start="91.98" data-duration="1.1" data-media-start="0" data-track-index="1" muted playsinline src="assets/cta_type.mp4"></video></div><div class="vig"></div></div>
+  <div class="sc" id="sh-loop"><div class="kb" id="kb-loop"><video id="v-loop" class="clip vid" data-start="92.96" data-duration="0.94" data-media-start="0.06" data-track-index="2" muted playsinline src="assets/hook.mp4"></video></div><div class="vig"></div></div>
+</div>
+<!-- captions/title: motion blur off (review round 5: moving words left a doubled ghost "ไม่ได้ ไม่ได้", 15.4 s) -->
+<!-- EPISODE GRAPHICS: editor adds the episode's own layers here (charts, icons, cards); fill #g-<shot id> slots -->
+<div id="flash"></div>
+</div>
+</div>
+<div id="fxl" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="gbars"><i></i><i></i><i></i></div>
+<div id="edge"></div>
+<div class="stk sty-badge" id="fx0" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-rocket"/></svg></div></div>
+<div class="stk sty-tag" id="fx1" style="left:864px;top:960px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-smartphone"/></svg></div></div>
+<div class="stk sty-burst" id="fx2" style="left:864px;top:960px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-flame"/></svg></div></div>
+<div class="stk sty-badge" id="fx4" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-map-pin"/></svg></div></div>
+<div class="stk sty-tag" id="fx5" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></div></div>
+<div class="stk sty-burst" id="fx6" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></div></div>
+<div class="stk sty-badge" id="fx8" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-scale"/></svg></div></div>
+<div class="stk sty-tag" id="fx9" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-flag"/></svg></div></div>
+<div class="stk sty-burst" id="fx11" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-zap"/></svg></div></div>
+<div class="stk sty-badge" id="fx12" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></div></div>
+<div class="fdim" id="fx14" style="background:radial-gradient(circle at 540px 730px,rgba(0,0,0,0) 273px,rgba(0,0,0,.58) 494px)"></div>
+<svg class="fring" id="fr14" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="730" r="260" pathLength="100"/></svg>
+<div class="fdim" id="fx15" style="background:radial-gradient(circle at 594px 960px,rgba(0,0,0,0) 242px,rgba(0,0,0,.58) 437px)"></div>
+<svg class="fring" id="fr15" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="594" cy="960" r="230" pathLength="100"/></svg>
+<div class="stk sty-tag" id="fx16" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-circle-x"/></svg></div></div>
+<div class="fdim" id="fx17" style="background:radial-gradient(circle at 540px 730px,rgba(0,0,0,0) 346px,rgba(0,0,0,.58) 627px)"></div>
+<svg class="fring" id="fr17" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="730" r="330" pathLength="100"/></svg>
+<div class="stk sty-burst" id="fx18" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-globe"/></svg></div></div>
+<div class="stk sty-badge" id="fx19" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-clock"/></svg></div></div>
+<div class="fdim" id="fx20" style="background:radial-gradient(circle at 778px 634px,rgba(0,0,0,0) 168px,rgba(0,0,0,.58) 304px)"></div>
+<svg class="fring" id="fr20" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="778" cy="634" r="160" pathLength="100"/></svg>
+<div class="fdim" id="fx21" style="background:radial-gradient(circle at 540px 730px,rgba(0,0,0,0) 315px,rgba(0,0,0,.58) 570px)"></div>
+<svg class="fring" id="fr21" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="730" r="300" pathLength="100"/></svg>
+<div class="fdim" id="fx22" style="background:radial-gradient(circle at 907px 960px,rgba(0,0,0,0) 210px,rgba(0,0,0,.58) 380px)"></div>
+<svg class="fring" id="fr22" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="907" cy="960" r="200" pathLength="100"/></svg>
+<div class="fdim" id="fx23" style="background:radial-gradient(circle at 540px 864px,rgba(0,0,0,0) 315px,rgba(0,0,0,.58) 570px)"></div>
+<svg class="fring" id="fr23" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="864" r="300" pathLength="100"/></svg>
+<div class="fdim" id="fx24" style="background:radial-gradient(circle at 540px 864px,rgba(0,0,0,0) 315px,rgba(0,0,0,.58) 570px)"></div>
+<svg class="fring" id="fr24" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="864" r="300" pathLength="100"/></svg>
+<div class="fdim" id="fx25" style="background:radial-gradient(circle at 540px 806px,rgba(0,0,0,0) 273px,rgba(0,0,0,.58) 494px)"></div>
+<svg class="fring" id="fr25" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="806" r="260" pathLength="100"/></svg>
+<div class="stk sty-tag" id="fx26" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-hourglass"/></svg></div></div>
+<div class="stk sty-burst" id="fx28" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-video"/></svg></div></div>
+<div class="stk sty-badge" id="fx29" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-smartphone"/></svg></div></div>
+<div class="stk sty-tag" id="fx30" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-banknote"/></svg></div></div>
+<div class="stk sty-burst" id="fx31" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-coins"/></svg></div></div>
+<div class="stk sty-badge" id="fx32" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-chart-bar"/></svg></div></div>
+<div class="stk sty-tag" id="fx33" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-circle-check"/></svg></div></div>
+<div class="stk sty-burst" id="fx35" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-circle-help"/></svg></div></div>
+<div class="stk sty-badge" id="fx37" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-x"/></svg></div></div>
+<div class="fdim" id="fx39" style="background:radial-gradient(circle at 540px 691px,rgba(0,0,0,0) 273px,rgba(0,0,0,.58) 494px)"></div>
+<svg class="fring" id="fr39" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="691" r="260" pathLength="100"/></svg>
+<div class="stk sty-tag" id="fx40" style="left:842px;top:806px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-moon"/></svg></div></div>
+<div class="fdim" id="fx41" style="background:radial-gradient(circle at 540px 864px,rgba(0,0,0,0) 273px,rgba(0,0,0,.58) 494px)"></div>
+<svg class="fring" id="fr41" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="864" r="260" pathLength="100"/></svg>
+<div class="fdim" id="fx42" style="background:radial-gradient(circle at 540px 768px,rgba(0,0,0,0) 315px,rgba(0,0,0,.58) 570px)"></div>
+<svg class="fring" id="fr42" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="768" r="300" pathLength="100"/></svg>
+<div class="stk sty-burst" id="fx43" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-map-pin"/></svg></div></div>
+<div class="stk sty-badge" id="fx45" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-triangle-alert"/></svg></div></div>
+<div class="fdim" id="fx46" style="background:radial-gradient(circle at 540px 730px,rgba(0,0,0,0) 273px,rgba(0,0,0,.58) 494px)"></div>
+<svg class="fring" id="fr46" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="540" cy="730" r="260" pathLength="100"/></svg>
+<div class="stk sty-tag" id="fx47" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-map-pin"/></svg></div></div>
+<div class="stk sty-burst" id="fx48" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-eye"/></svg></div></div>
+<div class="stk sty-badge" id="fx49" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-clock"/></svg></div></div>
+<div class="stk sty-tag" id="fx50" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg></div></div>
+<div class="stk sty-burst" id="fx52" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-sun"/></svg></div></div>
+<div class="stk sty-badge" id="fx53" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-droplets"/></svg></div></div>
+<div class="stk sty-tag" id="fx54" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-droplets"/></svg></div></div>
+<div class="fdim" id="fx55" style="background:radial-gradient(circle at 594px 691px,rgba(0,0,0,0) 231px,rgba(0,0,0,.58) 418px)"></div>
+<svg class="fring" id="fr55" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="594" cy="691" r="220" pathLength="100"/></svg>
+<div class="stk sty-burst" id="fx56" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-thermometer"/></svg></div></div>
+<div class="stk sty-badge" id="fx57" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-landmark"/></svg></div></div>
+<div class="stk sty-tag" id="fx58" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-flame"/></svg></div></div>
+<div class="stk sty-burst" id="fx59" style="left:842px;top:864px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-flame"/></svg></div></div>
+<div class="stk sty-badge" id="fx61" style="left:238px;top:845px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-cloud"/></svg></div></div>
+<div class="stk sty-tag" id="fx62" style="left:821px;top:518px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-zap"/></svg></div></div>
+<div class="stk sty-burst" id="fx63" style="left:259px;top:538px"><div class="stk-badge"><svg viewBox="0 0 24 24"><use href="#ic-message-circle"/></svg></div></div>
+</div>
+<div id="epl" data-motion-blur="off">
+<div class="it say k-say" data-a="2.73" data-b="4.26">ข้อ <em>1</em> อาจโดนทุกคน</div>
+<div class="it src" data-a="4.26" data-b="12.3">ที่มา: AFC</div>
+<div class="it chip cert c-pink" data-a="4.26" data-b="14.76">อาจเลื่อน</div>
+<div class="it chip rank" data-a="4.26" data-b="20.46">#5 เอเชียนคัพ</div>
+<div class="it rankcard" data-a="4.29" data-b="4.88"><div class="rk-n">#5</div><div class="rk-t">เอเชียนคัพ 2027</div></div>
+<div class="it say k-say" data-a="4.93" data-b="5.84">ซาอุดีอาระเบีย</div>
+<div class="it say k-stamp" data-a="5.96" data-b="6.92">เลื่อน!</div>
+<div class="it say k-say" data-a="6.97" data-b="8.28">เดิม 7 ม.ค.–5 ก.พ. 2027</div>
+<div class="it src" data-a="12.3" data-b="13.66">ที่มา: AFC (รอ FIFA อนุมัติ)</div>
+<div class="it say k-stamp" data-a="12.42" data-b="13.66">รอ FIFA อนุมัติ</div>
+<div class="it src" data-a="13.66" data-b="20.46">ที่มา: AFC</div>
+<div class="it say k-say" data-a="13.71" data-b="14.76">ไทย</div>
+<div class="it chip cert c-white" data-a="14.76" data-b="17.12">ยืนยันแล้ว</div>
+<div class="it chip cert c-pink" data-a="17.12" data-b="20.46">อาจเลื่อน</div>
+<div class="it say k-say" data-a="18.11" data-b="20.46">ที่ 3 ดีๆ มีลุ้น <em>รอบ 16 ทีม</em></div>
+<div class="it chip cert c-pink" data-a="20.46" data-b="26.94">อาจเลื่อน</div>
+<div class="it src" data-a="20.46" data-b="30.9">ที่มา: NASA</div>
+<div class="it chip rank" data-a="20.46" data-b="39.28">#4 Artemis III</div>
+<div class="it rankcard" data-a="20.49" data-b="21.98"><div class="rk-n">#4</div><div class="rk-t">Artemis III</div></div>
+<div class="it say k-say" data-a="22.03" data-b="24.26">ภารกิจ NASA</div>
+<div class="it say k-say" data-a="24.31" data-b="25.12">คนคิดว่า: <em>ลงดวงจันทร์?</em></div>
+<div class="it say k-stamp" data-a="25.24" data-b="26.94">ไม่ใช่!</div>
+<div class="it chip cert c-white" data-a="26.94" data-b="28.04">ยืนยันแล้ว</div>
+<div class="it say k-say" data-a="26.99" data-b="28.04">ลูกเรือ <em>4</em> คน</div>
+<div class="it chip cert c-pink" data-a="28.04" data-b="39.28">อาจเลื่อน</div>
+<div class="it say k-say" data-a="28.09" data-b="29.58">บินวนรอบโลก</div>
+<div class="it say k-say" data-a="29.63" data-b="30.9"><em>~14 วัน</em> (ตามแผน)</div>
+<div class="it src" data-a="30.9" data-b="32.0">ภาพ: NASA/SpaceX · ที่มา: NASA</div>
+<div class="it say k-say" data-a="30.95" data-b="32.0">ซ้อมต่อยาน <em>Orion</em></div>
+<div class="it src" data-a="32.0" data-b="32.66">ภาพ: NASA · ที่มา: NASA</div>
+<div class="it src" data-a="32.66" data-b="33.3">ภาพ: NASA (SpaceX Starship HLS)</div>
+<div class="it say k-say" data-a="32.71" data-b="33.3">SpaceX <em>Starship</em></div>
+<div class="it src" data-a="33.3" data-b="34.98">ภาพ: NASA (Blue Origin Blue Moon)</div>
+<div class="it say k-say" data-a="33.35" data-b="34.98">Blue Origin <em>Blue Moon</em></div>
+<div class="it src" data-a="34.98" data-b="39.28">ที่มา: NASA</div>
+<div class="it say k-say" data-a="35.03" data-b="35.66">Artemis IV</div>
+<div class="it say k-say" data-a="35.71" data-b="38.32"><em>2028</em> = ลงจริง</div>
+<div class="it say k-stamp" data-a="38.44" data-b="39.28">ยังไม่มีวันปล่อย = อาจเลื่อน</div>
+<div class="it chip cert c-white" data-a="39.28" data-b="50.04">ยืนยันแล้ว</div>
+<div class="it src" data-a="39.28" data-b="52.72">ที่มา: YouTube Help</div>
+<div class="it chip rank" data-a="39.28" data-b="54.34">#3 YouTube</div>
+<div class="it rankcard" data-a="39.31" data-b="39.98"><div class="rk-n">#3</div><div class="rk-t">YouTube YPP</div></div>
+<div class="it say k-say" data-a="40.03" data-b="41.88">สายทำช่อง</div>
+<div class="it say k-say" data-a="41.93" data-b="43.92"><em>1 ก.พ. 2027</em></div>
+<div class="it say k-say" data-a="43.97" data-b="45.18">หาเงินจากช่อง</div>
+<div class="it say k-say" data-a="46.23" data-b="47.58">YouTube Studio</div>
+<div class="it say k-btn" data-a="47.63" data-b="48.76">[ ยอมรับ ]</div>
+<div class="it chip cert c-pink" data-a="50.04" data-b="52.72">ข่าวลือ · ยังไม่ยืนยัน</div>
+<div class="it say k-stamp" data-a="50.16" data-b="52.72">ข่าวลือ: 8,000 ชม.?</div>
+<div class="it chip cert c-pink" data-a="52.72" data-b="54.34">ไม่พบในหน้าทางการ</div>
+<div class="it src" data-a="52.72" data-b="54.34">เช็ก YouTube Help · 3 ธ.ค. 2026</div>
+<div class="it say k-say" data-a="52.77" data-b="54.34">หน้าทางการ <em>ยังไม่มี</em></div>
+<div class="it src" data-a="54.34" data-b="66.22">ที่มา: NASA</div>
+<div class="it chip cert c-white" data-a="54.34" data-b="73.6">ยืนยันแล้ว</div>
+<div class="it chip rank" data-a="54.34" data-b="73.6">#2 สุริยุปราคา</div>
+<div class="it rankcard" data-a="54.37" data-b="55.92"><div class="rk-n">#2</div><div class="rk-t">สุริยุปราคา 2 ส.ค. 2027</div></div>
+<div class="it say k-say" data-a="55.97" data-b="57.1">ฟ้ามืดกลางวัน</div>
+<div class="it say k-num ctr623" data-a="58.68" data-b="61.02"><b id="c623">0 นาที 00 วิ</b></div>
+<div class="it say k-say" data-a="61.07" data-b="61.86">อียิปต์</div>
+<div class="it say k-cross" data-a="64.65" data-b="66.22">ยาวสุดในศตวรรษ</div>
+<div class="it src" data-a="66.22" data-b="67.6">ที่มา: NASA (Espenak)</div>
+<div class="it say k-say" data-a="66.27" data-b="67.6">2009: <em>6 นาที 39 วิ</em></div>
+<div class="it src" data-a="67.6" data-b="73.6">ที่มา: timeanddate</div>
+<div class="it say k-say" data-a="67.65" data-b="69.5">ไทยไม่อยู่ในแนวเต็มดวง</div>
+<div class="it say k-say" data-a="69.55" data-b="70.64">เห็นแค่เสี้ยว</div>
+<div class="it say k-say" data-a="70.69" data-b="72.8">กทม. สูงสุด <em>~18:26 น.</em></div>
+<div class="it say k-say" data-a="72.85" data-b="73.6">บินไปดูเอง</div>
+<div class="it src" data-a="73.6" data-b="75.5">ที่มา: NOAA, Met Office</div>
+<div class="it chip cert c-yellow" data-a="73.6" data-b="77.62">คาดการณ์</div>
+<div class="it chip rank" data-a="73.6" data-b="91.38">#1 ร้อนสุด?</div>
+<div class="it rankcard" data-a="73.63" data-b="74.72"><div class="rk-n">#1</div><div class="rk-t">2027 อาจร้อนสุด</div></div>
+<div class="it say k-stamp" data-a="74.84" data-b="75.5">โดนทุกคน</div>
+<div class="it src" data-a="75.5" data-b="78.74">ที่มา: NOAA</div>
+<div class="it say k-say" data-a="75.55" data-b="77.62">เอลนีโญแรงมาก</div>
+<div class="it chip cert c-white" data-a="77.62" data-b="81.12">ค่าวัดจริง</div>
+<div class="it say k-say" data-a="77.67" data-b="78.74">กลางแปซิฟิก</div>
+<div class="it src" data-a="78.74" data-b="81.12">ที่มา: NOAA 12 พ.ย. 2026</div>
+<div class="it say k-num" data-a="79.45" data-b="81.12"><em>+2.5°C</em></div>
+<div class="it chip cert c-yellow" data-a="81.12" data-b="91.38">คาดการณ์</div>
+<div class="it src" data-a="81.12" data-b="91.38">ที่มา: Met Office</div>
+<div class="it say k-say" data-a="81.17" data-b="82.2">Met Office (อังกฤษ)</div>
+<div class="it say k-num" data-a="82.25" data-b="84.5"><em>2027</em></div>
+<div class="it say k-say" data-a="84.55" data-b="85.86">ร้อนสุดเท่าที่เคยวัด?</div>
+<div class="it say k-stamp" data-a="87.76" data-b="89.66">คาดการณ์ ≠ เกิดจริง</div>
+<div class="it say k-say" data-a="89.71" data-b="91.38">ตุนพัดลม</div>
+<div class="it say k-say" data-a="92.03" data-b="92.96">ข้อไหนอยากเห็นสุด?</div>
+<div class="it say k-stamp" data-a="93.08" data-b="93.919">พิมพ์เลขมา!</div>
+</div>
+<div id="tshade"></div>
+<div id="title" data-motion-blur="off">
+<div class="tl" style="font-size:117px">5 เรื่องปี <em>2027</em></div>
+<div class="tl" style="font-size:110px">ที่ต้องรู้ก่อนเพื่อน</div>
+</div>
+<div id="caps" data-motion-blur="off">
+  <div id="c0" class="clip cap" data-start="0.04" data-duration="1.16" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="0.04">ปีหน้า</i> <i class="w hit" data-t="0.54"><em>2027</em></i></span></div>
+  <div id="c1" class="clip cap" data-start="1.2" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="1.2">มี</i> <i class="w hit" data-t="1.34"><em>ห้าเรื่อง</em></i></span></div>
+  <div id="c2" class="clip cap" data-start="1.7" data-duration="0.92" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="1.7">ที่ต้องรู้</i> <i class="w" data-t="2.04">ก่อนเพื่อน</i></span></div>
+  <div id="c3" class="clip cap" data-start="2.62" data-duration="0.8" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="2.62">แล้ว</i> <i class="w hit" data-t="2.76"><em>ข้อหนึ่ง</em></i> <i class="w" data-t="3.0">เนี่ย</i></span></div>
+  <div id="c4" class="clip cap" data-start="3.42" data-duration="0.92" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="3.42">อาจโดน</i> <i class="w hit" data-t="3.7"><em>กันทุกคน</em></i></span></div>
+  <div id="c5" class="clip cap" data-start="4.34" data-duration="0.62" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="4.34">อันดับ</i> <i class="w hit" data-t="4.62"><em>ห้า</em></i></span></div>
+  <div id="c6" class="clip cap" data-start="4.96" data-duration="0.96" data-track-index="20"><span style="font-size:80px"><i class="w hit" data-t="4.96"><em>เอเชียนคัพ</em></i> <i class="w" data-t="5.42">ที่ซาอุ</i></span></div>
+  <div id="c7" class="clip cap" data-start="5.92" data-duration="1.08" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="5.92">โดน</i><i class="w hit" data-t="6.08"><em>เลื่อน</em></i> <i class="w" data-t="6.26">ไปเกือบปี</i></span></div>
+  <div id="c8" class="clip cap" data-start="7.0" data-duration="0.96" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="7.0">จากเดิม</i> <i class="w" data-t="7.32">เริ่มมกรา</i></span></div>
+  <div id="c9" class="clip cap" data-start="7.96" data-duration="1.44" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="7.96">กลายเป็น</i> <i class="w hit" data-t="8.36"><em>23</em></i> <i class="w" data-t="8.7">ธันวา</i></span></div>
+  <div id="c10" class="clip cap" data-start="9.4" data-duration="0.64" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="9.4">ลากยาว</i> <i class="w" data-t="9.74">ไปจบ</i></span></div>
+  <div id="c11" class="clip cap" data-start="10.04" data-duration="1.54" data-track-index="20"><span style="font-size:88px"><i class="w hit" data-t="10.04"><em>21</em></i> <i class="w" data-t="10.4">มกรา</i> <i class="w" data-t="10.74">ปีถัดไป</i></span></div>
+  <div id="c12" class="clip cap" data-start="11.58" data-duration="0.94" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="11.58">แต่ตอนนี้</i> <i class="w" data-t="12.16">ยังต้องรอ</i></span></div>
+  <div id="c13" class="clip cap" data-start="12.52" data-duration="1.22" data-track-index="20"><span style="font-size:80px"><i class="w hit" data-t="12.52"><em>FIFA</em></i> <i class="w" data-t="12.82">อนุมัติก่อนนะ</i></span></div>
+  <div id="c14" class="clip cap" data-start="13.74" data-duration="1.1" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="13.74">ส่วน</i><i class="w hit" data-t="13.88"><em>ไทย</em></i> <i class="w" data-t="14.3">ตกกลุ่มเดียวกับ</i></span></div>
+  <div id="c15" class="clip cap" data-start="14.84" data-duration="0.8" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="14.84"><em>ญี่ปุ่น</em></i> <i class="w" data-t="15.28">กาตาร์</i></span></div>
+  <div id="c16" class="clip cap" data-start="15.64" data-duration="1.12" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="15.64">แล้วก็</i> <i class="w hit" data-t="15.86"><em>อินโดนีเซีย</em></i></span></div>
+  <div id="c17" class="clip cap" data-start="16.76" data-duration="1.22" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="16.76">บอกเลย</i> <i class="w" data-t="17.2">กลุ่มนี้</i><i class="w hit" data-t="17.46"><em>เหนื่อย</em></i></span></div>
+  <div id="c18" class="clip cap" data-start="17.98" data-duration="0.92" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="17.98">แต่ถ้าได้</i> <i class="w hit" data-t="18.26"><em>ที่สาม</em></i> <i class="w" data-t="18.54">ดีๆ</i></span></div>
+  <div id="c19" class="clip cap" data-start="18.9" data-duration="0.4" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="18.9">ก็ยังมีลุ้น</i></span></div>
+  <div id="c20" class="clip cap" data-start="19.3" data-duration="1.24" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="19.3">เข้ารอบ <em>16</em> ทีม</i></span></div>
+  <div id="c21" class="clip cap" data-start="20.54" data-duration="0.58" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="20.54">อันดับ</i> <i class="w hit" data-t="20.82"><em>สี่</em></i></span></div>
+  <div id="c22" class="clip cap" data-start="21.12" data-duration="0.94" data-track-index="20"><span style="font-size:88px"><i class="w hit" data-t="21.12"><em>Artemis III</em></i></span></div>
+  <div id="c23" class="clip cap" data-start="22.06" data-duration="0.82" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="22.06">ภารกิจของ <em>NASA</em></i></span></div>
+  <div id="c24" class="clip cap" data-start="22.88" data-duration="0.8" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="22.88">ที่หลายคน</i> <i class="w" data-t="23.26">คิดว่า</i></span></div>
+  <div id="c25" class="clip cap" data-start="23.68" data-duration="0.66" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="23.68">จะพาคน</i> <i class="w" data-t="24.12">กลับไป</i></span></div>
+  <div id="c26" class="clip cap" data-start="24.34" data-duration="0.86" data-track-index="20"><span style="font-size:80px"><i class="w hit" data-t="24.34"><em>เหยียบ</em></i> <i class="w" data-t="24.5">ดวงจันทร์</i></span></div>
+  <div id="c27" class="clip cap" data-start="25.2" data-duration="0.8" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="25.2">แต่</i><i class="w hit" data-t="25.26"><em>ไม่ใช่</em></i></span></div>
+  <div id="c28" class="clip cap" data-start="26.0" data-duration="1.02" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="26.0">รอบนี้</i> <i class="w hit" data-t="26.24"><em>ไม่ลง</em></i> <i class="w" data-t="26.5">ดวงจันทร์</i></span></div>
+  <div id="c29" class="clip cap" data-start="27.02" data-duration="1.0" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="27.02">นักบินอวกาศ <em>4</em> คน</i></span></div>
+  <div id="c30" class="clip cap" data-start="28.02" data-duration="0.62" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="28.02">จะบิน</i> <i class="w" data-t="28.28">วนๆ</i></span></div>
+  <div id="c31" class="clip cap" data-start="28.64" data-duration="0.86" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="28.64">รอบโลก</i> <i class="w" data-t="29.12">ตามแผน</i></span></div>
+  <div id="c32" class="clip cap" data-start="29.5" data-duration="0.96" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="29.5">ราว <em>14</em> วัน</i></span></div>
+  <div id="c33" class="clip cap" data-start="30.46" data-duration="1.18" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="30.46">เพื่อซ้อม เอายาน <em>Orion</em></i></span></div>
+  <div id="c34" class="clip cap" data-start="31.64" data-duration="0.44" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="31.64">ไปต่อกับ</i></span></div>
+  <div id="c35" class="clip cap" data-start="32.08" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="32.08">ยานลงจอด</i></span></div>
+  <div id="c36" class="clip cap" data-start="32.58" data-duration="0.7" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="32.58">ของ</i> <i class="w hit" data-t="32.74"><em>SpaceX</em></i></span></div>
+  <div id="c37" class="clip cap" data-start="33.28" data-duration="1.04" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="33.28">กับ <em>Blue Origin</em></i></span></div>
+  <div id="c38" class="clip cap" data-start="34.32" data-duration="0.6" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="34.32">ส่วน</i><i class="w hit" data-t="34.44"><em>ลงจริง</em></i></span></div>
+  <div id="c39" class="clip cap" data-start="34.92" data-duration="0.82" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="34.92">ต้องรอ <em>Artemis IV</em></i></span></div>
+  <div id="c40" class="clip cap" data-start="35.74" data-duration="0.96" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="35.74">ปี</i> <i class="w hit" data-t="35.98"><em>2028</em></i></span></div>
+  <div id="c41" class="clip cap" data-start="36.7" data-duration="0.48" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="36.7">แล้ว <em>NASA</em></i></span></div>
+  <div id="c42" class="clip cap" data-start="37.18" data-duration="0.4" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="37.18">ยังไม่บอก</i></span></div>
+  <div id="c43" class="clip cap" data-start="37.58" data-duration="0.68" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="37.58">วันปล่อยเป๊ะๆ</i></span></div>
+  <div id="c44" class="clip cap" data-start="38.26" data-duration="1.1" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="38.26">เลยมีสิทธิ์ <em>เลื่อน</em> ได้อีก</i></span></div>
+  <div id="c45" class="clip cap" data-start="39.36" data-duration="0.7" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="39.36">อันดับ</i> <i class="w hit" data-t="39.62"><em>สาม</em></i></span></div>
+  <div id="c46" class="clip cap" data-start="40.06" data-duration="1.24" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="40.06">สายทำช่อง</i> <i class="w" data-t="40.54">ฟังดีๆ</i></span></div>
+  <div id="c47" class="clip cap" data-start="41.3" data-duration="0.66" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="41.3"><em>1</em> กุมภา</i></span></div>
+  <div id="c48" class="clip cap" data-start="41.96" data-duration="0.66" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="41.96"><em>YouTube</em> จะอัปเดต</i></span></div>
+  <div id="c49" class="clip cap" data-start="42.62" data-duration="1.08" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="42.62">เงื่อนไข โปรแกรมพาร์ทเนอร์</i></span></div>
+  <div id="c50" class="clip cap" data-start="43.7" data-duration="1.26" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="43.7">ที่เอาไว้ <em>หาเงิน</em> จากช่อง</i></span></div>
+  <div id="c51" class="clip cap" data-start="44.96" data-duration="0.4" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="44.96">ใครอยากได้</i></span></div>
+  <div id="c52" class="clip cap" data-start="45.36" data-duration="0.8" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="45.36"><em>เงินเต็มๆ</em></i> <i class="w" data-t="45.86">ต่อ</i></span></div>
+  <div id="c53" class="clip cap" data-start="46.16" data-duration="1.36" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="46.16">ต้องเข้า <em>YouTube Studio</em></i></span></div>
+  <div id="c54" class="clip cap" data-start="47.52" data-duration="0.58" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="47.52">ไปกด</i><i class="w hit" data-t="47.82"><em>ยอมรับ</em></i></span></div>
+  <div id="c55" class="clip cap" data-start="48.1" data-duration="0.56" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="48.1">เงื่อนไขใหม่</i></span></div>
+  <div id="c56" class="clip cap" data-start="48.66" data-duration="1.28" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="48.66">ก่อน</i> <i class="w hit" data-t="48.84"><em>31</em></i> <i class="w" data-t="49.22">มกรา</i></span></div>
+  <div id="c57" class="clip cap" data-start="49.94" data-duration="0.58" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="49.94">ส่วน</i><i class="w hit" data-t="50.12"><em>ข่าวลือ</em></i><i class="w" data-t="50.44">ว่า</i></span></div>
+  <div id="c58" class="clip cap" data-start="50.52" data-duration="0.54" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="50.52">เกณฑ์จะขึ้นเป็น</i></span></div>
+  <div id="c59" class="clip cap" data-start="51.06" data-duration="0.84" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="51.06"><em>8,000</em> ชั่วโมง</i></span></div>
+  <div id="c60" class="clip cap" data-start="51.9" data-duration="0.64" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="51.9">ในหน้าทางการ</i></span></div>
+  <div id="c61" class="clip cap" data-start="52.54" data-duration="0.9" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="52.54">ตอนนี้ <em>ยังไม่มี</em> นะ</i></span></div>
+  <div id="c62" class="clip cap" data-start="53.44" data-duration="0.98" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="53.44">อย่าเพิ่ง</i> <i class="w" data-t="53.7">แชร์ต่อ</i></span></div>
+  <div id="c63" class="clip cap" data-start="54.42" data-duration="0.72" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="54.42">อันดับ</i> <i class="w hit" data-t="54.7"><em>สอง</em></i></span></div>
+  <div id="c64" class="clip cap" data-start="55.14" data-duration="0.86" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="55.14"><em>2</em> สิงหา</i></span></div>
+  <div id="c65" class="clip cap" data-start="56.0" data-duration="1.18" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="56.0">ฟ้าจะ</i><i class="w hit" data-t="56.28"><em>มืด</em></i> <i class="w" data-t="56.42">กลางวัน</i></span></div>
+  <div id="c66" class="clip cap" data-start="57.18" data-duration="0.68" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="57.18"><em>สุริยุปราคา</em></i></span></div>
+  <div id="c67" class="clip cap" data-start="57.86" data-duration="0.4" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="57.86">เต็มดวง</i></span></div>
+  <div id="c68" class="clip cap" data-start="58.26" data-duration="0.48" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="58.26">นานสุดถึง</i></span></div>
+  <div id="c69" class="clip cap" data-start="58.74" data-duration="1.72" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="58.74"><em>6</em> นาที <em>23</em> วินาที</i></span></div>
+  <div id="c70" class="clip cap" data-start="60.46" data-duration="0.56" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="60.46">จุดที่นานสุด</i></span></div>
+  <div id="c71" class="clip cap" data-start="61.02" data-duration="0.72" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="61.02">อยู่แถว</i> <i class="w hit" data-t="61.3"><em>อียิปต์</em></i></span></div>
+  <div id="c72" class="clip cap" data-start="61.74" data-duration="0.46" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="61.74">แล้วจะไม่มี</i></span></div>
+  <div id="c73" class="clip cap" data-start="62.2" data-duration="0.76" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="62.2">ครั้งไหน</i> <i class="w" data-t="62.56">นานกว่านี้</i></span></div>
+  <div id="c74" class="clip cap" data-start="62.96" data-duration="1.639" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="62.96">ไปจนถึงปี</i> <i class="w hit" data-t="63.64"><em>2114</em></i></span></div>
+  <div id="c75" class="clip cap" data-start="64.599" data-duration="0.541" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="64.599">แต่อย่าไป เรียกว่า</i></span></div>
+  <div id="c76" class="clip cap" data-start="65.14" data-duration="1.0" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="65.14"><em>ยาวสุด</em> ในศตวรรษนะ</i></span></div>
+  <div id="c77" class="clip cap" data-start="66.14" data-duration="0.78" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="66.14">เพราะปี</i> <i class="w hit" data-t="66.44"><em>2009</em></i></span></div>
+  <div id="c78" class="clip cap" data-start="66.92" data-duration="0.76" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="66.92">ยาวกว่า</i></span></div>
+  <div id="c79" class="clip cap" data-start="67.68" data-duration="0.54" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="67.68">ส่วน</i><i class="w hit" data-t="67.8"><em>ไทย</em></i></span></div>
+  <div id="c80" class="clip cap" data-start="68.22" data-duration="0.48" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="68.22">ไม่อยู่ในแนว</i></span></div>
+  <div id="c81" class="clip cap" data-start="68.7" data-duration="0.54" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="68.7">เต็มดวง</i></span></div>
+  <div id="c82" class="clip cap" data-start="69.24" data-duration="1.48" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="69.24">กรุงเทพ เห็นแค่<em>เสี้ยว</em> เดียว</i></span></div>
+  <div id="c83" class="clip cap" data-start="70.72" data-duration="0.6" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="70.72">ช่วง</i> <i class="w hit" data-t="70.86"><em>หกโมงครึ่ง</em></i></span></div>
+  <div id="c84" class="clip cap" data-start="71.32" data-duration="0.9" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="71.32">เย็น ใครอยากเห็น</i></span></div>
+  <div id="c85" class="clip cap" data-start="72.22" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="72.22">มืดจริง</i></span></div>
+  <div id="c86" class="clip cap" data-start="72.72" data-duration="0.96" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="72.72">ต้อง</i><i class="w hit" data-t="72.88"><em>บินไปเอง</em></i></span></div>
+  <div id="c87" class="clip cap" data-start="73.68" data-duration="0.68" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="73.68">อันดับ</i> <i class="w hit" data-t="73.92"><em>หนึ่ง</em></i></span></div>
+  <div id="c88" class="clip cap" data-start="74.36" data-duration="0.44" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="74.36">อันนี้แหละ</i></span></div>
+  <div id="c89" class="clip cap" data-start="74.8" data-duration="0.78" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="74.8"><em>โดนทุกคน</em></i></span></div>
+  <div id="c90" class="clip cap" data-start="75.58" data-duration="0.42" data-track-index="20"><span style="font-size:96px"><i class="w hit" data-t="75.58"><em>เอลนีโญ</em></i></span></div>
+  <div id="c91" class="clip cap" data-start="76.0" data-duration="1.1" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="76.0">ตอนนี้แรงมาก</i></span></div>
+  <div id="c92" class="clip cap" data-start="77.1" data-duration="0.96" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="77.1"><em>NOAA</em> วัดน้ำทะเล</i></span></div>
+  <div id="c93" class="clip cap" data-start="78.06" data-duration="0.76" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="78.06">กลางแปซิฟิก</i></span></div>
+  <div id="c94" class="clip cap" data-start="78.82" data-duration="0.66" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="78.82">อุ่นกว่าปกติ</i></span></div>
+  <div id="c95" class="clip cap" data-start="79.48" data-duration="1.16" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="79.48"><em>2.5</em> องศา</i></span></div>
+  <div id="c96" class="clip cap" data-start="80.64" data-duration="0.56" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="80.64">แล้ว <em>Met Office</em></i></span></div>
+  <div id="c97" class="clip cap" data-start="81.2" data-duration="1.08" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="81.2">ของอังกฤษ ก็คาดว่า</i></span></div>
+  <div id="c98" class="clip cap" data-start="82.28" data-duration="0.96" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="82.28">ปี</i> <i class="w hit" data-t="82.54"><em>2027</em></i></span></div>
+  <div id="c99" class="clip cap" data-start="83.24" data-duration="1.12" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="83.24">มีโอกาส</i> <i class="w hit" data-t="83.66"><em>สูงมาก</em></i></span></div>
+  <div id="c100" class="clip cap" data-start="84.36" data-duration="0.64" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="84.36">ที่จะ</i><i class="w hit" data-t="84.58"><em>ร้อนที่สุด</em></i></span></div>
+  <div id="c101" class="clip cap" data-start="85.0" data-duration="0.94" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="85.0">เท่าที่เคย</i> <i class="w" data-t="85.44">วัดมา</i></span></div>
+  <div id="c102" class="clip cap" data-start="85.94" data-duration="1.36" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="85.94">แซงปี</i> <i class="w hit" data-t="86.42"><em>2024</em></i></span></div>
+  <div id="c103" class="clip cap" data-start="87.3" data-duration="0.42" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="87.3">ย้ำนะ</i></span></div>
+  <div id="c104" class="clip cap" data-start="87.72" data-duration="0.96" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="87.72">อันนี้คือ</i><i class="w hit" data-t="88.06"><em>คาดการณ์</em></i></span></div>
+  <div id="c105" class="clip cap" data-start="88.68" data-duration="0.92" data-track-index="20"><span style="font-size:88px"><i class="w" data-t="88.68">ยังไม่</i> <i class="w" data-t="88.88">เกิดจริง</i></span></div>
+  <div id="c106" class="clip cap" data-start="89.6" data-duration="0.5" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="89.6">แต่ตุน</i><i class="w hit" data-t="89.88"><em>พัดลม</em></i></span></div>
+  <div id="c107" class="clip cap" data-start="90.1" data-duration="1.36" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="90.1">ไว้ก่อน ก็ไม่เสียหาย</i></span></div>
+  <div id="c108" class="clip cap" data-start="91.46" data-duration="0.6" data-track-index="20"><span style="font-size:96px"><i class="w" data-t="91.46">ห้าข้อนี้</i></span></div>
+  <div id="c109" class="clip cap" data-start="92.06" data-duration="0.98" data-track-index="20"><span style="font-size:80px"><i class="w" data-t="92.06">ข้อไหน <em>อยากเห็น</em> ที่สุด</i></span></div>
+  <div id="c110" class="clip cap" data-start="93.04" data-duration="0.86" data-track-index="20"><span style="font-size:88px"><i class="w hit" data-t="93.04"><em>พิมพ์เลข</em></i> <i class="w" data-t="93.38">มาเลย</i></span></div>
+</div>
+<audio id="vo" class="clip" data-start="0" data-duration="93.9" data-track-index="30" data-volume="1" src="assets/vo-th.mp3"></audio>
+<audio id="music" class="clip" data-start="0" data-duration="93.9" data-track-index="31" data-volume="0.1" data-media-start="14.532" src="assets/music-jamendo-54db515f.mp3"></audio>
+</div>
+
+<script>
+/* Brainrot v3: closed-form motion, everything a function of t (seek-safe). Look (palette/font/caption/opening/
+   transition) comes from look.json via CSS variables + classes. Camera: every shot moves at the speed of its real
+   length (s.cam from build_index.py camera(): short cut = faster push; hook/twist stronger), never a still frame. */
+(function(){
+const D={"dur": 93.9, "capt": [0.04, 1.2, 1.7, 2.62, 3.42, 4.34, 4.96, 5.92, 7.0, 7.96, 9.4, 10.04, 11.58, 12.52, 13.74, 14.84, 15.64, 16.76, 17.98, 18.9, 19.3, 20.54, 21.12, 22.06, 22.88, 23.68, 24.34, 25.2, 26.0, 27.02, 28.02, 28.64, 29.5, 30.46, 31.64, 32.08, 32.58, 33.28, 34.32, 34.92, 35.74, 36.7, 37.18, 37.58, 38.26, 39.36, 40.06, 41.3, 41.96, 42.62, 43.7, 44.96, 45.36, 46.16, 47.52, 48.1, 48.66, 49.94, 50.52, 51.06, 51.9, 52.54, 53.44, 54.42, 55.14, 56.0, 57.18, 57.86, 58.26, 58.74, 60.46, 61.02, 61.74, 62.2, 62.96, 64.599, 65.14, 66.14, 66.92, 67.68, 68.22, 68.7, 69.24, 70.72, 71.32, 72.22, 72.72, 73.68, 74.36, 74.8, 75.58, 76.0, 77.1, 78.06, 78.82, 79.48, 80.64, 81.2, 82.28, 83.24, 84.36, 85.0, 85.94, 87.3, 87.72, 88.68, 89.6, 90.1, 91.46, 92.06, 93.04], "sc": [{"id": "hook", "a": 0.0, "b": 1.12, "beat": "hook", "still": true, "cam": {"k0": 1.06, "k1": 1.1947, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "push"}, "k": "none", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "five", "a": 1.12, "b": 1.7, "beat": "hook", "still": false, "cam": {"k0": 1.06, "k1": 1.19, "r0": 0.8, "r1": -0.8, "dr": 14, "pan": 24, "mode": "push"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "friends", "a": 1.7, "b": 2.68, "beat": "hook", "still": false, "cam": {"k0": 1.06, "k1": 1.19, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "push"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "tease", "a": 2.68, "b": 4.26, "beat": "hook", "still": false, "cam": {"k0": 1.06, "k1": 1.2126, "r0": 0.8, "r1": -0.8, "dr": 14, "pan": 24, "mode": "push"}, "k": "flash", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "r5", "a": 4.26, "b": 4.88, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ac_saudi", "a": 4.88, "b": 5.84, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panR"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ac_delay", "a": 5.84, "b": 6.92, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1424, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "pull"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ac_old", "a": 6.92, "b": 8.28, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1508, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "rise"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ac_dates", "a": 8.28, "b": 9.32, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1412, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panL"}, "k": "cut", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "ac_end", "a": 9.32, "b": 12.3, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1994, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "cut", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "ac_fifa", "a": 12.3, "b": 13.66, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1508, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panR"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ac_thai", "a": 13.66, "b": 14.76, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.143, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ac_group", "a": 14.76, "b": 17.12, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1808, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "rise"}, "k": "cut", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "ac_tired", "a": 17.12, "b": 18.06, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panL"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ac_r16", "a": 18.06, "b": 20.46, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.182, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "r4", "a": 20.46, "b": 21.98, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.1556, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panR"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "art_name", "a": 21.98, "b": 24.26, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1784, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "pull"}, "k": "flash", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_moon", "a": 24.26, "b": 25.12, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "rise"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_no", "a": 25.12, "b": 26.94, "beat": "twist", "still": false, "cam": {"k0": 1.06, "k1": 1.22, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "panL"}, "k": "flash", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "art_crew", "a": 26.94, "b": 28.04, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.143, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "whip", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_orbit", "a": 28.04, "b": 29.58, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1562, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panR"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "art_14", "a": 29.58, "b": 30.9, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1496, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "art_orion", "a": 30.9, "b": 32.0, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.143, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "rise"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_landers", "a": 32.0, "b": 32.66, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panL"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_spacex", "a": 32.66, "b": 33.3, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_blue", "a": 33.3, "b": 34.98, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1604, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panR"}, "k": "zoom", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_iv", "a": 34.98, "b": 35.66, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "pull"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_2028", "a": 35.66, "b": 38.32, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1898, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "rise"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "art_delay", "a": 38.32, "b": 39.28, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panL"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": true}, {"id": "r3", "a": 39.28, "b": 39.98, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ypp_creator", "a": 39.98, "b": 41.88, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.167, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panR"}, "k": "flash", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ypp_feb", "a": 41.88, "b": 43.92, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1712, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ypp_money", "a": 43.92, "b": 45.18, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1478, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "rise"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ypp_full", "a": 45.18, "b": 46.18, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panL"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ypp_studio", "a": 46.18, "b": 47.58, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.152, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ypp_accept", "a": 47.58, "b": 48.76, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1454, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panR"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": true}, {"id": "ypp_deadline", "a": 48.76, "b": 50.04, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1484, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "pull"}, "k": "cut", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "ypp_rumor", "a": 50.04, "b": 52.72, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1904, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "rise"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ypp_no", "a": 52.72, "b": 54.34, "beat": "twist", "still": false, "cam": {"k0": 1.06, "k1": 1.2142, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "panL"}, "k": "flash", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "r2", "a": 54.34, "b": 55.92, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.1574, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "whip", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "ecl_dark", "a": 55.92, "b": 57.1, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.1454, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panR"}, "k": "flash", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "ecl_total", "a": 57.1, "b": 58.66, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.1568, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "cut", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "ecl_623", "a": 58.66, "b": 61.02, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.1808, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "rise"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ecl_egypt", "a": 61.02, "b": 61.86, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panL"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ecl_2114", "a": 61.86, "b": 64.6, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1922, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "cut", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "ecl_century", "a": 64.6, "b": 66.22, "beat": "twist", "still": false, "cam": {"k0": 1.06, "k1": 1.2142, "r0": 0.8, "r1": -0.8, "dr": 14, "pan": 24, "mode": "panR"}, "k": "flash", "kind": "video", "plx": false, "split": false, "framed": true}, {"id": "ecl_2009", "a": 66.22, "b": 67.6, "beat": "twist", "still": false, "cam": {"k0": 1.06, "k1": 1.2048, "r0": -0.8, "r1": 0.8, "dr": 14, "pan": -24, "mode": "pull"}, "k": "zoom", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "ecl_thai", "a": 67.6, "b": 69.5, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.167, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "rise"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ecl_partial", "a": 69.5, "b": 70.64, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1442, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panL"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ecl_evening", "a": 70.64, "b": 72.8, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1748, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "ecl_fly", "a": 72.8, "b": 73.6, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panR"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "r1", "a": 73.6, "b": 74.72, "beat": "setup", "still": false, "cam": {"k0": 1.04, "k1": 1.1436, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_all", "a": 74.72, "b": 75.5, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "rise"}, "k": "flash", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_nino", "a": 75.5, "b": 77.62, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1736, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panL"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_noaa", "a": 77.62, "b": 78.74, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1436, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_warm", "a": 78.74, "b": 79.4, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panR"}, "k": "zoom", "kind": "still", "plx": true, "split": false, "framed": false}, {"id": "heat_25", "a": 79.4, "b": 81.12, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.1616, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "pull"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_met", "a": 81.12, "b": 82.2, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1424, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "rise"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_2027", "a": 82.2, "b": 84.5, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.179, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panL"}, "k": "flash", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_record", "a": 84.5, "b": 85.86, "beat": "reveal", "still": false, "cam": {"k0": 1.04, "k1": 1.1508, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "cut", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_2024", "a": 85.86, "b": 87.64, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1634, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "panR"}, "k": "flash", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "heat_forecast", "a": 87.64, "b": 89.66, "beat": "explain", "still": false, "cam": {"k0": 1.04, "k1": 1.1706, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "pull"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "heat_fan", "a": 89.66, "b": 91.38, "beat": "share", "still": false, "cam": {"k0": 1.04, "k1": 1.1616, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "rise"}, "k": "whip", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "cta", "a": 91.38, "b": 91.98, "beat": "cta", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "panL"}, "k": "flash", "kind": "graphic", "plx": false, "split": false, "framed": false}, {"id": "cta_type", "a": 91.98, "b": 92.96, "beat": "cta", "still": false, "cam": {"k0": 1.04, "k1": 1.14, "r0": -0.6, "r1": 0.6, "dr": 10, "pan": -24, "mode": "push"}, "k": "zoom", "kind": "video", "plx": false, "split": false, "framed": false}, {"id": "loop", "a": 92.96, "b": 93.9, "beat": "loop", "still": true, "cam": {"k0": 1.04, "k1": 1.14, "r0": 0.6, "r1": -0.6, "dr": 10, "pan": 24, "mode": "push"}, "k": "match", "kind": "video", "plx": false, "split": false, "framed": false}], "hookEnd": 4.26, "capStyle": [["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"], ["pop", "bounce"]], "punch": [10.22, 15.66, 21.12, 49.66, 62.76, 62.96, 86.76], "impacts": [{"t": 7.96, "kind": "shake"}, {"t": 15.64, "kind": "shake"}, {"t": 21.12, "kind": "punch"}, {"t": 29.5, "kind": "shake"}, {"t": 34.32, "kind": "shake"}, {"t": 41.3, "kind": "glitch"}, {"t": 46.16, "kind": "shake"}, {"t": 52.54, "kind": "shake"}, {"t": 62.96, "kind": "punch"}, {"t": 69.24, "kind": "shake"}, {"t": 80.64, "kind": "shake"}, {"t": 89.6, "kind": "glitch"}], "punchFeel": {"amp": 0.06, "decay": 6.66}, "fx": {"text": ["pop"], "hit": ["bounce"], "impact": "shake", "cut": ["glitch", "blur", "kick"], "ramp": "on", "beat": "pulse", "sticker": ["badge", "tag", "burst"], "camera": "mixed", "frame": "polaroid", "_seed": 8411}, "events": [{"do": "sticker", "icon": "rocket", "dur": 0.38, "t": 1.27}, {"do": "sticker", "icon": "smartphone", "dur": 0.78, "x": 0.8, "y": 0.5, "t": 1.85}, {"do": "sticker", "icon": "flame", "dur": 1.3, "x": 0.8, "y": 0.5, "t": 2.83}, {"do": "shake", "t": 4.31, "dur": 0.5}, {"do": "sticker", "icon": "map-pin", "dur": 0.76, "t": 5.03}, {"do": "sticker", "icon": "calendar", "dur": 0.88, "t": 5.99}, {"do": "sticker", "icon": "calendar", "dur": 1.16, "t": 7.07}, {"do": "punch", "t": 10.22, "dur": 0.8}, {"do": "sticker", "icon": "scale", "dur": 1.16, "t": 12.45}, {"do": "sticker", "icon": "flag", "dur": 0.9, "t": 13.81}, {"do": "punch", "t": 15.66, "dur": 0.8}, {"do": "sticker", "icon": "zap", "dur": 0.74, "t": 17.27}, {"do": "sticker", "icon": "trophy", "dur": 1.3, "t": 18.21}, {"do": "shake", "t": 20.51, "dur": 0.5}, {"do": "focus", "x": 0.5, "y": 0.38, "r": 260, "dur": 1.4, "t": 22.08}, {"do": "focus", "x": 0.55, "y": 0.5, "r": 230, "dur": 0.76, "t": 24.36}, {"do": "sticker", "icon": "circle-x", "dur": 1.3, "t": 25.27}, {"do": "focus", "x": 0.5, "y": 0.38, "r": 330, "dur": 1.0, "t": 27.04}, {"do": "sticker", "icon": "globe", "dur": 1.3, "t": 28.19}, {"do": "sticker", "icon": "clock", "dur": 1.12, "t": 29.73}, {"do": "focus", "x": 0.72, "y": 0.33, "r": 160, "dur": 1.0, "t": 31.0}, {"do": "focus", "x": 0.5, "y": 0.38, "r": 300, "dur": 0.56, "t": 32.1}, {"do": "focus", "x": 0.84, "y": 0.5, "r": 200, "dur": 0.54, "t": 32.76}, {"do": "focus", "x": 0.5, "y": 0.45, "r": 300, "dur": 1.4, "t": 33.4}, {"do": "focus", "x": 0.5, "y": 0.45, "r": 300, "dur": 0.58, "t": 35.08}, {"do": "focus", "x": 0.5, "y": 0.42, "r": 260, "dur": 1.4, "t": 35.76}, {"do": "sticker", "icon": "hourglass", "dur": 0.76, "t": 38.47}, {"do": "shake", "t": 39.33, "dur": 0.5}, {"do": "sticker", "icon": "video", "dur": 1.3, "t": 40.13}, {"do": "sticker", "icon": "smartphone", "dur": 1.3, "t": 42.03}, {"do": "sticker", "icon": "banknote", "dur": 1.06, "t": 44.07}, {"do": "sticker", "icon": "coins", "dur": 0.8, "t": 45.33}, {"do": "sticker", "icon": "chart-bar", "dur": 1.2, "t": 46.33}, {"do": "sticker", "icon": "circle-check", "dur": 0.98, "t": 47.73}, {"do": "punch", "t": 49.66, "dur": 0.8}, {"do": "sticker", "icon": "circle-help", "dur": 1.3, "t": 50.19}, {"do": "glitch", "dur": 0.2, "t": 51.24}, {"do": "sticker", "icon": "x", "dur": 1.3, "t": 52.87}, {"do": "shake", "t": 54.39, "dur": 0.5}, {"do": "focus", "x": 0.5, "y": 0.36, "r": 260, "dur": 1.4, "t": 54.44}, {"do": "sticker", "icon": "moon", "x": 0.78, "y": 0.42, "dur": 1.08, "t": 56.02}, {"do": "focus", "x": 0.5, "y": 0.45, "r": 260, "dur": 1.4, "t": 57.2}, {"do": "focus", "x": 0.5, "y": 0.4, "r": 300, "dur": 1.4, "t": 58.76}, {"do": "sticker", "icon": "map-pin", "dur": 0.64, "t": 61.17}, {"do": "punch", "t": 62.76, "dur": 0.8}, {"do": "sticker", "icon": "triangle-alert", "dur": 1.3, "t": 64.75}, {"do": "focus", "x": 0.5, "y": 0.38, "r": 260, "dur": 1.28, "t": 66.32}, {"do": "sticker", "icon": "map-pin", "dur": 1.3, "t": 67.75}, {"do": "sticker", "icon": "eye", "dur": 0.94, "t": 69.65}, {"do": "sticker", "icon": "clock", "dur": 1.3, "t": 70.79}, {"do": "sticker", "icon": "compass", "dur": 0.6, "t": 72.95}, {"do": "shake", "t": 73.65, "dur": 0.5}, {"do": "sticker", "icon": "sun", "dur": 0.58, "t": 74.87}, {"do": "sticker", "icon": "droplets", "dur": 1.3, "t": 75.65}, {"do": "sticker", "icon": "droplets", "dur": 0.92, "t": 77.77}, {"do": "focus", "x": 0.55, "y": 0.36, "r": 220, "dur": 0.56, "t": 78.84}, {"do": "sticker", "icon": "thermometer", "dur": 1.3, "t": 79.55}, {"do": "sticker", "icon": "landmark", "dur": 0.88, "t": 81.27}, {"do": "sticker", "icon": "flame", "dur": 1.3, "t": 82.35}, {"do": "sticker", "icon": "flame", "dur": 1.16, "t": 84.65}, {"do": "punch", "t": 86.76, "dur": 0.8}, {"do": "sticker", "icon": "cloud", "dur": 1.3, "t": 87.79}, {"do": "sticker", "icon": "zap", "dur": 1.3, "t": 89.81}, {"do": "sticker", "icon": "message-circle", "dur": 0.78, "t": 92.13}], "cutfx": [{"t": 5.84, "kind": "glitch"}, {"t": 8.28, "kind": "blur"}, {"t": 9.32, "kind": "kick"}, {"t": 13.66, "kind": "glitch"}, {"t": 14.76, "kind": "blur"}, {"t": 18.06, "kind": "kick"}, {"t": 24.26, "kind": "glitch"}, {"t": 29.58, "kind": "blur"}, {"t": 30.9, "kind": "kick"}, {"t": 32.0, "kind": "glitch"}, {"t": 32.66, "kind": "blur"}, {"t": 34.98, "kind": "kick"}, {"t": 35.66, "kind": "glitch"}, {"t": 38.32, "kind": "blur"}, {"t": 43.92, "kind": "kick"}, {"t": 45.18, "kind": "glitch"}, {"t": 47.58, "kind": "blur"}, {"t": 48.76, "kind": "kick"}, {"t": 50.04, "kind": "glitch"}, {"t": 57.1, "kind": "blur"}, {"t": 61.86, "kind": "kick"}, {"t": 69.5, "kind": "glitch"}, {"t": 72.8, "kind": "blur"}, {"t": 75.5, "kind": "kick"}, {"t": 77.62, "kind": "glitch"}, {"t": 79.4, "kind": "blur"}, {"t": 84.5, "kind": "kick"}], "beats": {"start": 14.532, "beats": [0.004, 0.468, 0.932, 1.397, 1.861, 2.326, 2.813, 3.278, 3.742, 4.207, 4.694, 5.159, 5.623, 6.087, 6.552, 7.016, 7.504, 7.968, 8.433, 8.897, 9.361, 9.826, 10.313, 10.778, 11.242, 11.707, 12.194, 12.659, 13.123, 13.611, 14.075, 14.516, 15.004, 15.468, 15.933, 16.397, 16.861, 17.326, 17.813, 18.278, 18.742, 19.207, 19.694, 20.159, 20.623, 21.087, 21.552, 22.016, 22.504, 22.968, 23.433, 23.897, 24.361, 24.826, 25.313, 25.778, 26.242, 26.707, 27.171, 27.635, 28.007, 28.471, 28.936, 29.307, 29.772, 30.236, 30.7, 31.165, 31.629, 32.117, 32.581, 33.046, 33.51, 33.974, 34.439, 34.927, 35.391, 35.855, 36.32, 36.784, 37.248, 37.736, 38.201, 38.665, 39.129, 39.617, 40.081, 40.546, 41.01, 41.475, 41.939, 42.427, 42.891, 43.355, 43.82, 44.284, 44.656, 45.074, 45.492, 45.933, 46.397, 46.862, 47.349, 47.814, 48.278, 48.742, 49.23, 49.694, 50.159, 50.623, 51.088, 51.575, 52.04, 52.504, 52.968, 53.433, 53.897, 54.362, 54.849, 55.314, 55.778, 56.242, 56.73, 57.194, 57.659, 58.123, 58.611, 59.075, 59.54, 60.004, 60.468, 60.933, 61.42, 61.885, 62.349, 62.814, 63.278, 63.742, 64.207, 64.694, 65.159, 65.623, 66.088, 66.552, 67.016, 67.504, 67.968, 68.433, 68.921, 69.385, 69.849, 70.314, 70.778, 71.243, 71.73, 72.195, 72.659, 73.123, 73.611, 74.075, 74.517, 75.004, 75.469, 75.933, 76.421, 76.885, 77.349, 77.814, 78.278, 78.743, 79.23, 79.695, 80.159, 80.623, 81.111, 81.575, 82.017, 82.504, 82.969, 83.433, 83.921, 84.385, 84.849, 85.314, 85.778, 86.243, 86.73, 87.195, 87.659, 88.054, 88.472, 88.89, 89.308, 89.772, 90.236, 90.701, 91.165, 91.63, 92.117, 92.582, 93.046, 93.51], "down": [0.004, 1.861, 3.742, 5.623, 7.504, 9.361, 11.242, 13.123, 15.004, 16.861, 18.742, 20.623, 22.504, 24.361, 26.242, 28.007, 29.772, 31.629, 33.51, 35.391, 37.248, 39.129, 41.01, 42.891, 44.656, 46.397, 48.278, 50.159, 52.04, 53.897, 55.778, 57.659, 59.54, 61.42, 63.278, 65.159, 67.016, 68.921, 70.778, 72.659, 74.517, 76.421, 78.278, 80.159, 82.017, 83.921, 85.778, 87.659, 89.308, 91.165, 93.046], "bpm": 129.2}, "look": {"palette": "night-violet", "font": "prompt", "caption": "stroke", "opening": "question", "cover": "card", "transition": "flash"}}, DUR=D.dur, CAPT=D.capt, SC=D.sc, TR=D.look.transition;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)}, eio=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
+const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
+  return 1-Math.exp(-z*w*tau)*(Math.cos(wd*tau)+z*w/wd*Math.sin(wd*tau));} return 1-Math.exp(-w*tau)*(1+w*tau);};
+const $=id=>document.getElementById(id), f2=v=>v.toFixed(2);
+const FASTB={hook:1,twist:1};
+const XF=0.12, MASK=0.24, ZXF=0.3;   // ZXF: a zoom reads as a zoom, not a flicker (review round 4)
+// entry of shot s = s.k from build_index.py cut_kind(): the look's transition inside hook/twist and wherever the beat
+// changes, a HARD cut inside one beat (v3.7, brainrot-v2 feel; was a 0.1 s crossfade), a 0.1 s match into the loop seam
+SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1);});
+function sceneState(s,t){
+  if(t<s.a) return null;
+  const nx=s.next, end=nx?nx.a:DUR+1, u=t-s.a; let o=1,tx=0,ty=0,sc=1,clip='';
+  if(s.k==='whip') tx=1080*(1-eo(u/XF)); else if(s.k==='slide') ty=1920*(1-eo(u/0.16));
+  else if(s.k==='zoom'){o=eio(u/0.24); sc=1+0.3*(1-eo(u/ZXF));}   // slower fade-in: the old shot's rush stays visible else if(s.k==='match') o=eio(u/0.1);
+  // v3.8 mask reveals: diagonal wipe / iris circle from the middle (the outgoing shot stays under it until covered)
+  else if(s.k==='wipe'&&u<MASK){const x=f2(-500+2080*eo(u/MASK)); clip=`polygon(0px 0px,${x}px 0px,${f2(+x-500)}px 1920px,0px 1920px)`;}
+  else if(s.k==='iris'&&u<MASK){clip=`circle(${f2(1150*eo(u/MASK))}px at 540px 860px)`;}
+  if(nx){ if(nx.k==='flash'||nx.k==='cut'){ if(t>=end) return null; }
+    else { if(t>=end+(nx.k==='slide'?0.16:(nx.k==='wipe'||nx.k==='iris')?MASK:nx.k==='zoom'?ZXF:XF)) return null;
+      if(t>=end&&nx.k==='whip') tx=-1080*eo((t-end)/XF); if(t>=end&&nx.k==='slide') ty=-480*eo((t-end)/0.16);
+      // v3.8 zoom-through: the outgoing shot rushes into the screen while the next one lands from 1.3x
+      if(t>=end&&nx.k==='zoom'){ sc=1+0.8*eio((t-end)/ZXF); } } }   // polish: rushes in without fading out
+  return {o,tx,ty,sc,clip};
+}
+function scenes(t){
+  let fl=0;
+  SC.forEach(s=>{const r=sceneState(s,t);
+    if(s.k==='flash'&&t>=s.a&&t<s.a+0.067) fl=1-(t-s.a)/0.067;
+    if(!r){s.el.style.opacity='0';return;}
+    s.el.style.opacity=r.o.toFixed(4); s.el.style.transform=`translate(${f2(r.tx)}px,${f2(r.ty)}px) scale(${r.sc.toFixed(4)})`;
+    s.el.style.clipPath=r.clip;
+    const uu=clamp((t-s.a)/Math.max(0.3,s.b-s.a));
+    if(s.beat==='hook'&&s.still){ s.kb.style.transform=`scale(${lerp(1.0,1.06,uu).toFixed(5)})`; shotFx(s,t,uu); return; }
+    if(s.beat==='loop'){ s.kb.style.transform=`scale(${lerp(1.06,1.0,uu).toFixed(5)})`; shotFx(s,t,1-uu); return; } // ends on the frame-0 scale
+    // push fast off the cut (2.2x mean), ease out but keep >= 40 % speed to the next cut; drift (sin/cos) never stops
+    const c=s.cam, ue=D.fx.ramp==='on'?rampU(uu):0.4*uu+0.6*eo(uu), rr=lerp(c.r0,c.r1,uu);
+    let k=lerp(c.k0,c.k1,ue), dx=c.dr*Math.sin(t*1.7+s.a), dy=0.8*c.dr*Math.cos(t*1.3+s.a)-c.pan*(uu-0.5);
+    // v3.8 camera variety (fx.camera): pull out / pan left-right / rise, not only push (scale keeps the plate edge out)
+    if(c.mode==='pull') k=lerp(c.k1,c.k0,ue);
+    else if(c.mode==='panL'||c.mode==='panR'){ k=1.17; dx+=(c.mode==='panL'?1:-1)*150*(ue-0.5); }
+    else if(c.mode==='rise'){ k=1.14; dy+=200*(0.5-ue); }
+    s.kb.style.transform=`translate(${f2(dx)}px,${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`;
+    shotFx(s,t,uu);
+  });
+  $('flash').style.opacity=f2(clamp(fl));
+  // zoom punch on key words (brainrot v2): damped scale kick of the picture layer only (title/captions stay put)
+  let p=0; D.punch.forEach(a=>{const u=t-a; if(u>=0&&u<0.8) p+=D.punchFeel.amp*Math.exp(-u*D.punchFeel.decay)*(1+Math.cos(u*13))/2;});  // >= 0: never shrinks below the frame
+  p+=beatPulse(t);
+  $('stage').style.transform=`scale(${(1+p).toFixed(4)})`;
+}
+// hook title: full from frame 0 (no fade-in), breathes, leaves at the end of the hook, springs back for the loop seam
+function title(t){
+  const he=D.hookEnd, back=DUR-0.3;
+  let v=1; if(t>=he&&t<back) v=1-clamp((t-he)/0.12); if(t>=back) v=S(t-back,22,0.7);
+  const br=1+0.02*(1-Math.cos(t*Math.PI*2/1.6));
+  $('title').style.opacity=f2(clamp(v)); $('tshade').style.opacity=f2(clamp(v));
+  $('title').style.transform=`scale(${(br*(0.9+0.1*clamp(v))).toFixed(4)})`;
+}
+// captions: spring in on the word; last chunk clears before the loop seam
+const capEls=CAPT.map((s,i)=>$('c'+i).querySelector('span'));
+const BOX=document.getElementById('root').classList.contains('cap-box');
+function captions(t){
+  let i=-1; for(let k=0;k<CAPT.length;k++) if(t>=CAPT[k]) i=k;
+  if(i<0) return; const a=S(t-CAPT[i],30,0.6), fade=i===CAPT.length-1?1-clamp((t-(DUR-0.17))/0.1):1;
+  capEls[i].style.opacity=f2(fade);
+  const tr=`translateY(${f2(16*(1-a))}px) scale(${(0.94+0.06*a).toFixed(4)})`;   // near-constant size (review round 4)
+  capEls[i].style.transform=BOX?`translateX(-50%) ${tr}`:tr;
+  capWords(i,t);
+}
+// EPISODE MOTION: editor adds functions of t for the episode graphics and calls them in render()
+
+// EPISODE MOTION (epgfx.py): overlay items + graphic slots, all functions of t (seek-safe)
+const EPI=[...document.querySelectorAll('#epl .it')].map(el=>({el,a:+el.dataset.a,b:+el.dataset.b}));
+const GP=[...document.querySelectorAll('.gp')].map(el=>({el,t:+el.dataset.t}));
+const STR=[...document.querySelectorAll('.strike')].map(el=>({el,t:+el.dataset.t}));
+const TLF=[...document.querySelectorAll('.tl-fill')].map(el=>({el,a:+el.dataset.a,b:+el.dataset.b}));
+const BF=[...document.querySelectorAll('.bf')].map(el=>({el,a:+el.dataset.a,h:+el.dataset.h}));
+const C623=document.getElementById('c623'), T623=58.740;
+function pop6(u){const f=u*30; return f<4?0.55+0.57*eo(f/4):(f<6?1.12-0.12*eio((f-4)/2):1);}
+function episode(t){
+  EPI.forEach(o=>{const on=t>=o.a&&t<o.b; if(!on){o.el.style.opacity='0';return;}
+    const u=t-o.a, out=clamp((o.b-t)/0.08), k=pop6(u);
+    const base=o.el.classList.contains('k-stamp')||o.el.classList.contains('k-btn')?'translateX(-50%) rotate(-4deg) ':'';
+    o.el.style.opacity=f2(Math.min(clamp(u/0.04),out)); o.el.style.transform=base+`scale(${k.toFixed(4)})`;});
+  GP.forEach(o=>{const u=t-o.t; o.el.style.opacity=f2(clamp(u/0.04)); o.el.style.transform=`scale(${(u<0?0.55:pop6(u)).toFixed(4)})`;});
+  STR.forEach(o=>{o.el.style.width=(106*eo((t-o.t-0.15)/0.3)).toFixed(1)+'%';});
+  TLF.forEach(o=>{o.el.style.width=(100*eio((t-o.a)/Math.max(0.3,o.b-o.a))).toFixed(2)+'%';});
+  BF.forEach(o=>{o.el.style.height=(o.h*eo((t-o.a)/0.6)).toFixed(1)+'px';});
+  if(C623){const u=clamp((t-T623)/1.3), s=Math.round(383*eo(u)); C623.textContent=`${Math.floor(s/60)} นาที ${String(s%60).padStart(2,'0')} วิ`;}
+}
+
+// MOTION v3.8 (fx.js, inlined by build_index.py): kinetic words, impacts, cut accents, focus/counter/sticker, parallax
+/* ---- Motion v3.8 (fx.js), inlined into the main IIFE by build_index.py: uses D, DUR, SC, CAPT, clamp, lerp, eo, eio,
+   S, $, f2 from the template. Every value is a function of t only (seek-safe, any frame renders on its own).
+   D.fx = look.json "fx" {text, hit, impact, cut, ramp, beat}; D.events = episode.json "fx"; D.impacts = strong words;
+   D.cutfx = an accent per hard cut; D.beats = tools/beats.py grid on the clip clock (or null). */
+const FXD=D.fx||{}, EV=D.events||[], IMP=D.impacts||[], CUTFX=D.cutfx||[];
+const ei=x=>{x=clamp(x);return x*x*x;};
+const hash=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v);};
+// speed ramp: 55 % of the push in the first 30 % of the shot, slow middle, accelerate into the next cut
+function rampU(u){ if(u<0.3) return 0.55*eo(u/0.3); if(u<0.8) return 0.55+0.15*(u-0.3)/0.5; return 0.7+0.3*ei((u-0.8)/0.2); }
+// per shot: parallax layers of a still, split-screen halves
+function shotFx(s,t,uu){
+  if(s.plx){ const bg=$('pb-'+s.id), fg=$('pf-'+s.id), sg=(SC.indexOf(s)%2?1:-1), d=uu;
+    bg.style.transform=`translate(${f2(-30*sg*d)}px,${f2(12*d)}px) scale(${(1.06+0.02*d).toFixed(4)})`;
+    fg.style.transform=`translate(${f2(38*sg*d)}px,${f2(-16*d)}px) scale(${(1.06+0.09*d).toFixed(4)})`; }
+  if(s.split){ const u=t-s.a;
+    for(let k=0;k<2;k++){ const h=$(`half-${s.id}-${k}`); if(!h) continue;
+      const a=SC.indexOf(s)===0?1:S(u-0.09*k,20,0.78);
+      h.style.transform=`translateX(${f2((k?1:-1)*1080*(1-a))}px)`;
+      h.firstElementChild.style.transform=`scale(${(1.03+0.07*uu).toFixed(4)}) translateY(${f2((k?-1:1)*14*uu)}px)`; } }
+}
+// beat pulse / edge glow on the music grid (tools/beats.py)
+function beatPulse(t){
+  const B=D.beats; if(!B) return 0; let p=0, e=0;
+  if(FXD.beat==='pulse'){ for(const b of B.beats){const u=t-b; if(u>=0&&u<0.35) p+=0.007*Math.exp(-u*10);}
+                          for(const b of B.down){const u=t-b; if(u>=0&&u<0.4) p+=0.012*Math.exp(-u*9);} }
+  if(FXD.beat==='edge'){ for(const b of B.down){const u=t-b; if(u>=0&&u<0.5) e=Math.max(e,Math.exp(-u*7));}
+                         for(const b of B.beats){const u=t-b; if(u>=0&&u<0.25) e=Math.max(e,0.45*Math.exp(-u*12));} }
+  $('edge').style.opacity=f2(0.6*e); return p;
+}
+// camera layer: shake / glitch impacts, cut accents, focus zoom
+function camFx(t){
+  let tx=0,ty=0,rot=0,sc=1,blur=0,rgb=0,bars=0,ox=540,oy=768;
+  const shake=(u,amp)=>{const a=Math.exp(-u*9); tx+=amp*a*Math.sin(u*72); ty+=0.65*amp*a*Math.cos(u*61); rot+=0.05*amp*a*Math.sin(u*55);};
+  const glitch=(u,len)=>{ if(u>=len) return; const v=1-u/len; rgb=Math.max(rgb,v); bars=Math.max(bars,v); tx+=34*v*(hash(Math.floor(t*30),3)-0.5)*2; };
+  for(const m of IMP){ const u=t-m.t; if(u<0||u>0.7) continue; if(m.kind==='shake') shake(u,24); if(m.kind==='glitch') glitch(u,0.18); }
+  for(const e of EV){ const u=t-e.t; if(u<0||u>e.dur) continue;
+    if(e.do==='shake') shake(u,e.amp||28); if(e.do==='glitch') glitch(u,e.dur);
+    if(e.do==='focus'){ const z=e.zoom||1.32, inn=S(u,9,0.95), out=u>e.dur-0.3?eo((u-(e.dur-0.3))/0.3):0;
+      sc*=1+(z-1)*inn*(1-out); ox=(e.x??0.5)*1080; oy=(e.y??0.4)*1920; } }
+  for(const c of CUTFX){ const u=t-c.t; if(u<0||u>0.35) continue;
+    if(c.kind==='kick') sc*=1+0.12*(1-S(u,26,0.9));
+    if(c.kind==='blur'&&u<0.16) blur=Math.max(blur,16*(1-eo(u/0.16)));
+    if(c.kind==='glitch') glitch(u,0.1);
+    if(c.kind==='whip'&&u<0.18){ tx+=190*(1-eo(u/0.18)); blur=Math.max(blur,12*(1-eo(u/0.18))); } }
+  const cam=$('cam'); cam.style.transformOrigin=`${f2(ox)}px ${f2(oy)}px`;
+  cam.style.transform=`translate(${f2(tx)}px,${f2(ty)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+  const f=[]; if(blur>0.3) f.push(`blur(${f2(blur)}px)`); if(rgb>0.02) f.push('url(#rgbx)');
+  cam.style.filter=f.length?f.join(' '):'none';
+  $('rgbR').setAttribute('dx',f2(16*rgb)); $('rgbG').setAttribute('dx',f2(-16*rgb));
+  const g=$('gbars'); g.style.opacity=bars>0.02?'1':'0';
+  if(bars>0.02) [...g.children].forEach((b,i)=>{const r=hash(Math.floor(t*30),i+1); b.style.top=f2(r*1820)+'px';
+    b.style.height=f2(16+70*hash(i+7,Math.floor(t*30)))+'px'; b.style.opacity=f2(0.9*bars);});
+}
+// overlays: focus dim + ring, counters, stickers
+const fmt=(v,e)=>{const dec=Math.max(...[e.to,e.from||0].map(x=>(String(x).split('.')[1]||'').length));
+  return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:e.group!==false});};
+function overlays(t){
+  EV.forEach((e,i)=>{ const el=$('fx'+i); if(!el) return; const u=t-e.t, on=u>=0&&u<e.dur;
+    if(e.do==='focus'){ const r=$('fr'+i); if(!on){el.style.opacity='0'; r.style.opacity='0'; return;}
+      const out=u>e.dur-0.25?clamp((u-(e.dur-0.25))/0.25):0;
+      el.style.opacity=f2(eo(u/0.35)*(1-out)); r.style.opacity=f2(clamp(u/0.08)*(1-out));
+      r.firstElementChild.style.strokeDashoffset=f2(100*(1-eo(u/0.45)));
+      r.style.transform=`rotate(${f2(-90+40*u)}deg)`; r.style.transformOrigin=`${f2((e.x??0.5)*1080)}px ${f2((e.y??0.4)*1920)}px`; return; }
+    if(!on){ el.style.opacity='0'; return; }
+    const out=u>e.dur-0.2?clamp((u-(e.dur-0.2))/0.2):0;
+    if(e.do==='counter'){ const cd=Math.min(0.9,e.dur*0.45), a=S(u,16,0.5), land=u>=cd?0.1*Math.exp(-(u-cd)*9):0;
+      el.style.opacity=f2(clamp(u/0.06)*(1-out));
+      el.style.transform=`translateY(${f2(-50*(1-a)-30*out)}px) scale(${(0.55+0.45*a+land).toFixed(4)}) rotate(${f2(-4*(1-a))}deg)`;
+      $('cn'+i).textContent=fmt(lerp(e.from||0,e.to,eo(u/cd)),e); }
+    if(e.do==='sticker'){ const a=S(u,17,0.38), rot=(e.rot??-9)*(1-a)+4*Math.sin(u*4.5)*Math.exp(-u*0.8);
+      el.style.opacity=f2(clamp(u/0.05)*(1-out));
+      el.style.transform=`translateY(${f2(10*Math.sin(u*3.6))}px) scale(${(a*(1-0.7*out)).toFixed(4)}) rotate(${f2(rot)}deg)`; } });
+}
+// kinetic captions: each word enters on its own spoken time with the look's text motion (hit words: fx.hit)
+const capWordEls=CAPT.map((_,i)=>[...$('c'+i).querySelectorAll('.w')].map(el=>({el,t:+el.dataset.t,hit:el.classList.contains('hit')})));
+function wordMotion(mode,u){
+  switch(mode){
+    case 'pop': {const f=u*30; const k=f<4?0.55+0.57*eo(f/4):(f<6?1.12-0.12*eio((f-4)/2):1); return {o:clamp(u/0.04),tf:`scale(${k.toFixed(4)})`};}   // ep 2027 (user caption spec): pop in with a 6-frame scale overshoot (0.55 -> 1.12 at frame 4 -> 1.0 at frame 6)
+    case 'bounce': {const a=S(u,26,0.62); return {o:clamp(u/0.05),tf:`translateY(${f2(-22*(1-a))}px)`};}   // polish: a small drop that stays inside the caption box (was -110 px: words floated out of / under the box)
+    case 'typewriter': {const p=clamp(u/0.16); return {o:p>0?1:0,clip:`inset(-60% ${f2(100*(1-p))}% -60% -8%)`};}
+    case 'slam': {const k=1+0.3*Math.exp(-u*17); return {o:clamp(u/0.03),tf:`scale(${k.toFixed(4)}) translateY(${f2(8*Math.exp(-u*12)*Math.sin(u*60))}px)`};}
+    case 'scalein': {const a=eo(u/0.2); return {o:clamp(u/0.06),tf:`scale(${(0.9+0.1*a).toFixed(4)})`,blur:6*(1-a)};}
+  }
+  return {o:1};
+}
+function capWords(i,t){
+  capWordEls[i].forEach((w,k)=>{
+    const u=t-(k===0?CAPT[i]:w.t)+0.03;
+    // a word not spoken yet takes no room (box captions grew an empty tail: demo v3.8); the line grows word by word
+    if(u<0){ w.el.style.display='none'; return; }
+    w.el.style.display='';
+    const cs=(D.capStyle||[])[i]||[FXD.text,FXD.hit], m=wordMotion(w.hit?cs[1]:cs[0],u);   // style rotates per shot
+    const wig=w.hit?` rotate(${f2(5*Math.exp(-u*5)*Math.sin(u*22))}deg)`:'';
+    w.el.style.opacity=f2(m.o); w.el.style.transform=(m.tf||'')+wig;
+    w.el.style.clipPath=m.clip||''; w.el.style.filter=m.blur>0.3?`blur(${f2(m.blur)}px)`:'';
+  });
+}
+function fxRender(t){ camFx(t); overlays(t); }
+
+function render(t){ scenes(t); title(t); captions(t); fxRender(t); episode(t); }
+const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
+const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:93.9,duration:93.9,ease:'none'},0);
+render(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render(proxy._t));
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+})();
+</script>
+</body></html>

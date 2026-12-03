@@ -1,0 +1,99 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "earthmoon",
+   "src": "file:///C:/Users/PC/Desktop/AI-Studio/kodak-2027/projects/2026-12-03-knowledge-2027/covers/photos/earthmoon.jpg",
+   "natural_w": 1047,
+   "natural_h": 1280,
+   "scale": 1.5625,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": 20,
+   "y": 723.28125,
+   "w": 1040,
+   "h": 1196.703125,
+   "font_px": 16,
+   "overflow": false,
+   "role": "hero2",
+   "src": "file:///C:/Users/PC/Desktop/AI-Studio/kodak-2027/projects/2026-12-03-knowledge-2027/covers/photos/hero2-cut.png",
+   "natural_w": 584,
+   "natural_h": 672,
+   "scale": 1.7808082217261905,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "NASA ปี 2027",
+   "x": 582.55810546875,
+   "y": 1544.58447265625,
+   "w": 449.8994140625,
+   "h": 116.8310546875,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "Artemis III",
+   "x": 204.24139404296875,
+   "y": 205.8378143310547,
+   "w": 670.8311157226562,
+   "h": 88,
+   "font_px": 126,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ไม่ลง ดวงจันทร์",
+   "x": 109.06565856933594,
+   "y": 380.23779296875,
+   "w": 862.3262176513672,
+   "h": 112.8721923828125,
+   "font_px": 126,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "รู้ไหม?",
+   "x": 52.79789733886719,
+   "y": 53.65220260620117,
+   "w": 201.54483032226562,
+   "h": 98.69558715820312,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "C:\\Users\\PC\\Desktop\\AI-Studio\\kodak-2027\\projects\\2026-12-03-knowledge-2027\\look.json",
+  "lines": [
+   "Artemis III",
+   "*ไม่ลง* ดวงจันทร์"
+  ],
+  "palette": "sunrise-coral",
+  "font": "prompt",
+  "vars": {
+   "--bg": "#2A0F12",
+   "--bg2": "#C2453A",
+   "--ink": "#1A0A06",
+   "--text": "#FFFFFF",
+   "--accent": "#FFD23F",
+   "--accent2": "#FF8A5B",
+   "--panel": "#3D1714",
+   "--font": "'Prompt'",
+   "--tw": "900"
+  }
+ }
+}

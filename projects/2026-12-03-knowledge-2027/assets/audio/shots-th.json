@@ -3,7 +3,7 @@
  "lead": 0.08,
  "duration": 93.919,
  "inputs": {
-  "shots.json": "63d4438eb4c819b9b9aa17ec35ac44fef0c27adee09fc5071fda36869acb91bb",
+  "shots.json": "d1aed431bb3c9defd5f4c5420575cd6603ab7d6f095e15fa722024cef85c1b99",
   "footage.json": null,
   "assets/audio/words.json": "5d43f8ba904bd72adbf5c2a1a50ecec22b2fe4f8de8f6eb74b248e7e49cf6c9e"
  },
@@ -16,7 +16,8 @@
    "start": 0.0,
    "beat": "hook",
    "end": 1.12,
-   "dur": 1.12
+   "dur": 1.12,
+   "media_start": 1.0
   },
   {
    "id": "five",

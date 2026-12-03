@@ -1,0 +1,121 @@
+{
+ "photos": [
+  {
+   "role": "hero",
+   "file": "photos/hero.jpg",
+   "source": "pixabay",
+   "id": "2689073",
+   "page": "https://pixabay.com/photos/solar-eclipse-watching-sun-sunlight-2689073/",
+   "title": "Solar eclipse viewing in Vancouver photo",
+   "author": "SimaGhaffarzadeh",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 853,
+   "note": "",
+   "cutout": "photos/hero-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    0,
+    238,
+    1171,
+    853
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.131,
+   "touch": [
+    "bottom",
+    "left"
+   ]
+  },
+  {
+   "role": "bg",
+   "file": "photos/bg.jpg",
+   "source": "pixabay",
+   "id": "2695627",
+   "page": "https://pixabay.com/photos/eclipse-2017-sun-corona-black-sun-2695627/",
+   "title": "Total solar eclipse Photo",
+   "author": "Danehrr22",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 985,
+   "note": ""
+  },
+  {
+   "role": "hero2",
+   "file": "photos/hero2.jpg",
+   "source": "pixabay",
+   "id": "60632",
+   "page": "https://pixabay.com/photos/weightless-hover-astronaut-60632/",
+   "title": "Astronaut above Earth on a spacewalk Photo",
+   "author": "WikiImages",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 1280,
+   "note": "",
+   "cutout": "photos/hero2-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    386,
+    67,
+    970,
+    739
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.0,
+   "touch": []
+  },
+  {
+   "role": "bg2",
+   "file": "photos/bg2.jpg",
+   "source": "pixabay",
+   "id": "5038201",
+   "page": "https://pixabay.com/photos/earth-moon-space-fantasy-cosmos-5038201/",
+   "title": "Earth and Moon in a starry galaxy illustration",
+   "author": "p2722754",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 720,
+   "note": ""
+  },
+  {
+   "role": "crowd",
+   "file": "photos/crowd.jpg",
+   "source": "pixabay",
+   "id": "2689087",
+   "page": "https://pixabay.com/photos/solar-eclipse-child-sun-kid-2689087/",
+   "title": "Children watching solar eclipse photo",
+   "author": "SimaGhaffarzadeh",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 853,
+   "note": ""
+  },
+  {
+   "role": "earthmoon",
+   "file": "photos/earthmoon.jpg",
+   "source": "pixabay",
+   "id": "11007",
+   "page": "https://pixabay.com/photos/earth-blue-planet-globe-moon-11007/",
+   "title": "Earth and moon in space photo",
+   "author": "WikiImages",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1047,
+   "height": 1280,
+   "note": ""
+  }
+ ]
+}

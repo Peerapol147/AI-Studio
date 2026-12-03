@@ -1,0 +1,115 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1410,
+   "font_px": 16,
+   "overflow": false,
+   "role": "bg",
+   "src": "file:///C:/Users/PC/Desktop/AI-Studio/kodak-2027/projects/2026-12-03-knowledge-2027/covers/photos/bg.jpg",
+   "natural_w": 1280,
+   "natural_h": 985,
+   "scale": 1.4314720812182742,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 0,
+   "y": 890,
+   "w": 1080,
+   "h": 1030,
+   "font_px": 16,
+   "overflow": false,
+   "role": "crowd",
+   "src": "file:///C:/Users/PC/Desktop/AI-Studio/kodak-2027/projects/2026-12-03-knowledge-2027/covers/photos/crowd.jpg",
+   "natural_w": 1280,
+   "natural_h": 853,
+   "scale": 1.2075029308323564,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": 0,
+   "y": 1352.78125,
+   "w": 1080,
+   "h": 567.203125,
+   "font_px": 16,
+   "overflow": false,
+   "role": "hero",
+   "src": "file:///C:/Users/PC/Desktop/AI-Studio/kodak-2027/projects/2026-12-03-knowledge-2027/covers/photos/hero-cut.png",
+   "natural_w": 1171,
+   "natural_h": 615,
+   "scale": 0.9222815040650406,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "อียิปต์มืดนานสุด",
+   "x": 551.6004638671875,
+   "y": 847.8523559570312,
+   "w": 470.330322265625,
+   "h": 110.2952880859375,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ฟ้ามืดกลางวัน",
+   "x": 122.0479736328125,
+   "y": 186.57022094726562,
+   "w": 835.195068359375,
+   "h": 114,
+   "font_px": 138,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "6 นาที 23 วิ",
+   "x": 189.58309936523438,
+   "y": 396.5045166015625,
+   "w": 701.291015625,
+   "h": 114,
+   "font_px": 138,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "2 ส.ค. 2027",
+   "x": 53.03252029418945,
+   "y": 48.278507232666016,
+   "w": 324.3880615234375,
+   "h": 109.4429931640625,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "C:\\Users\\PC\\Desktop\\AI-Studio\\kodak-2027\\projects\\2026-12-03-knowledge-2027\\look.json",
+  "lines": [
+   "ฟ้ามืดกลางวัน",
+   "*6 นาที 23 วิ*"
+  ],
+  "palette": "sunrise-coral",
+  "font": "prompt",
+  "vars": {
+   "--bg": "#2A0F12",
+   "--bg2": "#C2453A",
+   "--ink": "#1A0A06",
+   "--text": "#FFFFFF",
+   "--accent": "#FFD23F",
+   "--accent2": "#FF8A5B",
+   "--panel": "#3D1714",
+   "--font": "'Prompt'",
+   "--tw": "900"
+  }
+ }
+}
