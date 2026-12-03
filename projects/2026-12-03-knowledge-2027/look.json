@@ -1,0 +1,54 @@
+{
+  "template": "brainrot-v3",
+  "palette": "night-violet",
+  "font": "prompt",
+  "caption": "stroke",
+  "opening": "question",
+  "cover": "card",
+  "transition": "flash",
+  "music_mood": "upbeat",
+  "voice": "liam",
+  "tts_model": "eleven_v3",
+  "atempo": 1.2,
+  "pause_max": 0.2,
+  "pause_db": -35,
+  "vo_lufs": -18,
+  "cover_palette": "sunrise-coral",
+  "fx": {
+    "text": [
+      "typewriter",
+      "scalein"
+    ],
+    "hit": [
+      "bounce"
+    ],
+    "impact": "shake",
+    "cut": [
+      "glitch",
+      "blur",
+      "kick"
+    ],
+    "ramp": "on",
+    "beat": "pulse",
+    "sticker": [
+      "badge",
+      "tag",
+      "burst"
+    ],
+    "camera": "mixed",
+    "frame": "polaroid"
+  },
+  "music_file": null,
+  "cover_text": null,
+  "why": "look.py pick แล้วผู้กำกับแก้: palette night-violet (mono-yellow ซ้ำตอน numb) + สีซับ override ตามสเปกผู้ใช้ + caption stroke + prompt ตามสเปกซับที่ผู้ใช้สั่ง (ดำ/ขาว ไฮไลต์เหลือง #ffe600, ป้ายเน้นชมพู #ff2e63, ตัวหนาขอบหนา); เพลง upbeat 110-140 BPM ตามสูตร; footage คงสีจริง (ไม่ทำขาวดำตาม grade ของ palette) เพราะคลิปนี้ขายภาพ NASA/สุริยุปราคา",
+  "overrides": {
+    "stamp": "#FF2E63",
+    "footage_grade": "natural color, slight contrast + saturation (Kodak-like), not black and white",
+    "caption_colors": {
+      "text": "#FFFFFF",
+      "outline": "#000000",
+      "highlight": "#FFE600",
+      "stamp": "#FF2E63"
+    }
+  }
+}
