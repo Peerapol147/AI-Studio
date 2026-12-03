@@ -20,7 +20,7 @@ branch ของห้องวางแผน: `claude/content-strategy` (`git 
 - 2026-12-03 เพิ่ม host ใน env "Github": www.jamendo.com, api.jamendo.com, www.nhs.uk, www.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, www.ninds.nih.gov (pixabay.com/music 403 = Cloudflare ฝั่งเว็บ ไม่ใช่ proxy)
 - **ห้อง Footage ใหม่ (บนคอมผู้ใช้):** `session_016zMkaPdmjoDBWkpuc2s7n4` "Footage room 2" แทนห้องเก่า SH8j (ปิดแล้ว) — ส่งข้อความกลับได้
 - Short ยาว "5 เรื่องปี 2027" `session_016zMkaQM3CCzwT1r6DSF4NA` (claude/ep-2026-12-03-2027) ~90-150 วิ ผู้ใช้อนุญาต footage แบบคลิปยาว + fact/แหล่งบนจอ; รีเสิร์ช docs/research/2027-five-things.md (ยังไม่ได้เปิดต้นฉบับ); เพิ่ม host nasa/afc/youtube/metoffice/noaa/narit/timeanddate
-- 2026-12-03 ผู้ใช้ "อัพละรอ Feedback" (น่าจะคลิป 2027 @69985e4; ห้องตรวจอิสระ `session_016zMkaPR9URuoP8GL1AiCF5` ยังตรวจอยู่ → ถ้าเจอ 🔴 แก้ได้แค่ใน Studio: ชื่อ/คำอธิบาย/ตัดช่วง/เบลอ) ขอสถิติ 48 ชม. ~5 ธ.ค.
+- 2026-12-03 ผู้ใช้ "อัพละรอ Feedback" (น่าจะคลิป 2027 @69985e4; ห้องตรวจอิสระ PR9U ผู้ใช้ลบเอง "เราดูแล้ว" ไม่มีผลตรวจ) ขอสถิติ 48 ชม. ~5 ธ.ค.
 - ✅ ลบชุด 2 บนเครื่องแล้ว (ห้อง Footage, 16.2 GB, RC12 sha ตรง FINAL ก่อนลบ) C: ว่าง 85 → 101 GB
 
 ## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
