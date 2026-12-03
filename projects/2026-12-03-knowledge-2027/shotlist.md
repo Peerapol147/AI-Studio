@@ -23,7 +23,7 @@ Style: vertical social captions. 1080x1920, all content inside the middle 80% of
 - เพลง: "What Can Do" by Felixjd (CC BY 3.0, Jamendo 367005, ยืนยันไลเซนส์แล้ว `assets/audio/MUSIC-LICENSE.md`) 129 BPM, เริ่มที่ drop 14.53 วิ (`assets/audio/beats.json`)
 - **เพลงเบา ~19 LU ใต้เสียงพูด** (ผู้ใช้ว่าตอนก่อนดังไป) duck นุ่ม ไม่มี limiter หนัก; MP4 TP ≤ -1.5 dBTP, AAC ≥256k
 - sfx: whoosh ตรงทุกช็อต `#อันดับ`, pop/stamp ตรงป้าย/ตัวเลข, riser สั้นก่อน #1 (CC0 เท่านั้น ห้าม Mixkit)
-- ฟังก่อนส่ง: ชื่อเฉพาะ "เม็ทออฟฟิศ" (~74-76 วิ) "โนอา" (~73 วิ) — scribe ถอด "แล้ว" เป็น "และ" ตรง "…2.5 องศา แล้วเม็ทออฟฟิศ"
+- ฟังก่อนส่ง: ชื่อเฉพาะ "เม็ทออฟฟิศ" (~81 วิ) "โนอา" (~77 วิ) — scribe ถอด "แล้ว" เป็น "และ" ตรง "…2.5 องศา แล้วเม็ทออฟฟิศ"
 
 ## ช็อต
 
