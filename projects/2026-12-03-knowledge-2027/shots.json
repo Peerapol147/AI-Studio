@@ -21,7 +21,8 @@
    "cue": {
     "th": "มีห้าเรื่อง"
    },
-   "need": "NASA rocket launch (SLS Artemis I launch video, public domain)"
+   "need": "NASA rocket launch (SLS Artemis I launch video, public domain)",
+   "long_ok": true
   },
   {
    "id": "friends",
@@ -64,19 +65,36 @@
    "need": "calendar pages flipping / tearing off calendar"
   },
   {
+   "id": "ac_old",
+   "beat": "explain",
+   "cue": {
+    "th": "จากเดิมเริ่มมกรา"
+   },
+   "need": "old date card / January calendar page close-up"
+  },
+  {
    "id": "ac_dates",
    "beat": "explain",
    "cue": {
-    "th": "ยี่สิบสามธันวา"
+    "th": "23ธันวา"
    },
    "need": "GRAPHIC: date card old 7 ม.ค.–5 ก.พ. 2027 crossed → 23 ธ.ค. 2027–21 ม.ค. 2028",
+   "footage": false
+  },
+  {
+   "id": "ac_end",
+   "beat": "explain",
+   "cue": {
+    "th": "ลากยาวไปจบ"
+   },
+   "need": "GRAPHIC: end date 21 ม.ค. 2028 on calendar card",
    "footage": false
   },
   {
    "id": "ac_fifa",
    "beat": "explain",
    "cue": {
-    "th": "รอฟีฟ่า"
+    "th": "รอFIFA"
    },
    "need": "hand stamping a document / waiting / office paperwork (no FIFA logo)"
   },
@@ -122,6 +140,14 @@
    "need": "NASA SLS Artemis rocket on launch pad (photo or video)"
   },
   {
+   "id": "art_name",
+   "beat": "explain",
+   "cue": {
+    "th": "ภารกิจ"
+   },
+   "need": "NASA Artemis mission patch-free imagery: Orion capsule interior / astronauts training (NASA)"
+  },
+  {
    "id": "art_moon",
    "beat": "explain",
    "cue": {
@@ -149,7 +175,7 @@
    "id": "art_orbit",
    "beat": "explain",
    "cue": {
-    "th": "บินวนรอบโลก"
+    "th": "บินวน"
    },
    "need": "Earth from orbit video (ISS footage, NASA)"
   },
@@ -178,12 +204,36 @@
    "need": "NASA renderings of SpaceX Starship HLS and Blue Origin Blue Moon lander"
   },
   {
+   "id": "art_spacex",
+   "beat": "explain",
+   "cue": {
+    "th": "SpaceX"
+   },
+   "need": "NASA rendering of SpaceX Starship Human Landing System"
+  },
+  {
+   "id": "art_blue",
+   "beat": "explain",
+   "cue": {
+    "th": "Blue"
+   },
+   "need": "NASA rendering of Blue Origin Blue Moon lander"
+  },
+  {
    "id": "art_iv",
    "beat": "explain",
    "cue": {
-    "th": "อาร์ทิมิสโฟร์"
+    "th": "รอArtemis"
    },
    "need": "lunar surface / Moon south pole (NASA LRO)"
+  },
+  {
+   "id": "art_2028",
+   "beat": "explain",
+   "cue": {
+    "th": "ปี 2028"
+   },
+   "need": "astronaut on lunar surface (Apollo archive, NASA) — label 'Artemis IV · 2028 (ลงดวงจันทร์)'"
   },
   {
    "id": "art_delay",
@@ -202,10 +252,18 @@
    "need": "young creator filming themselves with phone and ring light"
   },
   {
+   "id": "ypp_creator",
+   "beat": "explain",
+   "cue": {
+    "th": "สายทำช่อง"
+   },
+   "need": "teen creator editing video on laptop / phone filming"
+  },
+  {
    "id": "ypp_feb",
    "beat": "explain",
    "cue": {
-    "th": "ยูทูบจะอัปเดต"
+    "th": "YouTubeจะอัปเดต"
    },
    "need": "YouTube app/logo on a smartphone screen (brand allowed this episode)"
   },
@@ -218,10 +276,18 @@
    "need": "money / coins / hand counting cash"
   },
   {
+   "id": "ypp_full",
+   "beat": "explain",
+   "cue": {
+    "th": "ได้เงินเต็มๆ"
+   },
+   "need": "coins stacking / money growing"
+  },
+  {
    "id": "ypp_studio",
    "beat": "explain",
    "cue": {
-    "th": "ยูทูบสตูดิโอ"
+    "th": "เข้าYouTube"
    },
    "need": "laptop with video analytics dashboard, creator at desk"
   },
@@ -237,7 +303,7 @@
    "id": "ypp_deadline",
    "beat": "explain",
    "cue": {
-    "th": "สามสิบเอ็ดมกรา"
+    "th": "31มกรา"
    },
    "need": "GRAPHIC: deadline card 31 ม.ค. 2027 → มีผล 1 ก.พ. 2027",
    "footage": false
@@ -275,10 +341,18 @@
    "need": "time-lapse sky going dark during totality, crowd watching eclipse with glasses"
   },
   {
+   "id": "ecl_total",
+   "beat": "reveal",
+   "cue": {
+    "th": "สุริยุปราคาเต็มดวง"
+   },
+   "need": "totality: moon fully covering sun, corona (NASA)"
+  },
+  {
    "id": "ecl_623",
    "beat": "reveal",
    "cue": {
-    "th": "หกนาทียี่สิบสาม"
+    "th": "หกนาที"
    },
    "need": "total eclipse corona close-up (NASA) — counter 6:23 overlay"
   },
@@ -300,10 +374,18 @@
    "footage": false
   },
   {
+   "id": "ecl_century",
+   "beat": "twist",
+   "cue": {
+    "th": "อย่าไปเรียก"
+   },
+   "need": "person holding up hand 'stop' / crossed-out 'ยาวสุดในศตวรรษ' text over eclipse"
+  },
+  {
    "id": "ecl_2009",
    "beat": "twist",
    "cue": {
-    "th": "ปีสองพันเก้า"
+    "th": "ปี 2009"
    },
    "need": "photo of the 22 July 2009 total solar eclipse (Wikimedia/NASA)"
   },
@@ -322,6 +404,14 @@
     "th": "เห็นแค่เสี้ยวเดียว"
    },
    "need": "partial eclipse crescent sun at sunset"
+  },
+  {
+   "id": "ecl_evening",
+   "beat": "explain",
+   "cue": {
+    "th": "ช่วงหกโมงครึ่ง"
+   },
+   "need": "sunset over Bangkok / clock at 18:30 — editor shows 'กทม. สูงสุด ~18:26 น.'"
   },
   {
    "id": "ecl_fly",
@@ -364,10 +454,18 @@
    "need": "Pacific ocean aerial waves"
   },
   {
+   "id": "heat_warm",
+   "beat": "reveal",
+   "cue": {
+    "th": "อุ่นกว่าปกติ"
+   },
+   "need": "NOAA SST anomaly map (red Pacific)"
+  },
+  {
    "id": "heat_25",
    "beat": "reveal",
    "cue": {
-    "th": "สองจุดห้าองศา"
+    "th": "2.5"
    },
    "need": "thermometer rising in sun"
   },
@@ -378,6 +476,14 @@
     "th": "ของอังกฤษ"
    },
    "need": "London skyline / Big Ben"
+  },
+  {
+   "id": "heat_2027",
+   "beat": "reveal",
+   "cue": {
+    "th": "ปี 2027 มีโอกาส"
+   },
+   "need": "globe / Earth from space, warm-tinted"
   },
   {
    "id": "heat_record",
@@ -425,7 +531,7 @@
    "id": "cta_type",
    "beat": "cta",
    "cue": {
-    "th": "พิมพ์เลข"
+    "th": "ข้อไหนอยากเห็น"
    },
    "need": "thumb typing a comment on a phone"
   },
@@ -433,7 +539,7 @@
    "id": "loop",
    "beat": "loop",
    "cue": {
-    "th": "มาเลย"
+    "th": "พิมพ์เลข"
    },
    "need": "(plays hook plate to frame 0)",
    "footage": false

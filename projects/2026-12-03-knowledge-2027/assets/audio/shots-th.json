@@ -1,0 +1,672 @@
+{
+ "lang": "th",
+ "lead": 0.08,
+ "duration": 93.919,
+ "inputs": {
+  "shots.json": "63d4438eb4c819b9b9aa17ec35ac44fef0c27adee09fc5071fda36869acb91bb",
+  "footage.json": null,
+  "assets/audio/words.json": "5d43f8ba904bd72adbf5c2a1a50ecec22b2fe4f8de8f6eb74b248e7e49cf6c9e"
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "src": null,
+   "cue": "ปีหน้า",
+   "word_at": 0.04,
+   "start": 0.0,
+   "beat": "hook",
+   "end": 1.12,
+   "dur": 1.12
+  },
+  {
+   "id": "five",
+   "src": null,
+   "cue": "มีห้าเรื่อง",
+   "word_at": 1.2,
+   "start": 1.12,
+   "beat": "hook",
+   "end": 1.7,
+   "dur": 0.58
+  },
+  {
+   "id": "friends",
+   "src": null,
+   "cue": "ต้องรู้ก่อนเพื่อน",
+   "word_at": 1.78,
+   "start": 1.7,
+   "beat": "hook",
+   "end": 2.68,
+   "dur": 0.98
+  },
+  {
+   "id": "tease",
+   "src": null,
+   "cue": "ข้อหนึ่งเนี่ย",
+   "word_at": 2.76,
+   "start": 2.68,
+   "beat": "hook",
+   "end": 4.26,
+   "dur": 1.58
+  },
+  {
+   "id": "r5",
+   "src": null,
+   "cue": "อันดับห้า",
+   "word_at": 4.34,
+   "start": 4.26,
+   "beat": "setup",
+   "end": 4.88,
+   "dur": 0.62
+  },
+  {
+   "id": "ac_saudi",
+   "src": null,
+   "cue": "เอเชียนคัพที่ซาอุ",
+   "word_at": 4.96,
+   "start": 4.88,
+   "beat": "explain",
+   "end": 5.84,
+   "dur": 0.96
+  },
+  {
+   "id": "ac_delay",
+   "src": null,
+   "cue": "โดนเลื่อน",
+   "word_at": 5.92,
+   "start": 5.84,
+   "beat": "explain",
+   "end": 6.92,
+   "dur": 1.08
+  },
+  {
+   "id": "ac_old",
+   "src": null,
+   "cue": "จากเดิมเริ่มมกรา",
+   "word_at": 7.0,
+   "start": 6.92,
+   "beat": "explain",
+   "end": 8.28,
+   "dur": 1.36
+  },
+  {
+   "id": "ac_dates",
+   "src": null,
+   "cue": "23ธันวา",
+   "word_at": 8.36,
+   "start": 8.28,
+   "beat": "explain",
+   "end": 9.32,
+   "dur": 1.04
+  },
+  {
+   "id": "ac_end",
+   "src": null,
+   "cue": "ลากยาวไปจบ",
+   "word_at": 9.4,
+   "start": 9.32,
+   "beat": "explain",
+   "end": 12.3,
+   "dur": 2.98
+  },
+  {
+   "id": "ac_fifa",
+   "src": null,
+   "cue": "รอFIFA",
+   "word_at": 12.38,
+   "start": 12.3,
+   "beat": "explain",
+   "end": 13.66,
+   "dur": 1.36
+  },
+  {
+   "id": "ac_thai",
+   "src": null,
+   "cue": "ส่วนไทย",
+   "word_at": 13.74,
+   "start": 13.66,
+   "beat": "explain",
+   "end": 14.76,
+   "dur": 1.1
+  },
+  {
+   "id": "ac_group",
+   "src": null,
+   "cue": "ญี่ปุ่น",
+   "word_at": 14.84,
+   "start": 14.76,
+   "beat": "explain",
+   "end": 17.12,
+   "dur": 2.36
+  },
+  {
+   "id": "ac_tired",
+   "src": null,
+   "cue": "กลุ่มนี้เหนื่อย",
+   "word_at": 17.2,
+   "start": 17.12,
+   "beat": "explain",
+   "end": 18.06,
+   "dur": 0.94
+  },
+  {
+   "id": "ac_r16",
+   "src": null,
+   "cue": "ได้ที่สาม",
+   "word_at": 18.14,
+   "start": 18.06,
+   "beat": "explain",
+   "end": 20.46,
+   "dur": 2.4
+  },
+  {
+   "id": "r4",
+   "src": null,
+   "cue": "อันดับสี่",
+   "word_at": 20.54,
+   "start": 20.46,
+   "beat": "setup",
+   "end": 21.98,
+   "dur": 1.52
+  },
+  {
+   "id": "art_name",
+   "src": null,
+   "cue": "ภารกิจ",
+   "word_at": 22.06,
+   "start": 21.98,
+   "beat": "explain",
+   "end": 24.26,
+   "dur": 2.28
+  },
+  {
+   "id": "art_moon",
+   "src": null,
+   "cue": "เหยียบดวงจันทร์",
+   "word_at": 24.34,
+   "start": 24.26,
+   "beat": "explain",
+   "end": 25.12,
+   "dur": 0.86
+  },
+  {
+   "id": "art_no",
+   "src": null,
+   "cue": "แต่ไม่ใช่",
+   "word_at": 25.2,
+   "start": 25.12,
+   "beat": "twist",
+   "end": 26.94,
+   "dur": 1.82
+  },
+  {
+   "id": "art_crew",
+   "src": null,
+   "cue": "นักบินอวกาศสี่คน",
+   "word_at": 27.02,
+   "start": 26.94,
+   "beat": "explain",
+   "end": 28.04,
+   "dur": 1.1
+  },
+  {
+   "id": "art_orbit",
+   "src": null,
+   "cue": "บินวน",
+   "word_at": 28.12,
+   "start": 28.04,
+   "beat": "explain",
+   "end": 29.58,
+   "dur": 1.54
+  },
+  {
+   "id": "art_14",
+   "src": null,
+   "cue": "สิบสี่วัน",
+   "word_at": 29.66,
+   "start": 29.58,
+   "beat": "explain",
+   "end": 30.9,
+   "dur": 1.32
+  },
+  {
+   "id": "art_orion",
+   "src": null,
+   "cue": "ยานโอไรออน",
+   "word_at": 30.98,
+   "start": 30.9,
+   "beat": "explain",
+   "end": 32.0,
+   "dur": 1.1
+  },
+  {
+   "id": "art_landers",
+   "src": null,
+   "cue": "ยานลงจอด",
+   "word_at": 32.08,
+   "start": 32.0,
+   "beat": "explain",
+   "end": 32.66,
+   "dur": 0.66
+  },
+  {
+   "id": "art_spacex",
+   "src": null,
+   "cue": "SpaceX",
+   "word_at": 32.74,
+   "start": 32.66,
+   "beat": "explain",
+   "end": 33.3,
+   "dur": 0.64
+  },
+  {
+   "id": "art_blue",
+   "src": null,
+   "cue": "Blue",
+   "word_at": 33.38,
+   "start": 33.3,
+   "beat": "explain",
+   "end": 34.98,
+   "dur": 1.68
+  },
+  {
+   "id": "art_iv",
+   "src": null,
+   "cue": "รอArtemis",
+   "word_at": 35.06,
+   "start": 34.98,
+   "beat": "explain",
+   "end": 35.66,
+   "dur": 0.68
+  },
+  {
+   "id": "art_2028",
+   "src": null,
+   "cue": "ปี 2028",
+   "word_at": 35.74,
+   "start": 35.66,
+   "beat": "explain",
+   "end": 38.32,
+   "dur": 2.66
+  },
+  {
+   "id": "art_delay",
+   "src": null,
+   "cue": "มีสิทธิ์เลื่อน",
+   "word_at": 38.4,
+   "start": 38.32,
+   "beat": "explain",
+   "end": 39.28,
+   "dur": 0.96
+  },
+  {
+   "id": "r3",
+   "src": null,
+   "cue": "อันดับสาม",
+   "word_at": 39.36,
+   "start": 39.28,
+   "beat": "setup",
+   "end": 39.98,
+   "dur": 0.7
+  },
+  {
+   "id": "ypp_creator",
+   "src": null,
+   "cue": "สายทำช่อง",
+   "word_at": 40.06,
+   "start": 39.98,
+   "beat": "explain",
+   "end": 41.88,
+   "dur": 1.9
+  },
+  {
+   "id": "ypp_feb",
+   "src": null,
+   "cue": "YouTubeจะอัปเดต",
+   "word_at": 41.96,
+   "start": 41.88,
+   "beat": "explain",
+   "end": 43.92,
+   "dur": 2.04
+  },
+  {
+   "id": "ypp_money",
+   "src": null,
+   "cue": "หาเงินจากช่อง",
+   "word_at": 44.0,
+   "start": 43.92,
+   "beat": "explain",
+   "end": 45.18,
+   "dur": 1.26
+  },
+  {
+   "id": "ypp_full",
+   "src": null,
+   "cue": "ได้เงินเต็มๆ",
+   "word_at": 45.26,
+   "start": 45.18,
+   "beat": "explain",
+   "end": 46.18,
+   "dur": 1.0
+  },
+  {
+   "id": "ypp_studio",
+   "src": null,
+   "cue": "เข้าYouTube",
+   "word_at": 46.26,
+   "start": 46.18,
+   "beat": "explain",
+   "end": 47.58,
+   "dur": 1.4
+  },
+  {
+   "id": "ypp_accept",
+   "src": null,
+   "cue": "กดยอมรับ",
+   "word_at": 47.66,
+   "start": 47.58,
+   "beat": "explain",
+   "end": 48.76,
+   "dur": 1.18
+  },
+  {
+   "id": "ypp_deadline",
+   "src": null,
+   "cue": "31มกรา",
+   "word_at": 48.84,
+   "start": 48.76,
+   "beat": "explain",
+   "end": 50.04,
+   "dur": 1.28
+  },
+  {
+   "id": "ypp_rumor",
+   "src": null,
+   "cue": "ข่าวลือ",
+   "word_at": 50.12,
+   "start": 50.04,
+   "beat": "explain",
+   "end": 52.72,
+   "dur": 2.68
+  },
+  {
+   "id": "ypp_no",
+   "src": null,
+   "cue": "ยังไม่มีนะ",
+   "word_at": 52.8,
+   "start": 52.72,
+   "beat": "twist",
+   "end": 54.34,
+   "dur": 1.62
+  },
+  {
+   "id": "r2",
+   "src": null,
+   "cue": "อันดับสอง",
+   "word_at": 54.42,
+   "start": 54.34,
+   "beat": "setup",
+   "end": 55.92,
+   "dur": 1.58
+  },
+  {
+   "id": "ecl_dark",
+   "src": null,
+   "cue": "ฟ้าจะมืดกลางวัน",
+   "word_at": 56.0,
+   "start": 55.92,
+   "beat": "reveal",
+   "end": 57.1,
+   "dur": 1.18
+  },
+  {
+   "id": "ecl_total",
+   "src": null,
+   "cue": "สุริยุปราคาเต็มดวง",
+   "word_at": 57.18,
+   "start": 57.1,
+   "beat": "reveal",
+   "end": 58.66,
+   "dur": 1.56
+  },
+  {
+   "id": "ecl_623",
+   "src": null,
+   "cue": "หกนาที",
+   "word_at": 58.74,
+   "start": 58.66,
+   "beat": "reveal",
+   "end": 61.02,
+   "dur": 2.36
+  },
+  {
+   "id": "ecl_egypt",
+   "src": null,
+   "cue": "แถวอียิปต์",
+   "word_at": 61.1,
+   "start": 61.02,
+   "beat": "explain",
+   "end": 61.86,
+   "dur": 0.84
+  },
+  {
+   "id": "ecl_2114",
+   "src": null,
+   "cue": "ไม่มีครั้งไหนนานกว่านี้",
+   "word_at": 61.94,
+   "start": 61.86,
+   "beat": "explain",
+   "end": 64.6,
+   "dur": 2.74
+  },
+  {
+   "id": "ecl_century",
+   "src": null,
+   "cue": "อย่าไปเรียก",
+   "word_at": 64.68,
+   "start": 64.6,
+   "beat": "twist",
+   "end": 66.22,
+   "dur": 1.62
+  },
+  {
+   "id": "ecl_2009",
+   "src": null,
+   "cue": "ปี 2009",
+   "word_at": 66.3,
+   "start": 66.22,
+   "beat": "twist",
+   "end": 67.6,
+   "dur": 1.38
+  },
+  {
+   "id": "ecl_thai",
+   "src": null,
+   "cue": "ส่วนไทย",
+   "word_at": 67.68,
+   "start": 67.6,
+   "beat": "explain",
+   "end": 69.5,
+   "dur": 1.9
+  },
+  {
+   "id": "ecl_partial",
+   "src": null,
+   "cue": "เห็นแค่เสี้ยวเดียว",
+   "word_at": 69.58,
+   "start": 69.5,
+   "beat": "explain",
+   "end": 70.64,
+   "dur": 1.14
+  },
+  {
+   "id": "ecl_evening",
+   "src": null,
+   "cue": "ช่วงหกโมงครึ่ง",
+   "word_at": 70.72,
+   "start": 70.64,
+   "beat": "explain",
+   "end": 72.8,
+   "dur": 2.16
+  },
+  {
+   "id": "ecl_fly",
+   "src": null,
+   "cue": "บินไปเอง",
+   "word_at": 72.88,
+   "start": 72.8,
+   "beat": "explain",
+   "end": 73.6,
+   "dur": 0.8
+  },
+  {
+   "id": "r1",
+   "src": null,
+   "cue": "อันดับหนึ่ง",
+   "word_at": 73.68,
+   "start": 73.6,
+   "beat": "setup",
+   "end": 74.72,
+   "dur": 1.12
+  },
+  {
+   "id": "heat_all",
+   "src": null,
+   "cue": "โดนทุกคน",
+   "word_at": 74.8,
+   "start": 74.72,
+   "beat": "explain",
+   "end": 75.5,
+   "dur": 0.78
+  },
+  {
+   "id": "heat_nino",
+   "src": null,
+   "cue": "เอลนีโญตอนนี้แรงมาก",
+   "word_at": 75.58,
+   "start": 75.5,
+   "beat": "explain",
+   "end": 77.62,
+   "dur": 2.12
+  },
+  {
+   "id": "heat_noaa",
+   "src": null,
+   "cue": "น้ำทะเลกลางแปซิฟิก",
+   "word_at": 77.7,
+   "start": 77.62,
+   "beat": "explain",
+   "end": 78.74,
+   "dur": 1.12
+  },
+  {
+   "id": "heat_warm",
+   "src": null,
+   "cue": "อุ่นกว่าปกติ",
+   "word_at": 78.82,
+   "start": 78.74,
+   "beat": "reveal",
+   "end": 79.4,
+   "dur": 0.66
+  },
+  {
+   "id": "heat_25",
+   "src": null,
+   "cue": "2.5",
+   "word_at": 79.48,
+   "start": 79.4,
+   "beat": "reveal",
+   "end": 81.12,
+   "dur": 1.72
+  },
+  {
+   "id": "heat_met",
+   "src": null,
+   "cue": "ของอังกฤษ",
+   "word_at": 81.2,
+   "start": 81.12,
+   "beat": "explain",
+   "end": 82.2,
+   "dur": 1.08
+  },
+  {
+   "id": "heat_2027",
+   "src": null,
+   "cue": "ปี 2027 มีโอกาส",
+   "word_at": 82.28,
+   "start": 82.2,
+   "beat": "reveal",
+   "end": 84.5,
+   "dur": 2.3
+  },
+  {
+   "id": "heat_record",
+   "src": null,
+   "cue": "ร้อนที่สุด",
+   "word_at": 84.58,
+   "start": 84.5,
+   "beat": "reveal",
+   "end": 85.86,
+   "dur": 1.36
+  },
+  {
+   "id": "heat_2024",
+   "src": null,
+   "cue": "แซงปี",
+   "word_at": 85.94,
+   "start": 85.86,
+   "beat": "explain",
+   "end": 87.64,
+   "dur": 1.78
+  },
+  {
+   "id": "heat_forecast",
+   "src": null,
+   "cue": "อันนี้คือคาดการณ์",
+   "word_at": 87.72,
+   "start": 87.64,
+   "beat": "explain",
+   "end": 89.66,
+   "dur": 2.02
+  },
+  {
+   "id": "heat_fan",
+   "src": null,
+   "cue": "ตุนพัดลม",
+   "word_at": 89.74,
+   "start": 89.66,
+   "beat": "share",
+   "end": 91.38,
+   "dur": 1.72
+  },
+  {
+   "id": "cta",
+   "src": null,
+   "cue": "ห้าข้อนี้",
+   "word_at": 91.46,
+   "start": 91.38,
+   "beat": "cta",
+   "end": 91.98,
+   "dur": 0.6
+  },
+  {
+   "id": "cta_type",
+   "src": null,
+   "cue": "ข้อไหนอยากเห็น",
+   "word_at": 92.06,
+   "start": 91.98,
+   "beat": "cta",
+   "end": 92.96,
+   "dur": 0.98
+  },
+  {
+   "id": "loop",
+   "src": null,
+   "cue": "พิมพ์เลข",
+   "word_at": 93.04,
+   "start": 92.96,
+   "beat": "loop",
+   "end": 93.919,
+   "dur": 0.959
+  }
+ ]
+}
