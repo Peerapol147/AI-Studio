@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- สร้างจาก template.html + episode.json ด้วย build.py — แก้ที่ episode.json/template.html ไม่ใช่ index.html -->
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/d3-array.min.js"></script>
+<script src="assets/vendor/d3-geo.min.js"></script>
+<script src="assets/geo.js"></script>
+<style>
+@font-face{font-family:'Kanit';font-weight:900;font-display:block;src:url('assets/fonts/kanit-thai-900-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:900;font-display:block;src:url('assets/fonts/kanit-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-22FF}
+@font-face{font-family:'Kanit';font-weight:700;font-display:block;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:700;font-display:block;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-22FF}
+@font-face{font-family:'Kanit';font-weight:400;font-display:block;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:400;font-display:block;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-22FF}
+:root{--bg:#000;--ink:#fff;--hi:#ffe600;--stamp:#ff2e63;--land:#232323;--coast:#3a3a3a;--grat:#121212;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Kanit',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#map{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:108px;width:864px;top:262px;height:350px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cap .pop{display:inline-block;transform-origin:50% 60%}
+.cap .ln{display:block;font-weight:900;font-size:112px;line-height:1.38;letter-spacing:0;white-space:nowrap;
+  -webkit-text-stroke:16px #000;paint-order:stroke fill;color:#fff}
+.cap .ln.sm{font-size:92px}
+.cap .y{color:var(--hi)}
+.cap .p{color:#fff;background:var(--stamp);padding:0 26px;border-radius:14px;-webkit-text-stroke:0;display:inline-block;transform:rotate(-4deg);line-height:1.3;margin-top:8px}
+.stamp{position:absolute;right:160px;top:560px;width:auto;height:auto}
+.stamp .pop{display:inline-block;background:var(--stamp);color:#fff;font-weight:900;font-size:76px;line-height:1.2;padding:2px 28px 6px;border-radius:16px;
+  transform-origin:50% 50%;box-shadow:0 0 0 6px #000}
+.stamp .rot{display:inline-block;transform:rotate(-7deg)}
+.chips{position:absolute;left:120px;width:800px;top:1110px;height:120px}
+.chip{position:absolute;left:0;width:800px;font-weight:700;font-size:44px;line-height:1.3;white-space:nowrap;display:flex;align-items:center;gap:16px}
+.chip i{display:inline-block;width:34px;height:34px;border-radius:6px}
+.chip.th{top:0;color:var(--hi)} .chip.th i{background:var(--hi)}
+.chip.tg{top:60px;color:#fff} .chip.tg i{border:5px solid #fff;background:rgba(255,255,255,.15)}
+.chip b{font-weight:700;margin-left:auto}
+.note{position:absolute;left:120px;top:1236px;font-size:30px;font-weight:400;color:#cfcfcf;white-space:nowrap}
+.src{position:absolute;left:120px;top:1236px;font-size:28px;font-weight:400;color:#8a8a8a;white-space:nowrap}
+.tag{position:absolute;left:120px;top:1232px}
+.tag span{display:inline-block;font-weight:700;font-size:34px;line-height:1.3;padding:4px 22px 6px;border-radius:12px;background:#1d1d1d;color:#ddd}
+.tag.hi span{background:var(--hi);color:#000}
+.mlabel{position:absolute;left:0;top:0;font-weight:900;font-size:46px;line-height:1.3;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;white-space:nowrap}
+#count{position:absolute;left:0;top:0;width:1080px;text-align:center;font-weight:900;font-size:190px;line-height:1.2;color:var(--hi);-webkit-text-stroke:18px #000;paint-order:stroke fill}
+.band{position:absolute;left:0;top:1090px;width:1080px;height:250px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.82) 22%,rgba(0,0,0,.82) 78%,rgba(0,0,0,0) 100%)}
+#thlabel{position:absolute;left:0;top:0;font-weight:900;font-size:40px;line-height:1.3;color:#000;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35.173" data-width="1080" data-height="1920">
+  <svg id="map" class="clip" data-start="0" data-duration="35.173" data-track-index="0" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+      <clipPath id="fillclip"><rect id="fillrect" x="0" y="0" width="0" height="1920"/></clipPath>
+    </defs>
+    <path id="grat" fill="none" stroke="#151515" stroke-width="2"/>
+    <path id="land" fill="#232323" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/>
+    <path id="ghost" fill="rgba(255,230,0,.16)" stroke="#ffe600" stroke-width="3" stroke-dasharray="10 9" stroke-linejoin="round"/>
+    <g id="targets"></g>
+    <path id="rufill" fill="#ffe600" fill-opacity=".88" clip-path="url(#fillclip)" stroke="none"/>
+    <line id="fillfront" x1="0" y1="0" x2="0" y2="0" stroke="#fff" stroke-width="5" opacity="0"/>
+    <path id="shadow" fill="#000" filter="url(#soft)"/>
+    <path id="over" fill="#ffe600" fill-opacity=".74" stroke="#ffe600" stroke-width="4" stroke-linejoin="round"/>
+    <g id="targetsTop"></g>
+    <path id="overline" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+  </svg>
+  <div id="thlabel" class="clip" data-start="0" data-duration="35.173" data-track-index="1">ไทย</div>
+  <div id="c0" class="clip cap" data-start="0.0" data-duration="4.221" data-track-index="2" data-pop="0"><span class="pop"><span class="ln">ไทยใหญ่กว่า</span><span class="ln"><span class="y">ญี่ปุ่น?</span></span></span></div>
+  <div id="c1" class="clip cap" data-start="4.221" data-duration="1.904" data-track-index="2" data-pop="1"><span class="pop"><span class="ln sm">ใหญ่กว่า<span class="y">จริง!</span></span></span></div>
+  <div id="s1" class="clip stamp" data-start="4.341" data-duration="1.784" data-track-index="3" data-pop="1"><span class="rot"><span class="pop">×1.36</span></span></div>
+  <div id="c2" class="clip cap" data-start="6.125" data-duration="1.904" data-track-index="2" data-pop="1"><span class="pop"><span class="ln">แล้ว <span class="y">UK</span> ล่ะ?</span></span></div>
+  <div id="c3" class="clip cap" data-start="8.029" data-duration="1.417" data-track-index="2" data-pop="1"><span class="pop"><span class="ln">ใหญ่กว่า</span><span class="ln"><span class="y">2 เท่า!</span></span></span></div>
+  <div id="s3" class="clip stamp" data-start="8.149" data-duration="1.297" data-track-index="3" data-pop="1"><span class="rot"><span class="pop">×2.1</span></span></div>
+  <div id="c4" class="clip cap" data-start="9.446" data-duration="1.927" data-track-index="2" data-pop="1"><span class="pop"><span class="ln sm"><span class="y">เกาหลีใต้</span>ล่ะ?</span></span></div>
+  <div id="c5" class="clip cap" data-start="11.373" data-duration="1.416" data-track-index="2" data-pop="1"><span class="pop"><span class="ln">ใหญ่กว่า</span><span class="ln"><span class="y">5 เท่า!</span></span></span></div>
+  <div id="s5" class="clip stamp" data-start="11.493" data-duration="1.296" data-track-index="3" data-pop="1"><span class="rot"><span class="pop">×5.1</span></span></div>
+  <div id="c6" class="clip cap" data-start="12.789" data-duration="1.904" data-track-index="2" data-pop="1"><span class="pop"><span class="ln"><span class="y">ฝรั่งเศส</span>ล่ะ?</span></span></div>
+  <div id="c7" class="clip cap" data-start="14.693" data-duration="1.928" data-track-index="2" data-pop="1"><span class="pop"><span class="ln">อันนี้<span class="y">แพ้</span></span><span class="ln">นิดเดียว</span></span></div>
+  <div id="c8" class="clip cap" data-start="16.621" data-duration="1.904" data-track-index="2" data-pop="1"><span class="pop"><span class="ln">แต่บน</span><span class="ln"><span class="y">แผนที่โลก…</span></span></span></div>
+  <div id="c9" class="clip cap" data-start="18.525" data-duration="1.904" data-track-index="2" data-pop="1"><span class="pop"><span class="ln sm">ยิ่งขึ้นเหนือ</span><span class="ln"><span class="y">ยิ่งดูใหญ่!</span></span></span></div>
+  <div id="c10" class="clip cap" data-start="20.429" data-duration="1.904" data-track-index="2" data-pop="1"><span class="pop"><span class="ln"><span class="y">กรีนแลนด์</span></span><span class="ln sm">=ไทยแค่ 4 ประเทศ</span></span></div>
+  <div id="s10" class="clip stamp" data-start="20.549" data-duration="1.784" data-track-index="3" data-pop="1"><span class="rot"><span class="pop">×4.2</span></span></div>
+  <div id="c11" class="clip cap" data-start="22.333" data-duration="3.808" data-track-index="2" data-pop="1"><span class="pop"><span class="ln">แผนที่โลก</span><span class="ln"><span class="p">หลอกตา!</span></span></span></div>
+  <div id="c12" class="clip cap" data-start="26.141" data-duration="6.641" data-track-index="2" data-pop="1"><span class="pop"><span class="ln sm">รัสเซียใส่ไทย</span><span class="ln sm">ได้<span class="y">กี่ประเทศ?</span></span></span></div>
+  <div id="c13" class="clip cap" data-start="32.782" data-duration="2.391" data-track-index="2" data-pop="1"><span class="pop"><span class="ln">ใส่ได้ <span class="y">33</span></span><span class="ln">ประเทศ!</span></span></div>
+  <div id="s13" class="clip stamp" data-start="32.902" data-duration="2.271" data-track-index="3" data-pop="1"><span class="rot"><span class="pop">×33.3</span></span></div>
+  <div id="band0" class="clip band" data-start="0.0" data-duration="23.285" data-track-index="15" data-pop="0"></div>
+  <div id="kth0" class="clip chips" data-start="0.0" data-duration="23.285" data-track-index="4" data-pop="0"><div class="chip th"><i></i>ไทย <b>513,120 ตร.กม.</b></div></div>
+  <div id="band1" class="clip band" data-start="26.141" data-duration="9.032" data-track-index="15" data-pop="0"></div>
+  <div id="kth1" class="clip chips" data-start="26.141" data-duration="9.032" data-track-index="4" data-pop="0"><div class="chip th"><i></i>ไทย <b>513,120 ตร.กม.</b></div></div>
+  <div id="k0" class="clip chips" data-start="0.0" data-duration="6.125" data-track-index="5" data-pop="0"><div class="chip tg"><i></i>ญี่ปุ่น <b>377,915 ตร.กม.</b></div></div>
+  <div id="k1" class="clip chips" data-start="6.125" data-duration="3.321" data-track-index="6" data-pop="0"><div class="chip tg"><i></i>สหราชอาณาจักร <b>243,610 ตร.กม.</b></div></div>
+  <div id="k2" class="clip chips" data-start="9.446" data-duration="3.343" data-track-index="5" data-pop="0"><div class="chip tg"><i></i>เกาหลีใต้ <b>99,720 ตร.กม.</b></div></div>
+  <div id="k3" class="clip chips" data-start="12.789" data-duration="3.832" data-track-index="6" data-pop="0"><div class="chip tg"><i></i>ฝรั่งเศส* <b>551,500 ตร.กม.</b></div></div>
+  <div id="kn3" class="clip note" data-start="12.789" data-duration="3.832" data-track-index="7" data-pop="0">*เฉพาะฝั่งยุโรป ไม่รวมดินแดนโพ้นทะเล</div>
+  <div id="k4" class="clip chips" data-start="16.621" data-duration="6.664" data-track-index="5" data-pop="0"><div class="chip tg"><i></i>กรีนแลนด์ <b>2,166,086 ตร.กม.</b></div></div>
+  <div id="k5" class="clip chips" data-start="26.141" data-duration="9.032" data-track-index="6" data-pop="0"><div class="chip tg"><i></i>รัสเซีย <b>17,098,242 ตร.กม.</b></div></div>
+  <div id="src0" class="clip src" data-start="0.0" data-duration="12.789" data-track-index="8" data-pop="0">ข้อมูลพื้นที่: CIA World Factbook · แผนที่: Natural Earth</div>
+  <div id="src1" class="clip src" data-start="26.141" data-duration="9.032" data-track-index="8" data-pop="0">ข้อมูลพื้นที่: CIA World Factbook · แผนที่: Natural Earth</div>
+  <div id="tag0" class="clip tag" data-start="16.621" data-duration="6.664" data-track-index="10" data-pop="0"><span>แผนที่โลกแบบที่เราเห็นทุกวัน (Mercator)</span></div>
+  <div id="tag1" class="clip tag hi" data-start="23.285" data-duration="2.856" data-track-index="11" data-pop="0"><span>เทียบพื้นที่จริง (Equal Earth)</span></div>
+  <div id="ml0" class="clip mlabel" data-start="23.749" data-duration="2.392" data-track-index="12" data-pop="0">กรีนแลนด์</div>
+  <div id="ml1" class="clip mlabel" data-start="23.749" data-duration="2.392" data-track-index="13" data-pop="0">แอฟริกา</div>
+  <div id="count" class="clip" data-start="28.997" data-duration="3.785" data-track-index="9">×1</div>
+</div>
+<script>
+const CFG = {"beats": [0.0, 0.413, 0.901, 1.365, 1.853, 2.317, 2.805, 3.269, 3.733, 4.221, 4.709, 5.173, 5.637, 6.125, 6.613, 7.077, 7.542, 8.029, 8.517, 8.981, 9.446, 9.933, 10.421, 10.885, 11.373, 11.837, 12.325, 12.789, 13.277, 13.741, 14.229, 14.693, 15.181, 15.645, 16.133, 16.621, 17.085, 17.549, 18.037, 18.525, 18.989, 19.453, 19.941, 20.429, 20.893, 21.357, 21.845, 22.333, 22.797, 23.285, 23.749, 24.237, 24.701, 25.189, 25.653, 26.141, 26.605, 27.093, 27.557, 28.045, 28.509, 28.997, 29.461, 29.949, 30.413, 30.878, 31.365, 31.853, 32.317, 32.782, 33.269, 33.757, 34.221, 34.686, 35.173, 35.661, 36.125, 36.613, 37.077, 37.565, 38.029, 38.517, 38.981, 39.469, 39.933, 40.421, 40.885, 41.373, 41.837, 42.325, 42.789, 43.277, 43.741, 44.229, 44.693, 45.181, 45.645, 46.11, 46.597, 47.085, 47.55, 48.037, 48.502, 48.989, 49.454, 49.941, 50.406, 50.893, 51.358, 51.845, 52.31, 52.797, 53.262, 53.749, 54.214, 54.701, 55.166, 55.653, 56.118, 56.605, 57.07, 57.557, 58.022, 58.509, 58.974, 59.461, 59.926, 60.413, 60.901, 61.365, 61.807, 62.248, 62.689, 63.13, 63.548, 64.012, 64.477, 64.964, 65.429, 65.893, 66.288, 66.752, 67.24, 67.704, 68.192, 68.656, 69.121, 69.608, 70.096, 70.56, 71.048, 71.513, 72.0, 72.488, 72.952, 73.417, 73.904, 74.369, 74.856, 75.321, 75.808, 76.319, 76.853, 77.317, 77.805, 78.293, 78.757, 79.222, 79.709, 80.174, 80.661, 81.126, 81.613, 82.101, 82.565, 83.03, 83.517, 83.982, 84.469, 84.934, 85.421, 85.886, 86.373, 86.861, 87.325, 87.79, 88.277, 88.742, 89.136, 89.601, 90.088, 90.553, 90.994, 91.435, 91.876, 92.341, 92.782, 93.293, 93.757, 94.222, 94.709, 95.174, 95.661, 96.126, 96.613, 97.078, 97.565, 98.03, 98.517, 98.982, 99.469, 99.934, 100.421, 100.886, 101.373, 101.838, 102.325, 102.79, 103.277, 103.742, 104.229, 104.694, 105.181, 105.646, 106.133, 106.598, 107.062, 107.55, 108.014, 108.502, 108.99, 109.454, 109.942, 110.406, 110.894, 111.358, 111.846, 112.31, 112.798, 113.262, 113.75, 114.214, 114.702, 115.166, 115.654, 116.118, 116.606, 117.07, 117.558, 118.022, 118.51, 118.997, 119.462, 119.926, 120.414, 120.901, 121.366, 121.83, 122.318, 122.805, 123.27, 123.757, 124.245, 124.733], "dur": 35.173, "home": "TH", "steps": [{"b": [0, 5], "do": "hold", "proj": "az", "at": "home", "show": ["JP"], "fit": ["home", "JP"], "dy": 70, "boxh": 500}, {"b": [5, 9], "do": "move"}, {"b": [9, 13], "do": "hold", "proj": "az", "at": "JP", "show": ["JP"], "fit": ["JP", "@"]}, {"b": [13, 17], "do": "move"}, {"b": [17, 20], "do": "hold", "proj": "az", "at": "UK", "show": ["UK"], "fit": ["UK", "@"]}, {"b": [20, 24], "do": "move"}, {"b": [24, 27], "do": "hold", "proj": "az", "at": "KR", "show": ["KR"], "fit": ["KR", "@"]}, {"b": [27, 31], "do": "move"}, {"b": [31, 35], "do": "hold", "proj": "az", "at": "FR", "show": ["FR"], "fit": ["FR", "@"]}, {"b": [35, 37], "do": "hold", "proj": "mix", "m": 0, "at": "FR", "show": ["FR", "GL"], "fit": ["FR", "GL", "@GL"], "push": 1.06, "boxh": 470, "dy": 50}, {"b": [37, 43], "do": "move"}, {"b": [43, 47], "do": "hold", "proj": "mix", "m": 0, "at": "GL", "show": ["GL"], "fit": ["GL", "@", "FR"], "boxh": 470, "dy": 50, "push": 1.06}, {"b": [47, 51], "do": "move"}, {"b": [51, 55], "do": "hold", "proj": "mix", "m": 1, "at": "GL", "show": ["GL"], "fit": ["pt:-62,84", "pt:55,84", "pt:-62,-36", "pt:55,-36"], "push": 1.02, "boxh": 640, "dy": -120, "boxw": 990}, {"b": [55, 74], "do": "fill", "proj": "az", "center": [100, 62], "at": "pt:90,63", "show": ["RU"], "fit": ["RU"], "drop": 56, "fill": [61, 69], "push": 1.12, "lin": true}], "map_labels": [{"text": "กรีนแลนด์", "ll": [-41, 70], "b": [50, 55], "off": [0, -48]}, {"text": "แอฟริกา", "ll": [20, 6], "b": [50, 55]}], "areas_km2": {"TH": 513120, "JP": 377915, "UK": 243610, "KR": 99720, "FR": 551500, "GL": 2166086, "RU": 17098242}};
+(function(){
+const d3 = window.d3, G = window.GEO, B = CFG.beats;
+const bt = i => B[i];
+const W = 1080, CX = 540, CY = 870, BOXW = 920, BOXH = 540;
+const clamp = (x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const ease3 = u => u<.5 ? 4*u*u*u : 1-Math.pow(-2*u+2,3)/2;   // in-out cubic
+const easeS = u => -(Math.cos(Math.PI*u)-1)/2;                 // in-out sine
+const outQ = u => 1-Math.pow(1-u,3);
+const HOME = CFG.home, homeC = d3.geoCentroid(G[HOME]);
+const centroid = {}; for (const k in G) if (k!=='LAND') centroid[k] = d3.geoCentroid(G[k]);
+const kEE = Math.PI / d3.geoEqualEarthRaw(Math.PI, 0)[0];
+// ย้ายรูปไทยบนลูกโลกจริง (หมุนทรงกลม) = ขนาดจริงเสมอ: เลื่อนลองจิจูด → เลื่อนตามเส้นเมริเดียน → เลื่อนลองจิจูด (ทิศเหนือยังชี้ขึ้นที่จุดศูนย์กลาง)
+function moved(to){
+  const r1 = d3.geoRotation([-homeC[0],0]), r2 = d3.geoRotation([0,to[1]-homeC[1]]), r3 = d3.geoRotation([to[0],0]);
+  const f = p => r3(r2(r1(p)));
+  const g = G[HOME];
+  return {type:'MultiPolygon', coordinates: g.coordinates.map(poly=>poly.map(ring=>ring.map(f)))};
+}
+const ptOf = s => s.startsWith('pt:') ? s.slice(3).split(',').map(Number) : null;
+function placeLL(at){ if (at==='home') return homeC; return ptOf(at) || centroid[at]; }
+// projections
+function makeProj(cam){
+  let p;
+  if (cam.proj==='az') p = d3.geoAzimuthalEqualArea().rotate([-cam.lon,-cam.lat]).clipAngle(100).precision(.3);
+  else {
+    const m = cam.m;
+    const raw = (l,ph)=>{ph=clamp(ph,-1.48,1.48);const a=d3.geoMercatorRaw(l,ph),b=d3.geoEqualEarthRaw(l,ph);return [a[0]*(1-m)+b[0]*kEE*m, a[1]*(1-m)+b[1]*kEE*m];};
+    p = d3.geoProjection(raw).rotate([-cam.lon,0]).precision(.3);
+  }
+  p.scale(cam.s).translate([CX - cam.s*cam.ox, CY - cam.s*cam.oy]);
+  p.clipExtent([[-60,-60],[W+60,1980]]);
+  return p;
+}
+function geomOf(item, atLL){
+  if (item==='home') return G[HOME];
+  if (item==='@') return moved(atLL);
+  if (item.startsWith('@')) return moved(centroid[item.slice(1)]);
+  const pt = ptOf(item); if (pt) return {type:'Point',coordinates:pt};
+  return G[item];
+}
+function fitCam(st){
+  const atLL = placeLL(st.at);
+  const c = st.center || atLL;
+  const cam = {proj:st.proj, m:st.m||0, lon:c[0], lat:c[1], s:1, ox:0, oy:0};
+  const p = makeProj(cam).clipExtent(null).scale(1).translate([0,0]);
+  const fc = {type:'GeometryCollection', geometries: st.fit.map(i=>geomOf(i, atLL))};
+  const b = d3.geoPath(p).bounds(fc);
+  const w = b[1][0]-b[0][0], h = b[1][1]-b[0][1];
+  cam.s = Math.min((st.boxw||BOXW)/w, (st.boxh||BOXH)/h); cam.ox = (b[0][0]+b[1][0])/2; cam.oy = (b[0][1]+b[1][1])/2 + (st.dy||0)/cam.s;
+  return cam;
+}
+// build segments
+const steps = CFG.steps.map(s=>Object.assign({}, s, {t0: bt(s.b[0]), t1: bt(s.b[1])}));
+steps.forEach(s=>{ if (s.do!=='move'){ s.cam = fitCam(s); s.atLL = placeLL(s.at); s.push = s.push || 1.035; } });
+steps.forEach((s,i)=>{ if (s.do==='move'){ s.A = steps[i-1]; s.Bn = steps[i+1]; } });
+function camAt(s, t){ // hold: slow push-in (no frozen frames)
+  const u = clamp((t-s.t0)/(s.t1-s.t0),0,1);
+  return Object.assign({}, s.cam, {s: s.cam.s * lerp(1, s.push, s.lin ? u : easeS(u))});
+}
+function interpCam(a, b, u, hop){
+  const c = {proj:b.proj, m:lerp(a.m,b.m,u), lon:lerp(a.lon,b.lon,u), lat:lerp(a.lat,b.lat,u), ox:lerp(a.ox,b.ox,u), oy:lerp(a.oy,b.oy,u)};
+  c.s = Math.exp(lerp(Math.log(a.s),Math.log(b.s),u) - hop*Math.sin(Math.PI*u));
+  return c;
+}
+// zoom-out "hop" so both ends stay in frame during a long move
+steps.forEach(s=>{ if (s.do!=='move') return;
+  const a = camAt(s.A, s.A.t1), b = s.Bn.cam;
+  if (a.proj!=='az') { s.hop = 0; return; }
+  const mid = interpCam(a,b,.5,0);
+  const pmid = makeProj(Object.assign({},mid,{s:1,ox:0,oy:0})).clipExtent(null).translate([0,0]);
+  const fc = {type:'GeometryCollection', geometries:[moved(s.A.atLL), moved(s.Bn.atLL)]};
+  const bb = d3.geoPath(pmid).bounds(fc);
+  const sFit = Math.min(BOXW/(bb[1][0]-bb[0][0]), BOXH/(bb[1][1]-bb[0][1]));
+  s.hop = Math.max(0, Math.log(mid.s) - Math.log(sFit));
+});
+function overPos(a, b, u){ // curved path: great circle + gentle sideways bulge
+  const base = d3.geoInterpolate(a,b)(u);
+  const dl = b[0]-a[0], dp = b[1]-a[1], L = Math.hypot(dl,dp)||1;
+  let px = -dp/L, py = dl/L; if (py<0){px=-px;py=-py;}
+  const k = Math.min(10, .14*L)*Math.sin(Math.PI*u);
+  return [base[0]+px*k, base[1]+py*k];
+}
+// Russia fill lookup (area left of x, equal-area projection => true area share)
+let fillTab = null;
+function buildFill(st){
+  const cam0 = Object.assign({}, st.cam, {s:1, ox:0, oy:0});
+  const p = makeProj(cam0).clipExtent(null).translate([0,0]);
+  const rings = []; let cur = null;
+  const ctx = {moveTo(x,y){cur=[[x,y]];rings.push(cur)}, lineTo(x,y){cur.push([x,y])}, closePath(){}, arc(){}};
+  d3.geoPath(p, ctx)(G[st.show[0]]);
+  const clipArea = X => { let A=0; for (const r of rings){ const out=[]; for (let i=0;i<r.length;i++){ const P=r[i], Q=r[(i+1)%r.length];
+      const pin=P[0]<=X, qin=Q[0]<=X; if (pin) out.push(P); if (pin!==qin){ const t=(X-P[0])/(Q[0]-P[0]); out.push([X, P[1]+t*(Q[1]-P[1])]); } }
+      for (let i=0;i<out.length;i++){ const P=out[i],Q=out[(i+1)%out.length]; A+=P[0]*Q[1]-Q[0]*P[1]; } } return A/2; };
+  let x0=Infinity,x1=-Infinity; rings.forEach(r=>r.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);}));
+  const N=500, xs=[], fr=[]; const tot = clipArea(x1+1);
+  for (let i=0;i<=N;i++){ const X=x0+(x1-x0)*i/N; xs.push(X); fr.push(clipArea(X)/tot); }
+  fillTab = {xs, fr, x0, x1};
+}
+function xForFrac(f){ const {xs,fr}=fillTab; if (f<=0) return xs[0]; if (f>=1) return xs[xs.length-1];
+  let i=1; while (i<fr.length && fr[i]<f) i++; const a=fr[i-1], b=fr[i]; return lerp(xs[i-1], xs[i], (f-a)/((b-a)||1)); }
+// DOM
+const $ = id => document.getElementById(id);
+const grat = d3.geoGraticule().extent([[-180,-80],[180,80.01]]).step([10,10])();
+const tg = $('targets'); const tgPaths = {}, tgTop = {};
+const labels = CFG.map_labels.map((L,i)=>Object.assign({}, L, {el: $('ml'+i), t0: bt(L.b[0]), t1: bt(L.b[1])}));
+const areaRatio = CFG.areas_km2[ steps[steps.length-1].show[0] ] / CFG.areas_km2[HOME];
+function targetPath(code){ if (!tgPaths[code]){ const e=document.createElementNS('http://www.w3.org/2000/svg','path'); e.setAttribute('fill','rgba(255,255,255,.14)'); e.setAttribute('stroke','#fff'); e.setAttribute('stroke-width','4'); e.setAttribute('stroke-linejoin','round'); tg.appendChild(e); tgPaths[code]=e; const o=e.cloneNode(); o.setAttribute('fill','none'); o.setAttribute('stroke-width','3'); o.setAttribute('stroke-opacity','.95'); $('targetsTop').appendChild(o); tgTop[code]=o; } return tgPaths[code]; }
+Object.keys(CFG.areas_km2).forEach(k=>{ if (k!==HOME) targetPath(k).style.opacity=0; });
+function segAt(t){ for (const s of steps) if (t>=s.t0 && t<s.t1) return s; return steps[steps.length-1]; }
+function draw(t){
+  const s = segAt(t);
+  let cam, atLL, lift = 0, show = [], showA = 1, lock = -1;
+  if (s.do==='move'){
+    const u = clamp((t-s.t0)/(s.t1-s.t0),0,1), uo = ease3(u), uc = easeS(u);
+    cam = interpCam(camAt(s.A, s.A.t1), s.Bn.cam, uc, s.hop);
+    atLL = s.A.atLL===s.Bn.atLL ? s.A.atLL : overPos(s.A.atLL, s.Bn.atLL, uo);
+    lift = s.A.atLL===s.Bn.atLL ? 0 : Math.sin(Math.PI*uo);
+    show = [...new Set([...s.A.show, ...s.Bn.show])];
+  } else {
+    cam = camAt(s, t); atLL = s.atLL; show = s.show; lock = s.t0;
+  }
+  const p = makeProj(cam), path = d3.geoPath(p);
+  $('grat').setAttribute('d', path(grat) || '');
+  $('land').setAttribute('d', path(G.LAND) || '');
+  for (const k in tgPaths){ const on = show.includes(k); tgPaths[k].style.opacity = on?1:0; tgTop[k].style.opacity = on?1:0; if (on){ const d = path(G[k])||''; tgPaths[k].setAttribute('d', d); tgTop[k].setAttribute('d', d); } }
+  // ghost of the real Thailand (only in the first map family)
+  const ghostOn = s.proj!=='mix' && !(s.A&&s.A.proj==='mix') && s.do!=='fill' && !(s.Bn&&s.Bn.do==='fill');
+  $('ghost').setAttribute('d', ghostOn ? (path(G[HOME])||'') : '');
+  $('ghost').style.opacity = ghostOn && !(s.do==='hold' && s.at==='home') ? 1 : 0;
+  // overlay
+  const og = moved(atLL), od = path(og) || '';
+  let overA = 1, dropY = 0;
+  if (s.do==='fill'){
+    const td = bt(s.drop), u = clamp((t-td)/0.42,0,1);
+    overA = t<td ? 0 : outQ(u); dropY = -70*(1-outQ(u));
+    const tf0 = bt(s.fill[0]); if (t>tf0) overA *= 1-clamp((t-tf0)/0.5,0,1);
+    lock = td + 0.42;
+  }
+  $('over').setAttribute('d', od); $('over').setAttribute('transform', `translate(0 ${dropY.toFixed(1)})`);
+  $('over').style.opacity = overA;
+  $('shadow').setAttribute('d', lift>0.01 ? od : ''); $('shadow').setAttribute('transform', `translate(${(10*lift).toFixed(1)} ${(26*lift).toFixed(1)})`);
+  $('shadow').style.opacity = 0.65*lift;
+  const fl = lock>=0 && t>=lock ? Math.exp(-(t-lock)/0.16) : 0;
+  $('overline').setAttribute('d', fl>0.02 ? od : ''); $('overline').style.opacity = fl;
+  $('over').setAttribute('stroke-width', (4 + 8*fl).toFixed(1));
+  // home label on the overlay
+  const c = p(atLL), lab = $('thlabel'), oa = Math.abs(path.area(og));
+  if (c && overA>0.05 && oa>9000){ lab.style.transform = `translate(${c[0].toFixed(1)}px, ${(c[1]+dropY).toFixed(1)}px) translate(-50%,-50%)`; lab.style.opacity = overA*clamp((oa-9000)/4000,0,1); }
+  else lab.style.opacity = 0;
+  // Russia fill
+  if (s.do==='fill'){
+    if (!fillTab) buildFill(s);
+    const tf0 = bt(s.fill[0]), tf1 = bt(s.fill[1]);
+    const u = clamp((t-tf0)/(tf1-tf0),0,1), e = ease3(u);
+    const cnt = t<tf0 ? 0 : 1 + (areaRatio-1)*e;
+    const frac = clamp(cnt/areaRatio, 0, 1);
+    const X = xForFrac(frac), xs = cam.s*X + (CX - cam.s*cam.ox);
+    $('rufill').setAttribute('d', path(G[s.show[0]])||'');
+    $('fillrect').setAttribute('width', t<tf0 ? 0 : Math.max(0, xs).toFixed(1));
+    const ff = $('fillfront'); ff.setAttribute('x1',xs.toFixed(1)); ff.setAttribute('x2',xs.toFixed(1)); ff.setAttribute('y1', CY-300); ff.setAttribute('y2', CY+300);
+    ff.style.opacity = (t>=tf0 && u<1) ? .0 : 0;
+    const n = t>=tf1 ? Math.round(areaRatio) : Math.max(1, Math.floor(cnt));
+    $('count').textContent = '×' + n;
+    $('count').style.transform = `translate(0px, ${(CY-150).toFixed(0)}px)`;
+  } else { $('rufill').setAttribute('d',''); }
+  // map labels
+  for (const L of labels){ const on = t>=L.t0 && t<L.t1; if (!on){ L.el.style.opacity=0; continue; }
+    const q = p(L.ll); if (!q){ L.el.style.opacity=0; continue; }
+    const o = L.off||[0,0]; L.el.style.transform = `translate(${(q[0]+o[0]).toFixed(1)}px, ${(q[1]+o[1]).toFixed(1)}px) translate(-50%,-50%)`;
+    L.el.style.opacity = clamp((t-L.t0)/0.25,0,1); }
+}
+window.__draw = draw;
+const tl = gsap.timeline({paused:true});
+const st = {t:0};
+tl.to(st, {t: CFG.dur, duration: CFG.dur, ease:'none', onUpdate: ()=>draw(st.t)}, 0);
+// caption pops: 6-frame scale overshoot
+document.querySelectorAll('[data-pop="1"]').forEach(el=>{
+  const t0 = parseFloat(el.dataset.start);
+  tl.fromTo(el.querySelector('.pop'), {scale:.55}, {scale:1, duration:0.2, ease:'back.out(3.2)'}, t0);
+});
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+draw(0);
+tl.seek(0);
+})();
+</script>
+</body>
+</html>

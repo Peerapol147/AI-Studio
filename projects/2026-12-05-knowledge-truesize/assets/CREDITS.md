@@ -1,0 +1,12 @@
+# เครดิต: เทียบให้เห็น EP1
+- เพลง: "OptiKill - Funk in my Pocket" by OptiKill — CC BY 3.0 — https://www.jamendo.com/track/1715120 (ยืนยันไอคอน cc-by บนหน้า Jamendo 2026-12-04, ไม่มี NC/ND)
+- แผนที่: Natural Earth (public domain) ผ่าน world-atlas 4.1.0 — https://www.naturalearthdata.com/
+- ข้อมูลพื้นที่: CIA World Factbook (สำเนา factbook/factbook.json) — ดู research.md
+- ฟอนต์: Kanit (SIL Open Font License 1.1)
+- เสียงเอฟเฟกต์ (CC0 1.0 ทั้งหมด, จากชุด skill sound-effects):
+  - fs-702773-swipe-wav — LilMati https://freesound.org/people/LilMati/sounds/702773/
+  - fs-786514-swoosh-v2 — migoreng1 https://freesound.org/people/migoreng1/sounds/786514/
+  - fs-824189-pop-in-sfx — Sadiquecat https://freesound.org/people/Sadiquecat/sounds/824189/
+  - fs384187 — malle99 https://freesound.org/people/malle99/sounds/384187/
+  - fs528561 — Jummit https://freesound.org/people/Jummit/sounds/528561/
+  - kenney impactsoft-heavy-000 https://kenney.nl/assets/impact-sounds · kenney interface drop-002 https://kenney.nl/assets/interface-sounds
