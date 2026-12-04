@@ -146,20 +146,38 @@
   },
   {
    "b": 47,
-   "kind": "stamp",
+   "kind": "whoosh",
    "t": 22.333,
    "t_end": null
   },
   {
-   "b": 55,
-   "kind": "cut",
-   "t": 26.141,
+   "b": 51,
+   "kind": "whoosh",
+   "t": 24.237,
+   "t_end": null
+  },
+  {
+   "b": 51,
+   "kind": "stamp",
+   "t": 24.237,
+   "t_end": null
+  },
+  {
+   "b": 54,
+   "kind": "stamp",
+   "t": 25.653,
    "t_end": null
   },
   {
    "b": 57,
-   "kind": "lock",
+   "kind": "cut",
    "t": 27.093,
+   "t_end": null
+  },
+  {
+   "b": 58,
+   "kind": "lock",
+   "t": 27.557,
    "t_end": null
   },
   {

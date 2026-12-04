@@ -17,10 +17,14 @@ out.KR=round(get(w10,'South Korea').geometry);
 out.FR=round(polys(get(w10,'France'),p=>{const [x,y]=ctr(p);return x>-10&&x<15&&y>40}));
 out.GL=round(get(w50,'Greenland').geometry);
 out.RU=round(polys(get(w50,'Russia'),p=>!geoContains({type:'Polygon',coordinates:p},[34.1,45.0])));
+// แอฟริกาทั้งทวีป = ประเทศที่ศูนย์กลางอยู่ในกรอบแอฟริกา ตัดตะวันออกกลาง/เมดิเตอร์เรเนียนออก แล้ว merge เป็นก้อนเดียว (ไม่มีเส้นพรมแดน)
+const notAF=new Set(['Yemen','United Arab Emirates','Syria','Saudi Arabia','Qatar','Oman','Malta','Lebanon','Kuwait','Jordan','Israel','Palestine','Iraq','Iran','N. Cyprus','Cyprus','Bahrain']);
+const afGeoms=w50.objects.countries.geometries.filter(g=>{const f=topo.feature(w50,g);const [x,y]=geoCentroid(f);return x>-26&&x<64&&y>-48&&y<38&&!notAF.has(g.properties.name)});
+out.AF=round(topo.merge(w50,afGeoms));
 const land=topo.feature(w50,w50.objects.land);
 const lg=land.type==='FeatureCollection'?land.features[0].geometry:land.geometry;
 out.LAND=round({type:'MultiPolygon',coordinates:lg.coordinates.filter(p=>ctr(p)[1]>-60)});
-const cia={TH:513120,JP:377915,UK:243610,KR:99720,FR:551500,GL:2166086,RU:17098242};
+const cia={TH:513120,JP:377915,UK:243610,KR:99720,FR:551500,GL:2166086,RU:17098242,AF:30370000};
 const rep={};
 for(const k of Object.keys(cia)){const a=geoArea(out[k])*R*R;rep[k]={geom_km2:Math.round(a),cia_km2:cia[k],diff_pct:+((a/cia[k]-1)*100).toFixed(2),centroid:geoCentroid(out[k]).map(q)}}
 console.table(rep);

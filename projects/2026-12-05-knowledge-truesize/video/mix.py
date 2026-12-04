@@ -63,7 +63,7 @@ for i, (k, t) in enumerate(cues):
     fc.append(f'[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={g}dB,adelay={d}|{d}[s{i}]')
     labels.append(f'[s{i}]')
 fc.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:dropout_transition=0,atrim=0:{dur:.3f}[mix]')
-fc.append('[mix]alimiter=limit=0.70:attack=3:release=60:level=false[a]')
+fc.append('[mix]alimiter=limit=0.58:attack=3:release=60:level=false[a]')
 cmd = ['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[a]',
        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', out]
 subprocess.run(cmd, check=True)

@@ -57,17 +57,18 @@ for n, k in enumerate(ep['chips']):
     if k.get('note'):
         out.append(clip(f'kn{n}', k['b'], 'note', html.escape(k['note']), 7, False))
 # source line: hidden while a note uses the same slot
-notes = [k['b'] for k in ep['chips'] if k.get('note')] + [t['b'] for t in ep.get('map_tags', [])]
+notes = sorted([k['b'] for k in ep['chips'] if k.get('note')] + [t['b'] for t in ep.get('map_tags', []) if 'top' not in t] + ep.get('chips_hidden', []))
 spans, cur = [], 0
 for b in sorted(notes):
     if b[0] > cur:
         spans.append((cur, b[0]))
-    cur = b[1]
+    cur = max(cur, b[1])
 spans.append((cur, ep['end_beat']))
 for n, (a, b) in enumerate(spans):
     out.append(clip(f'src{n}', [a, b], 'src', html.escape(ep['source_line']), 8, False))
 for n, t in enumerate(ep.get('map_tags', [])):
-    out.append(clip(f'tag{n}', t['b'], 'tag' + (' hi' if t.get('hi') else ''), f'<span>{html.escape(t["text"])}</span>', 10 + n % 2, False))
+    out.append(clip(f'tag{n}', t['b'], 'tag' + (' hi' if t.get('hi') else ''), f'<span>{html.escape(t["text"])}</span>', 10 + n % 2, False,
+                    f' style="top:{t["top"]}px"' if 'top' in t else ''))
 for n, L in enumerate(ep.get('map_labels', [])):
     out.append(clip(f'ml{n}', L['b'], 'mlabel', html.escape(L['text']), 12 + n, False))
 
