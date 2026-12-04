@@ -41,6 +41,23 @@ for n, c in enumerate(ep['captions']):
         out.append(f'  <div id="s{n}" class="clip stamp" data-start="{round(t0, 3)}" data-duration="{round(t1 - t0, 3)}" '
                    f'data-track-index="3" data-pop="1"><span class="rot"><span class="pop">{html.escape(c["stamp"])}</span></span></div>')
 area = ep['areas_km2']
+panels = ep.get('panels', [])
+for n, P in enumerate(panels):
+    vals = [area[r['code']] for r in P['rows']]
+    mx = max(vals)
+    inner = ''
+    for r, v in zip(P['rows'], vals):
+        w = max(6, round(840 * v / mx))
+        inner += (f'<div class="row {r["c"]}"><span class="nm">{html.escape(r["name"])}</span>'
+                  f'<span class="v">{v:,} <small>ตร.กม.</small></span></div><div class="bar {r["c"]}" style="width:{w}px"></div>')
+    if P.get('note'):
+        inner += f'<div class="pnote">{html.escape(P["note"])}</div>'
+    out.append(clip(f'p{n}', P['b'], 'panel', inner, 4, False, f' data-grow="{0 if P["b"][0] == 0 else 1}"'))
+    if P.get('ratio'):
+        out.append(clip(f'r{n}', P['ratio']['b'], 'ratio', f'<span class="fade"{" id=\"rcount\"" if P["ratio"].get("count") else ""}>{html.escape(P["ratio"]["text"])}</span>', 5, False, ' data-fade="1"'))
+if panels:
+    ep['chips'] = []
+    ep['chips_hidden'] = []
 hide = sorted(ep.get('chips_hidden', []))
 spans_th, cur = [], 0
 for h in hide:
@@ -48,7 +65,7 @@ for h in hide:
         spans_th.append((cur, h[0]))
     cur = h[1]
 spans_th.append((cur, ep['end_beat']))
-for n, (a, b2) in enumerate(spans_th):
+for n, (a, b2) in enumerate(spans_th if not panels else []):
     out.append(clip(f'band{n}', [a, b2], 'band', '', 15, False))
     out.append(clip(f'kth{n}', [a, b2], 'chips', f'<div class="chip th"><i></i>{html.escape(ep["home_name"])} <b>{area[ep["home"]]:,} ตร.กม.</b></div>', 4, False))
 for n, k in enumerate(ep['chips']):
@@ -72,7 +89,7 @@ for n, t in enumerate(ep.get('map_tags', [])):
 for n, L in enumerate(ep.get('map_labels', [])):
     out.append(clip(f'ml{n}', L['b'], 'mlabel', html.escape(L['text']), 12 + n, False))
 
-cfg = dict(beats=beats, dur=dur, home=ep['home'], steps=ep['steps'], map_labels=ep.get('map_labels', []), areas_km2=area)
+cfg = dict(final_ratio=ep.get('final_ratio'), beats=beats, dur=dur, home=ep['home'], steps=ep['steps'], map_labels=ep.get('map_labels', []), areas_km2=area)
 fill = [s for s in ep['steps'] if s['do'] == 'fill']
 cs = B(fill[0]['fill'][0]) if fill else dur
 tpl = (here / 'template.tpl.html').read_text()
