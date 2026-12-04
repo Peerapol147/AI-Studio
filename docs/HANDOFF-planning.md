@@ -31,6 +31,7 @@ branch ของห้องวางแผน: `claude/content-strategy` (`git 
 - สูตร Short เล่าเรื่อง: docs/formula-story-v1.md (บน content-strategy) จากแกะ jhRCCAlsuaI (branch claude/ref-analysis-jhRCCAlsuaI)
 - ห้องเปิดอยู่: เรื่องจริง EP1 ถ้ำหลวง `session_016zMkaS7Rgya64duMXKHdqN` (claude/ep-2026-12-04-thamluang, บท+เสียง+shotlist → ห้องวางแผนตรวจ → Footage room 2 + ห้องตัดต่อบนคอม); เคสธุรกิจ EP1 Nokia `session_016zMkaPK7pvzThDzNgsjqQf` (claude/ep-2026-12-04-nokia, คลิปยาว+2 Shorts, อัดเสียงแค่ Shorts ก่อน); send_later เช็ก 03:22Z trig_01QuDdRvXTRaATJ11TStKKjN
 - ถัดไป (แผน 90 วัน): ชุดกราฟิกแท็กติกฟุตบอล (dev) หลัง EP1 ส่งผู้ใช้; ลดต้นทุน Short ≤$10; ElevenLabs ต้องอัปเกรดก่อนคลิปยาว (ผู้ใช้จ่าย)
+- **พักงาน 2026-12-05 (ผู้ใช้: "ไว้ทำที่บ้าน")**: ห้องถ้ำหลวง + Nokia ค้างรอผู้ใช้กด Approve "Send Message" (ห้องละครั้ง); คอมบ้านหลุดตั้งแต่ 4 ธ.ค. ~10:04Z (Footage room 2 computer_unreachable); ปิด trigger เฝ้ารายชั่วโมง trig_0171FGaswrYKYBNVf6Cak2BC แล้ว. Nokia: บท 7 นาที + เสียงครบ (ใช้ 6,990 ตัว เหลือ ~1,180 รีเซ็ต 2 ม.ค.), shotlist ครบ, ข้อเท็จจริงยืนยันแค่ระดับ Wikipedia (เพิ่ม host ข่าวถูกปฏิเสธ) → ตัดบรรทัดเสี่ยง F24 (s3-09) ก่อนตัดต่อ. กลับบ้าน: ให้ผู้ใช้กด Approve → ส่งฟุตเทจ/ตัดต่อไปห้องบนคอม (เช็กออนไลน์) หรือทำบนคลาวด์ถ้าคอมไม่พร้อม
 - ✅ ลบชุด 2 บนเครื่องแล้ว (ห้อง Footage, 16.2 GB, RC12 sha ตรง FINAL ก่อนลบ) C: ว่าง 85 → 101 GB
 
 ## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
