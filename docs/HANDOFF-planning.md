@@ -26,6 +26,11 @@ branch ของห้องวางแผน: `claude/content-strategy` (`git 
 - **🔥 ผู้ใช้ 2026-12-04: "ช่องมึง มึงคือเจ้าของย่อมๆ" → ห้องวางแผนตัดสินใจเองแบบเจ้าของ ไม่ถามเรื่องที่ตัดสินได้** (ยกเว้นเงิน/strike/ลบไฟล์)
 - เอกสารกลยุทธ์ 2027 (Claude Docs): https://claude.ai/artifact/CkZfCXS1jUDspDX7VuwYNf — 5 แนว: (1) สารคดีสั้นเรื่องจริงคนไทยภาพจริง (2) เคสธุรกิจ Short→คลิปยาวจอทีวี (3) แท็กติกฟุตบอลกราฟิก ไม่ใช้ภาพแข่ง (4) เงิน-กฎหมาย Gen Z ตัวเลขเงินเดือนจริง (5) แทร็กเสียงหลายภาษา; แผน 90 วัน: เริ่ม 1+2 วันที่ 1, 3+5 วันที่ 31, 4 วันที่ 61; คลิปยาวใช้เสียง AI ประจำช่อง (ไม่รอเจ้าของอัด); YPP 1 ก.พ. 2027 ยืนยันแล้ว (Shorts ads ต้อง 10M/90 วัน, เข้าใหม่ 8,000 ชม. หรือ 20M) → ทางรายได้ = คลิปยาว; ต้นทุน Short จริง ~$30 ต้องลดเหลือ ≤$10; ข้อมูลดิบ scratchpad/paper/A,B,C (หายเมื่อห้องปิด)
 - รอ: ห้อง Footage room 2 push analysis.md คลิปต้นแบบ jhRCCAlsuaI → แล้วเปิดห้อง dev แม่แบบ "เรื่องจริงทับภาพจริง"
+- 2026-12-04 ผู้ใช้ "ยกให้มึงหมด ทำไรทำเลย (วัตถุดิบ token แพลน แนวช่อง ช่องใหม่)" + "ถ้าโง่ๆ กากๆ ตลาดๆ โดนปัดตก"
+- ✅ รวม long-v2 เข้า stoic-cray @ebdc244 (ห้องตรวจรอบ 2 รวมได้, 197 passed) — สูตรคลิปยาว: docs/formula-long-v2.md
+- สูตร Short เล่าเรื่อง: docs/formula-story-v1.md (บน content-strategy) จากแกะ jhRCCAlsuaI (branch claude/ref-analysis-jhRCCAlsuaI)
+- ห้องเปิดอยู่: เรื่องจริง EP1 ถ้ำหลวง `session_016zMkaS7Rgya64duMXKHdqN` (claude/ep-2026-12-04-thamluang, บท+เสียง+shotlist → ห้องวางแผนตรวจ → Footage room 2 + ห้องตัดต่อบนคอม); เคสธุรกิจ EP1 Nokia `session_016zMkaPK7pvzThDzNgsjqQf` (claude/ep-2026-12-04-nokia, คลิปยาว+2 Shorts, อัดเสียงแค่ Shorts ก่อน); send_later เช็ก 03:22Z trig_01QuDdRvXTRaATJ11TStKKjN
+- ถัดไป (แผน 90 วัน): ชุดกราฟิกแท็กติกฟุตบอล (dev) หลัง EP1 ส่งผู้ใช้; ลดต้นทุน Short ≤$10; ElevenLabs ต้องอัปเกรดก่อนคลิปยาว (ผู้ใช้จ่าย)
 - ✅ ลบชุด 2 บนเครื่องแล้ว (ห้อง Footage, 16.2 GB, RC12 sha ตรง FINAL ก่อนลบ) C: ว่าง 85 → 101 GB
 
 ## 0. ⭐ อ่านก่อน — สถานะล่าสุด 2026-12-02 (ส่งต่อจากห้องวางแผน Creative #4 `session_016zMkaSyNJ1q5w5ZvoFEJXS` ซึ่งปิดเพราะ token เยอะ)
