@@ -71,7 +71,7 @@ Nokia เคยขายมือถือ 4 ใน 10 เครื่องท�
 - S60 phones.jpg — James Nash (CC BY-SA 2.0)
 กราฟและกราฟิก: ทำเองจากตัวเลขในแหล่งข้อมูลข้างบน
 ทำนองริงโทนช่วงต้นคลิป: Gran Vals ของ Francisco Tárrega (1902, สาธารณสมบัติ) เล่นใหม่โดยช่อง
-เพลง: <<ใส่จาก assets/CREDITS.md หมวด music>>
+เพลง: "Dream keeper (dreamy version)" by zero-project (CC BY 3.0) https://www.jamendo.com/track/2193530
 
 #Nokia #โนเกีย #เคสธุรกิจ
 ```
@@ -122,7 +122,7 @@ Nokia ยังเบอร์ 1 แต่ CEO บอกว่ากำลัง
 - Nokia Networks Munich Office, April 2017.jpg — Martin Falbisoner (CC BY-SA 4.0)
 - S60 phones.jpg — James Nash (CC BY-SA 2.0)
 - S60 phones - 2963400171.jpg — James Nash (CC BY-SA 2.0)
-เพลง: <<ใส่จาก assets/CREDITS.md หมวด music>>
+เพลง: "Dream keeper (dreamy version)" by zero-project (CC BY 3.0) https://www.jamendo.com/track/2193530
 
 #Nokia #โนเกีย #เคสธุรกิจ
 ```
@@ -174,7 +174,7 @@ Nokia ขายมือถือทิ้ง แต่ไม่ได้ตา�
 - Nokia Networks Munich Office, April 2017.jpg — Martin Falbisoner (CC BY-SA 4.0)
 - Nokia X and Nokia XL unveiled at the 2014 Mobile World Congress (15059649197).jpg — Maurizio Pesce from Milan, Italia (CC BY 2.0)
 - S60 phones.jpg — James Nash (CC BY-SA 2.0)
-เพลง: <<ใส่จาก assets/CREDITS.md หมวด music>>
+เพลง: "Dream keeper (dreamy version)" by zero-project (CC BY 3.0) https://www.jamendo.com/track/2193530
 
 #Nokia #โนเกีย #เคสธุรกิจ
 ```
