@@ -9,7 +9,7 @@ usage: python3 build.py <a|b>   (run from anywhere; writes into ../video-short-<
 Camera: <=0.7 %/s scale or pan (<=8 % per 10 s), sine.inOut, transforms only.
 """
 import json, os, re, sys, shutil, difflib, glob
-from PIL import Image, ImageFilter, ImageEnhance
+from PIL import Image, ImageFilter, ImageEnhance, ImageOps
 from pythainlp.tokenize import word_tokenize
 
 KEY = sys.argv[1]
@@ -29,10 +29,10 @@ SPEC = {
   ('img44', 'cover', .335, .43, 2.50, 'in'),    # 2 face Elop (hook last word)
   ('img53', 'cover', .50, .50, 1.00, 'panr'),   # 3 Nokia House entrance
   ('img45', 'cover', .72, .45, 1.10, 'still'),  # 4 Elop on stage + NOKIA
-  ('img74', 'cover', .42, .60, 1.00, 'panr'),   # 5 row of S60 phones
+  ('img19', 'cover', .50, .45, 1.00, 'panr'),   # 5 Nokia E71 (img74 had Samsung phones)
   ('img06', 'cover', .62, .50, 1.00, 'out'),    # 6 Nokia 1100s
   ('img46', 'cover', .50, .45, 1.00, 'still'),  # 7 Elop 2008
-  ('img52', 'cover', .45, .50, 1.00, 'in'),     # 8 Nokia House exterior
+  ('img52', 'fit',   .50, .42, 1.00, 'in', {'bg': 0.55}),  # 8 Nokia House facade, whole picture
   ('img17', 'cover', .50, .45, 1.00, 'pand'),   # 9 N95
   ('img10', 'cover', .50, .40, 1.00, 'panu'),   # 10 3210
   ('img07', 'cover', .50, .45, 1.00, 'in'),     # 11 Snake II
@@ -44,51 +44,59 @@ SPEC = {
   ('img54', 'cover', .30, .55, 1.00, 'panr'),   # 17 Nokia House lobby
   ('img44', 'cover', .40, .45, 1.00, 'in'),     # 18 back to opening image
   ('img44', 'cover', .335, .43, 2.90, 'in'),    # 19 Elop face, closer
-  ('img45', 'cover', .80, .40, 1.80, 'in'),     # 20 Elop speaking, tighter
-  ('img75', 'cover', .45, .50, 1.00, 'panr'),   # 21 S60 phones at booth
-  ('img40', 'fit',   .50, .50, 1.00, 'in'),     # 22 Jobs + "iPhone" slide (crop would cut the slide)
+  ('img45', 'cover', .80, .40, 1.50, 'panl'),   # 20 Elop speaking, tighter
+  ('img18', 'cover', .50, .50, 1.00, 'panr'),   # 21 Nokia N95 front/back (img75 had Samsung)
+  ('img40', 'fit',   .50, .42, 1.00, 'in'),     # 22 Jobs + "iPhone" slide (crop would cut the slide)
   ('img43', 'cover', .40, .50, 1.00, 'still'),  # 23 T-Mobile G1
   ('img38', 'cover', .50, .45, 1.00, 'in'),     # 24 iPhone on dock
   ('img47', 'cover', .60, .35, 1.00, 'still'),  # 25 Ballmer
   ('img29', 'cover', .50, .50, 1.00, 'still'),  # 26 Lumia 800
   ('img64', 'cover', .30, .75, 1.00, 'in'),     # 27 Microsoft Redmond logo
   ('img35', 'cover', .62, .45, 1.00, 'still'),  # 28 Lumia 950
-  ('img71', 'cover', .50, .50, 1.00, 'still'),  # 29 Nokia Networks building
+  ('img68', 'cover', .45, .50, 1.00, 'still'),  # 29 Nokia base station (img71 showed no Nokia)
   ('img01', 'cover', .50, .50, 1.00, 'still'),  # 30 3310
  ],
  'b': [
   ('img01', 'cover', .50, .50, 1.00, 'still'),  # 1 3310 (frame 0)
-  ('img53', 'cover', .50, .72, 1.60, 'in'),     # 2 Nokia House entrance, closer
+  ('img72', 'cover', .32, .31, 1.60, 'in'),     # 2 'Nokia X' wordmark on the MWC stage
   ('img64', 'cover', .30, .75, 1.00, 'in'),     # 3 Microsoft Redmond logo
   ('img33', 'cover', .58, .35, 1.00, 'panr'),   # 4 Lumia 1020 camera
-  ('img34', 'fit',   .50, .50, 1.00, 'in'),     # 5 1020 + 808 pair (crop would lose one phone)
+  ('img34', 'fit',   .50, .42, 1.00, 'in'),     # 5 1020 + 808 pair (crop would lose one phone)
   ('img52', 'cover', .45, .50, 1.00, 'out'),    # 6 Nokia House
   ('img56', 'cover', .45, .55, 1.00, 'in'),     # 7 paper mill 1894
   ('img72', 'cover', .50, .40, 1.00, 'panr'),   # 8 Nokia stage MWC
   ('img02', 'cover', .50, .50, 1.00, 'still'),  # 9 3310 hi-res
   ('img07', 'cover', .50, .45, 1.00, 'in'),     # 10 Snake II
-  ('img74', 'cover', .42, .60, 1.00, 'panr'),   # 11 S60 row
+  ('img06', 'cover', .55, .50, 1.00, 'panr'),   # 11 Nokia 1100s (img74 had Samsung)
   ('img35', 'cover', .62, .45, 1.00, 'still'),  # 12 Lumia 950
   ('img65', 'cover', .50, .50, 1.00, 'out'),    # 13 Microsoft campus aerial
   ('img54', 'cover', .30, .55, 1.00, 'panr'),   # 14 Nokia House lobby
-  ('img56', 'fit',   .50, .50, 1.00, 'still'),  # 15 paper mill, full picture
+  ('img56', 'fit',   .50, .40, 1.50, 'still', {'bg': 0.6, 'bgcrop': (0.06, 0.08, 0.94, 0.84)}),  # 15 paper mill, full picture on its own blur
   ('img57', 'cover', .45, .55, 1.00, 'panr'),   # 16 mill on the original site
   ('img59', 'cover', .25, .50, 1.00, 'in'),     # 17 1936 Nokia boot advert
   ('img58', 'cover', .50, .55, 1.00, 'still'),  # 18 Nokian rubber boots
   ('img62', 'logo',  .50, .42, 0.70, 'still'),  # 19 Finnish Rubber Works logo
   ('img50', 'cover', .28, .35, 1.30, 'in'),     # 20 Jorma Ollila
   ('img01', 'cover', .50, .50, 1.00, 'still'),  # 21 3310 (opening image)
-  ('img33', 'cover', .55, .40, 1.00, 'in'),     # 22 Lumia 1020
+  ('img33', 'cover', .55, .40, 1.00, 'panr'),   # 22 Lumia 1020
   ('img70', 'cover', .50, .55, 1.00, 'panu'),   # 23 Nokia GSM base station
-  ('img53', 'cover', .50, .62, 1.25, 'still'),  # 24 Nokia House entrance
+  ('img72', 'cover', .32, .31, 2.40, 'panr'),   # 24 'Nokia X' wordmark, closer than shot 2
   ('img35', 'cover', .70, .40, 1.20, 'still'),  # 25 Lumia 950
-  ('img68', 'cover', .50, .50, 1.00, 'in'),     # 26 Flexi Zone base station
-  ('img71', 'cover', .50, .50, 1.00, 'still'),  # 27 Nokia Networks building
-  ('img69', 'cover', .50, .55, 1.00, 'panu'),   # 28 Nokia radio on mast
+  ('img68', 'cover', .58, .45, 1.35, 'in'),     # 26 Flexi Zone base station, close
+  ('img68', 'cover', .22, .50, 1.00, 'still'),  # 27 Nokia base station, wider/other side than 26
+  ('img69', 'cover', .50, .64, 1.30, 'panu', {'grade': True}),  # 28 Nokia radio on mast, levels fixed
   ('img37', 'cover', .50, .30, 1.00, 'in'),     # 29 iPhone under glass
   ('img61', 'logo',  .50, .40, 0.80, 'still'),  # 30 Nokia logo 2023
  ],
 }
+
+
+def fname(n, opts):
+    return n + ('-g' if opts.get('grade') else '')
+
+
+def bgname(n, opts):
+    return f"{fname(n, opts)}-bg{round(opts.get('bg', 0.38) * 100)}"
 
 
 def stills_path(n):
@@ -117,40 +125,50 @@ if not os.path.isdir(fonts_dst):
     shutil.copytree(os.path.join(PROJ, '..', '..', 'assets', 'fonts'), fonts_dst)
 
 
-def prep(n, mode):
-    """copy still (max 2400 px long edge) and, for fit mode, a blurred dark background plate"""
+def prep(n, mode, opts):
+    """copy still (max 2400 px long edge; opts grade = baked levels/saturation fix for a washed-out photo)
+    and, for fit mode, a blurred background plate of the same picture (opts bg = brightness, default 0.38)"""
     src = stills_path(n)
     im = Image.open(src)
     if mode == 'logo':  # transparent logo file -> on plain paper white
         im = im.convert('RGBA'); base = Image.new('RGBA', im.size, (244, 244, 241, 255))
         base.alpha_composite(im); im = base
     im = im.convert('RGB')
+    if opts.get('grade'):  # washed-out original: stretch levels, a little more colour (baked, not a CSS filter)
+        im = ImageOps.autocontrast(im, cutoff=(2, 1)).point(lambda v: int(255 * (v / 255) ** 1.15))
+        im = ImageEnhance.Color(im).enhance(1.15)
     s = min(1.0, 2400 / max(im.size))
     if s < 1:
         im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    dst = os.path.join(OUT, 'assets', 'stills', n + '.jpg')
+    dst = os.path.join(OUT, 'assets', 'stills', fname(n, opts) + '.jpg')
     if not os.path.exists(dst):
         im.save(dst, quality=92)
     if mode == 'fit':
-        bg = os.path.join(OUT, 'assets', 'stills', n + '-bg.jpg')
+        bg = os.path.join(OUT, 'assets', 'stills', bgname(n, opts) + '.jpg')
         if not os.path.exists(bg):
-            small = im.copy(); small.thumbnail((540, 540))
+            small = im.copy()
+            if opts.get('bgcrop'):  # blur only the photo area (not a paper border)
+                l0, t0, r0, b0 = opts['bgcrop']
+                small = small.crop((round(l0 * small.width), round(t0 * small.height), round(r0 * small.width), round(b0 * small.height)))
+            small.thumbnail((540, 540))
             # cover 1080x1920 then blur + darken (baked, not a CSS filter)
             sc = max(W / small.width, H / small.height)
             b = small.resize((round(small.width * sc), round(small.height * sc)), Image.LANCZOS)
             l = (b.width - W) // 2; t = (b.height - H) // 2
             b = b.crop((l, t, l + W, t + H)).filter(ImageFilter.GaussianBlur(40))
-            ImageEnhance.Brightness(b).enhance(0.38).save(bg, quality=85)
+            ImageEnhance.Brightness(b).enhance(opts.get('bg', 0.38)).save(bg, quality=85)
     return im.size
 
 
 shot_html, shot_js = [], []
 for i, (cut, sp) in enumerate(zip(cuts, spec)):
-    n, mode, fx, fy, z, mv = sp
+    n, mode, fx, fy, z, mv = sp[:6]
+    opts = sp[6] if len(sp) > 6 else {}
+    src_name = fname(n, opts)
     st = cut
     en = cuts[i + 1] if i + 1 < len(cuts) else DUR
     d = round(en - st, 3)
-    iw, ih = prep(n, mode)
+    iw, ih = prep(n, mode, opts)
     sid = f's{i+1:02d}'
     r = RATE * d if mv != 'still' else STILL * d
     if mode == 'cover':
@@ -171,21 +189,21 @@ for i, (cut, sp) in enumerate(zip(cuts, spec)):
         else:
             s0, s1 = (1.0, 1 + r) if mv in ('in', 'still') else (1 + r, 1.0)
             fr, to = {'scale': s0}, {'scale': s1}
-        inner = (f'<img id="{sid}-img" class="still" src="assets/stills/{n}.jpg" alt="" '
+        inner = (f'<img id="{sid}-img" class="still" src="assets/stills/{src_name}.jpg" alt="" '
                  f'style="width:{dw:.1f}px;height:{dh:.1f}px;left:{left:.1f}px;top:{top:.1f}px;'
                  f'transform-origin:{ox:.1f}px {oy:.1f}px" />')
     elif mode == 'logo':  # real logo artwork, centred on paper white
         lw = W * z; lh = lw * ih / iw
-        inner = (f'<img id="{sid}-img" class="still" src="assets/stills/{n}.jpg" alt="" '
+        inner = (f'<img id="{sid}-img" class="still" src="assets/stills/{src_name}.jpg" alt="" '
                  f'style="width:{lw:.1f}px;height:{lh:.1f}px;left:{(W-lw)/2:.1f}px;top:{H*fy-lh/2:.1f}px;transform-origin:50% 50%" />')
         s0, s1 = 1.0, 1 + r
         fr, to = {'scale': s0}, {'scale': s1}
     else:  # fit: full-width picture centred a bit high, same picture blurred + dark behind
-        dh = W * ih / iw
-        top = H * 0.42 - dh / 2
-        inner = (f'<img id="{sid}-bg" class="bgplate" src="assets/stills/{n}-bg.jpg" alt="" />'
-                 f'<img id="{sid}-img" class="still" src="assets/stills/{n}.jpg" alt="" '
-                 f'style="width:{W}px;height:{dh:.1f}px;left:0;top:{top:.1f}px;transform-origin:50% 50%" />')
+        fw = W * z; dh = fw * ih / iw
+        top = H * fy - dh / 2
+        inner = (f'<img id="{sid}-bg" class="bgplate" src="assets/stills/{bgname(n, opts)}.jpg" alt="" />'
+                 f'<img id="{sid}-img" class="still" src="assets/stills/{src_name}.jpg" alt="" '
+                 f'style="width:{fw:.1f}px;height:{dh:.1f}px;left:{(W-fw)/2:.1f}px;top:{top:.1f}px;transform-origin:50% 50%" />')
         s0, s1 = 1.0, 1 + r
         fr, to = {'scale': s0}, {'scale': s1}
     shot_html.append(
@@ -193,6 +211,8 @@ for i, (cut, sp) in enumerate(zip(cuts, spec)):
         f'data-shot="{i+1}" data-img="{n}" data-layout-allow-overflow' + (' style="background:#f4f4f1"' if mode == 'logo' else '') + f'>\n        {inner}\n      </div>')
     to_js = ', '.join(f'{k}: {v:.4f}' for k, v in to.items())
     fr_js = ', '.join(f'{k}: {v:.4f}' for k, v in fr.items())
+    if mode == 'fit':  # the blurred plate breathes too, so the frame never sits dead
+        shot_js.append(f'      tl.fromTo("#{sid}-bg", {{ scale: 1 }}, {{ scale: {1 + RATE * d:.4f}, duration: {d}, ease: "sine.inOut" }}, {st});')
     shot_js.append(f'      tl.fromTo("#{sid}-img", {{ {fr_js} }}, {{ {to_js}, duration: {d}, ease: "sine.inOut" }}, {st});')
 
 # ---------- captions ----------
@@ -264,7 +284,7 @@ CARDS = {
   'แต่ตอนนั้น Nokia | ไม่ได้ขายไม่ออกนะ || ปี 2011 ทั้งปี | ยังขายมือถือได้ || สี่ร้อยกว่าล้านเครื่อง | มากที่สุดในโลก',
   'แล้วไฟมันไหม้ตรงไหน',
   'Nokia ใหญ่ขนาดที่ช่วงพีก || บริษัทเดียวคิดเป็นราว | 4% ของ GDP ฟินแลนด์',
-  'ปลายปี 2007 | มือถือที่ขายทั่วโลก || เกือบ 4 ใน 10 | เครื่องเป็น Nokia || ทั้ง 3310 ทั้งเกมงู | ทั้งริงโทนที่คนทั้งโลกจำได้',
+  'ปลายปี 2007 | มือถือที่ขายทั่วโลก || 4 ใน 10 | เครื่องเป็น Nokia || ทั้ง 3310 ทั้งเกมงู | ทั้งริงโทนที่คนทั้งโลกจำได้',
   'แต่ปีเดียวกันนั้น | iPhone เปิดตัว || ปีต่อมา Android ตามมา',
   'ส่วนแบ่งมือถือของ Nokia | จาก 38.6% ในปี 2008 || เหลือ 28.9% ในปี 2010 || แล้วก็ 23.8% ในปี 2011',
   'ยังเบอร์หนึ่งอยู่ | แต่ตัวเลขลดลงทุกปี',
@@ -290,7 +310,7 @@ CARDS = {
   'ปลายยุค 80 | Nokia เริ่มแยกธุรกิจยาง || ขายธุรกิจกระดาษ || แล้วปี 1992 ซีอีโอคนใหม่ | ก็หันบริษัทมาเน้นการสื่อสาร',
   'กลับมาที่ปี 2013 || สองเดือนก่อนประกาศขายมือถือ || Nokia เพิ่งจ่ายราว | 2,200 ล้านดอลลาร์ || ซื้อหุ้นแผนกเครือข่าย | คืนจาก Siemens',
   'นั่นแหละคำตอบ || Nokia ไม่ได้ทิ้งทุกอย่าง | มันเลือกว่าจะเก็บอะไรไว้ || มือถือไป | แต่เครือข่ายอยู่',
-  'ปี 2015 ซื้อ | Alcatel-Lucent || อีก 15,600 ล้านยูโร || แล้วปี 2018 Nokia ก็เป็น | ผู้ผลิตอุปกรณ์เครือข่าย || ใหญ่อันดับ 3 ของโลก',
+  'ปี 2015 ซื้อ | Alcatel-Lucent || อีก 15,600 ล้านยูโร || แล้ววันนี้ Nokia ก็เป็น | หนึ่งในสามผู้ผลิตอุปกรณ์ || เครือข่ายรายใหญ่ | ที่สุดของโลก',
   'แล้ว Nokia | ตามมือถือไม่ทันได้ยังไง || ตั้งแต่ iPhone | จนถึงวันขาย || เล่าเต็มไว้ | ในคลิปยาวของช่องแล้วนะ',
  ],
 }
@@ -357,7 +377,7 @@ captions = f'''<template>
   <style>
     #root {{ position: absolute; inset: 0; }}
     .cap {{
-      position: absolute; left: 0; width: 100%; top: 1226px; transform: translateY(-50%);
+      position: absolute; left: 0; width: 100%; top: 1300px; transform: translateY(-50%);
       text-align: center; font-family: 'Kanit', sans-serif; font-weight: 700; font-size: 72px;
       line-height: 1.32; color: #fff; overflow: visible;
     }}
