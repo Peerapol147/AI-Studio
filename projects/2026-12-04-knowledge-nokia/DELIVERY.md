@@ -8,7 +8,8 @@
 | 1 research | `research.md` (F01-F49 + ภาคผนวกผู้กำกับ A-1..A-10, ตารางบาท, "อย่าพูด", ลิงก์) |
 | 2 คลิปยาว | `script.md` v2 ~7 นาที + chapters จากเสียงจริง · ฉบับเต็ม 12 นาที `script-v1-12min.md` |
 | 3 Short 2 ตัว | `shorts/a-fire.txt` (74.4 วิ) · `shorts/b-alive.txt` (83.0 วิ) — ข้อความ TTS `*.tts.txt` |
-| 4 เสียง | `assets/audio/a-fire.mp3`, `b-alive.mp3`, `long.mp3` (6:58) + `words-*.json` (ElevenLabs scribe) |
+| 4 เสียง | `assets/audio/a-fire.mp3`, `b-alive.mp3`, `long.mp3` (6:50) + `words-*.json` (ElevenLabs scribe) |
+| 5b ภาพนิ่ง | `assets/stills/img*.jpg|png` 52 ภาพ (ด้านสั้น ≥1080 px ยกเว้น img61 โลโก้แนวนอน) + `assets/stills/urls.tsv` + `assets/CREDITS.md` (สร้างด้วย tools/credits.py) |
 | 5 shotlist | `shotlist-short-a.md`, `shotlist-short-b.md` (เวลาจากเสียงจริงต่อคำ cue), `shotlist-long.md` (ต่อบรรทัดจากเสียงจริง) · ภาพ `assets/commons-candidates.md` (75 ภาพ Commons ไลเซนส์เปิด ยังไม่ดาวน์โหลด) |
 | 6 ปก/ชื่อ | `covers.md` (ปก A/B/C + ชื่อ 3 แบบ + ชื่อ Short) |
 
@@ -29,12 +30,13 @@
 
 ## สิ่งที่ห้องวางแผนต้องรู้ก่อนส่งต่อ
 1. **เน็ตของห้องนี้เปิดได้แค่ en.wikipedia.org + commons.wikimedia.org** (proxy ปฏิเสธ news.microsoft.com, nokia.com, reuters, bbc, guardian, sec.gov, web.archive.org, gartner) → ตัวเลขทุกตัวยืนยันระดับ Wikipedia (+เลขอ้างอิงของ WP) ยังไม่ได้เปิดต้นฉบับ — จุดที่ต้องตรวจก่อนลงอยู่ท้าย `script.md` (6 จุด) ถ้าอยากให้ห้องนี้ตรวจเอง ต้องเพิ่มโดเมนใน Network access ของ environment
-2. **F24 งานวิจัย Vuori & Huy** = จุดเสี่ยงสุด (ผลค้นเท่านั้น) อยู่บรรทัด s3-09 ของคลิปยาว — ตัดได้ทั้งบรรทัด
+2. **F24 งานวิจัย Vuori & Huy ตัดออกแล้ว** (ห้องวางแผนสั่ง 2026-12-04) — ต่อเสียงใหม่จากไฟล์ต่อบรรทัด ไม่ได้อัดเพิ่ม → `long.mp3` 6:50, chapters/shotlist อัปเดตแล้ว
 3. คำพูด Elop "we didn't do anything wrong, but somehow we lost" **ไม่ใช้** — หาต้นฉบับไม่เจอ
 4. Short A: เฉลย (ประโยค "สงครามระบบนิเวศ" ของ Elop) เริ่มที่ 69% จบ 83% (สูตร ~77%) · Short B: เฉลยที่ 77% พอดี · hook A 2.94 วิ / B 2.64 วิ
 5. ริงโทน: ใช้ทำนอง Gran Vals (Tárrega 1902 สาธารณสมบัติ) เล่นใหม่เอง ≤3 วิ ไม่ใช้ไฟล์ของ Nokia — ตัดได้ถ้าไม่อยากเสี่ยง
 6. คลิปยืม (คลิปยาวเท่านั้น): เสนอ 3 ช่วง ≤6 วิ (keynote iPhone 2007, แถลง Nokia-Microsoft 2011, ประกาศดีล 2013) — ยังไม่มีลิงก์ (ห้องนี้เปิด YouTube ไม่ได้)
-7. ภาพที่ Commons ไม่มี: Ballmer+Elop คู่กัน, อุปกรณ์ 5G AirScale, โรงงาน Salo, ภาพเดี่ยว Idestam (ใช้ภาพกลุ่ม 1850s), Bell Labs (ยังไม่ได้ค้น)
+7. ภาพที่ Commons ไม่มี → ใน shotlist-long: Ballmer/Elop = ภาพเดี่ยวจอแยกพร้อมป้ายชื่อ (ห้ามตัดให้ดูยืนด้วยกัน); 5G AirScale = ใช้ภาพอุปกรณ์ LTE ของ Nokia จริง ห้ามติดป้าย "5G"; Bell Labs/Alcatel-Lucent = การ์ดข้อความสารคดี; Salo/Idestam เดี่ยว = ไม่ได้ใช้ในบท · ไม่มี stock ทั่วไป
+10. ดาวน์โหลดภาพจาก Commons โดนจำกัดความถี่ (429) หนัก ใช้ thumbnail มาตรฐาน 1280/1920/3840 px แทนไฟล์ต้นฉบับ ถ้าต้องการต้นฉบับความละเอียดเต็มดูลิงก์ใน urls.tsv
 8. สูตร formula-long-v2 ให้ผู้ใช้อัดเสียงคลิปยาวเอง (ขั้น S0/V) — รอบนี้อัด ElevenLabs ตามคำสั่งห้องวางแผน; บทยังไม่มีบรรทัด `อนุมัติ:`
 9. ส่งข้อความหาห้องวางแผนก่อนอัดคลิปยาวไม่ได้ (เซิร์ฟเวอร์ขอให้เจ้าของยืนยัน trusted device) → อัดต่อตามคำสั่ง "ไม่ต้องรอตอบ"
 
