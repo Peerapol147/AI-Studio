@@ -5,6 +5,9 @@
 
 <!-- auto-credits:start (tools/credits.py; ห้ามแก้ในบล็อกนี้ แก้ที่ assets/credits/<stage>.json) -->
 
+## music
+- music-jamendo-5dc042e4.mp3: "Dream keeper (dreamy version)" by zero-project (CC BY 3.0) https://www.jamendo.com/track/2193530 — ใช้ใน Short A และ B
+
 ## stills
 Nokia 3310 — Multicherry · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Nokia_3310_grey_front_%28tidied_and_enhanced%29.jpg
 Nokia 3310 — Beamish4 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Nokia_3310_-_Front.jpg
