@@ -6,7 +6,7 @@
 | hook 3 แบบ + เลือก A | ✅ | script.md |
 | บทล็อก (1,127 ตัว รวมวรรค) | ✅ | script.md, script-vo-th.txt |
 | ภาพจริง ≥15 | ✅ 46 รายการ (ใช้ 22) | images.md, urls.tsv |
-| เสียง ElevenLabs | ❌ **โควตาไม่พอ** | — |
+| เสียง | ⏸ ห้องวางแผนตัดสิน: **ผู้ใช้อัดเอง** (ElevenLabs ห้ามใช้) รอลิงก์ Google Drive | READ-ME-TO-RECORD.md |
 | words.json | ⏸ รอเสียง | — |
 | shotlist | ✅ เวลาประมาณ ต้องจับเวลาใหม่จาก words.json | shotlist.md |
 | เพลง | ✅ Illway (CC BY 3.0, 86 BPM) | music.md, assets/audio/music-illway.mp3 |
