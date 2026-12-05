@@ -20,7 +20,7 @@
 - https://en.wikipedia.org/wiki/Tham_Luang_cave_rescue
 
 ภาพ (Wikimedia Commons; ครอปและปรับสี)
-- U.S. Air Force photos by Capt. Jessica Tait / Alejandra Fontalvo (Public domain)
+- U.S. Air Force photos by Capt. Jessica Tait (Public domain)
 - NBT กรมประชาสัมพันธ์ (CC BY 3.0)
 - Australian Government DFAT (CC BY 4.0)
 - Casa Rosada, Presidencia de la Nación Argentina (CC BY 2.5 AR)
