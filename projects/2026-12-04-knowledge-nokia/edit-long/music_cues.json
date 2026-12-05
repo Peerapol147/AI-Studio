@@ -1,0 +1,20 @@
+[
+ {
+  "file": "assets/audio/music-jamendo-2193530.flac",
+  "start": 2.6,
+  "end": 189.51,
+  "src_offset": 0.0,
+  "gain_db": 0,
+  "fade_in": 1.5,
+  "fade_out": 2.0
+ },
+ {
+  "file": "assets/audio/music-jamendo-2193530.flac",
+  "start": 187.51,
+  "end": 416.948,
+  "src_offset": 70.56,
+  "gain_db": 0,
+  "fade_in": 2.0,
+  "fade_out": 3.0
+ }
+]

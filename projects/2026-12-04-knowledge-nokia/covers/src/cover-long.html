@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<!-- ปกคลิปยาว Nokia 1280x720 (covers.md): ?v=a = 3310 + "เคยครองโลก" + จอ "สายที่ไม่ได้รับ 3" · ?v=b = Elop + Nokia→Microsoft + "ขายทั้งแผนก" -->
+<style>
+@font-face { font-family: P; src: url(prompt-thai-900-normal.woff2); font-weight: 900; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: P; src: url(prompt-latin-900-normal.woff2); font-weight: 900; }
+@font-face { font-family: P; src: url(prompt-thai-700-normal.woff2); font-weight: 700; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: P; src: url(prompt-latin-700-normal.woff2); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; font-family: P; }
+.v { position: absolute; inset: 0; display: none; overflow: hidden; }
+/* A */
+#a { background: radial-gradient(ellipse 60% 80% at 28% 55%, #1a4fb8 0%, #0b2a6b 38%, #05070c 85%); }
+.ph { position: absolute; left: 150px; top: 36px; height: 650px; transform: rotate(-9deg); transform-origin: 50% 50%; }
+.ph img { height: 650px; display: block; filter: drop-shadow(0 0 28px rgba(120,170,255,.55)) drop-shadow(0 20px 30px rgba(0,0,0,.7)); }
+.scr { position: absolute; background: #b6c97f; color: #1d2a12; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.scr .l1 { font-weight: 700; font-size: 25px; line-height: 1.1; }
+.scr .n { font-weight: 900; font-size: 76px; line-height: 1; }
+.ta { position: absolute; right: 56px; top: 150px; text-align: right; color: #fff; font-weight: 900; font-size: 150px; line-height: 1.12;
+      -webkit-text-stroke: 14px #000; paint-order: stroke fill; }
+/* B */
+#b { background: #07090d; }
+.el { position: absolute; right: 0; top: 0; width: 760px; height: 720px; background: url(../../assets/stills/img46.jpg) 38% 30% / auto 118% no-repeat; }
+.el::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, #07090d 0%, rgba(7,9,13,.85) 14%, rgba(7,9,13,0) 42%); }
+.logos { position: absolute; left: 56px; top: 92px; display: flex; align-items: center; gap: 26px; }
+.nk { height: 64px; filter: brightness(0) invert(1); }
+.arr { color: #ffd23f; font-weight: 900; font-size: 84px; line-height: 1; margin-top: -10px; }
+.ms { display: flex; align-items: center; gap: 14px; }
+.ms .sq { display: grid; grid-template-columns: 30px 30px; gap: 4px; }
+.ms .sq i { width: 30px; height: 30px; display: block; }
+.ms span { color: #fff; font-weight: 700; font-size: 58px; }
+.tb { position: absolute; left: 50px; top: 270px; color: #ffd23f; font-weight: 900; font-size: 148px; line-height: 1.08; -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+</style></head><body>
+<div class="v" id="a">
+  <div class="ph"><img src="3310-cut.png">
+    <!-- จอเครื่องในภาพ (พิกัดจากภาพตัดพื้น 716x1687: x113-608 y437-787) -->
+    <div class="scr" style="left:calc(650px*113/1687);top:calc(650px*437/1687);width:calc(650px*495/1687);height:calc(650px*350/1687)">
+      <div class="l1">สายที่ไม่ได้รับ</div><div class="n">3</div></div>
+  </div>
+  <div class="ta">เคย<br>ครองโลก</div>
+</div>
+<div class="v" id="b">
+  <div class="el"></div>
+  <div class="logos"><img class="nk" src="../../assets/stills/img61.png"><div class="arr">→</div>
+    <div class="ms"><div class="sq"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></div><span>Microsoft</span></div></div>
+  <div class="tb">ขาย<br>ทั้งแผนก</div>
+</div>
+<script>const v = new URLSearchParams(location.search).get("v") || "a"; document.getElementById(v).style.display = "block";</script>
+</body></html>

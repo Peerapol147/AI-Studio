@@ -1,0 +1,70 @@
+[
+ {
+  "code": "M1",
+  "result": "PASS",
+  "rule": "ต้นทางเพลง lossless ≥19 kHz หรือ lossy ≥256k (ห้ามแปลงซ้ำ)",
+  "got": {
+   "music-jamendo-2193530.flac": {
+    "codec": "flac",
+    "kbps": 918,
+    "hf_cutoff": 21609,
+    "ok": true,
+    "flat_tops_per_min": 0,
+    "decoded_overs_90s": 4,
+    "hot_master": false
+   }
+  }
+ },
+ {
+  "code": "M2",
+  "result": "PASS",
+  "rule": "เพลงเทียบต้นทาง: SDR<30 dB ≤0.5% หน้าต่าง · gain slew p99.9 ≤40 dB/s, max ≤60 · pumping ≤3/นาที",
+  "got": {
+   "sdr_p1": 104.8,
+   "sdr_median": 147.2,
+   "sdr_low_windows": 0,
+   "slew_p999": 6.6,
+   "slew_max": 21.7,
+   "slew_over": 0,
+   "slew_over_at": [],
+   "pump_per_min": 0.0,
+   "pump_at": [],
+   "spec_diff_db": 0.0,
+   "hf_16k_db": -0.0,
+   "gain_range_db": [
+    -7.0,
+    -0.0
+   ]
+  }
+ },
+ {
+  "code": "M3",
+  "result": "PASS",
+  "rule": "มิกซ์ = stems × gain คงที่ (SDR ≥50 dB: ไม่มี limiter/clipper ที่กดเกิน ~0.5 dB)",
+  "got": {
+   "sdr_db": 85.3,
+   "max_gain_reduction_db": -0.0
+  }
+ },
+ {
+  "code": "M4",
+  "result": "PASS",
+  "rule": "หลังถอด AAC: TP ≤ -1.5 dBTP · เกิน 1.0 = 0 · ≥256 kbps",
+  "got": {
+   "file": "nokia-long-th.mp4",
+   "true_peak": -1.64,
+   "overs": 0,
+   "kbps": 334,
+   "lufs": -15.02
+  }
+ },
+ {
+  "code": "M5",
+  "result": "FAIL",
+  "rule": "duck 5-9 dB จากช่วงไม่พูด · เสียงพูด−เพลง ขณะพูด ≥12 dB",
+  "got": {
+   "duck_depth_db": -0.4,
+   "speech_minus_music_db": 12.5
+  }
+ }
+]

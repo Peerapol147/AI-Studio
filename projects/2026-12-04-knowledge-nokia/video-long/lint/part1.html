@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- Nokia คลิปยาว 16:9 — สร้างจาก build/build.py (อย่าแก้ index.html ตรงๆ) · doc-kit v2 (docs/formula-long-v2.md หมวด B) -->
+    <script src="../assets/vendor/gsap.min.js"></script>
+    <script src="../assets/doc-kit.js"></script>
+    <style>
+      @font-face { font-family: "Noto Thai"; src: url("assets/fonts/noto-sans-thai-thai-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Noto Thai"; src: url("assets/fonts/noto-sans-thai-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Noto Thai"; src: url("assets/fonts/noto-sans-thai-thai-700-normal.woff2") format("woff2"); font-weight: 700; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Noto Thai"; src: url("assets/fonts/noto-sans-thai-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Prompt"; src: url("assets/fonts/prompt-thai-700-normal.woff2") format("woff2"); font-weight: 700; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Prompt"; src: url("assets/fonts/prompt-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Prompt"; src: url("assets/fonts/prompt-thai-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0E00-0E7F; }
+      @font-face { font-family: "Prompt"; src: url("assets/fonts/prompt-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      :root { --ground: #0d0f12; --paper: #eeeae1; --ink: #f4f1ea; --pink: #1a1d22; --accent: #6fa4ff; --blue: #124191; --red: #b6412e;
+              --lcd: #b6c97f; --lcdink: #1d2a12; --bezel: #23272d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Noto Thai", sans-serif; color: var(--ink); }
+      .shot { position: absolute; inset: 0; overflow: hidden; background: var(--ground); }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .cam > img { width: 100%; height: 100%; display: block; }
+      .g-dark { background: var(--ground); } .g-paper { background: var(--paper); color: var(--pink); } .g-white { background: #fff; }
+      .dim { position: absolute; inset: 0; background: #000; }
+      .halfdark { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; background: linear-gradient(to left, rgba(0,0,0,.78) 55%, rgba(0,0,0,0)); }
+      .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,0)); }
+      .chshade { position: absolute; left: 0; top: 0; width: 1500px; height: 560px; background: radial-gradient(ellipse 75% 70% at 22% 30%, rgba(0,0,0,.82), rgba(0,0,0,0)); }
+      .tag::before { content: ""; position: absolute; inset: -110px -220px -110px -230px; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,0,0,.45), rgba(0,0,0,0)); z-index: -1; }
+      .tag.dark { text-shadow: none; } .tag.dark::before { display: none; } .tag.dark .tag-t { color: #1a1d22; } .tag.dark .tag-k { color: var(--blue); }
+      .stat.light .numrow { color: #1a1d22; } .stat.light .unit { color: var(--blue); } .stat.light .cap { color: #1a1d22; }
+      /* ป้ายมุม */
+      .tag { position: absolute; z-index: 5; isolation: isolate; max-width: 1300px; text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+      .tag-k { font-size: 34px; font-weight: 700; color: #a9c8ff; letter-spacing: .04em; margin-bottom: 6px; }
+      .tag-t { font-family: "Prompt"; font-weight: 700; line-height: 1.2; color: #fff; }
+      /* ป้ายชื่อคน */
+      .lt { position: absolute; left: 150px; bottom: 236px; display: flex; flex-direction: column; gap: 10px; }
+      .lt-kicker { font-size: 30px; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+      .lt-name { font-family: "Prompt"; font-size: 64px; font-weight: 700; line-height: 1.12; color: #fff; }
+      .lt-base { height: 3px; width: 520px; background: var(--accent); transform-origin: 0 50%; }
+      /* ชื่อบท */
+      .chap { position: absolute; left: 150px; top: 120px; }
+      .ch-k { font-size: 32px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+      .ch-t { font-family: "Prompt"; font-size: 76px; font-weight: 700; margin-top: 8px; color: #fff; max-width: 1400px; line-height: 1.15; }
+      /* ตัวเลขใหญ่ */
+      .stat { position: absolute; }
+      .numrow { font-family: "Prompt"; font-weight: 700; font-size: 120px; line-height: 1; color: #fff; }
+      .stat .num { font-variant-numeric: tabular-nums; }
+      .stat .unit { font-size: 60px; color: var(--accent); margin-left: 16px; }
+      .stat .cap { margin-top: 22px; font-size: 36px; line-height: 1.4; color: #fff; }
+      #black { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 900; }
+      /* ซับ */
+      .sub { position: absolute; left: 0; right: 0; bottom: 92px; z-index: 950; text-align: center; pointer-events: none; }
+      .sub span { display: inline-block; max-width: 1500px; font-size: 46px; font-weight: 700; line-height: 1.38; color: #fff;
+                  background: rgba(0,0,0,.66); padding: 6px 26px 10px; border-radius: 8px; }
+      /* จอ 3310 */
+      .lcd-wrap { position: absolute; left: 50%; top: 52%; width: 1160px; height: 740px; background: var(--bezel); border-radius: 64px; padding: 96px 70px 60px; }
+      .lcd-brand { position: absolute; top: 26px; left: 0; right: 0; text-align: center; font-family: "Prompt"; font-weight: 700; font-size: 44px; letter-spacing: .32em; color: #c9ced6; }
+      .lcd-scr { position: relative; width: 100%; height: 100%; background: var(--lcd); border-radius: 18px; overflow: hidden; color: var(--lcdink); }
+      .lcd-bars { position: absolute; top: 40px; display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+      .lcd-bars.l { left: 26px; } .lcd-bars.r { right: 26px; align-items: flex-end; flex-direction: column; }
+      .lcd-bars .bar { width: 18px; background: var(--lcdink); height: 14px !important; }
+      .lcd-bars.l .bar:nth-child(1){width:10px}.lcd-bars.l .bar:nth-child(2){width:16px}.lcd-bars.l .bar:nth-child(3){width:22px}.lcd-bars.l .bar:nth-child(4){width:28px}.lcd-bars.l .bar:nth-child(5){width:34px}
+      .lcd-bars.r .bar:nth-child(1){width:34px}.lcd-bars.r .bar:nth-child(2){width:28px}.lcd-bars.r .bar:nth-child(3){width:22px}.lcd-bars.r .bar:nth-child(4){width:16px}.lcd-bars.r .bar:nth-child(5){width:10px}
+      .lcd-st { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .lcd-row { display: flex; align-items: center; gap: 48px; }
+      .lcd-l1 { font-family: "Prompt"; font-weight: 700; font-size: 62px; line-height: 1.1; }
+      .lcd-big { font-family: "Prompt"; font-weight: 700; font-size: 112px; line-height: 1.1; }
+      .lcd-sk { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: "Prompt"; font-weight: 700; font-size: 48px; padding: 2px 30px; border-radius: 6px; }
+      .snake { position: relative; width: 560px; height: 336px; outline: 4px solid var(--lcdink); }
+      .sg, .food { position: absolute; width: 26px; height: 26px; background: var(--lcdink); opacity: 0; }
+      .food { width: 16px; height: 16px; margin: 5px; }
+      /* กราฟบนกระดาษ */
+      .chart { position: absolute; left: 0; top: 0; }
+      .chart .gl { stroke: #cfc8b9; stroke-width: 2; } .chart .ax { font: 400 32px "Noto Thai"; fill: #4a4540; }
+      .chart .ln { fill: none; stroke: var(--blue); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+      .chart .dt { fill: var(--blue); } .chart .vl { font: 700 34px "Prompt"; fill: #1a1d22; }
+      .chart .dt2 { fill: #6d6d6d; } .chart .vl2 { font: 700 34px "Prompt"; fill: #555; }
+      .ch-title { position: absolute; left: 200px; top: 96px; font-family: "Prompt"; font-weight: 700; font-size: 56px; color: #1a1d22; }
+      .ch-src { position: absolute; left: 200px; top: 176px; font-size: 28px; color: #5b554c; }
+      .side { position: absolute; right: 150px; top: 380px; width: 330px; padding-left: 26px; border-left: 4px solid var(--blue); }
+      .side-k { font-size: 30px; color: #4a4540; } .side-n { font-family: "Prompt"; font-weight: 700; font-size: 96px; color: var(--blue); line-height: 1.1; } .side-c { font-size: 32px; }
+      .q4 { position: absolute; left: 440px; top: 232px; font-family: "Prompt"; font-weight: 700; font-size: 38px; color: var(--blue); }
+      .flag { position: absolute; left: 620px; top: 232px; font-family: "Prompt"; font-weight: 700; font-size: 40px; color: var(--blue); }
+      .flag2 { position: absolute; right: 180px; top: 232px; font-family: "Prompt"; font-weight: 700; font-size: 40px; color: #555; }
+      .brow { position: absolute; display: flex; align-items: center; }
+      .blab { position: absolute; right: calc(100% + 30px); width: 420px; text-align: right; font-family: "Prompt"; font-weight: 700; font-size: 40px; white-space: nowrap; }
+      .bbar { transform-origin: 0 50%; }
+      .bval { position: absolute; font-family: "Prompt"; font-weight: 700; font-size: 60px; white-space: nowrap; }
+      .grow { position: absolute; right: 140px; top: 330px; } .gr-ln { fill: none; stroke: #4a4540; stroke-width: 6; stroke-dasharray: 12 12; }
+      .gr-hd { fill: none; stroke: #4a4540; stroke-width: 6; stroke-linejoin: round; }
+      .grow-t { position: absolute; right: 150px; top: 760px; text-align: right; font-family: "Prompt"; font-weight: 700; font-size: 38px; color: #4a4540; }
+      .full100 { position: absolute; left: 200px; right: 200px; top: 440px; height: 130px; background: #d6cfc0; }
+      .f100-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 3%; background: var(--red); transform-origin: 0 50%; }
+      .f100-lab { position: absolute; left: 200px; top: 610px; font-family: "Prompt"; font-weight: 700; font-size: 46px; }
+      .hl2 { color: var(--red); font-size: 72px; }
+      .stack { position: absolute; left: 310px; top: 420px; display: flex; height: 150px; }
+      .stk { height: 150px; transform-origin: 0 50%; display: flex; align-items: center; padding-left: 28px; color: #fff; font-family: "Prompt"; font-weight: 700; font-size: 40px; white-space: nowrap; }
+      .stk.a { background: var(--blue); } .stk.b { background: #5a7fc7; }
+      .stk-tot { position: absolute; left: 310px; top: 630px; font-family: "Prompt"; font-size: 64px; color: #1a1d22; }
+      .job { position: absolute; left: 640px; top: 690px; font-family: "Prompt"; font-size: 50px; color: #1a1d22; }
+      /* เส้นเวลา (template) */
+      .tl-wrap { position: absolute; left: 200px; right: 200px; top: 520px; height: 200px; }
+      .tl-line { position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #1d1a16; transform-origin: 0 50%; }
+      .tick { position: absolute; top: -11px; width: 520px; margin-left: -260px; text-align: center; color: #1d1a16; }
+      .tick .dot { width: 26px; height: 26px; border-radius: 50%; background: #1d1a16; margin: 0 auto; }
+      .tick .yr { font-family: "Prompt"; font-size: 58px; font-weight: 700; margin-top: 18px; }
+      .tick .what { font-size: 36px; color: #3d372f; margin-top: 6px; }
+      .tl-marker { position: absolute; top: -28px; left: 0; width: 8px; height: 60px; margin-left: -4px; background: var(--red); }
+      .tl-title { position: absolute; left: 200px; top: 200px; font-family: "Prompt"; font-size: 60px; font-weight: 700; color: #1a1d22; }
+      .tl-gap { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-family: "Prompt"; font-weight: 700; font-size: 72px; color: var(--red); }
+      /* 10 เครื่อง */
+      .ten { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; gap: 46px; }
+      .ph { color: #e9e4da; }
+      .ten-cap { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-family: "Prompt"; font-weight: 700; font-size: 58px; color: #fff; }
+      .ten-cap .hl { color: var(--accent); }
+      .ten-src { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font-size: 32px; color: #ddd; }
+      /* ไอคอน */
+      .icrow { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; gap: 170px; }
+      .icb { text-align: center; } .icl { font-family: "Prompt"; font-weight: 700; font-size: 48px; margin-top: 16px; color: #1a1d22; }
+      .ic-t { position: absolute; left: 0; right: 0; top: 160px; text-align: center; font-family: "Prompt"; font-weight: 700; font-size: 54px; color: #1a1d22; }
+      /* GDP */
+      .grid100 { position: absolute; left: 260px; top: 230px; width: 560px; display: grid; grid-template-columns: repeat(10, 50px); gap: 6px; }
+      .cell { width: 50px; height: 50px; background: #c9c3b6; }
+      .gdp-txt { position: absolute; left: 960px; top: 260px; color: #1a1d22; }
+      .gdp-n { font-family: "Prompt"; font-weight: 700; font-size: 180px; line-height: 1; color: var(--blue); }
+      .gdp-c { font-family: "Prompt"; font-weight: 700; font-size: 50px; line-height: 1.3; margin-top: 10px; }
+      .gdp-s { font-size: 34px; color: #5b554c; margin-top: 16px; }
+      /* span 1998-2012 */
+      .span { position: absolute; left: 260px; right: 260px; top: 300px; }
+      .sp-t { font-family: "Prompt"; font-weight: 700; font-size: 60px; color: #fff; text-align: center; }
+      .sp-bar { margin-top: 50px; height: 40px; background: rgba(255,255,255,.22); }
+      .sp-fill { height: 100%; background: var(--accent); transform-origin: 0 50%; }
+      .sp-y { display: flex; justify-content: space-between; font-family: "Prompt"; font-weight: 700; font-size: 70px; color: #fff; margin-top: 16px; }
+      .sp-src { text-align: center; font-size: 30px; color: #ddd; margin-top: 12px; }
+      .bigtitle { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+      .bt-n { font-family: "Prompt"; font-weight: 700; font-size: 190px; letter-spacing: .14em; color: #fff; line-height: 1; }
+      .bt-y { font-family: "Prompt"; font-weight: 400; font-size: 54px; color: #e6e6e6; margin-top: 18px; letter-spacing: .1em; }
+      .quote { position: absolute; }
+      .q-line { font-family: "Prompt"; font-weight: 700; line-height: 1.25; color: #fff; }
+      .q-th { margin-top: 34px; font-size: 44px; color: var(--accent); font-weight: 700; }
+      .q-src { margin-top: 30px; font-size: 32px; color: #cfcfcf; }
+      .splitL, .splitR { position: absolute; top: 0; bottom: 0; width: 958px; overflow: hidden; }
+      .splitL { left: 0; } .splitR { right: 0; }
+      .splitL img, .splitR img { width: 100%; height: 100%; object-fit: cover; }
+      .splitline { position: absolute; left: 958px; top: 0; bottom: 0; width: 4px; background: var(--ground); }
+      .al { position: absolute; left: 200px; top: 300px; }
+      .al-n { font-family: "Prompt"; font-weight: 700; font-size: 130px; color: #fff; }
+      .al-v { font-family: "Prompt"; font-weight: 700; font-size: 80px; color: var(--accent); margin-top: 10px; }
+      .al-b { font-size: 44px; color: #fff; margin-top: 30px; }
+      .cards { position: absolute; right: 150px; top: 250px; display: flex; flex-direction: column; gap: 60px; text-align: right; }
+      .cd-k { font-size: 32px; color: var(--accent); font-weight: 700; } .cd-n { font-family: "Prompt"; font-weight: 700; font-size: 110px; line-height: 1.05; color: #fff; } .cd-c { font-size: 36px; color: #fff; }
+      .logo-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .logo { width: 1100px; }
+      .endc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 120px; padding-bottom: 150px; }
+      .end-ph { height: 640px; border-radius: 20px; }
+      .end-h { font-family: "Prompt"; font-weight: 700; font-size: 96px; color: #fff; }
+      .end-s { font-size: 40px; color: #ddd; margin-top: 14px; }
+      .end-b { display: inline-block; margin-top: 50px; background: #cc0000; color: #fff; font-family: "Prompt"; font-weight: 700; font-size: 52px; padding: 16px 48px; border-radius: 10px; letter-spacing: .06em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="112.000" data-width="1920" data-height="1080">
+<div id="s00" class="shot clip" data-start="0.000" data-duration="5.340" data-track-index="0" data-transition="cut" data-hold="true" style="z-index:1"><div class="cam g-dark" id="s00cam"><div class="lcd-wrap" style="transform:translate(-50%,-50%) scale(1.0)"><div class="lcd-brand">NOKIA</div><div class="lcd-scr"><div class="lcd-bars l"><div class="bar" style="height:14px"></div><div class="bar" style="height:26px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:50px"></div><div class="bar" style="height:62px"></div></div><div class="lcd-bars r"><div class="bar" style="height:62px"></div><div class="bar" style="height:50px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:26px"></div><div class="bar" style="height:14px"></div></div><div class="lcd-st" id="lcdA1" style="opacity:1"><div class="lcd-row"><svg class="lcd-ic" width="256" height="144" viewBox="0 0 16 9" shape-rendering="crispEdges" fill="#1d2a12"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/></svg><div><div class="lcd-l1">สายเรียกเข้า</div><div class="lcd-big">Nokia</div></div></div></div><div class="lcd-st" id="lcdA2" style="opacity:0"><div class="lcd-row"><svg class="lcd-ic" width="256" height="144" viewBox="0 0 16 9" shape-rendering="crispEdges" fill="#1d2a12"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/></svg><div><div class="lcd-l1">สายที่ไม่ได้รับ</div><div class="lcd-big">1</div></div></div></div></div></div></div></div>
+<div id="s01" class="shot clip" data-start="4.640" data-duration="3.530" data-track-index="1" data-transition="cut" style="z-index:2"><div class="cam" id="s01cam" style="background:#0d0f12"><img src="../assets/stills/img03.jpg" alt="" style="object-fit:cover;object-position:50% 16%;transform:scale(1.18);transform-origin:50% 10%;"/></div></div>
+<div id="s02" class="shot clip" data-start="7.470" data-duration="7.430" data-track-index="0" data-transition="cut" style="z-index:3"><div class="cam" id="s02cam" style="background:#c9c8c7"><img src="../assets/stills/img11.jpg" alt="" style="object-fit:contain;object-position:18% 50%;"/></div><div class="stat light" id="st1" style="right:150px;text-align:right;top:330px"><div class="numrow"><span class="num" id="st1n" style="font-size:190px">1,800</span><span class="unit">ล้านครั้ง/วัน</span></div><div class="cap">เสียงริงโทน Nokia ทั่วโลก<br>(ประเมินปี 2009)</div></div></div>
+<div id="s03" class="shot clip" data-start="14.200" data-duration="8.120" data-track-index="1" data-transition="cut" data-hold="true" style="z-index:4"><div class="cam" id="s03cam" style="background:#0d0f12"><img src="../assets/stills/img74.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="dim" style="opacity:0.78"></div><div class="ten"><div class="ph" id="ph0"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph1"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph2"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph3"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph4"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph5"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph6"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph7"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph8"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div><div class="ph" id="ph9"><svg width="92" height="150" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="1" width="20" height="36" rx="3"/><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M6 20h3M11 20h3M16 20h2M6 24h3M11 24h3M16 24h2M6 28h3M11 28h3M16 28h2"/></svg></div></div><div class="ten-cap" id="tencap"><span class="hl">4 ใน 10</span> เครื่องที่ขายได้ทั่วโลก เป็นของ Nokia</div><div class="ten-src" id="tensrc">ไตรมาส 4 ปี 2007 · ราว 40% · ที่มา: Gartner</div></div>
+<div id="s04" class="shot clip" data-start="21.620" data-duration="4.430" data-track-index="0" data-transition="cut" style="z-index:5"><div class="cam" id="s04cam" style="background:#0d0f12"><img src="../assets/stills/img53.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="tag" id="tag2" style="left:150px;top:118px;"><div class="tag-t" style="font-size:44px">Nokia · สำนักงานใหญ่ ฟินแลนด์</div></div></div>
+<div id="s05" class="shot clip" data-start="25.350" data-duration="1.780" data-track-index="1" data-transition="cut" data-hold="true" style="z-index:6"><div class="cam" id="s05cam" style="background:#0d0f12"><img src="../assets/stills/img64.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div></div>
+<div id="s06" class="shot clip" data-start="26.430" data-duration="7.120" data-track-index="0" data-transition="cut" style="z-index:7"><div class="cam" id="s06cam" style="background:#0d0f12"><img src="../assets/stills/img71.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="tag" id="tag3" style="left:150px;top:118px;"><div class="tag-k">วันนี้</div><div class="tag-t" style="font-size:48px">Nokia ยังอยู่ — ทำอุปกรณ์เครือข่าย</div></div></div>
+<div id="s07" class="shot clip" data-start="32.850" data-duration="3.830" data-track-index="1" data-transition="cut" style="z-index:8"><div class="cam" id="s07cam" style="background:#0d0f12"><img src="../assets/stills/img52.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="dim" style="opacity:0.45"></div><div class="bigtitle" id="bt"><div class="bt-n">NOKIA</div><div class="bt-y">1865 — 2026</div></div></div>
+<div id="s08" class="shot clip" data-start="35.980" data-duration="5.340" data-track-index="0" data-transition="dip" data-chapter="2" style="z-index:9"><div class="cam" id="s08cam" style="background:#f3f1ec"><img src="../assets/stills/img56.jpg" alt="" style="object-fit:contain;object-position:50% 50%;"/></div><div class="chshade"></div><div class="chap" id="ch4"><div class="ch-k">บทที่ 2</div><div class="ch-t">จากโรงงานกระดาษ สู่มือถือเบอร์ 1</div></div><div class="tag dark" id="tag5" style="left:150px;bottom:250px;"><div class="tag-k">1865 · ฟินแลนด์</div><div class="tag-t" style="font-size:40px">โรงงานเยื่อกระดาษ Nokia (ภาพปี 1894)</div></div></div>
+<div id="s09" class="shot clip" data-start="40.620" data-duration="3.400" data-track-index="1" data-transition="cut" style="z-index:10"><div class="cam" id="s09cam" style="background:#0d0f12"><img src="../assets/stills/img55.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="tag" id="tag6" style="left:150px;top:118px;"><div class="tag-t" style="font-size:44px">แก่ง Nokianvirta · เมือง Nokia</div></div></div>
+<div id="s10" class="shot clip" data-start="43.320" data-duration="2.790" data-track-index="0" data-transition="cut" data-hold="true" style="z-index:11"><div class="cam" id="s10cam" style="background:#0d0f12"><img src="../assets/stills/img57.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div></div>
+<div id="s11" class="shot clip" data-start="45.410" data-duration="6.790" data-track-index="1" data-transition="cut" style="z-index:12"><div class="cam" id="s11cam" style="background:#0d0f12"><img src="../assets/stills/img59.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="dim" style="opacity:0.15"></div><div class="tag" id="tag7" style="left:150px;top:118px;"><div class="tag-k">1967</div><div class="tag-t" style="font-size:44px">ควบรวม: โรงงานยาง + โรงงานสายเคเบิล</div></div></div>
+<div id="s12" class="shot clip" data-start="51.500" data-duration="4.260" data-track-index="0" data-transition="dissolve" data-hold="true" style="z-index:13"><div class="cam g-paper" id="s12cam"><div class="icrow"><div class="icb" id="ic1"><svg width="200" height="200" viewBox="0 0 48 48" fill="none" stroke="#1a1d22" stroke-width="2.4"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/><line x1="40.0" y1="24.0" x2="44.0" y2="24.0"/><line x1="37.9" y1="32.0" x2="41.3" y2="34.0"/><line x1="32.0" y1="37.9" x2="34.0" y2="41.3"/><line x1="24.0" y1="40.0" x2="24.0" y2="44.0"/><line x1="16.0" y1="37.9" x2="14.0" y2="41.3"/><line x1="10.1" y1="32.0" x2="6.7" y2="34.0"/><line x1="8.0" y1="24.0" x2="4.0" y2="24.0"/><line x1="10.1" y1="16.0" x2="6.7" y2="14.0"/><line x1="16.0" y1="10.1" x2="14.0" y2="6.7"/><line x1="24.0" y1="8.0" x2="24.0" y2="4.0"/><line x1="32.0" y1="10.1" x2="34.0" y2="6.7"/><line x1="37.9" y1="16.0" x2="41.3" y2="14.0"/></svg><div class="icl">ยางรถยนต์</div></div><div class="icb" id="ic2"><svg width="200" height="200" viewBox="0 0 48 48" fill="none" stroke="#1a1d22" stroke-width="2.4" stroke-linejoin="round"><path d="M14 4h12v26c0 0 4 1 10 3s8 4 8 7v4H8v-6l2-4V8z"/><path d="M14 12h12M8 40h36"/></svg><div class="icl">รองเท้าบูตยาง</div></div><div class="icb" id="ic3"><svg width="200" height="200" viewBox="0 0 48 48" fill="none" stroke="#1a1d22" stroke-width="2.4" stroke-linejoin="round"><rect x="4" y="14" width="40" height="28" rx="4"/><rect x="9" y="19" width="26" height="18" rx="3"/><path d="M17 4l7 10 7-10"/><circle cx="40" cy="22" r="1.5"/><circle cx="40" cy="29" r="1.5"/></svg><div class="icl">ทีวี</div></div></div><div class="ic-t">หลังควบรวม 1967 — ทำแทบทุกอย่าง</div></div></div>
+<div id="s13" class="shot clip" data-start="55.060" data-duration="4.930" data-track-index="1" data-transition="cut" data-hold="true" style="z-index:14"><div class="cam" id="s13cam" style="background:#0d0f12"><img src="../assets/stills/img58.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div></div>
+<div id="s14" class="shot clip" data-start="59.290" data-duration="6.100" data-track-index="0" data-transition="dissolve" data-hold="true" style="z-index:15"><div class="cam g-paper" id="s14cam"><div class="tl-title">ปลายยุค 80 → ต้นยุค 90</div><div class="tl-wrap" id="tl25"><div class="tl-line"></div><div class="tick" style="left:200px"><div class="dot"></div><div class="yr">1988</div><div class="what">แยกธุรกิจยางรถยนต์ออกไป</div></div><div class="tick" style="left:1320px"><div class="dot"></div><div class="yr">1992</div><div class="what">CEO คนใหม่ หันมาเน้นการสื่อสาร</div></div><div class="tl-marker"></div></div></div></div>
+<div id="s15" class="shot clip" data-start="64.690" data-duration="3.600" data-track-index="1" data-transition="cut" style="z-index:16"><div class="cam" id="s15cam" style="background:#0d0f12"><img src="../assets/stills/img50.jpg" alt="" style="object-fit:cover;object-position:50% 50%;transform:scale(1.55);transform-origin:22% 30%;"/></div><div class="shade"></div><div class="lt" id="lt8"><div class="lt-kicker">CEO Nokia ตั้งแต่ปี 1992</div><div class="lt-name">Jorma Ollila</div><div class="lt-base"></div></div></div>
+<div id="s16" class="shot clip" data-start="67.590" data-duration="8.720" data-track-index="0" data-transition="cut" data-hold="true" style="z-index:17"><div class="cam" id="s16cam" style="background:#0d0f12"><img src="../assets/stills/img72.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="dim" style="opacity:0.62"></div><div class="span" id="sp26"><div class="sp-t">ผู้ผลิตมือถือที่ขายได้มากที่สุดในโลก</div><div class="sp-bar"><div class="sp-fill" id="sp26f"></div></div><div class="sp-y"><span>1998</span><span>2012</span></div><div class="sp-src">ที่มา: Gartner (ปี 2012 Samsung แซง)</div></div></div>
+<div id="s17" class="shot clip" data-start="75.610" data-duration="5.320" data-track-index="1" data-transition="cut" style="z-index:18"><div class="cam" id="s17cam" style="background:#0d0f12"><img src="../assets/stills/img06.jpg" alt="" style="object-fit:cover;object-position:50% 50%;"/></div><div class="tag" id="tag9" style="left:150px;top:118px;"><div class="tag-t" style="font-size:44px">Nokia 1100</div></div></div>
+<div id="s18" class="shot clip" data-start="80.230" data-duration="10.030" data-track-index="0" data-transition="cut" data-hold="true" style="z-index:19"><div class="cam" id="s18cam" style="background:#0d0f12"><img src="../assets/stills/img02.jpg" alt="" style="object-fit:cover;object-position:50% 40%;"/></div><div class="halfdark"></div><div class="stat" id="st10" style="right:150px;text-align:right;top:330px"><div class="numrow"><span class="num" id="st10n" style="font-size:200px">126</span><span class="unit">ล้านเครื่อง</span></div><div class="cap">Nokia 3310 + 3330 รวมกัน<br>(3310 ออกปี 2000)</div></div></div>
+<div id="s19" class="shot clip" data-start="89.560" data-duration="6.220" data-track-index="1" data-transition="cut" data-hold="true" style="z-index:20"><div class="cam g-dark" id="s19cam"><div class="lcd-wrap" style="transform:translate(-50%,-50%) scale(1.0)"><div class="lcd-brand">NOKIA</div><div class="lcd-scr"><div class="lcd-bars l"><div class="bar" style="height:14px"></div><div class="bar" style="height:26px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:50px"></div><div class="bar" style="height:62px"></div></div><div class="lcd-bars r"><div class="bar" style="height:62px"></div><div class="bar" style="height:50px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:26px"></div><div class="bar" style="height:14px"></div></div><div class="lcd-st" id="snk" style="opacity:1"><div class="snake" id="snake"><div class="sg" id="sg0"></div><div class="sg" id="sg1"></div><div class="sg" id="sg2"></div><div class="sg" id="sg3"></div><div class="sg" id="sg4"></div><div class="sg" id="sg5"></div><div class="sg" id="sg6"></div><div class="sg" id="sg7"></div><div class="sg" id="sg8"></div><div class="sg" id="sg9"></div><div class="sg" id="sg10"></div><div class="sg" id="sg11"></div><div class="sg" id="sg12"></div><div class="sg" id="sg13"></div><div class="sg" id="sg14"></div><div class="sg" id="sg15"></div><div class="sg" id="sg16"></div><div class="sg" id="sg17"></div><div class="sg" id="sg18"></div><div class="sg" id="sg19"></div><div class="sg" id="sg20"></div><div class="sg" id="sg21"></div><div class="sg" id="sg22"></div><div class="sg" id="sg23"></div><div class="sg" id="sg24"></div><div class="food" id="food"></div></div></div></div></div></div></div>
+<div id="s20" class="shot clip" data-start="95.080" data-duration="4.240" data-track-index="0" data-transition="cut" style="z-index:21"><div class="cam" id="s20cam" style="background:#0d0f12"><img src="../assets/stills/img07.jpg" alt="" style="object-fit:cover;object-position:50% 46%;"/></div><div class="tag" id="tag11" style="left:150px;top:118px;"><div class="tag-k">Snake II</div><div class="tag-t" style="font-size:44px">เกมงูบน Nokia 3310</div></div></div>
+<div id="s21" class="shot clip" data-start="98.620" data-duration="6.930" data-track-index="1" data-transition="dissolve" data-hold="true" style="z-index:22"><div class="cam g-paper" id="s21cam"><div class="grid100" id="g100"><div class="cell on" ></div><div class="cell on" ></div><div class="cell on" ></div><div class="cell on" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div><div class="cell" ></div></div><div class="gdp-txt" id="gdpt"><div class="gdp-n">~4%</div><div class="gdp-c">ของ GDP ฟินแลนด์ทั้งประเทศ<br>มาจาก Nokia บริษัทเดียว</div><div class="gdp-s">ช่วงพีก ปี 2000</div></div></div></div>
+<div id="s22" class="shot clip" data-start="104.850" data-duration="4.000" data-track-index="0" data-transition="cut" data-hold="true" style="z-index:23"><div class="cam" id="s22cam" style="background:#c2c2c6"><img src="../assets/stills/img19.jpg" alt="" style="object-fit:contain;object-position:50% 50%;"/></div><div class="tag dark" id="tag12" style="right:150px;top:118px;text-align:right;"><div class="tag-t" style="font-size:44px">Nokia E71</div></div></div>
+<div id="s23" class="shot clip" data-start="108.150" data-duration="5.610" data-track-index="1" data-transition="cut" style="z-index:24"><div class="cam" id="s23cam" style="background:#ffffff"><img src="../assets/stills/img16.jpg" alt="" style="object-fit:contain;object-position:50% 50%;"/></div><div class="tag dark" id="tag13" style="left:150px;top:118px;"><div class="tag-k">1996</div><div class="tag-t" style="font-size:44px">Nokia 9000 Communicator</div></div></div>
+      <div id="black" class="clip" data-start="0" data-duration="112.000" data-track-index="2"></div>
+
+    </div>
+    <script>
+      const SNAKE = {"p": [[3, 7], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7], [9, 7], [10, 7], [11, 7], [12, 7], [13, 7], [14, 7], [15, 7], [15, 6], [15, 5], [15, 4], [15, 3], [14, 3], [13, 3], [12, 3], [11, 3], [10, 3], [9, 3], [9, 4], [9, 5], [9, 6], [9, 7], [9, 8], [9, 9], [10, 9], [11, 9], [12, 9], [12, 8], [12, 7]], "L": [5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 20, 20, 20, 20, 20, 20, 20, 25, 25, 25, 25, 25, 25, 25, 25], "eats": [6, 13, 19, 26]};
+      const CELL = 28;
+      function snakeRender(k) {
+        const idx = Math.max(0, Math.min(SNAKE.p.length - 1, Math.floor(k)));
+        const len = SNAKE.L[idx];
+        const segs = document.querySelectorAll("#snake .sg");
+        for (let j = 0; j < segs.length; j++) {
+          const pi = idx - j;
+          const el = segs[j];
+          if (j < len && pi >= 0) { el.style.left = SNAKE.p[pi][0] * CELL + 1 + "px"; el.style.top = SNAKE.p[pi][1] * CELL + 1 + "px"; el.style.opacity = 1; }
+          else el.style.opacity = 0;
+        }
+        const f = document.getElementById("food");
+        const nx = SNAKE.eats.find((e) => e > idx);
+        if (f) { if (nx !== undefined) { f.style.left = SNAKE.p[nx][0] * CELL + "px"; f.style.top = SNAKE.p[nx][1] * CELL + "px"; f.style.opacity = 1; } else f.style.opacity = 0; }
+      }
+      function snakeRun(tl, t0, t1) {
+        const o = { k: 0 };
+        snakeRender(0);
+        tl.fromTo(o, { k: 0 }, { k: SNAKE.p.length - 1, duration: t1 - t0, ease: "none", data: { group: "snake" }, onUpdate: () => snakeRender(o.k) }, t0);
+      }
+      const tl = gsap.timeline({ paused: true });
+DK.kenBurns(tl,"#s23cam",108.150,5.610,{from:1.0,to:1.0300,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s20cam",95.080,4.240,{from:1.0,to:1.0265,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s17cam",75.610,5.320,{from:1.03,to:1.0000,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s15cam",64.690,3.600,{from:1.0,to:1.0200,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s11cam",45.410,6.790,{from:1.0,to:1.0400,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s09cam",40.620,3.400,{from:1.0,to:1.0203,x:-30.0,y:0.0});
+DK.kenBurns(tl,"#s08cam",35.980,5.340,{from:1.0,to:1.0300,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s07cam",32.850,3.830,{from:1.04,to:1.0165,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s06cam",26.430,7.120,{from:1.0,to:1.0400,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s04cam",21.620,4.430,{from:1.04,to:1.0120,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s02cam",7.470,7.430,{from:1.0,to:1.0250,x:0.0,y:0.0});
+DK.kenBurns(tl,"#s01cam",4.640,3.530,{from:1.0,to:1.0212,x:0.0,y:0.0});
+tl.to("#lcdA1 .lcd-ic",{opacity:0.15,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},0.100).to("#lcdA1 .lcd-ic",{opacity:1,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},0.400);
+tl.to("#lcdA1 .lcd-ic",{opacity:0.15,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},0.700).to("#lcdA1 .lcd-ic",{opacity:1,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},1.000);
+tl.to("#lcdA1 .lcd-ic",{opacity:0.15,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},1.300).to("#lcdA1 .lcd-ic",{opacity:1,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},1.600);
+tl.to("#lcdA1 .lcd-ic",{opacity:0.15,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},1.900).to("#lcdA1 .lcd-ic",{opacity:1,duration:0.30,ease:"sine.inOut",data:{group:"lcd0"}},2.200);
+tl.to("#lcdA1",{opacity:0,duration:0.25,ease:"power2.in",data:{group:"lcd0"}},3.000).to("#lcdA2",{opacity:1,duration:0.25,ease:"power2.out",data:{group:"lcd0"}},3.250);
+DK.countUp(tl,"#st1n",11.243,1.4,0,1800,v=>Math.round(v).toLocaleString("en-US"),"st1","#st1");
+DK.out(tl,"#st1",14.030,0.3,"st1");
+tl.fromTo(".ph",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"ten"}},15.640);
+tl.fromTo("#tencap",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"tencap"}},18.033);
+tl.fromTo("#tensrc",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"tencap2"}},18.700);
+tl.fromTo("#tag2",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag2"}},22.230);
+DK.out(tl,"#tag2",24.830,0.3,"tag2");
+tl.fromTo("#tag3",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag3"}},29.500);
+DK.out(tl,"#tag3",32.520,0.3,"tag3");
+tl.fromTo("#bt",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"bt"}},33.280);
+DK.out(tl,"#bt",35.250,0.3,"bt");
+DK.chapter(tl,"#ch4",36.330,2.9);
+tl.fromTo("#tag5",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag5"}},38.160);
+DK.out(tl,"#tag5",40.380,0.3,"tag5");
+tl.fromTo("#tag6",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag6"}},41.800);
+DK.out(tl,"#tag6",44.200,0.3,"tag6");
+tl.fromTo("#tag7",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag7"}},45.820);
+DK.out(tl,"#tag7",49.020,0.3,"tag7");
+tl.fromTo("#ic1",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"ic1"}},51.820);
+tl.fromTo("#ic2",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"ic2"}},52.700);
+tl.fromTo("#ic3",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"ic3"}},54.300);
+DK.timeline(tl,"#tl25",59.700,{draw:1.6,gap:3.90,marker:true});
+DK.lowerThird(tl,"#lt8",64.970,2.6300000000000012,"lt8");
+tl.fromTo("#sp26",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"sp26"}},67.900);
+tl.fromTo("#sp26f",{scaleX:0},{scaleX:1,duration:2.4,ease:"power2.inOut",data:{group:"sp26"}},73.080);
+DK.out(tl,"#sp26",75.360,0.3,"sp26");
+tl.fromTo("#tag9",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag9"}},77.160);
+DK.out(tl,"#tag9",79.760,0.3,"tag9");
+DK.countUp(tl,"#st10n",87.265,1.4,0,126,v=>Math.round(v).toLocaleString("en-US"),"st10","#st10");
+DK.out(tl,"#st10",89.410,0.3,"st10");
+snakeRun(tl,89.910,94.110);
+tl.fromTo("#tag11",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag11"}},95.460);
+DK.out(tl,"#tag11",98.260,0.3,"tag11");
+tl.fromTo("#g100 .cell",{opacity:0},{opacity:1,duration:0.6,ease:"power2.out",data:{group:"g100"}},99.020);
+tl.fromTo("#gdpt",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out",data:{group:"gdpt"}},102.433);
+tl.fromTo("#tag12",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag12"}},106.920);
+DK.out(tl,"#tag12",108.720,0.3,"tag12");
+tl.fromTo("#tag13",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.5,ease:"power2.out",data:{group:"tag13"}},109.300);
+DK.out(tl,"#tag13",112.300,0.3,"tag13");
+DK.dip(tl,"#black",35.480,0.5,0.1);
+DK.dissolve(tl,"#s12",51.500,0.5);
+DK.dissolve(tl,"#s14",59.290,0.5);
+DK.dissolve(tl,"#s21",98.620,0.5);
+DK.dip(tl,"#black",131.250,0.5,0.1);
+DK.dip(tl,"#black",188.460,0.5,0.1);
+DK.dip(tl,"#black",275.420,0.5,0.1);
+DK.dip(tl,"#black",331.960,0.5,0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

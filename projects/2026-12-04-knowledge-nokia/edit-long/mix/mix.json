@@ -1,0 +1,61 @@
+{
+ "spec": "formula-long-v2 A",
+ "voice": "edit-long/voice-pre3.4.wav",
+ "voice_lufs_in": -18.56,
+ "cues": [
+  {
+   "file": "assets/audio/music-jamendo-2193530.flac",
+   "start": 2.6,
+   "end": 189.51,
+   "src_offset": 0.0,
+   "gain_db": 0,
+   "fade_in": 1.5,
+   "fade_out": 2.0
+  },
+  {
+   "file": "assets/audio/music-jamendo-2193530.flac",
+   "start": 187.51,
+   "end": 416.948,
+   "src_offset": 70.56,
+   "gain_db": 0,
+   "fade_in": 2.0,
+   "fade_out": 3.0
+  }
+ ],
+ "cue_gain_db": [
+  -11.61,
+  -11.62
+ ],
+ "master_gain_db": 1.88,
+ "tp_cut_db": 0.0,
+ "duck": {
+  "depth": 7.0,
+  "lookahead": 0.25,
+  "attack": 0.4,
+  "release": 1.2,
+  "hold": 0.7
+ },
+ "fade_zones": [
+  [
+   2.6,
+   4.1
+  ],
+  [
+   187.51,
+   189.51
+  ],
+  [
+   187.51,
+   189.51
+  ],
+  [
+   413.948,
+   416.948
+  ]
+ ],
+ "aac_kbps": 320,
+ "voice_peak_gr_db": -2.52,
+ "lufs": -15.02,
+ "true_peak_aac": -1.64,
+ "overs_aac": 0
+}
