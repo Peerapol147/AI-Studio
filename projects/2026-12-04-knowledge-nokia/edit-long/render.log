@@ -1,0 +1,6 @@
+[BrowserManager] HeadlessExperimental.beginFrame probe failed after 69ms: Protocol error (HeadlessExperimental.enable): 'HeadlessExperimental.enable' wasn't found; falling back to screenshot mode.
+[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)
+[BrowserManager] HeadlessExperimental.beginFrame probe failed after 65ms: Protocol error (HeadlessExperimental.enable): 'HeadlessExperimental.enable' wasn't found; falling back to screenshot mode.
+[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)
+[static-dedup] reused 1803/6254 frame(s) (29%), est. ~171285ms saved (avg 95ms/frame)
+[static-dedup] reused 1802/6255 frame(s) (29%), est. ~171190ms saved (avg 95ms/frame)
