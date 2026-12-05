@@ -101,6 +101,8 @@ Nokia ยังเบอร์ 1 แต่ CEO บอกว่ากำลัง
 - Matopeli.jpg — Toteemipaalu (CC BY-SA 4.0)
 - Nokia 3210 3.jpg — Michael Brandtner (Public domain)
 - Nokia N95 8GB - Front (Open).jpg — Beamish4 (CC BY-SA 4.0)
+- Nokia N95 front & back.jpg — Steve Jurvetson from Menlo Park, US (CC BY 2.0)
+- Nokia E71 cellphone.jpg — Derrick Coetzee (CC0)
 - Nokia N8.jpg — John Karakatsanis (CC BY 2.0)
 - Nokia n9.jpeg — zache (CC BY-SA 3.0)
 - Nokia 5800 XpressMusic (Blue) - Front.jpg — Beamish4 (CC BY-SA 4.0)
@@ -119,9 +121,7 @@ Nokia ยังเบอร์ 1 แต่ CEO บอกว่ากำลัง
 - Nokia headquarters main entrance.jpg — Sektori (CC BY-SA 3.0)
 - Nokia headquarters (1).jpg — Sektori (CC BY-SA 3.0)
 - Building92microsoft.jpg — Coolcaesar (CC BY-SA 4.0)
-- Nokia Networks Munich Office, April 2017.jpg — Martin Falbisoner (CC BY-SA 4.0)
-- S60 phones.jpg — James Nash (CC BY-SA 2.0)
-- S60 phones - 2963400171.jpg — James Nash (CC BY-SA 2.0)
+- Nokia Flexi Zone Micro BTS FWEA 20150811.jpg — Solomon203 (CC BY-SA 4.0)
 เพลง: "Dream keeper (dreamy version)" by zero-project (CC BY 3.0) https://www.jamendo.com/track/2193530
 
 #Nokia #โนเกีย #เคสธุรกิจ
@@ -151,6 +151,7 @@ Nokia ขายมือถือทิ้ง แต่ไม่ได้ตา�
 ภาพ: Wikimedia Commons (ชื่อไฟล์ — ผู้ถ่าย (ไลเซนส์))
 - Nokia 3310 grey front (tidied and enhanced).jpg — Multicherry (CC BY-SA 4.0)
 - Nokia 3310 - Front.jpg — Beamish4 (CC BY-SA 4.0)
+- Zakupione w latach 2005-2007 i nadal działające Nokie 1100. Maj 2018 roku.jpg — Warszawska róg Szerokiej w Tomaszow (CC0)
 - Matopeli.jpg — Toteemipaalu (CC BY-SA 4.0)
 - Nokia Lumia 1020.jpg — Kārlis Dambrāns from Latvia (CC BY 2.0)
 - Nokia Lumia 1020 vs. Nokia 808 PureView.jpg — Kārlis Dambrāns from Latvia (CC BY 2.0)
@@ -158,7 +159,6 @@ Nokia ขายมือถือทิ้ง แต่ไม่ได้ตา�
 - First iPhone Macworld 2007 DSCF1286.agr.jpg — ArnoldReinhold (CC BY-SA 4.0)
 - 30. ISC-Symposium-Preisträger des Max Schmidheiny-Freiheitspreises Jorma Ollila im Gespräch mit der Gewinnerin und den Gewinnern des Essay-Wettbewerbs Tzvetelina Tzvetkova, Pei-Fu Hsieh und Martin von Brocke-HSGN 028-01532.tif — Regina Kühne (CC BY-SA 4.0)
 - Nokia headquarters (8).jpg — Sektori (CC BY-SA 3.0)
-- Nokia headquarters main entrance.jpg — Sektori (CC BY-SA 3.0)
 - Nokia headquarters (1).jpg — Sektori (CC BY-SA 3.0)
 - MECHELIN(1894) p201 Nokia, Paper Mill.jpg — n/a (Public domain)
 - Nokia tissue paper mill SCA.jpg — Kotivalo (CC BY-SA 4.0)
@@ -171,9 +171,7 @@ Nokia ขายมือถือทิ้ง แต่ไม่ได้ตา�
 - Nokia Flexi Zone Micro BTS FWEA 20150811.jpg — Solomon203 (CC BY-SA 4.0)
 - Nokia Networks 20140219 155841.jpg — Qa003qa003 (CC BY-SA 4.0)
 - Nokia GSM base stations Elisa Telephone Museum.jpg — Antti Leppänen (CC BY 4.0)
-- Nokia Networks Munich Office, April 2017.jpg — Martin Falbisoner (CC BY-SA 4.0)
 - Nokia X and Nokia XL unveiled at the 2014 Mobile World Congress (15059649197).jpg — Maurizio Pesce from Milan, Italia (CC BY 2.0)
-- S60 phones.jpg — James Nash (CC BY-SA 2.0)
 เพลง: "Dream keeper (dreamy version)" by zero-project (CC BY 3.0) https://www.jamendo.com/track/2193530
 
 #Nokia #โนเกีย #เคสธุรกิจ
