@@ -210,7 +210,7 @@ def build_shots():
     ph = "".join(f'<div class="ph" id="ph{k}">{SMART}</div>' for k in range(10))
     h = (f'<div class="ten">{ph}</div><div class="ten-cap" id="tencap"><span class="hl">4 ใน 10</span> เครื่องที่ขายได้ทั่วโลก เป็นของ Nokia</div>'
          f'<div class="ten-src" id="tensrc">ไตรมาส 4 ปี 2007 · ราว 40% · ที่มา: Gartner</div>')
-    s = img(G("s1-03"), "img74.jpg", dim=0.78, cam=None, hold=True, ov=[h])
+    s = img(G("s1-03"), "img06.jpg", dim=0.8, cam=None, hold=True, ov=[h])
     JS.append(f'tl.fromTo(".ph",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power2.out",data:{{group:"ten"}}}},{ts(A("s1-03","มือถือ"))});')
     t4 = A("s1-03", "4 เครื่อง", lead=0.05)
     for k in range(4):
@@ -254,10 +254,10 @@ def build_shots():
     img(A("s2-05", "CEO", lead=0.2), "img50.jpg", zoom=1.55, origin="22% 30%", cam=(1.0, 1.02, 0, 0),
         ov=[lower_third(A("s2-05", "CEO") + 0.2, EN("s2-05") - A("s2-05", "CEO") + 0.1, "CEO Nokia ตั้งแต่ปี 1992", "Jorma Ollila")])
     # s2-06 เบอร์ 1 โลก 1998-2012
-    span = ('<div class="span" id="sp26"><div class="sp-t">ผู้ผลิตมือถือที่ขายได้มากที่สุดในโลก</div>'
+    span = ('<div class="span light" id="sp26"><div class="sp-t">ผู้ผลิตมือถือที่ขายได้มากที่สุดในโลก</div>'
             '<div class="sp-bar"><div class="sp-fill" id="sp26f"></div></div><div class="sp-y"><span>1998</span><span>2012</span></div>'
-            '<div class="sp-src">ที่มา: Gartner (ปี 2012 Samsung แซง)</div></div>')
-    img(G("s2-06"), "img72.jpg", dim=0.62, hold=True, ov=[span])
+            '<div class="sp-src">ที่มา: Gartner (ปี 2012 Samsung แซง) · ภาพ: Nokia 3210 (1999)</div></div>')
+    img(G("s2-06"), "img10.jpg", fit="contain", pos="14% 50%", bg="#ffffff", hold=True, ov=[span])
     fade_in("#sp26", A("s2-06", "1998"), "sp26", blur=False)
     JS.append(f'tl.fromTo("#sp26f",{{scaleX:0}},{{scaleX:1,duration:2.4,ease:"power2.inOut",data:{{group:"sp26"}}}},{ts(A("s2-06","นั่งอยู่"))});')
     fade_out("#sp26", EN("s2-06"), "sp26")
@@ -300,14 +300,15 @@ def build_shots():
     img(A("s3-02", "Steve"), "img40.jpg", cam=(1.0, 1.03, 0, 0), ov=[lower_third(A("s3-02", "Steve") + 0.3, EN("s3-02") - A("s3-02", "Steve") - 0.1, "CEO Apple · Macworld 2007", "Steve Jobs")])
     cid, ch = share_chart(2, S("s3-03"), {"draw": (A("s3-03", "ปี 2008"), 1.0)})
     flag = '<div class="flag" id="fl"><div class="flag-t">สูงสุดของบริษัท</div></div>'
-    raw(G("s3-03"), ch + flag, ground="paper", trans="dissolve")
+    img(G("s3-03"), "img25.jpg", fit="contain", pos="72% 50%", cam=(1.0, 1.03, 0, 0), ov=[tag(S("s3-03") + 0.3, A("s3-03", "ปี 2008") - S("s3-03") - 1.0, "", "Nokia 5800 XpressMusic", pos="tl", size=44, dark=True)])
+    raw(A("s3-03", "ปี 2008", lead=0.35), ch + flag, ground="paper", trans="dissolve")
     fade_in("#fl", A("s3-03", "สูงที่สุด"), "fl", blur=False)
     i, bh = bars([("2007", 50.9, "50.9%"), ("2008", 40.8, "40.8%")], 60, A("s3-04", "51%"), A("s3-04", "41%") - A("s3-04", "51%"),
                  "ส่วนแบ่งของ Nokia ในตลาดสมาร์ตโฟน", "ที่มา: Gartner ผ่าน Wikipedia (History of Nokia)", colors=["#124191", "#b6412e"])
     raw(G("s3-04"), bh, ground="paper", trans="dissolve")
     img(G("s3-05"), "img42.jpg", cam=(1.0, 1.03, 0, 0), ov=[tag(S("s3-05") + 0.3, 3.6, "ต.ค. 2008", "HTC Dream (T-Mobile G1) · Android เครื่องแรก", size=44)])
     img(A("s3-05", "ทีนี้"), "img43.jpg", hold=True)
-    img(G("s3-06"), "img75.jpg", cam=(1.0, 1.03, 0, 0), ov=[tag(A("s3-06", "Symbian") , 2.4, "", "มือถือ Nokia ระบบ Symbian (S60)", size=44)])
+    img(G("s3-06"), "img22.jpg", cam=(1.0, 1.03, 0, 0), ov=[tag(A("s3-06", "Symbian") , 2.4, "", "Nokia N8 · ระบบ Symbian", size=44)])
     i, bh = bars([("ปลาย 2007", 62.5, "62.5%"), ("ปลาย 2008", 52.4, "52.4%"), ("2009", 46.1, "46.1%")], 70, A("s3-06", "62%"), (A("s3-06", "46%") - A("s3-06", "62%")) / 2,
                  "ส่วนแบ่งของระบบ Symbian ในตลาดสมาร์ตโฟน", "ระบบปฏิบัติการ (ไม่ใช่ยอดของ Nokia) · ที่มา: Wikipedia (History of Nokia)", colors=["#124191", "#3f62a8", "#b6412e"], left=470, w=1000)
     grow = (f'<svg class="grow" id="grow" width="420" height="420" viewBox="0 0 420 420"><path id="growp" d="M30,380 C150,360 260,250 380,60" class="gr-ln" style="stroke-dasharray:520;stroke-dashoffset:520"/>'
@@ -488,7 +489,9 @@ def _split(toks, k, MX, ln, total):
         if re.match(r"[\d$€~]", b): p += 3
         if re.fullmatch(r"[A-Za-z][\w-]*", a) and re.fullmatch(r"[A-Za-z][\w-]*", b): p += 3
         if BAD_AFTER.search(a): p += 2
-        if len(b) <= 3: p += 1
+        if b in ("แล้ว", "ครับ", "นะครับ") or re.match(r"แล้ว$", b): p += 4
+        if len(b) <= 3 and b not in ("แต่", "และ"): p += 1
+        if b.startswith("ก็"): p += 2
         return p * 300
     best = {(0, 0): (0, None)}
     for c in range(1, k + 1):

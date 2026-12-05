@@ -1,6 +1,14 @@
-# QA คลิปยาว Nokia (RC1) — `renders/nokia-long-th.mp4`
+# QA คลิปยาว Nokia (RC2) — `renders/nokia-long-th.mp4`
 
 ตรวจ 2026-12-05 · สูตร `docs/formula-long-v2.md` หมวด Q (+ `docs/qa-long.md`) · ตัวเลขดิบ: `edit-long/qa-measure.json`, `edit-long/audio-gate.json`, `edit-long/motion-lint-part{1-4}.json`
+
+## RC2 (แก้ตาม review-long.md)
+- R1: 0:14-0:22 พื้นกราฟ 10 เครื่อง img74 (มีป้าย Samsung) → img06 Nokia 1100 หรี่ 0.8
+- R2: 2:50-2:53 img75 (โลโก้ SAMSUNG) → img22 Nokia N8 ป้าย "Nokia N8 · ระบบ Symbian" — ไม่มี img74/img75/img72 ในคลิปและปกแล้ว
+- Y1: 1:07-1:16 img72 (Nokia X 2014) → img10 Nokia 3210 (1999) + แถบ 1998-2012 บนพื้นขาว
+- Y2: ซับ "มือถือในมือเราอาจไม่ใช่ Nokia แล้ว / แต่ Nokia ก็ยัง…" (+ ปรับกติกาแบ่งวลี: ห้ามขึ้นวลีใหม่ด้วย "แล้ว/ครับ/ก็…" → ได้ผลพลอยแก้ "HMD | ก็เอา", "แปลง่ายๆ ก็คือ |") .srt ใหม่
+- Y5: แทรกภาพจริง img25 Nokia 5800 ช่วง "ถ้าดูแค่ตัวเลข ปีแรกๆ…" (2:24-2:28) ก่อนกราฟส่วนแบ่ง → ช่วงกราฟติดกัน 2:24-3:08 มีภาพจริงคั่น 3 ช่วง (5800, HTC/G1, N8)
+- motion lint 4 ส่วน PASS ทุกข้อ · ด่าน M ไม่เปลี่ยน (มิกซ์เดิม mux -c:a copy) · contact sheet ช่วงที่แก้เปิดดูแล้ว (แผ่น 2, 7-8, 15-16, 18, 41)
 
 ## ไฟล์
 - `renders/nokia-long-th.mp4` 6:56.95 (416.95 วิ) 1920x1080 30 fps H.264 High yuv420p 1.45 Mbps + AAC 48 kHz stereo 335 kbps · 93.3 MB · faststart
@@ -21,7 +29,7 @@
 | V2 กล้อง | PASS | ทุกช็อตเฉลี่ย ≤7.1%/10 วิ ยอด ≤10.1% · ไม่มีหมุน |
 | V3 ทรานซิชัน | PASS | dip 5 ครั้ง = จุดเปลี่ยนบท 2-6 เท่านั้น · dissolve 0.5 วิ · นอกนั้น cut |
 | V4 เคลื่อนพร้อมกัน | PASS | สูงสุด 2 กลุ่ม |
-| V5 ช็อตนิ่ง | PASS | ช็อตนิ่งตั้งใจ 30+ จาก 82 (`data-hold`) |
+| V5 ช็อตนิ่ง | PASS | ช็อตนิ่งตั้งใจ 30+ จาก 83 (`data-hold`) |
 | V6 ข้อความเลื่อน | PASS | ข้อความเข้าด้วย opacity/เบลอเท่านั้น |
 | V7 sub-composition | PASS | ไม่มี `data-composition-src` |
 
@@ -66,7 +74,7 @@
 | D5 | PASS | Noto Sans Thai 400/700 (ซับ/เนื้อ) + Prompt 700 (หัวข้อ) จาก assets/fonts ไม่ fallback |
 | D7 | PASS | เวลาซับ = เวลาตัวอักษรใน words-long.json (+3.4) offset 0 โดยโครงสร้าง |
 | E1 | PASS | สุ่ม 10 บรรทัด (seed 20261205: s1-01, s1-02, s3-06, s3-07, s4-01, s4-09, s5-01, s5-02, s5-08, s6-08) เปิดเฟรมกลางบรรทัด ภาพตรงคำทุกจุด |
-| E2 | PASS | ภาพซ้ำเฉพาะ callback ตั้งใจ (img56 โรงงานกระดาษ, img03 3310 เปิด/ปิด, img52 HQ, img16/img27/img37/img29/img35/img68/img69 ในช่วงสรุป) |
+| E2 | PASS | ภาพซ้ำเฉพาะ callback ตั้งใจ + img06 (พื้นหรี่ของกราฟ 10 เครื่อง และช็อต Nokia 1100) (img56 โรงงานกระดาษ, img03 3310 เปิด/ปิด, img52 HQ, img16/img27/img37/img29/img35/img68/img69 ในช่วงสรุป) |
 | E3 | PASS | กราฟ/ตัวนับครบไม่ว่าง |
 | F1 | PASS | H.264 High yuv420p, AAC 48k stereo, faststart |
 | F2 | PASS (ตาเปล่า) | 1280x720 ≤2 MB, ดูที่ 214x120: 3310 + "เคยครองโลก" / หน้า Elop + Nokia→Microsoft + "ขายทั้งแผนก" อ่านออก · `cover_check.py` ใช้ไม่ได้ (ต้องมี look.json ของ short) |
