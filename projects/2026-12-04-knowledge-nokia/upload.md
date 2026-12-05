@@ -27,18 +27,23 @@ Nokia เคยขายมือถือ 4 ใน 10 เครื่องท�
 
 ภาพ: Wikimedia Commons (ชื่อไฟล์ — ผู้ถ่าย (ไลเซนส์))
 - Nokia 3310 grey front (tidied and enhanced).jpg — Multicherry (CC BY-SA 4.0)
+- Nokia 3310 - Front.jpg — Beamish4 (CC BY-SA 4.0)
 - Nokia 3310 blue.jpg — Michael Brandtner (Public domain)
 - Zakupione w latach 2005-2007 i nadal działające Nokie 1100. Maj 2018 roku.jpg — Warszawska róg Szerokiej w Tomaszow (CC0)
 - Matopeli.jpg — Toteemipaalu (CC BY-SA 4.0)
+- Nokia 3210 3.jpg — Michael Brandtner (Public domain)
 - Nokia 3210 with display content.jpg — Basic.Master (CC BY-SA 3.0)
 - Nokia Communicator 9000 Opened 01.jpg — textlad (CC BY 2.0)
 - Nokia N95 front & back.jpg — Steve Jurvetson from Menlo Park, US (CC BY 2.0)
 - Nokia E71 cellphone.jpg — Derrick Coetzee (CC0)
+- Nokia N8.jpg — John Karakatsanis (CC BY 2.0)
 - Nokia n9.jpeg — zache (CC BY-SA 3.0)
 - Nokia N9 White Back.jpg — X-SHLIED (CC BY-SA 4.0)
+- Nokia 5800 XpressMusic (Blue) - Front.jpg — Beamish4 (CC BY-SA 4.0)
 - Camphoto 1804928587.jpg — Нокиавод (CC0)
 - Nokia Lumia 800 front.jpg — Petar Milošević (CC BY 4.0)
 - Nokia Lumia 920 - Caledos Runner.jpg — N i c o l a (CC BY 2.0)
+- Nokia Lumia 1020.jpg — Kārlis Dambrāns from Latvia (CC BY 2.0)
 - Microsoft Lumia 950.jpg — Languaeditor (CC BY-SA 4.0)
 - First iPhone Macworld 2007 DSCF1286.agr.jpg — ArnoldReinhold (CC BY-SA 4.0)
 - Original iPhone docked.jpg — Andrew from London, UK (CC BY-SA 2.0)
@@ -67,8 +72,6 @@ Nokia เคยขายมือถือ 4 ใน 10 เครื่องท�
 - Nokia Networks 20140219 155841.jpg — Qa003qa003 (CC BY-SA 4.0)
 - Nokia GSM base stations Elisa Telephone Museum.jpg — Antti Leppänen (CC BY 4.0)
 - Nokia Networks Munich Office, April 2017.jpg — Martin Falbisoner (CC BY-SA 4.0)
-- Nokia X and Nokia XL unveiled at the 2014 Mobile World Congress (15059649197).jpg — Maurizio Pesce from Milan, Italia (CC BY 2.0)
-- S60 phones.jpg — James Nash (CC BY-SA 2.0)
 กราฟและกราฟิก: ทำเองจากตัวเลขในแหล่งข้อมูลข้างบน
 ทำนองริงโทนช่วงต้นคลิป: Gran Vals ของ Francisco Tárrega (1902, สาธารณสมบัติ) เล่นใหม่โดยช่อง
 เพลง: "Dream keeper (dreamy version)" by zero-project (CC BY 3.0) https://www.jamendo.com/track/2193530
