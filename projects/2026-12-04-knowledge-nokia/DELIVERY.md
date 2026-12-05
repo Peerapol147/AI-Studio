@@ -42,3 +42,13 @@
 
 ## ไม่ได้ทำ (ตามขอบเขต)
 ไม่ตัดต่อ ไม่ดาวน์โหลดภาพ ไม่ทำเพลง ไม่อัปโหลด/ตั้งเวลาโพสต์
+
+## รอบตัดต่อบนคลาวด์ (2026-12-05) — ส่งผู้ใช้แล้วทั้ง 3 ตัว
+| ไฟล์ | ผลตรวจ | หมายเหตุ |
+|---|---|---|
+| `renders/nokia-long-th.mp4` 6:57 + `.srt`, ปก `covers/long-a.jpg` / `long-b.jpg` | review-long.md รอบ 2 ผ่าน | -15.0 LUFS; M5 FAIL ยอมรับ (QA-long.md); ข้าม S0/M0 ตามห้องวางแผน |
+| `renders/nokia-short-a-th.mp4` 74.3 วิ, ปก `covers/short-a.jpg` | review-shorts.md รอบ 2 ผ่าน | ตัดคำ "เกือบ" ออกจากเสียง (ตัวเลข Q4 2007 = 40.4%) |
+| `renders/nokia-short-b-th.mp4` 84.1 วิ, ปก `covers/short-b.jpg` | review-shorts.md รอบ 2 ผ่าน | บรรทัด 14 อัดใหม่ "หนึ่งในสามผู้ผลิตอุปกรณ์เครือข่ายรายใหญ่" (+~150 ตัว ElevenLabs) |
+- เพลงทั้ง 3: "Dream keeper (dreamy version)" zero-project CC BY 3.0 (Jamendo) — ให้ผู้ใช้อัปแบบส่วนตัวก่อนแล้วดูผล Content ID
+- ห้องตรวจแบบ session แยก 2 ห้องค้างรอกดอนุญาตคำสั่ง (ไม่มีคนกด) → archive แล้ว ใช้ agent ตรวจอิสระในห้องนี้แทน (ไม่ใช่ agent ที่ตัดต่อ)
+- จุดที่คนต้องฟังก่อนอัป: review-long.md "ฟังก่อนอัปโหลด" + review-shorts.md รอบ 2 "ฟังก่อนอัปโหลด"
