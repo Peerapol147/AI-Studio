@@ -1,0 +1,619 @@
+{
+ "note": "ช็อตของคลิป: แก้ src (ไฟล์จากรากโปรเจกต์ .jpg/.png/.mp4) แล้ว python3 build.py; media_start = วินาทีในไฟล์วิดีโอที่จะเริ่มเล่น",
+ "vo": "assets/audio/vo-th.mp3",
+ "vo_dur": 96.104,
+ "tail_black": 0.6,
+ "join_subs": [
+  20.72,
+  59.48,
+  64.23
+ ],
+ "pair_subs": [
+  2.98,
+  6.63,
+  9.09,
+  39.39,
+  53.14,
+  57.64,
+  69.5,
+  74.73,
+  77.76,
+  80.62,
+  83.27,
+  87.17,
+  91.05
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "end": 2.98,
+   "say": "ผู้หญิงคนนี้รอดจากเหตุการณ์เรือไททานิกมาได้",
+   "want": "VJ01 ไวโอเล็ตชุดพยาบาลเต็มตัว (เฟรม 0 hook)",
+   "src": "assets/stills/VJ01.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "focus": [
+     0.47,
+     0.42
+    ],
+    "amt": 0.04
+   },
+   "enter": "cut"
+  },
+  {
+   "id": "S02",
+   "start": 2.98,
+   "end": 5.17,
+   "say": "แต่อีก 4 ปีต่อมา เธอกลับต้องเผชิญกับ",
+   "want": "F5 ฟิล์ม Britannic เรือโรงพยาบาล หรือ VJ14",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F5"
+  },
+  {
+   "id": "S03",
+   "start": 5.17,
+   "end": 7.44,
+   "say": "เหตุการณ์เรือล่มซ้ำสอง ในครั้งนี้",
+   "want": "F7 แอนิเมชัน 3D บริแทนนิกจม (เรือเอียง)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.05
+   },
+   "enter": "cut",
+   "wait": "รอ F7"
+  },
+  {
+   "id": "S04",
+   "start": 7.44,
+   "end": 9.96,
+   "say": "ตัวเธอได้หนีลงเรือชูชีพไปแล้ว แต่เธอก็เกือบ",
+   "want": "VJ16 แถวเรือชูชีพบนดาดฟ้า Britannic (หรือ F3)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "pan-r",
+    "amt": 0.12
+   },
+   "enter": "cut",
+   "wait": "รอ VJ16"
+  },
+  {
+   "id": "S05",
+   "start": 9.96,
+   "end": 13.86,
+   "say": "ไม่รอดชีวิต และตัวการที่ทำให้เธอเกือบไม่รอดชีวิต ก็คือเรือลำนั้นนั่นแหละครับ",
+   "want": "VJ15 Britannic ช่วงสงคราม (เรือลำนั้น) หรือ F5",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.07
+   },
+   "enter": "cut",
+   "wait": "รอ VJ15"
+  },
+  {
+   "id": "S06",
+   "start": 13.86,
+   "end": 17.61,
+   "say": "เธอมีชื่อว่า ไวโอเล็ต เจสซอป เป็นพนักงานดูแลห้องพักบนเรือสำราญ",
+   "want": "VJ01 ครอปครึ่งตัวบน เลื่อนขึ้นถึงหน้า",
+   "src": "assets/stills/VJ01.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "rise",
+    "focus": [
+     0.45,
+     0.34
+    ],
+    "amt": 0.5,
+    "travel": 0.08
+   },
+   "enter": "dissolve",
+   "box": 1180,
+   "tag": "VIOLET JESSOP"
+  },
+  {
+   "id": "S07",
+   "start": 17.61,
+   "end": 20.72,
+   "say": "ตอนแรกเธอทำงานอยู่บนเรือโอลิมปิก เป็นเรือลำพี่ของไททานิก",
+   "want": "F1 ฟิล์ม Olympic 1911 หรือ VJ02 Olympic+Titanic ที่อู่",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "pan-r",
+    "amt": 0.12
+   },
+   "enter": "cut",
+   "wait": "รอ F1"
+  },
+  {
+   "id": "S08",
+   "start": 20.72,
+   "end": 23.56,
+   "say": "วันหนึ่งเรือรบอังกฤษพุ่งชนเข้าข้าง ลำจนเป็นรูใหญ่",
+   "want": "VJ03 ภาพวาด HMS Hawke ชน Olympic (ครอปจุดชน)",
+   "src": "assets/stills/VJ03.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "focus": [
+     0.43,
+     0.5
+    ],
+    "amt": 0.12,
+    "from": 0.25
+   },
+   "enter": "cut",
+   "tag": "1911 · OLYMPIC"
+  },
+  {
+   "id": "S09",
+   "start": 23.56,
+   "end": 26.39,
+   "say": "โชคดีมากครับที่มันไม่จม ไม่มีใครเสียชีวิต",
+   "want": "VJ04 รูที่กราบ Olympic หลังชน (สำรอง VJ05)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ VJ04"
+  },
+  {
+   "id": "S10",
+   "start": 26.39,
+   "end": 28.57,
+   "say": "ปีถัดมา เธอก็ย้ายไปอยู่ที่เรือไททานิก",
+   "want": "F2 ฟิล์ม Titanic 1912 / VJ08 (ชั่วคราว VJ07 กัปตันสมิธ: กัปตัน Olympic แล้วย้ายไป Titanic เหมือนเธอ)",
+   "src": "assets/stills/VJ07.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "focus": [
+     0.5,
+     0.36
+    ],
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "box": 1080,
+   "tag": "1912 · TITANIC"
+  },
+  {
+   "id": "S11",
+   "start": 28.57,
+   "end": 30.25,
+   "say": "คืนที่เรือชนภูเขาน้ำแข็ง",
+   "want": "VJ09 ภูเขาน้ำแข็ง เช้า 15 เม.ย. 1912",
+   "src": "assets/stills/VJ09.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "focus": [
+     0.55,
+     0.55
+    ],
+    "amt": 0.12
+   },
+   "enter": "cut"
+  },
+  {
+   "id": "S12",
+   "start": 30.25,
+   "end": 32.27,
+   "say": "แค่ 2 ชั่วโมง 40 นาที ก็จมไปแล้ว",
+   "want": "F4 แอนิเมชัน 3D ไททานิกจม",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.05
+   },
+   "enter": "cut",
+   "wait": "รอ F4"
+  },
+  {
+   "id": "S13",
+   "start": 32.27,
+   "end": 35.17,
+   "say": "คนตายราวๆ 1,500 คน แต่เธอก็รอดมาได้",
+   "want": "VJ13 เด็กขายหนังสือพิมพ์ป้ายข่าวไททานิก",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.07
+   },
+   "enter": "cut",
+   "wait": "รอ VJ13"
+  },
+  {
+   "id": "S14",
+   "start": 35.17,
+   "end": 37.5,
+   "say": "โดยเธออยู่บนเรือชูชีพลำที่ 16",
+   "want": "F3 ฟิล์มเรือชูชีพ/ผู้รอดบน Carpathia หรือ VJ11",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F3"
+  },
+  {
+   "id": "S15",
+   "start": 37.5,
+   "end": 41.21,
+   "say": "4 ปีต่อมา ช่วงสงครามโลก เธอไปเป็นพยาบาลอาสาบนเรือ",
+   "want": "VJ01 ชุดพยาบาลอาสา ครอปที่กากบาทแดง",
+   "src": "assets/stills/VJ01.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "pan-l",
+    "focus": [
+     0.45,
+     0.42
+    ],
+    "amt": 0.32,
+    "travel": 0.06
+   },
+   "enter": "dissolve",
+   "box": 1180
+  },
+  {
+   "id": "S16",
+   "start": 41.21,
+   "end": 43.54,
+   "say": "บริแทนนิก น้องคนเล็กของเรือไททานิก",
+   "want": "F5 ฟิล์ม Britannic / VJ24 Olympic+Britannic ที่อู่",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "pan-r",
+    "amt": 0.12
+   },
+   "enter": "cut",
+   "wait": "รอ F5",
+   "tag": "1916 · BRITANNIC"
+  },
+  {
+   "id": "S17",
+   "start": 43.54,
+   "end": 47.18,
+   "say": "ลำนี้สร้างเสร็จทีหลัง เลยมีเรือชูชีพตั้ง 48 ลำ",
+   "want": "VJ16 ดาดฟ้าเรือชูชีพ Britannic ครอปที่เครนยกเรือ",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "pan-r",
+    "amt": 0.12
+   },
+   "enter": "cut",
+   "wait": "รอ VJ16"
+  },
+  {
+   "id": "S18",
+   "start": 47.18,
+   "end": 50.02,
+   "say": "เพียงพอให้ทุกคนบนเรือ คราวนี้จะพลาดตรงไหนอีกล่ะ",
+   "want": "VJ14 Britannic มุมกว้าง (หรือ VJ16 กว้าง)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "pull",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ VJ14"
+  },
+  {
+   "id": "S19",
+   "start": 50.02,
+   "end": 53.14,
+   "say": "เช้าวันหนึ่งกลางทะเล เรือชนทุ่นระเบิดของเยอรมัน",
+   "want": "F6 ทุ่นระเบิดทะเล WWI / VJ17 Britannic ที่ Moudros",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F6"
+  },
+  {
+   "id": "S20",
+   "start": 53.14,
+   "end": 55.48,
+   "say": "ไม่ถึงชั่วโมง เรือก็จมลงไปทั้งลำ",
+   "want": "F7 แอนิเมชัน 3D บริแทนนิกจม / VJ18 พาดหัว NYT",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.07
+   },
+   "enter": "cut",
+   "wait": "รอ F7"
+  },
+  {
+   "id": "S21",
+   "start": 55.48,
+   "end": 57.64,
+   "say": "ตัวเธอสามารถลงเรือชูชีพได้",
+   "want": "VJ16 ครอปเรือชูชีพลำเดียว",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ VJ16"
+  },
+  {
+   "id": "S22",
+   "start": 57.64,
+   "end": 59.48,
+   "say": "ไม่ทันไร เธอต้องกระโดดหนีลงทะเล",
+   "want": "F9 ใต้น้ำ/คลื่นแรง (กระโดดลงทะเล)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F9"
+  },
+  {
+   "id": "S23",
+   "start": 59.48,
+   "end": 61.77,
+   "say": "เพราะกัป ตันยังเดินเครื่องเรือต่อ",
+   "want": "F7 บริแทนนิกยังแล่น/เอียง (กัปตันยังเดินเครื่อง)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F7"
+  },
+  {
+   "id": "S24",
+   "start": 61.77,
+   "end": 64.23,
+   "say": "หวังจะพาเรือไปเกยเกาะให้ทัน",
+   "want": "VJ22 ภาพดาวเทียม NASA เกาะ Kea",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.1
+   },
+   "enter": "cut",
+   "wait": "รอ VJ22"
+  },
+  {
+   "id": "S25",
+   "start": 64.23,
+   "end": 66.0,
+   "say": "ใบพัดยักษ์ท้าย เรือยังทำงานอยู่",
+   "want": "F8 ใบพัดเรือยักษ์หมุน (คลิป 1)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.08
+   },
+   "enter": "flash",
+   "wait": "รอ F8"
+  },
+  {
+   "id": "S26",
+   "start": 66.0,
+   "end": 67.8,
+   "say": "เรือยังทำงานอยู่ แล้วดูดเรือชูชีพที่อยู่ใกล้ๆ เข้าไป",
+   "want": "VJ20 ใบพัดยักษ์ Olympic ระยะใกล้",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.08
+   },
+   "enter": "cut",
+   "wait": "รอ VJ20"
+  },
+  {
+   "id": "S27",
+   "start": 67.8,
+   "end": 69.5,
+   "say": "แล้วดูดเรือชูชีพที่อยู่ใกล้ๆ เข้าไป",
+   "want": "F8 ใบพัดหมุน (คลิป 2) / F9 น้ำวน",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.08
+   },
+   "enter": "cut",
+   "wait": "รอ F8"
+  },
+  {
+   "id": "S28",
+   "start": 69.5,
+   "end": 71.64,
+   "say": "เรือชูชีพทั้งสองลำ โดนบดแหลกคาใบพัด",
+   "want": "VJ21 ท้ายเรือ Olympic เห็นใบพัด/หางเสือ (หรือ F8 คลิป 3)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.08
+   },
+   "enter": "cut",
+   "wait": "รอ VJ21"
+  },
+  {
+   "id": "S29",
+   "start": 71.64,
+   "end": 73.38,
+   "say": "30 คนที่เสียชีวิตในวันนั้น",
+   "want": "VJ18 พาดหัว NYT 23 พ.ย. 1916",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ VJ18"
+  },
+  {
+   "id": "S30",
+   "start": 73.38,
+   "end": 75.33,
+   "say": "อยู่บนสองลำนี้ทั้งหมด ส่วนเธอ",
+   "want": "VJ18 ครอปข้อความรายละเอียด",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "rise",
+    "amt": 0.2
+   },
+   "enter": "cut",
+   "wait": "รอ VJ18"
+  },
+  {
+   "id": "S31",
+   "start": 75.33,
+   "end": 77.76,
+   "say": "รอดจากใบพัดมาได้ แต่โดนน้ำดูดจมลง",
+   "want": "VJ19 ผู้รอด Britannic บน HMS Scourge",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ VJ19"
+  },
+  {
+   "id": "S32",
+   "start": 77.76,
+   "end": 80.62,
+   "say": "เธอเล่าว่า หัวกระแทกเข้ากับท้องเรือเต็มแรง",
+   "want": "F9 ใต้น้ำมืด ฟองอากาศ (ใต้ท้องเรือ)",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F9"
+  },
+  {
+   "id": "S33",
+   "start": 80.62,
+   "end": 84.21,
+   "say": "อีกหลายปีต่อมา เธอไปหาหมอเพราะปวดหัวบ่อย ถึงได้รู้ว่า",
+   "want": "VJ01 ครอปใกล้หน้าเธอ (ภาพไม่ตรงคำ 1 ช็อตตามสูตร)",
+   "src": "assets/stills/VJ01.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "focus": [
+     0.43,
+     0.25
+    ],
+    "amt": 0.12,
+    "from": 0.8
+   },
+   "enter": "dissolve",
+   "box": 1080
+  },
+  {
+   "id": "S34",
+   "start": 84.21,
+   "end": 86.17,
+   "say": "กะโหลกของเธอร้าวไปตั้งแต่ตอนนั้น",
+   "want": "F10 ซากบริแทนนิกใต้ทะเล",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F10"
+  },
+  {
+   "id": "S35",
+   "start": 86.17,
+   "end": 89.7,
+   "say": "เจอมาเยอะขนาดนี้ แต่หลังสงคราม เธอก็ยังกลับไปทำงานบนเรือ",
+   "want": "VJ23 เรือ Belgenland (หลังสงคราม) หรือ F11",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "pan-r",
+    "amt": 0.12
+   },
+   "enter": "dissolve",
+   "wait": "รอ VJ23"
+  },
+  {
+   "id": "S36",
+   "start": 89.7,
+   "end": 92.18,
+   "say": "ต่ออีก 30 ปี จนเกษียณ ถ้าเป็นตัวเรา",
+   "want": "F11 เรือสำราญยุค 1920s",
+   "src": null,
+   "media_start": 0,
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "enter": "cut",
+   "wait": "รอ F11"
+  },
+  {
+   "id": "S37",
+   "start": 92.18,
+   "end": 96.7,
+   "say": "เจออุบัติเหตุทางเรือ 3 รอบแบบนี้ จะยังกล้าขึ้นเรืออยู่ไหม",
+   "want": "VJ01 เต็มตัว ถอยออกช้า (วนกลับเฟรม 0)",
+   "src": "assets/stills/VJ01.jpg",
+   "media_start": 0,
+   "camera": {
+    "move": "pull",
+    "focus": [
+     0.47,
+     0.42
+    ],
+    "amt": 0.25
+   },
+   "enter": "dissolve"
+  }
+ ]
+}

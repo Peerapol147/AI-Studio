@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- GENERATED from index.html.tpl + shots.json by build.py: edit those, not index.html -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css" />
+<style>
+:root{--ink:#fff;--ground:#07080a;--warm:#efe6d6;--font-cap:'Prompt',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ground);font-family:var(--font-cap)}
+#scenes{position:absolute;inset:0;overflow:hidden;z-index:0;isolation:isolate}
+.shot{position:absolute;inset:0;opacity:0;overflow:hidden;background:var(--ground)}
+.shot .bg{position:absolute;inset:-40px;overflow:hidden}
+.shot .bg img,.shot .bg video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.shot .box{position:absolute;left:0;width:1080px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.shot .box .fg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;object-fit:fill}
+/* placeholder: quiet dark frame, a slow light drifting across, small note in the corner */
+.ph-bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 43%,#1a1c20 0%,#0b0c0e 60%,#060708 100%)}
+.box.ph{background:linear-gradient(180deg,#191b1f,#101114);outline:1px solid rgba(255,255,255,.06)}
+.ph-light{position:absolute;top:-20%;left:0;width:60%;height:140%;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,240,220,.05) 45%,rgba(255,240,220,.08) 50%,rgba(255,240,220,.05) 55%,transparent 100%)}
+.wait{position:absolute;right:80px;top:250px;font:400 28px/1.3 var(--font-cap);color:rgba(255,255,255,.6);letter-spacing:.02em}
+/* film look over the picture (not over the captions) */
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.16;pointer-events:none}
+#flick{position:absolute;inset:0;background:#fff4e0;opacity:0;pointer-events:none}
+#topshade{position:absolute;left:0;right:0;top:0;height:460px;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0))}
+#capshade{position:absolute;left:0;right:0;top:1060px;bottom:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.42) 30%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.2) 100%)}
+#flash{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
+/* captions: one whole phrase at a time, centred on y=1280 (67 %), max 2 lines, 90 px margins */
+#caps{position:absolute;left:90px;right:90px;top:1280px;height:0}
+.cap{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);opacity:0;text-align:center;
+  font:700 60px/1.42 var(--font-cap);color:var(--ink);text-wrap:balance;word-break:normal;line-break:auto;
+  text-shadow:0 0 2px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.7),0 4px 22px rgba(0,0,0,.55)}
+.cap .ph1{display:inline-block;white-space:nowrap}
+/* documentary tag, top-left, at most 4 in the clip */
+.tag{position:absolute;left:84px;top:256px;opacity:0;display:flex;align-items:center;gap:18px;
+  font:400 30px/1 var(--font-cap);letter-spacing:.24em;color:rgba(255,255,255,.88);text-shadow:0 0 2px rgba(0,0,0,.8),0 1px 10px rgba(0,0,0,.8),0 0 28px rgba(0,0,0,.6)}
+.tag i{display:block;width:44px;height:2px;background:rgba(255,255,255,.75);transform-origin:0 50%}
+#black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96.704" data-width="1080" data-height="1920" data-fps="30">
+<div id="scenes" data-layout-allow-overflow data-layout-allow-overlap>
+<div class="shot" id="sh-S01"><div class="bg"><img id="bg-S01" src="assets/plates/S01-de03c186-bg.jpg" alt=""/></div><div class="box" style="top:0px;height:1703px"><img id="fg-S01" class="fg" src="assets/plates/S01-de03c186-fg.jpg" alt=""/></div></div>
+<div class="shot" id="sh-S02"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S02"></div></div><div class="wait">รอ F5</div></div>
+<div class="shot" id="sh-S03"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S03"></div></div><div class="wait">รอ F7</div></div>
+<div class="shot" id="sh-S04"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S04"></div></div><div class="wait">รอ VJ16</div></div>
+<div class="shot" id="sh-S05"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S05"></div></div><div class="wait">รอ VJ15</div></div>
+<div class="shot" id="sh-S06"><div class="bg"><img id="bg-S06" src="assets/plates/S06-e68e67c2-bg.jpg" alt=""/></div><div class="box" style="top:240px;height:1180px"><img id="fg-S06" class="fg" src="assets/plates/S06-e68e67c2-fg.jpg" alt=""/></div></div>
+<div class="shot" id="sh-S07"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S07"></div></div><div class="wait">รอ F1</div></div>
+<div class="shot" id="sh-S08"><div class="bg"><img id="bg-S08" src="assets/plates/S08-429e5fc1-bg.jpg" alt=""/></div><div class="box" style="top:506px;height:647px"><img id="fg-S08" class="fg" src="assets/plates/S08-429e5fc1-fg.jpg" alt=""/></div></div>
+<div class="shot" id="sh-S09"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S09"></div></div><div class="wait">รอ VJ04</div></div>
+<div class="shot" id="sh-S10"><div class="bg"><img id="bg-S10" src="assets/plates/S10-1e74d143-bg.jpg" alt=""/></div><div class="box" style="top:290px;height:1080px"><img id="fg-S10" class="fg" src="assets/plates/S10-1e74d143-fg.jpg" alt=""/></div></div>
+<div class="shot" id="sh-S11"><div class="bg"><img id="bg-S11" src="assets/plates/S11-8a851ad3-bg.jpg" alt=""/></div><div class="box" style="top:524px;height:611px"><img id="fg-S11" class="fg" src="assets/plates/S11-8a851ad3-fg.jpg" alt=""/></div></div>
+<div class="shot" id="sh-S12"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S12"></div></div><div class="wait">รอ F4</div></div>
+<div class="shot" id="sh-S13"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S13"></div></div><div class="wait">รอ VJ13</div></div>
+<div class="shot" id="sh-S14"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S14"></div></div><div class="wait">รอ F3</div></div>
+<div class="shot" id="sh-S15"><div class="bg"><img id="bg-S15" src="assets/plates/S15-15e9ad8b-bg.jpg" alt=""/></div><div class="box" style="top:240px;height:1180px"><img id="fg-S15" class="fg" src="assets/plates/S15-15e9ad8b-fg.jpg" alt=""/></div></div>
+<div class="shot" id="sh-S16"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S16"></div></div><div class="wait">รอ F5</div></div>
+<div class="shot" id="sh-S17"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S17"></div></div><div class="wait">รอ VJ16</div></div>
+<div class="shot" id="sh-S18"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S18"></div></div><div class="wait">รอ VJ14</div></div>
+<div class="shot" id="sh-S19"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S19"></div></div><div class="wait">รอ F6</div></div>
+<div class="shot" id="sh-S20"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S20"></div></div><div class="wait">รอ F7</div></div>
+<div class="shot" id="sh-S21"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S21"></div></div><div class="wait">รอ VJ16</div></div>
+<div class="shot" id="sh-S22"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S22"></div></div><div class="wait">รอ F9</div></div>
+<div class="shot" id="sh-S23"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S23"></div></div><div class="wait">รอ F7</div></div>
+<div class="shot" id="sh-S24"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S24"></div></div><div class="wait">รอ VJ22</div></div>
+<div class="shot" id="sh-S25"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S25"></div></div><div class="wait">รอ F8</div></div>
+<div class="shot" id="sh-S26"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S26"></div></div><div class="wait">รอ VJ20</div></div>
+<div class="shot" id="sh-S27"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S27"></div></div><div class="wait">รอ F8</div></div>
+<div class="shot" id="sh-S28"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S28"></div></div><div class="wait">รอ VJ21</div></div>
+<div class="shot" id="sh-S29"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S29"></div></div><div class="wait">รอ VJ18</div></div>
+<div class="shot" id="sh-S30"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S30"></div></div><div class="wait">รอ VJ18</div></div>
+<div class="shot" id="sh-S31"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S31"></div></div><div class="wait">รอ VJ19</div></div>
+<div class="shot" id="sh-S32"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S32"></div></div><div class="wait">รอ F9</div></div>
+<div class="shot" id="sh-S33"><div class="bg"><img id="bg-S33" src="assets/plates/S33-c6290ba0-bg.jpg" alt=""/></div><div class="box" style="top:290px;height:1080px"><img id="fg-S33" class="fg" src="assets/plates/S33-c6290ba0-fg.jpg" alt=""/></div></div>
+<div class="shot" id="sh-S34"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S34"></div></div><div class="wait">รอ F10</div></div>
+<div class="shot" id="sh-S35"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S35"></div></div><div class="wait">รอ VJ23</div></div>
+<div class="shot" id="sh-S36"><div class="ph-bg"></div><div class="box ph" style="top:526px;height:608px"><div class="ph-light" id="pl-S36"></div></div><div class="wait">รอ F11</div></div>
+<div class="shot" id="sh-S37"><div class="bg"><img id="bg-S37" src="assets/plates/S37-c251ebea-bg.jpg" alt=""/></div><div class="box" style="top:0px;height:1703px"><img id="fg-S37" class="fg" src="assets/plates/S37-c251ebea-fg.jpg" alt=""/></div></div>
+</div>
+<canvas id="grain" width="270" height="480"></canvas>
+<div id="flick"></div>
+<div id="vig"></div>
+<div id="flash"></div>
+<div id="topshade"></div>
+<div id="capshade"></div>
+<div id="tags">
+<div class="tag" id="tag-S06"><i></i>VIOLET JESSOP</div>
+<div class="tag" id="tag-S08"><i></i>1911 · OLYMPIC</div>
+<div class="tag" id="tag-S10"><i></i>1912 · TITANIC</div>
+<div class="tag" id="tag-S16"><i></i>1916 · BRITANNIC</div>
+</div>
+<div id="caps" data-layout-allow-overflow>
+<div class="cap" id="cap-0"><span>ผู้หญิงคนนี้รอดจากเหตุการณ์เรือไททานิกมาได้</span></div>
+<div class="cap" id="cap-1"><span><span class="ph1">แต่อีก 4 ปีต่อมา</span> <span class="ph1">เธอกลับต้องเผชิญกับ</span></span></div>
+<div class="cap" id="cap-2"><span><span class="ph1">เหตุการณ์เรือล่มซ้ำสอง</span></span></div>
+<div class="cap" id="cap-3"><span><span class="ph1">ในครั้งนี้</span> <span class="ph1">ตัวเธอได้หนีลงเรือชูชีพไปแล้ว</span></span></div>
+<div class="cap" id="cap-4"><span><span class="ph1">แต่เธอก็เกือบ</span> <span class="ph1">ไม่รอดชีวิต</span></span></div>
+<div class="cap" id="cap-5"><span>และตัวการที่ทำให้เธอเกือบไม่รอดชีวิต</span></div>
+<div class="cap" id="cap-6"><span><span class="ph1">ก็คือเรือลำนั้นนั่นแหละครับ</span></span></div>
+<div class="cap" id="cap-7"><span><span class="ph1">เธอมีชื่อว่า ไวโอเล็ต เจสซอป</span></span></div>
+<div class="cap" id="cap-8"><span><span class="ph1">เป็นพนักงานดูแลห้องพักบนเรือสำราญ</span></span></div>
+<div class="cap" id="cap-9"><span><span class="ph1">ตอนแรกเธอทำงานอยู่บนเรือโอลิมปิก</span></span></div>
+<div class="cap" id="cap-10"><span><span class="ph1">เป็นเรือลำพี่ของไททานิก</span></span></div>
+<div class="cap" id="cap-11"><span>วันหนึ่งเรือรบอังกฤษพุ่งชนเข้าข้างลำจนเป็นรูใหญ่</span></div>
+<div class="cap" id="cap-12"><span><span class="ph1">โชคดีมากครับที่มันไม่จม</span></span></div>
+<div class="cap" id="cap-13"><span><span class="ph1">ไม่มีใครเสียชีวิต</span></span></div>
+<div class="cap" id="cap-14"><span>ปีถัดมา เธอก็ย้ายไปอยู่ที่เรือไททานิก</span></div>
+<div class="cap" id="cap-15"><span><span class="ph1">คืนที่เรือชนภูเขาน้ำแข็ง</span></span></div>
+<div class="cap" id="cap-16"><span><span class="ph1">แค่ 2 ชั่วโมง 40 นาที ก็จมไปแล้ว</span></span></div>
+<div class="cap" id="cap-17"><span><span class="ph1">คนตายราวๆ 1,500 คน</span></span></div>
+<div class="cap" id="cap-18"><span><span class="ph1">แต่เธอก็รอดมาได้</span></span></div>
+<div class="cap" id="cap-19"><span><span class="ph1">โดยเธออยู่บนเรือชูชีพลำที่ 16</span></span></div>
+<div class="cap" id="cap-20"><span><span class="ph1">4 ปีต่อมา ช่วงสงครามโลก</span></span></div>
+<div class="cap" id="cap-21"><span><span class="ph1">เธอไปเป็นพยาบาลอาสาบนเรือ</span> <span class="ph1">บริแทนนิก</span></span></div>
+<div class="cap" id="cap-22"><span><span class="ph1">น้องคนเล็กของเรือไททานิก</span></span></div>
+<div class="cap" id="cap-23"><span><span class="ph1">ลำนี้สร้างเสร็จทีหลัง</span></span></div>
+<div class="cap" id="cap-24"><span><span class="ph1">เลยมีเรือชูชีพตั้ง 48 ลำ</span></span></div>
+<div class="cap" id="cap-25"><span><span class="ph1">เพียงพอให้ทุกคนบนเรือ</span></span></div>
+<div class="cap" id="cap-26"><span><span class="ph1">คราวนี้จะพลาดตรงไหนอีกล่ะ</span></span></div>
+<div class="cap" id="cap-27"><span><span class="ph1">เช้าวันหนึ่งกลางทะเล</span></span></div>
+<div class="cap" id="cap-28"><span><span class="ph1">เรือชนทุ่นระเบิดของเยอรมัน</span></span></div>
+<div class="cap" id="cap-29"><span><span class="ph1">ไม่ถึงชั่วโมง</span> <span class="ph1">เรือก็จมลงไปทั้งลำ</span></span></div>
+<div class="cap" id="cap-30"><span><span class="ph1">ตัวเธอสามารถลงเรือชูชีพได้</span></span></div>
+<div class="cap" id="cap-31"><span><span class="ph1">ไม่ทันไร</span> <span class="ph1">เธอต้องกระโดดหนีลงทะเล</span></span></div>
+<div class="cap" id="cap-32"><span><span class="ph1">เพราะกัปตันยังเดินเครื่องเรือต่อ</span></span></div>
+<div class="cap" id="cap-33"><span><span class="ph1">หวังจะพาเรือไปเกยเกาะให้ทัน</span></span></div>
+<div class="cap" id="cap-34"><span><span class="ph1">ใบพัดยักษ์ท้ายเรือยังทำงานอยู่</span></span></div>
+<div class="cap" id="cap-35"><span>แล้วดูดเรือชูชีพที่อยู่ใกล้ๆ เข้าไป</span></div>
+<div class="cap" id="cap-36"><span><span class="ph1">เรือชูชีพทั้งสองลำ</span> <span class="ph1">โดนบดแหลกคาใบพัด</span></span></div>
+<div class="cap" id="cap-37"><span><span class="ph1">30 คนที่เสียชีวิตในวันนั้น</span></span></div>
+<div class="cap" id="cap-38"><span><span class="ph1">อยู่บนสองลำนี้ทั้งหมด</span></span></div>
+<div class="cap" id="cap-39"><span><span class="ph1">ส่วนเธอ</span> <span class="ph1">รอดจากใบพัดมาได้</span></span></div>
+<div class="cap" id="cap-40"><span><span class="ph1">แต่โดนน้ำดูดจมลง</span></span></div>
+<div class="cap" id="cap-41"><span><span class="ph1">เธอเล่าว่า</span> <span class="ph1">หัวกระแทกเข้ากับท้องเรือเต็มแรง</span></span></div>
+<div class="cap" id="cap-42"><span><span class="ph1">อีกหลายปีต่อมา</span> <span class="ph1">เธอไปหาหมอเพราะปวดหัวบ่อย</span></span></div>
+<div class="cap" id="cap-43"><span><span class="ph1">ถึงได้รู้ว่า</span> <span class="ph1">กะโหลกของเธอร้าวไปตั้งแต่ตอนนั้น</span></span></div>
+<div class="cap" id="cap-44"><span><span class="ph1">เจอมาเยอะขนาดนี้</span></span></div>
+<div class="cap" id="cap-45"><span><span class="ph1">แต่หลังสงคราม</span> <span class="ph1">เธอก็ยังกลับไปทำงานบนเรือ</span></span></div>
+<div class="cap" id="cap-46"><span><span class="ph1">ต่ออีก 30 ปี จนเกษียณ</span></span></div>
+<div class="cap" id="cap-47"><span><span class="ph1">ถ้าเป็นตัวเรา</span> <span class="ph1">เจออุบัติเหตุทางเรือ 3 รอบแบบนี้</span></span></div>
+<div class="cap" id="cap-48"><span><span class="ph1">จะยังกล้าขึ้นเรืออยู่ไหม</span></span></div>
+</div>
+<div id="black"></div>
+<audio id="vo" class="clip" data-start="0" data-duration="96.104" data-track-index="30" data-volume="1" src="assets/vo-th.mp3"></audio>
+
+</div>
+<script>
+(function(){
+const D={"dur": 96.704, "vo": 96.104, "shots": [{"id": "S01", "a": 0.0, "b": 2.98, "vis": 2.98, "enter": "cut", "box": [0, 1703], "cam": {"move": "push", "focus": [0.47, 0.42], "amt": 0.04}, "tag": null, "img": [960, 1514]}, {"id": "S02", "a": 2.98, "b": 5.17, "vis": 2.19, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S03", "a": 5.17, "b": 7.44, "vis": 2.27, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.05}, "tag": null}, {"id": "S04", "a": 7.44, "b": 9.96, "vis": 2.52, "enter": "cut", "box": [526, 608], "cam": {"move": "pan-r", "amt": 0.12}, "tag": null}, {"id": "S05", "a": 9.96, "b": 13.86, "vis": 4.3, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.07}, "tag": null}, {"id": "S06", "a": 13.86, "b": 17.61, "vis": 3.75, "enter": "dissolve", "box": [240, 1180], "cam": {"move": "rise", "focus": [0.45, 0.34], "amt": 0.5, "travel": 0.08}, "tag": "VIOLET JESSOP", "img": [960, 1514]}, {"id": "S07", "a": 17.61, "b": 20.72, "vis": 3.11, "enter": "cut", "box": [526, 608], "cam": {"move": "pan-r", "amt": 0.12}, "tag": null}, {"id": "S08", "a": 20.72, "b": 23.56, "vis": 2.84, "enter": "cut", "box": [506, 647], "cam": {"move": "push", "focus": [0.43, 0.5], "amt": 0.12, "from": 0.25}, "tag": "1911 · OLYMPIC", "img": [2123, 1272]}, {"id": "S09", "a": 23.56, "b": 26.39, "vis": 2.83, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S10", "a": 26.39, "b": 28.57, "vis": 2.18, "enter": "cut", "box": [290, 1080], "cam": {"move": "push", "focus": [0.5, 0.36], "amt": 0.06}, "tag": "1912 · TITANIC", "img": [678, 1024]}, {"id": "S11", "a": 28.57, "b": 30.25, "vis": 1.68, "enter": "cut", "box": [524, 611], "cam": {"move": "push", "focus": [0.55, 0.55], "amt": 0.12}, "tag": null, "img": [1308, 740]}, {"id": "S12", "a": 30.25, "b": 32.27, "vis": 2.02, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.05}, "tag": null}, {"id": "S13", "a": 32.27, "b": 35.17, "vis": 2.9, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.07}, "tag": null}, {"id": "S14", "a": 35.17, "b": 37.5, "vis": 2.73, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S15", "a": 37.5, "b": 41.21, "vis": 3.71, "enter": "dissolve", "box": [240, 1180], "cam": {"move": "pan-l", "focus": [0.45, 0.42], "amt": 0.32, "travel": 0.06}, "tag": null, "img": [960, 1514]}, {"id": "S16", "a": 41.21, "b": 43.54, "vis": 2.33, "enter": "cut", "box": [526, 608], "cam": {"move": "pan-r", "amt": 0.12}, "tag": "1916 · BRITANNIC"}, {"id": "S17", "a": 43.54, "b": 47.18, "vis": 3.64, "enter": "cut", "box": [526, 608], "cam": {"move": "pan-r", "amt": 0.12}, "tag": null}, {"id": "S18", "a": 47.18, "b": 50.02, "vis": 2.84, "enter": "cut", "box": [526, 608], "cam": {"move": "pull", "amt": 0.06}, "tag": null}, {"id": "S19", "a": 50.02, "b": 53.14, "vis": 3.12, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S20", "a": 53.14, "b": 55.48, "vis": 2.34, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.07}, "tag": null}, {"id": "S21", "a": 55.48, "b": 57.64, "vis": 2.16, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S22", "a": 57.64, "b": 59.48, "vis": 1.84, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S23", "a": 59.48, "b": 61.77, "vis": 2.29, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S24", "a": 61.77, "b": 64.23, "vis": 2.46, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.1}, "tag": null}, {"id": "S25", "a": 64.23, "b": 66.0, "vis": 1.77, "enter": "flash", "box": [526, 608], "cam": {"move": "push", "amt": 0.08}, "tag": null}, {"id": "S26", "a": 66.0, "b": 67.8, "vis": 1.8, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.08}, "tag": null}, {"id": "S27", "a": 67.8, "b": 69.5, "vis": 1.7, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.08}, "tag": null}, {"id": "S28", "a": 69.5, "b": 71.64, "vis": 2.14, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.08}, "tag": null}, {"id": "S29", "a": 71.64, "b": 73.38, "vis": 1.74, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S30", "a": 73.38, "b": 75.33, "vis": 1.95, "enter": "cut", "box": [526, 608], "cam": {"move": "rise", "amt": 0.2}, "tag": null}, {"id": "S31", "a": 75.33, "b": 77.76, "vis": 2.43, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S32", "a": 77.76, "b": 80.62, "vis": 3.26, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S33", "a": 80.62, "b": 84.21, "vis": 3.59, "enter": "dissolve", "box": [290, 1080], "cam": {"move": "push", "focus": [0.43, 0.25], "amt": 0.12, "from": 0.8}, "tag": null, "img": [960, 1514]}, {"id": "S34", "a": 84.21, "b": 86.17, "vis": 2.36, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S35", "a": 86.17, "b": 89.7, "vis": 3.53, "enter": "dissolve", "box": [526, 608], "cam": {"move": "pan-r", "amt": 0.12}, "tag": null}, {"id": "S36", "a": 89.7, "b": 92.18, "vis": 2.88, "enter": "cut", "box": [526, 608], "cam": {"move": "push", "amt": 0.06}, "tag": null}, {"id": "S37", "a": 92.18, "b": 96.7, "vis": 4.52, "enter": "dissolve", "box": [0, 1703], "cam": {"move": "pull", "focus": [0.47, 0.42], "amt": 0.25}, "tag": null, "img": [960, 1514]}], "caps": [[0.0, 2.81], [2.98, 5.17], [5.17, 6.63], [6.63, 9.09], [9.09, 10.53], [10.53, 12.4], [12.4, 13.86], [13.86, 15.27], [15.39, 17.46], [17.61, 19.37], [19.52, 20.72], [20.72, 23.56], [23.56, 25.29], [25.43, 26.39], [26.39, 28.43], [28.57, 30.25], [30.25, 32.14], [32.27, 33.66], [33.66, 35.04], [35.17, 37.5], [37.5, 39.24], [39.39, 41.81], [41.81, 43.4], [43.54, 45.23], [45.23, 47.01], [47.18, 48.48], [48.48, 50.02], [50.02, 51.25], [51.38, 52.99], [53.14, 55.24], [55.48, 57.5], [57.64, 59.48], [59.48, 61.63], [61.77, 64.23], [64.23, 66.78], [66.78, 69.5], [69.5, 71.64], [71.64, 73.21], [73.38, 74.73], [74.73, 76.48], [76.48, 77.63], [77.76, 80.47], [80.62, 83.27], [83.27, 86.03], [86.17, 87.17], [87.17, 89.54], [89.7, 91.05], [91.05, 94.32], [94.32, 96.04]]}, DUR=D.dur, FPS=30, W=1080;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eio=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};   // smooth in-out for the slow camera
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const SH=D.shots;
+SH.forEach((s,i)=>{s.el=$('sh-'+s.id); s.fg=$('fg-'+s.id); s.pl=$('pl-'+s.id); s.bgEl=$('bg-'+s.id);
+  s.tagEl=s.tag?$('tag-'+s.id):null; s.next=SH[i+1]; s.el.style.zIndex=String(i+1);});
+
+// camera: zoom z0->z1 and focus point (fraction of the picture placed at the box centre) f0->f1, never a hard stop
+function camPath(c){
+  const m=c.move||'push', a=c.amt==null?0.06:c.amt, f=c.focus||[0.5,0.5], tr=c.travel==null?0.08:c.travel;
+  const base=c.from==null?0:c.from;
+  if(m==='push')return {z:[1+base,1+base+a],f:[f,f]};
+  if(m==='pull')return {z:[1+base+a,1+base],f:[f,f]};
+  if(m==='pan-r')return {z:[1+base+a,1+base+a],f:[[f[0]-tr,f[1]],[f[0]+tr,f[1]]]};
+  if(m==='pan-l')return {z:[1+base+a,1+base+a],f:[[f[0]+tr,f[1]],[f[0]-tr,f[1]]]};
+  if(m==='rise')return {z:[1+base+a,1+base+a+0.04],f:[[f[0],f[1]+tr],[f[0],f[1]-tr]]};
+  if(m==='sink')return {z:[1+base+a,1+base+a+0.04],f:[[f[0],f[1]-tr],[f[0],f[1]+tr]]};
+  return {z:[1+base,1+base+0.03],f:[f,f]};
+}
+SH.forEach(s=>{s.cp=camPath(s.cam||{});
+  if(s.img){const [iw,ih]=s.img, bh=s.box[1]; s.s0=Math.max(W/iw,bh/ih);
+    s.fg.style.width=(iw*s.s0).toFixed(1)+'px'; s.fg.style.height=(ih*s.s0).toFixed(1)+'px';}});
+
+function shotAlpha(s,t){
+  const end=s.b+(s.next&&s.next.enter==='dissolve'?0.4:0);
+  if(t<s.a||t>=end) return 0;
+  if(s.enter==='dissolve'&&s.a>0) return eio((t-s.a)/0.4);
+  return 1;
+}
+function scenes(t){
+  SH.forEach(s=>{
+    const o=shotAlpha(s,t); s.el.style.opacity=o.toFixed(3); s.el.style.visibility=o>0?'visible':'hidden';
+    if(o<=0) return;
+    const x0=clamp((t-s.a)/Math.max(0.5,s.vis)), u=0.75*x0+0.25*eio(x0), cp=s.cp;   // mostly linear: never parks at the ends
+    const z=cp.z[0]+(cp.z[1]-cp.z[0])*u, fx=cp.f[0][0]+(cp.f[1][0]-cp.f[0][0])*u, fy=cp.f[0][1]+(cp.f[1][1]-cp.f[0][1])*u;
+    if(s.img){
+      const [iw,ih]=s.img, bh=s.box[1], dw=iw*s.s0*z, dh=ih*s.s0*z;
+      const x=clamp(W/2-fx*dw,W-dw,0), y=clamp(bh/2-fy*dh,bh-dh,0);
+      s.fg.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${z.toFixed(5)})`;
+      if(s.bgEl) s.bgEl.style.transform=`scale(${(1.08+0.05*u).toFixed(4)})`;
+    } else if(s.pl){
+      s.pl.style.transform=`translateX(${(-700+((t*300+s.a*137)%2100)).toFixed(1)}px)`;
+    }
+  });
+}
+// soft film grain: seeded per frame, a function of the frame number only
+const gc=$('grain'), gx=gc.getContext('2d'), gimg=gx.createImageData(270,480);
+function grain(t){
+  let seed=(Math.round(t*FPS)+1)*2654435761>>>0;
+  const r=()=>{seed=(seed+0x6D2B79F5)>>>0;let x=seed;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296;};
+  const d=gimg.data; for(let i=0;i<d.length;i+=4){const v=96+r()*64; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255;}
+  gx.putImageData(gimg,0,0);
+  const f=Math.round(t*FPS); $('flick').style.opacity=(0.012+0.012*Math.abs(Math.sin(f*1.7)*Math.cos(f*0.61))).toFixed(4);
+}
+function flash(t){
+  let o=0; SH.forEach(s=>{ if(s.enter==='flash'){const u=t-s.a; if(u>=0&&u<0.35) o=Math.max(o,0.32*(1-eo(u/0.35)));} });
+  $('flash').style.opacity=o.toFixed(3);
+}
+const CAPS=D.caps.map((c,i)=>({a:c[0],b:c[1],el:$('cap-'+i)}));
+CAPS.forEach((c,i)=>{const n=CAPS[i+1]; c.off=n&&n.a-c.b<0.35?n.a:Math.min(c.b+0.2,DUR);});
+function captions(t){
+  CAPS.forEach((c,i)=>{ let o=0;
+    if(t>=c.a&&t<c.off){ o=(c.a===0)?1:eo((t-c.a)/0.08); }
+    c.el.style.opacity=o.toFixed(3); });
+}
+function fitCaps(){   // never more than 2 lines: shrink the font in 2 px steps (layout only, not time)
+  CAPS.forEach(c=>{let fs=60; c.el.style.fontSize=fs+'px';
+    while((c.el.getBoundingClientRect().height>fs*1.42*2+4||c.el.scrollWidth>c.el.clientWidth+1)&&fs>44){fs-=2;c.el.style.fontSize=fs+'px';}});
+}
+function tags(t){
+  SH.forEach(s=>{ if(!s.tagEl) return; const u=t-s.a, e=s.b-t;
+    const o=(u<0||e<=0)?0:Math.min(eo((u-0.25)/0.5),eo(e/0.35)); s.tagEl.style.opacity=clamp(o).toFixed(3);
+    s.tagEl.firstChild.style.transform=`scaleX(${eo((u-0.25)/0.7).toFixed(3)})`; });
+}
+function black(t){ $('black').style.opacity=clamp((t-D.vo)/(DUR-D.vo-0.05)).toFixed(3); }
+function render(t){ scenes(t); grain(t); flash(t); captions(t); tags(t); black(t); }
+const proxy={_t:0}; Object.defineProperty(proxy,'t',{get(){return this._t;},set(v){this._t=v;render(v);}});
+const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:DUR,duration:DUR,ease:'none'},0);
+fitCaps(); render(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitCaps();render(proxy._t);});
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+})();
+</script>
+</body>
+</html>
