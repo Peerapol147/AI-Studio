@@ -55,7 +55,7 @@
 | เรื่องจริง EP1 ถ้ำหลวง | session_016zMkaS7Rgya64duMXKHdqN (คลาวด์) | claude/ep-2026-12-04-thamluang | บท/shotlist อนุมัติแล้ว; **รอผู้ใช้อัดเสียง** (บทอ่าน READ-ME-TO-RECORD.md ส่งแล้ว) → ผู้ใช้อัป Google Drive ส่งลิงก์ → ห้องตัดต่อ; เพลง Illway ยังยืนยันไลเซนส์ไม่ได้ |
 | เรื่องจริง EP2 ไวโอเล็ต เจสซอป (รอดเรือ 3 ลำ) | session_016zMkaTMRr2vHkp1pjPP4Sq (คลาวด์) | claude/ep-2026-12-07-jessop | ทำบท+ภาพ+บทอ่าน → ห้องวางแผนตรวจบท → ผู้ใช้อัดเสียง |
 | เทียบให้เห็น EP1 (ไทยใหญ่แค่ไหน) | session_016zMkaPWVBpRVDrvsfeJkcG | claude/ep-2026-12-05-truesize | เสร็จ ผ่านตรวจ ส่งแล้ว; ห้องถามตอนต่อไป → ห้องวางแผนเลือกเองจาก SERIES.md |
-| วิจัย "รูปแบบ Short ใหม่ที่แตกต่าง" (ผู้ใช้: I want something brand new) | subagent ในห้อง #5 | ผลจะอยู่ที่ `docs/research/2026-12-07-brandnew-shorts.md` (ห้อง #5 จะ push ขึ้น claude/content-strategy) | 5 รูปแบบใหม่ที่ทำให้คนกลับมาดู + เลือก 1 นำร่อง |
+| วิจัย "รูปแบบ Short ใหม่" (I want something brand new) | เสร็จ | `docs/research/2026-12-07-brandnew-shorts.md` (claude/content-strategy) | 5 แบบ: ซูมจนเจอ > เปิดเสียงก่อน > วินาทีจริง > ไม้บรรทัดไทย > ส่งต่อ; ห้อง #5 ตัดสินนำร่อง "ซูมจนเจอ" 10 ตอน (เกณฑ์: ผู้ชมกลับมา ≥5%, ซับ ≥3/1,000 วิว; 5 ตอนแรกไม่ผ่าน → เปลี่ยนเป็น "เปิดเสียงก่อน") |
 | คลิปกาชา ตัด air | session_016zMkaQV8bqDsJXNHZWiMLZ | — | เสร็จ ไฟล์ ZZZ-gacha-01..07 ส่งแล้ว |
 | ช่องฟุตบอล | — | — | ยังไม่เริ่ม: ห้อง dev ทำชุดกราฟิกกระดานแท็กติก (HyperFrames) + 10 Short แรก; ผู้ใช้ต้องสร้างช่องเอง |
 
