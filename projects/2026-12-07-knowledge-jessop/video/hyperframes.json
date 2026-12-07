@@ -9,12 +9,5 @@
   "media": {
     "autoProxy": true
   },
-  "authoringSkill": "hyperframes",
-  "registryItems": [
-    {
-      "name": "organic-light-leak-overlay",
-      "type": "hyperframes:block",
-      "target": "compositions/organic-light-leak-overlay.html"
-    }
-  ]
+  "authoringSkill": "hyperframes"
 }
