@@ -35,4 +35,7 @@ cinematic/สารคดีลึกลับ ไต่ความตึงเ
 เจอบล็อก = เปลี่ยนแหล่ง · ส่งทีละชุดได้ (ภาพนิ่งก่อนก็ได้)
 
 ## ลิงก์ส่งกลับ (ห้องดึงฟุตเขียนตรงนี้)
--
+- ✅ ภาพนิ่ง 21 ไฟล์: `assets/stills/VJxx.jpg` (push แล้ว)
+- ✅ วิดีโอ 38 คลิป (F1-F11) + เพลง: https://drive.google.com/drive/folders/1mpHvPZgDmS7jvhe3NmlDZZmidAy7mWxh
+- รายการไฟล์/ต้นทาง/หมายเหตุ: `assets/footage/MAP.md`
+- เพลง: The Evidence – TheArtistArc — https://www.youtube.com/watch?v=adVmLfXLuFE
