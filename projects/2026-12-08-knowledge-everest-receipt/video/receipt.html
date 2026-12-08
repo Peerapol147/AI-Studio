@@ -5,6 +5,18 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #hook{position:absolute;left:60px;right:60px;top:70px;text-align:center;color:#fff;font-weight:900;font-size:66px;line-height:1.15;
  text-shadow:0 4px 0 #000,0 0 18px rgba(0,0,0,.8)}
 #hook b{color:#ffd23f}
+#t0{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff;font-weight:900;font-size:120px;line-height:1.05;
+ text-shadow:0 6px 0 #000,0 0 30px rgba(0,0,0,.8)}
+#t0 small{display:block;font-size:64px;color:#ffd23f}
+#intro{position:absolute;left:0;right:0;top:560px;text-align:center;color:#fff}
+#cnt{font-weight:900;font-size:150px;font-variant-numeric:tabular-nums;text-shadow:0 6px 0 #000,0 0 30px rgba(0,0,0,.9)}
+#cars{display:flex;justify-content:center;gap:24px;margin-top:40px;height:170px}
+.car{width:260px;height:150px;transform:scale(0);transform-origin:50% 100%}
+.car svg{width:260px;height:150px}
+#eq{font-weight:800;font-size:60px;margin-top:20px;text-shadow:0 4px 0 #000,0 0 20px rgba(0,0,0,.8)}
+#eq b{color:#ffd23f}
+#redact{position:absolute;left:54px;right:54px;top:1010px;display:flex;justify-content:space-between;align-items:center;font-size:54px;font-weight:900;color:#d11a2a;opacity:0}
+#redact .bar{background:#111;color:#111;border-radius:6px;padding:0 10px}
 #paper{position:absolute;left:95px;top:240px;width:890px;height:1330px;background:#fbf8f1;
  box-shadow:0 30px 60px rgba(0,0,0,.55);transform-origin:50% 0}
 #paper:before,#paper:after{content:"";position:absolute;left:0;right:0;height:18px;
@@ -27,7 +39,9 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
  font-weight:900;font-size:40px;line-height:1.15;text-align:center;transform:rotate(-12deg) scale(3);opacity:0;background:rgba(255,255,255,.35)}
 #total{display:flex;justify-content:space-between;font-size:58px;font-weight:900;margin-top:6px;clip-path:inset(0 0 100% 0)}
 </style></head><body>
-<div id="hook">ปีนเอเวอเรสต์ครั้งเดียว<br>จ่ายเท่า<b>รถเก๋งเกือบ 3 คัน</b>!?</div>
+<div id="t0">ปีนเอเวอเรสต์<small>แค่ 1 ครั้ง</small></div>
+<div id="intro"><div id="cnt">0 ฿</div><div id="cars"><div class="car" id="c1"><svg viewBox="0 0 260 150"><path d="M20 110 L20 80 Q22 66 40 62 L70 58 L100 28 Q108 20 122 20 L176 20 Q192 20 202 32 L226 60 Q244 64 246 80 L246 110 Z" fill="#ff4b3e" stroke="#000" stroke-width="6"/><path d="M108 34 L172 34 Q180 34 186 42 L204 60 L88 60 Z" fill="#cfe8ff" stroke="#000" stroke-width="5"/><circle cx="70" cy="112" r="24" fill="#222" stroke="#000" stroke-width="6"/><circle cx="196" cy="112" r="24" fill="#222" stroke="#000" stroke-width="6"/><circle cx="70" cy="112" r="9" fill="#bbb"/><circle cx="196" cy="112" r="9" fill="#bbb"/></svg></div><div class="car" id="c2"><svg viewBox="0 0 260 150"><path d="M20 110 L20 80 Q22 66 40 62 L70 58 L100 28 Q108 20 122 20 L176 20 Q192 20 202 32 L226 60 Q244 64 246 80 L246 110 Z" fill="#ff4b3e" stroke="#000" stroke-width="6"/><path d="M108 34 L172 34 Q180 34 186 42 L204 60 L88 60 Z" fill="#cfe8ff" stroke="#000" stroke-width="5"/><circle cx="70" cy="112" r="24" fill="#222" stroke="#000" stroke-width="6"/><circle cx="196" cy="112" r="24" fill="#222" stroke="#000" stroke-width="6"/><circle cx="70" cy="112" r="9" fill="#bbb"/><circle cx="196" cy="112" r="9" fill="#bbb"/></svg></div><div class="car" id="c3" style="clip-path:inset(0 30% 0 0)"><svg viewBox="0 0 260 150"><path d="M20 110 L20 80 Q22 66 40 62 L70 58 L100 28 Q108 20 122 20 L176 20 Q192 20 202 32 L226 60 Q244 64 246 80 L246 110 Z" fill="#ff4b3e" stroke="#000" stroke-width="6"/><path d="M108 34 L172 34 Q180 34 186 42 L204 60 L88 60 Z" fill="#cfe8ff" stroke="#000" stroke-width="5"/><circle cx="70" cy="112" r="24" fill="#222" stroke="#000" stroke-width="6"/><circle cx="196" cy="112" r="24" fill="#222" stroke="#000" stroke-width="6"/><circle cx="70" cy="112" r="9" fill="#bbb"/><circle cx="196" cy="112" r="9" fill="#bbb"/></svg></div></div><div id="eq">= รถเก๋งป้ายแดง <b>2.7 คัน</b></div></div>
+<div id="hook" style="display:none">ปีนเอเวอเรสต์ครั้งเดียว<br>จ่ายเท่า<b>รถเก๋งเกือบ 3 คัน</b>!?</div>
 <div id="paper"><div class="in">
  <div class="small">ใบเสร็จรับเงิน · RECEIPT</div>
  <div class="title">ปีนเอเวอเรสต์ × 1 คน</div>
@@ -50,7 +64,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
  <div class="note red" id="n9">ส่วนใหญ่ยังอยู่บนเขา ตรงที่ล้ม</div>
  <div class="dash"></div>
  <div id="total"><span>ยอดชำระ</span><span id="a10">1,541,000 ฿ + ?</span></div>
-</div><div id="stamp">คนไทยคนแรก<br>ถึงยอด<br>พ.ศ. 2551</div></div>
+</div><div id="redact"><span class="bar">██████████</span><span>???</span></div><div id="stamp">คนไทยคนแรก<br>ถึงยอด<br>พ.ศ. 2551</div></div>
 <script>
 const T=window.CUES||{};
 const cl=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-cl(v),3);
@@ -59,7 +73,17 @@ function reveal(id,t0,t){const e=document.getElementById(id);const p=ease((t-t0)
 function count(id,t0,t,val,suf){const e=document.getElementById(id);const p=ease((t-t0)/0.55);e.textContent=t<t0?'':fmt(val*p)+suf}
 window.setT=function(t){
  const c=T;
- document.getElementById('hook').style.opacity=t<c.hook_end?1:Math.max(0,1-(t-c.hook_end)/0.2);
+
+ const t0=document.getElementById('t0');const tp=ease(t/0.15);
+ t0.style.opacity=t<c.i_cnt?1:Math.max(0,1-(t-c.i_cnt)/0.12);t0.style.transform=`scale(${1.6-0.6*tp})`;
+ const intro=document.getElementById('intro');intro.style.opacity=(t>=c.i_cnt&&t<c.paper_in+0.15)?1:0;
+ const cp=ease((t-c.i_cnt)/0.7);document.getElementById('cnt').textContent=fmt(1541000*cp)+' ฿';
+ document.getElementById('cnt').style.transform=`scale(${t>c.i_cnt&&t<c.i_cnt+0.7?1.05+0.05*Math.sin(t*60):1})`;
+ for(const [id,k] of [['c1','i_car1'],['c2','i_car2'],['c3','i_car3']]){const q=cl((t-c[k])/0.18);const sc=q<=0?0:(q<1?1.25*ease(q):1+0.25*Math.max(0,1-(t-c[k]-0.18)/0.12));document.getElementById(id).style.transform=`scale(${sc})`}
+ document.getElementById('eq').style.opacity=t>c.i_car3+0.1?1:0;
+ const pin=ease((t-c.paper_in)/0.32);const ov=t>c.paper_in&&t<c.paper_in+0.45?Math.sin((t-c.paper_in)/0.45*Math.PI)*-18:0;
+ window.PAPER_Y=(1-pin)*1700+ov;
+ const rd=document.getElementById('redact');rd.style.opacity=(t>c.paper_in+0.4&&t<c.hook_end)?(Math.floor(t*6)%2?1:0.55):0;
  reveal('r1',c.r1,t);count('a1',c.a1,t,511000,' ฿');reveal('n1',c.n1,t);
  reveal('r2',c.r2,t);count('a2',c.a2,t,136000,' ฿');reveal('n2',c.n2,t);
  reveal('r3',c.r3,t);reveal('r4',c.r4,t);reveal('r5',c.r5,t);reveal('n5',c.n5,t);
@@ -70,7 +94,7 @@ window.setT=function(t){
  // ใบเสร็จสะดุดตอนหักมุม + สั่นเบาๆ ทุกครั้งที่พิมพ์
  let sh=0;for(const k of ['r1','r2','r3','r4','r5','r6','r7','r8','r9','total']){const d=t-c[k];if(d>0&&d<0.12)sh=Math.max(sh,(0.12-d)*25)}
  const tw=t-c.twist; const jolt=(tw>0&&tw<0.5)?Math.sin(tw*60)*14*(0.5-tw):0;
- document.getElementById('paper').style.transform=`translate(${jolt}px,${sh}px)`;
+ document.getElementById('paper').style.transform=`translate(${jolt}px,${sh+(window.PAPER_Y||0)}px)`;
  document.getElementById('paper').style.filter=(tw>0&&tw<0.15)?'saturate(0) brightness(1.3)':'none';
  const st=document.getElementById('stamp');const sp=cl((t-c.stamp)/0.18);
  st.style.opacity=t<c.stamp?0:1;st.style.transform=`rotate(-12deg) scale(${3-2*ease(sp)})`;
