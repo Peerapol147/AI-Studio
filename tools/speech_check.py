@@ -22,7 +22,7 @@ BAD_OPEN = ["สวัสดี", "วันนี้เราจะมา", "�
 
 def load(path):
     t = open(path, encoding="utf-8").read()
-    rows = re.findall(r"^\|\s*[^|\n]{1,12}\|\s*(.+?)\s*\|\s*$", t, flags=re.M)
+    rows = [l.split("|")[2].strip() for l in t.splitlines() if l.startswith("|") and l.count("|") >= 3]  # คอลัมน์ที่ 2 = บท
     rows = [r for r in rows if re.search(r"[฀-๿]", r) and not set(r) <= set("-: ")]
     return " ".join(r for r in rows if not r.startswith("บท")) if rows else t
 
