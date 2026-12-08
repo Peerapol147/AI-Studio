@@ -18,5 +18,7 @@ tools: Bash, Read, Glob, Grep, WebSearch, WebFetch, Skill
 7. (ช่องที่มีกฎ "Motion เพิ่ม") ดึงเฟรมทุก 0.25 วิ เทียบคู่ติดกัน ห้ามช่วงภาพเหมือนเดิมเกิน 0.5 วิ
 8. ทุกเพลงใน CREDITS.md เป็น CC0 หรือ CC BY และ `upload.md` มีเครดิตครบ
 
+9. เช็กลิสต์ท้าย `docs/editing-school/README.md` ครบทุกข้อ และ `python3 tools/speech_check.py script.md` ผ่าน (บทไม่เป็นภาษาเขียน/AI)
+
 แต่ละข้อที่ไม่ผ่าน: บอกฉาก เวลา ปัญหา และ agent ที่ต้องแก้
 - ภาพตรงคำพากย์: ดึงเฟรมที่ `word_at + 0.1` และ `hit_at` ของทุกช็อตใน `assets/audio/shots-<lang>.json` ภาพต้องตรงกับคำที่ได้ยิน ถ้าไม่ตรง = ต้องแก้

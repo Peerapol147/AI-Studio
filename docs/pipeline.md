@@ -8,7 +8,7 @@
 |---|---|---|
 | 1. หัวข้อ + brief | ผู้กำกับ | `brief.md`: ช่อง, ภาษา, รูปแบบ short/long, มุมเล่า, คนดู, hook |
 | 2. หาข้อมูล | `researcher` | `research.md`: ข้อเท็จจริงพร้อมลิงก์แหล่งที่มา |
-| 3. บท + สตอรีบอร์ด + จังหวะ | ผู้กำกับ + skill `yt-hook-scripter` (hook 3 วิ short / 30 วิ long) | `script.md` (บทพากย์แยกฉาก), `storyboard.md` (ฉาก, ภาพ, **คำที่ตัดเข้า**, motion, เสียง), `shots.json` (ช็อตละ 1 แถว: คำที่ตัดเข้า + คำที่ action ลง ทั้ง th/en) |
+| 3. บท + สตอรีบอร์ด + จังหวะ | ผู้กำกับ + skill `yt-hook-scripter` (hook 3 วิ short / 30 วิ long) + `docs/editing-school/` (เลือกสูตรใส่ brief.md, บทต้องผ่าน `tools/speech_check.py`) | `script.md` (บทพากย์แยกฉาก), `storyboard.md` (ฉาก, ภาพ, **คำที่ตัดเข้า**, motion, เสียง), `shots.json` (ช็อตละ 1 แถว: คำที่ตัดเข้า + คำที่ action ลง ทั้ง th/en) |
 | 4. footage และเสียง (พร้อมกัน) | `footage` + `voice` | `assets/footage/` (+ `action_at` ใน `shots.json`), `assets/CREDITS.md`, `assets/audio/` (vo + `words*.json` จาก `tools/words.sh`) |
 | 5. motion + ตัดต่อ + ซับ + ภาพปก | `editor` (ภาพปกตาม `thumbnail.md` ที่ผู้กำกับเขียนด้วย skill `yt-thumbnail-brief` ตอนขั้น 3) | โปรเจกต์ HyperFrames ใน `video/`, ไฟล์ `renders/*.mp4` |
 | 6. ตรวจ | `reviewer` | `review.md`: ผ่าน หรือรายการที่ต้องแก้ (วนกลับไปขั้นที่เกี่ยวข้อง สูงสุด 2 รอบ) |
