@@ -38,8 +38,8 @@ inputs += ['-i', str(A/'audio/vo-th.mp3')]; vo = k+1
 fc.append(f"[{vo}:a]aresample=48000,asplit[va][vb];[va]atrim=0:{GAP_AT},asetpts=PTS-STARTPTS[v_a];"
           f"[vb]atrim={GAP_AT},asetpts=PTS-STARTPTS,adelay={int(GAP*1000)}|{int(GAP*1000)}[v_b];[v_a][v_b]concat=n=2:v=0:a=1,apad=whole_dur={END}[voice]")
 # พื้นเสียง: ลมภูเขาจริง (ถึงหักมุม แล้วกลับมาเบาๆ ตอนจบ) + บรรยากาศมืดช่วงหักมุม
-inputs += ['-i', str(A/'audio/wind.mp3'), '-i', str(A/'audio/dark.mp3')]; wi, di = k+2, k+3
-fc.append(f"[{wi}:a]aresample=48000,atrim=0:{END},volume=9dB,volume='if(between(t,{T-0.4:.2f},{C['stamp']:.2f}),0,1)':eval=frame,afade=t=out:st={END-1.2:.2f}:d=1.2[wind]")
+inputs += ['-i', str(A/'audio/wind.mp3'), '-i', str(A/'audio/dark.mp3'), '-stream_loop', '-1', '-i', str(A/'audio/bgm-el.mp3')]; wi, di, mi = k+2, k+3, k+4
+fc.append(f"[{wi}:a]aresample=48000,atrim=0:{END},volume=3dB,volume='if(between(t,{T-0.4:.2f},{C['stamp']:.2f}),0,1)':eval=frame,afade=t=out:st={END-1.2:.2f}:d=1.2[wind]")
 fc.append(f"[{di}:a]aresample=48000,volume=-16dB,atrim=0:{C['stamp']-T+0.5:.2f},adelay={int(T*1000)}|{int(T*1000)},afade=t=in:st={T:.2f}:d=0.3,afade=t=out:st={C['stamp']-0.3:.2f}:d=0.8[dark]")
 sfx = [(0.0, PACK/'whoosh.wav', 0.5), (C['i_cnt'], SFX/'typing/fs-511418-data-reveal-sound.ogg', 0.35),
        (C['i_car1'], PACK/'pop.wav', 0.4), (C['i_car2'], PACK/'pop.wav', 0.4), (C['i_car3'], PACK/'pop.wav', 0.4),
@@ -50,9 +50,10 @@ sfx += [(T, SFX/'impact/fs-222517-dramatic-hit.ogg', 0.55), (C['r8'], SFX/'click
         (C['stamp'], SFX/'impact/kenney-impact-impactpunch-heavy-000.ogg', 0.5), (C['total']+0.05, PACK/'cash.wav', 0.4)]
 labs = []
 for j, (t, f, v) in enumerate(sfx):
-    inputs += ['-i', str(f)]; ii = k+4+j
+    inputs += ['-i', str(f)]; ii = k+5+j
     fc.append(f"[{ii}:a]aresample=48000,volume={v},adelay={int(t*1000)}|{int(t*1000)}[s{j}]"); labs.append(f'[s{j}]')
-fc.append(f"[voice][wind][dark]{''.join(labs)}amix=inputs={3+len(labs)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[aout]")
+fc.append(f"[{mi}:a]aresample=48000,atrim=0:{END},volume=-21dB,volume='if(between(t,{T-0.06:.2f},{C['stamp']:.2f}),0,if(gt(t,{C['stamp']:.2f}),0.55*min(1,(t-{C['stamp']:.2f})/0.8),1))':eval=frame,afade=t=out:st={END-1.0:.2f}:d=1.0[bgm]")
+fc.append(f"[voice][wind][dark][bgm]{''.join(labs)}amix=inputs={4+len(labs)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[aout]")
 run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', '[aout]', '-t', f'{END}',
      '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-r', '30', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', OUT])
 print('ok', OUT)
