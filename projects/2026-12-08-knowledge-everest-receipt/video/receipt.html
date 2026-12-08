@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Kanit',sans-serif}
+#hook{position:absolute;left:60px;right:60px;top:70px;text-align:center;color:#fff;font-weight:900;font-size:66px;line-height:1.15;
+ text-shadow:0 4px 0 #000,0 0 18px rgba(0,0,0,.8)}
+#hook b{color:#ffd23f}
+#paper{position:absolute;left:95px;top:240px;width:890px;height:1330px;background:#fbf8f1;
+ box-shadow:0 30px 60px rgba(0,0,0,.55);transform-origin:50% 0}
+#paper:before,#paper:after{content:"";position:absolute;left:0;right:0;height:18px;
+ background:linear-gradient(-45deg,transparent 12px,#fbf8f1 0) 0 0/24px 18px repeat-x,linear-gradient(45deg,transparent 12px,#fbf8f1 0) 0 0/24px 18px repeat-x}
+#paper:before{top:-17px;transform:rotate(180deg)}#paper:after{bottom:-17px}
+.in{padding:34px 54px;color:#1d1d1f}
+.small{font-size:30px;color:#666;text-align:center;letter-spacing:2px}
+.title{font-size:72px;font-weight:900;text-align:center;line-height:1.1;margin:6px 0 2px}
+.sub{font-size:28px;color:#777;text-align:center}
+.dash{border-top:4px dashed #bbb;margin:22px 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:48px;font-weight:600;line-height:1.25;
+ margin:8px 0;clip-path:inset(0 0 100% 0)}
+.row .amt{font-variant-numeric:tabular-nums;font-weight:800}
+.row .inc{font-size:32px;color:#999;font-weight:500}
+.note{font-size:31px;color:#8a6d00;margin:-4px 0 6px 18px;clip-path:inset(0 0 100% 0)}
+.big .amt{font-size:58px}
+.red{color:#d11a2a}
+.red{font-size:54px!important}.red .amt{font-size:54px}.note.red{font-size:32px!important}
+#stamp{position:absolute;right:28px;top:470px;width:380px;padding:16px 10px;border:8px solid #1f5fbf;border-radius:18px;color:#1f5fbf;
+ font-weight:900;font-size:40px;line-height:1.15;text-align:center;transform:rotate(-12deg) scale(3);opacity:0;background:rgba(255,255,255,.35)}
+#total{display:flex;justify-content:space-between;font-size:58px;font-weight:900;margin-top:6px;clip-path:inset(0 0 100% 0)}
+</style></head><body>
+<div id="hook">ปีนเอเวอเรสต์ครั้งเดียว<br>จ่ายเท่า<b>รถเก๋งเกือบ 3 คัน</b>!?</div>
+<div id="paper"><div class="in">
+ <div class="small">ใบเสร็จรับเงิน · RECEIPT</div>
+ <div class="title">ปีนเอเวอเรสต์ × 1 คน</div>
+ <div class="sub">ฝั่งเนปาล · ราคาฤดูปี 2026 · 1$ = 34.07 ฿</div>
+ <div class="dash"></div>
+ <div class="row" id="r1"><span>ใบอนุญาตปีน</span><span class="amt" id="a1"></span></div>
+ <div class="note" id="n1">↑ เพิ่งขึ้นจาก $11,000 เป็น $15,000</div>
+ <div class="row" id="r2"><span>มัดจำขยะ</span><span class="amt" id="a2"></span></div>
+ <div class="note" id="n2">✓ คืนได้ ถ้าขนขยะลงมา ≥ 8 กก.</div>
+ <div class="row" id="r3"><span>ไกด์เชอร์ปา</span><span class="inc">รวมในแพ็กเกจ</span></div>
+ <div class="row" id="r4"><span>ถังออกซิเจน</span><span class="inc">รวมในแพ็กเกจ</span></div>
+ <div class="row" id="r5"><span>เต็นท์ + อาหาร</span><span class="inc">รวมในแพ็กเกจ</span></div>
+ <div class="note" id="n5">⏱ อยู่บนเขาราว 6 สัปดาห์</div>
+ <div class="dash"></div>
+ <div class="row big" id="r6"><span>ราคากลาง ทีมเนปาล</span><span class="amt" id="a6"></span></div>
+ <div class="row big" id="r7"><span>ทีมต่างชาติ</span><span class="amt" id="a7"></span></div>
+ <div class="dash" id="d2" style="opacity:0"></div>
+ <div class="row red" id="r8"><span>ชีวิต</span><span class="amt">ไม่มีราคา</span></div>
+ <div class="row red" id="r9"><span>เสียชีวิตแล้วอย่างน้อย</span><span class="amt" id="a9"></span></div>
+ <div class="note red" id="n9">ส่วนใหญ่ยังอยู่บนเขา ตรงที่ล้ม</div>
+ <div class="dash"></div>
+ <div id="total"><span>ยอดชำระ</span><span id="a10">1,541,000 ฿ + ?</span></div>
+</div><div id="stamp">คนไทยคนแรก<br>ถึงยอด<br>พ.ศ. 2551</div></div>
+<script>
+const T=window.CUES||{};
+const cl=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-cl(v),3);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function reveal(id,t0,t){const e=document.getElementById(id);const p=ease((t-t0)/0.2);e.style.clipPath=`inset(0 0 ${100-p*100}% 0)`;return p}
+function count(id,t0,t,val,suf){const e=document.getElementById(id);const p=ease((t-t0)/0.55);e.textContent=t<t0?'':fmt(val*p)+suf}
+window.setT=function(t){
+ const c=T;
+ document.getElementById('hook').style.opacity=t<c.hook_end?1:Math.max(0,1-(t-c.hook_end)/0.2);
+ reveal('r1',c.r1,t);count('a1',c.a1,t,511000,' ฿');reveal('n1',c.n1,t);
+ reveal('r2',c.r2,t);count('a2',c.a2,t,136000,' ฿');reveal('n2',c.n2,t);
+ reveal('r3',c.r3,t);reveal('r4',c.r4,t);reveal('r5',c.r5,t);reveal('n5',c.n5,t);
+ reveal('r6',c.r6,t);count('a6',c.r6,t,1541000,' ฿');reveal('r7',c.r7,t);count('a7',c.r7,t,2589000,' ฿');
+ document.getElementById('d2').style.opacity=t>c.twist?1:0;
+ reveal('r8',c.r8,t);reveal('r9',c.r9,t);count('a9',c.r9,t,346,' คน');reveal('n9',c.n9,t);
+ reveal('total',c.total,t);
+ // ใบเสร็จสะดุดตอนหักมุม + สั่นเบาๆ ทุกครั้งที่พิมพ์
+ let sh=0;for(const k of ['r1','r2','r3','r4','r5','r6','r7','r8','r9','total']){const d=t-c[k];if(d>0&&d<0.12)sh=Math.max(sh,(0.12-d)*25)}
+ const tw=t-c.twist; const jolt=(tw>0&&tw<0.5)?Math.sin(tw*60)*14*(0.5-tw):0;
+ document.getElementById('paper').style.transform=`translate(${jolt}px,${sh}px)`;
+ document.getElementById('paper').style.filter=(tw>0&&tw<0.15)?'saturate(0) brightness(1.3)':'none';
+ const st=document.getElementById('stamp');const sp=cl((t-c.stamp)/0.18);
+ st.style.opacity=t<c.stamp?0:1;st.style.transform=`rotate(-12deg) scale(${3-2*ease(sp)})`;
+};
+</script></body></html>
