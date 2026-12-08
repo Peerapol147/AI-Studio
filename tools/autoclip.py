@@ -12,7 +12,12 @@
                                ไม่มีไฟล์นี้ = ตัดตรงช่วงหายใจที่ใกล้จุดแบ่งเท่าๆ กันที่สุด
   *.cube                       ไม่บังคับ LUT ของเราเอง ใช้แทน look ในตัว (ทั้งคลิปโทนเดียวกัน)
 
-ขั้นตอน: ถอดเสียงเป็นเวลาระดับตัวอักษร (tools/words.sh, ElevenLabs Scribe) → หาจุดตัดตามคำพูด
+  asr-segments.json            ไฟล์ถอดเสียงเป็นช่วงเวลา (whisper บนคอม แบบเดียวกับห้องอื่น)
+                               {"segments":[{"start":0.0,"end":2.8,"text":"..."}]}
+  script.txt                   ไม่บังคับ บทที่เราพากย์จริง (บรรทัดละช่วง เท่าจำนวน segments) ใช้ทำซับแทนคำที่ whisper ถอดผิด
+  (ไม่ใช้ ElevenLabs แล้ว ถ้ามี .autoclip/words.json แบบ Scribe เก่าอยู่ก็ยังอ่านได้)
+
+ขั้นตอน: อ่านเวลาคำพูดจากไฟล์ถอดเสียง → หาจุดตัดตามคำพูด
 → เรนเดอร์ทีละช็อต → ต่อแบบตัดชน → LUT → ซับ (Kanit) → ผสมเสียง → loudnorm -14 LUFS, true peak ≤ -1.5 dBTP
 ผลลัพธ์: <โฟลเดอร์>/_out/out.mp4 และ <โฟลเดอร์>/.autoclip/check.jpg (เฟรมกลางทุกช็อต ไว้ตรวจว่าภาพตรงกับคำ)
 """
@@ -91,6 +96,28 @@ def load_tokens(words_json, lang):
             if k < 0: continue
             out.append({"text": tok, "start": ct[k], "end": ct[min(k + len(tok), len(ct) - 1)]})
             i = k + len(tok)
+    return out
+
+
+def load_segments(path, script, lang):
+    """segments ระดับวลี (whisper) → คำพร้อมเวลา โดยกระจายเวลาตามตำแหน่งตัวอักษรในวลี
+    มี script = ใช้ข้อความจากบทแทนข้อความที่ถอดได้ (ต้องมีจำนวนบรรทัดเท่า segments)"""
+    segs = [x for x in json.load(open(path))["segments"] if x.get("text", "").strip()]
+    if script and len(script) != len(segs):
+        sys.exit(f"script.txt มี {len(script)} บรรทัด แต่ asr-segments มี {len(segs)} ช่วง ให้แบ่งบรรทัดให้เท่ากัน")
+    if lang == "tha":
+        from pythainlp.tokenize import word_tokenize
+        cut = lambda t: word_tokenize(t, engine="newmm", keep_whitespace=False)
+    else:
+        cut = str.split
+    out = []
+    for i, x in enumerate(segs):
+        text = (script[i] if script else x["text"]).strip()
+        toks = [t for t in cut(text) if t.strip()]
+        L = sum(len(t) for t in toks) or 1
+        s, d, k = x["start"], x["end"] - x["start"], 0
+        for t in toks:
+            out.append({"text": t, "start": s + d * k / L, "end": s + d * (k + len(t)) / L}); k += len(t)
     return out
 
 
@@ -190,10 +217,15 @@ def main():
     cues = [l.strip() for l in cues_f.read_text(encoding="utf-8").splitlines() if l.strip()] if cues_f.exists() else None
 
     # 1) ถอดเสียงเป็นเวลา (cache ไว้ รันซ้ำไม่เสียเครดิต)
-    wj = C / "words.json"
-    if not wj.exists():
-        run(["bash", str(ROOT / "tools" / "words.sh"), str(voice), str(wj), a.lang])
-    tokens = load_tokens(wj, a.lang)
+    seg, wj = F / "asr-segments.json", C / "words.json"
+    if seg.exists():
+        sc = F / "script.txt"
+        script = [l.strip() for l in sc.read_text(encoding="utf-8").splitlines() if l.strip()] if sc.exists() else None
+        tokens = load_segments(seg, script, a.lang)
+    elif wj.exists():
+        tokens = load_tokens(wj, a.lang)
+    else:
+        sys.exit("ไม่เจอไฟล์ถอดเสียง: วาง asr-segments.json (whisper) ไว้ในโฟลเดอร์ก่อน")
     vdur = probe_dur(voice)
     total = vdur + 0.4
 
