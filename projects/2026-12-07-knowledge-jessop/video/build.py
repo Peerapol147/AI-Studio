@@ -249,6 +249,9 @@ def main():
 
     caps = captions(tl['subs'], cfg.get('join_subs', []), cfg.get('pair_subs', []))
 
+    breaks = cfg.get('cap_breaks', {})   # "long phrase": "first half|second half" (Thai has no spaces to wrap at)
+    caps = [dict(c, parts=[q for w in c['parts'] for q in breaks.get(w, w).split('|')]) for c in caps]
+
     def cap_inner(parts):
         return ' '.join(f'<span class="ph1">{html.escape(w)}</span>' if len(w) <= 34 else html.escape(w) for w in parts)
     cap_html = '\n'.join(f'<div class="cap" id="cap-{i}"><span>{cap_inner(c["parts"])}</span></div>'

@@ -1,62 +1,62 @@
 [
  {
-  "t": 2.871,
+  "t": 2.965,
   "type": "scene_cut",
   "sfx": "whoosh/fs-683101-quick-woosh.ogg",
   "gain": -10,
   "desc": "แต่ -> Britannic"
  },
  {
-  "t": 5.065,
+  "t": 5.182,
   "type": "reveal",
   "sfx": "impact/fs-222517-dramatic-hit.ogg",
-  "gain": -9,
+  "gain": -14,
   "desc": "เรือล่มซ้ำสอง"
  },
  {
-  "t": 13.866,
+  "t": 14.227,
   "type": "scene_cut",
   "sfx": "whoosh/fs-264777-swoosh.ogg",
   "gain": -12,
   "desc": "ชื่อเธอ"
  },
  {
-  "t": 21.691,
+  "t": 22.684,
   "type": "reveal",
   "sfx": "impact/kenney-impact-impactpunch-heavy-000.ogg",
-  "gain": -7,
+  "gain": -12,
   "desc": "Hawke พุ่งชน"
  },
  {
-  "t": 28.541,
+  "t": 29.389,
   "type": "scene_cut",
   "sfx": "whoosh/fs-169867-swoosh.ogg",
   "gain": -12,
   "desc": "ภูเขาน้ำแข็ง"
  },
  {
-  "t": 37.5,
+  "t": 38.433,
   "type": "scene_cut",
   "sfx": "transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg",
   "gain": -8,
   "desc": "4 ปีต่อมา"
  },
  {
-  "t": 51.285,
+  "t": 53.108,
   "type": "reveal",
   "sfx": "impact/kenney-sci-lowfrequency-explosion-000.ogg",
-  "gain": -5,
+  "gain": -10,
   "desc": "ทุ่นระเบิด"
  },
  {
-  "t": 57.647,
+  "t": 59.624,
   "type": "scene_cut",
   "sfx": "whoosh/fs830856.ogg",
   "gain": -10,
   "desc": "กระโดดลงทะเล"
  },
  {
-  "t": 63.4,
+  "t": 64.98,
   "type": "build_up",
   "dur": 0.83,
   "sfx": "riser/fs-396161-scary-hits-risers-001.ogg",
@@ -64,28 +64,28 @@
   "desc": "ไต่เข้าเฉลย"
  },
  {
-  "t": 64.23,
+  "t": 65.81,
   "type": "reveal",
   "sfx": "impact/fs-177242-cinematic-impact.ogg",
-  "gain": -6,
+  "gain": -11,
   "desc": "ใบพัดยักษ์"
  },
  {
-  "t": 70.95,
+  "t": 73.265,
   "type": "reveal",
   "sfx": "impact/kenney-impact-impactpunch-heavy-001.ogg",
-  "gain": -7,
+  "gain": -12,
   "desc": "เรือชูชีพแหลก"
  },
  {
-  "t": 78.62,
+  "t": 81.333,
   "type": "reveal",
   "sfx": "impact/kenney-impact-impactsoft-heavy-000.ogg",
-  "gain": -6,
+  "gain": -11,
   "desc": "หัวกระแทก"
  },
  {
-  "t": 92.059,
+  "t": 94.37,
   "type": "scene_cut",
   "sfx": "whoosh/fs-683101-quick-woosh.ogg",
   "gain": -12,
