@@ -1,0 +1,14 @@
+- p567735.jpg: Jan-Mallander via Pixabay https://pixabay.com/photos/room-space-bedroom-bed-chair-567735/
+- p1850268.jpg: Pexels via Pixabay https://pixabay.com/photos/adult-annoyed-blur-burnout-1850268/
+- p7425079.jpg: viarami via Pixabay https://pixabay.com/photos/road-asia-thailand-bangkok-7425079/
+- p7185873.jpg: Mohamed_hassan via Pixabay https://pixabay.com/vectors/money-transfer-mobile-banking-7185873/
+- p7763724.jpg: Juanitographe via Pixabay https://pixabay.com/photos/thailand-market-night-evening-7763724/
+- p1572349.jpg: 1139623 via Pixabay https://pixabay.com/photos/transportation-downtown-bangkok-1572349/
+- p1308093.jpg: PeachLoveU via Pixabay https://pixabay.com/photos/marry-water-the-conch-culture-1308093/
+- p3130240.jpg: 7928723 via Pixabay https://pixabay.com/photos/transport-system-bus-automobile-3130240/
+- p2690183.jpg: bb20_pt10 via Pixabay https://pixabay.com/photos/currency-thai-money-2690183/
+- p1567283.jpg: TheDigitalWay via Pixabay https://pixabay.com/photos/city-night-bangkok-skyscrapers-1567283/
+- bgm-el.mp3: ElevenLabs Sound Effects (lofi loop สร้างจาก prompt, บัญชีฟรี) — เทส ผู้ใช้สั่ง 2026-12-08 ("Lc ได้")
+- dark.mp3: "Dark Ambient backgrounding 001" (CC0) Freesound https://freesound.org/s/238251/
+- vo-th.mp3: ElevenLabs TTS (Liam, eleven_v3) — เทส ผู้ใช้สั่ง 2026-12-08
+- SFX: .claude/skills/sound-effects/sfx (CC0: Kenney / Freesound) + แพ็ก SFX ของผู้ใช้

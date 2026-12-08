@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Kanit',sans-serif}
+.sh{text-shadow:0 6px 0 #000,0 0 30px rgba(0,0,0,.85)}
+/* ฮุค: แจ้งเตือนเงินเดือนเข้า */
+#notif{position:absolute;left:60px;right:60px;top:120px;height:190px;border-radius:44px;background:rgba(250,250,252,.96);
+ box-shadow:0 20px 50px rgba(0,0,0,.5);display:flex;align-items:center;gap:30px;padding:0 40px;box-sizing:border-box}
+#notif .ic{width:110px;height:110px;border-radius:28px;background:#14a44d;color:#fff;font-size:70px;font-weight:900;display:flex;align-items:center;justify-content:center}
+#notif .tx{flex:1;color:#111}
+#notif .h{font-size:34px;color:#666;font-weight:500;display:flex;justify-content:space-between}
+#notif .m{font-size:52px;font-weight:800;line-height:1.15}
+#notif .m b{color:#14a44d}
+#big{position:absolute;left:0;right:0;top:620px;text-align:center;color:#fff;font-weight:900;font-size:210px;line-height:1;font-variant-numeric:tabular-nums}
+#big small{display:block;font-size:64px;color:#9ff5b8;margin-bottom:6px}
+#q{position:absolute;left:0;right:0;top:1000px;text-align:center;color:#fff;font-weight:900;font-size:96px;line-height:1.15}
+#q b{color:#ffd23f;display:inline-block}
+/* ใบเสร็จ */
+#paper{position:absolute;left:70px;top:150px;width:940px;height:1400px;background:#fbf8f1;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+#paper:before,#paper:after{content:"";position:absolute;left:0;right:0;height:18px;
+ background:linear-gradient(-45deg,transparent 12px,#fbf8f1 0) 0 0/24px 18px repeat-x,linear-gradient(45deg,transparent 12px,#fbf8f1 0) 0 0/24px 18px repeat-x}
+#paper:before{top:-17px;transform:rotate(180deg)}#paper:after{bottom:-17px}
+.in{padding:30px 50px;color:#1d1d1f}
+.small{font-size:30px;color:#666;text-align:center;letter-spacing:2px}
+.title{font-size:72px;font-weight:900;text-align:center;line-height:1.1;margin:6px 0 4px}
+.sub{font-size:30px;color:#8a6d00;text-align:center;background:#fff3c4;border-radius:10px;padding:4px 10px}
+.dash{border-top:4px dashed #bbb;margin:20px 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:54px;font-weight:600;line-height:1.22;margin:12px 0;clip-path:inset(0 0 100% 0)}
+.row .amt{font-variant-numeric:tabular-nums;font-weight:800;color:#c0392b}
+.row .amt.plus{color:#14a44d}
+.note{font-size:33px;color:#8a6d00;margin:-6px 0 6px 16px;clip-path:inset(0 0 100% 0)}
+#life{font-size:46px;font-weight:900;color:#c0392b;clip-path:inset(0 0 100% 0)}
+/* ยอดคงเหลือ */
+#bal{position:absolute;left:70px;right:70px;top:1590px;height:190px;border-radius:26px;background:#111;color:#fff;display:flex;align-items:center;
+ justify-content:space-between;padding:0 44px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#bal .l{font-size:44px;font-weight:700;color:#bbb}
+#bv{font-size:96px;font-weight:900;font-variant-numeric:tabular-nums}
+#stamp{position:absolute;left:70px;right:70px;top:430px;padding:26px 18px;border:10px solid #c0392b;border-radius:24px;color:#c0392b;
+ font-weight:900;font-size:74px;line-height:1.15;text-align:center;opacity:0;background:rgba(255,248,240,.93)}
+#stamp .l2{font-size:56px}
+#stamp .src{font-size:28px;color:#8a6d00;font-weight:600;margin-top:8px}
+#endq{position:absolute;left:0;right:0;top:560px;text-align:center;color:#fff;font-weight:900;opacity:0}
+#endq .n{font-size:220px;line-height:1;font-variant-numeric:tabular-nums}
+#endq .w{font-size:150px;color:#ffd23f;line-height:1.2;display:inline-block}
+#endq .c{font-size:52px;font-weight:700;margin-top:40px;color:#fff}
+#dim{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div id="paper"><div class="in">
+ <div class="small">ใบเสร็จชีวิต · เดือนแรก</div>
+ <div class="title">เด็กจบใหม่ เงินเดือน 15,000</div>
+ <div class="sub">ตัวอย่าง 1 เดือน · กรุงเทพฯ · ราคาจากประกาศ/ข่าวจริง</div>
+ <div class="dash"></div>
+ <div class="row" id="r0"><span>เงินเดือน</span><span class="amt plus">+15,000</span></div>
+ <div class="row" id="r1"><span>ประกันสังคม 5%</span><span class="amt" id="a1"></span></div>
+ <div class="row" id="r2"><span>ห้องแอร์ ใกล้รถไฟฟ้า</span><span class="amt" id="a2"></span></div>
+ <div class="note" id="n2">ประกาศส่วนใหญ่ 6,000–7,000</div>
+ <div class="row" id="r3"><span>ค่าไฟหอ ~120 หน่วย</span><span class="amt">−840</span></div>
+ <div class="note" id="n3">หน่วยละ 7 ฿ (บ้านทั่วไป ~3.9 ฿)</div>
+ <div class="row" id="r4"><span>ข้าว 3 มื้อ × 30 วัน</span><span class="amt" id="a4"></span></div>
+ <div class="note" id="n4">จานด่วนแถวสีลม-สาทร เฉลี่ยจานละ 64 ฿</div>
+ <div class="row" id="r5"><span>รถไฟฟ้า ไป-กลับ 22 วัน</span><span class="amt" id="a5"></span></div>
+ <div class="dash"></div>
+ <div id="life">+ ชีวิตจริง</div>
+ <div class="row" id="r6"><span>ซองงานแต่งเพื่อน</span><span class="amt" id="a6"></span></div>
+ <div class="row" id="r7"><span>รถกลับบ้านสงกรานต์</span><span class="amt" id="a7"></span></div>
+ <div class="row" id="r8"><span>ผ่อน กยศ.</span><span class="amt">−556</span></div>
+ <div class="row" id="r9"><span>ส่งเงินให้แม่</span><span class="amt">?</span></div>
+</div><div id="stamp">คนไทยเกือบครึ่ง<div class="l2" id="sl2">มีเงินสำรอง ใช้ได้ไม่ถึง 1 เดือน</div><div class="src">สวนดุสิตโพล พ.ค. 2568 · 1,229 คน</div></div></div>
+<div id="bal"><span class="l">คงเหลือ</span><span id="bv"></span></div>
+<div id="notif"><div class="ic">฿</div><div class="tx"><div class="h"><span>ธนาคาร · แจ้งเตือน</span><span>ตอนนี้</span></div><div class="m">เงินเดือนเข้า <b>+15,000.00</b></div></div></div>
+<div id="big" class="sh"><small>เงินเดือนแรก</small><span id="bn">0</span></div>
+<div id="q" class="sh">ฟังดูก็พอ… <b id="q2">ใช่ไหม?</b></div>
+<div id="dim"></div>
+<div id="endq" class="sh"><div class="n">15,000</div><div class="w" id="qw">พอจริงหรอ?</div><div class="c" id="qc">คิดว่าพอไหม ตอบในคอมเมนต์ 👇</div></div>
+<script>
+const c=window.CUES||{};
+const cl=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-cl(v),3), back=v=>{v=cl(v);const s=1.7;return 1+(s+1)*Math.pow(v-1,3)+s*Math.pow(v-1,2)};
+const fmt=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+function reveal(id,t0,t){const p=ease((t-t0)/0.2);$(id).style.clipPath=`inset(0 0 ${100-p*100}% 0)`}
+function amt(id,t0,t,val){const p=ease((t-t0)/0.4);$(id).textContent=t<t0?'':'−'+Math.round(val*p).toLocaleString('en-US')}
+// ยอดคงเหลือ: [เวลา, ยอด]
+const B=()=>[[c.r0,15000],[c.a1+0.1,14250],[c.a2+0.1,7750],[c.r3+0.15,6910],[c.a4+0.1,1150],[c.a5+0.1,-170],[c.a6+0.1,-670],[c.a7+0.1,-1570],[c.r8+0.15,-2126]];
+window.setT=function(t){
+ // ---- ฮุค 0 – paper_in ----
+ const hook=t<c.paper_in+0.2;
+ const np=ease((t-c.notif)/0.22);$('notif').style.transform=`translateY(${(1-np)*-340}px)`;
+ $('notif').style.opacity=hook?1:0;
+ const bp=cl((t-c.cnt)/0.8);$('bn').textContent=Math.round(15000*ease(bp)).toLocaleString('en-US')+' ฿';
+ const bs=t<c.cnt?0:(t<c.cnt+0.25?back((t-c.cnt)/0.25):1)*(1+(bp<1?0.03*Math.sin(t*50):0));
+ $('big').style.transform=`scale(${bs})`;$('big').style.opacity=hook?1:0;
+ $('q').style.opacity=(t>=c.q1&&hook)?1:0;$('q').style.transform=`translateY(${(1-ease((t-c.q1)/0.18))*40}px)`;
+ const q2=t-c.q2;$('q2').style.opacity=q2>0?1:0;$('q2').style.transform=`scale(${q2>0?back(q2/0.2):0}) rotate(${q2>0&&q2<0.5?Math.sin(q2*40)*6*(0.5-q2)*2:0}deg)`;
+ // ---- ใบเสร็จ ----
+ const pin=ease((t-c.paper_in)/0.3);const ov=t>c.paper_in&&t<c.paper_in+0.45?Math.sin((t-c.paper_in)/0.45*Math.PI)*-18:0;
+ let sh=0;for(const k of ['r0','r1','r2','r3','r4','r5','r6','r7','r8','r9']){const d=t-c[k];if(d>0&&d<0.12)sh=Math.max(sh,(0.12-d)*25)}
+ const tw=t-c.twist;const jolt=(tw>0&&tw<0.5)?Math.sin(tw*60)*14*(0.5-tw):0;
+ $('paper').style.transform=`translate(${jolt}px,${(1-pin)*1800+ov+sh}px)`;
+ $('paper').style.filter=(tw>0&&tw<0.15)?'saturate(0) brightness(1.3)':'none';
+ const K=['r0','r1','r2','n2','r3','n3','r4','n4','r5','life','r6','r7','r8','r9'];const tz=c.paper_in+0.45, tease=t<c.r0-0.15;
+ if(tease){K.forEach((k,i)=>{const p=ease((t-tz-i*0.16)/0.1);const e=$(k);e.style.clipPath=`inset(0 0 ${100-p*100}% 0)`;e.style.filter='blur(5px)';e.style.opacity=0.75});
+  for(const [id,val] of [['a1',750],['a2',6500],['a4',5760],['a5',1320],['a6',500],['a7',900]])$(id).textContent='−'+val.toLocaleString('en-US');}
+ else{K.forEach(k=>{$(k).style.filter='none';$(k).style.opacity=1;reveal(k,c[k],t)});
+ amt('a1',c.a1,t,750);amt('a2',c.a2,t,6500);amt('a4',c.a4,t,5760);amt('a5',c.a5,t,1320);amt('a6',c.a6,t,500);amt('a7',c.a7,t,900);}
+ // ---- กล่องคงเหลือ ----
+ const bl=$('bal'),bv=$('bv');const bin=ease((t-c.paper_in-0.15)/0.3);bl.style.transform=`translateY(${(1-bin)*500}px)`;
+ let v=null,txt,neg=false,pulse=0;
+ if(t<tz){txt='15,000 ฿';}
+ else if(t<c.neg){const p=cl((t-tz)/(c.neg-tz-0.1));v=15000-17126*(p*p);txt=fmt(v)+' ฿';neg=v<0;}
+ else if(t<c.r0){txt='ติดลบ';neg=true;pulse=Math.max(0,1-(t-c.neg)/0.25);}
+ else{const L=B();let i=-1;for(let j=0;j<L.length;j++)if(t>=L[j][0])i=j;const prev=i>0?L[i-1][1]:15000,tt=L[i][0];v=prev+(L[i][1]-prev)*ease((t-tt)/0.4);pulse=Math.max(0,1-(t-tt)/0.25);
+  neg=v<0;txt=fmt(v)+' ฿';if(t>=c.r9+0.1)txt=fmt(-2126)+' ฿ + ?';}
+ bv.textContent=txt;bl.style.background=neg?'#c0392b':'#111';bv.style.transform=`scale(${1+0.18*pulse})`;
+ const em=t-c.empty;bl.style.marginLeft=(em>0&&em<0.4)?`${Math.sin(em*70)*12*(0.4-em)/0.4}px`:'0';
+ // ---- หักมุม: แสตมป์โพล ----
+ const st=$('stamp'),sp=cl((t-c.st1)/0.18);st.style.opacity=t<c.st1?0:1;st.style.transform=`rotate(-6deg) scale(${3-2*ease(sp)})`;
+ $('sl2').style.opacity=t>=c.st2?1:0.0;
+ // ---- จบ: คำถาม ----
+ const f=ease((t-c.fin)/0.3);$('dim').style.opacity=0.86*f;$('paper').style.filter=t>c.fin?`blur(${6*f}px)`:$('paper').style.filter;
+ const eq=$('endq');eq.style.opacity=t<c.q15-0.05?0:1;eq.style.transform=`scale(${t<c.q15?0:back((t-c.q15+0.05)/0.22)})`;
+ const qw=t-c.qq;$('qw').style.opacity=qw>0?1:0;$('qw').style.transform=`scale(${qw>0?back(qw/0.22):0}) rotate(${qw>0&&qw<0.6?Math.sin(qw*36)*5*(0.6-qw)/0.6:0}deg)`;
+ $('qc').style.opacity=t>c.vo_end-0.1?ease((t-c.vo_end+0.1)/0.3):0;
+};
+</script></body></html>
