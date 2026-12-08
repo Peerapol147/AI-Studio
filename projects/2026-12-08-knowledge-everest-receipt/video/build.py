@@ -7,14 +7,14 @@ SFX = P.parents[1]/'.claude/skills/sound-effects/sfx'; PACK = pathlib.Path('/tmp
 RC, OUT = sys.argv[1], sys.argv[2]
 C = json.load(open(H/'cues.json')); END = C['end']; GAP_AT, GAP = 27.26, 0.45
 # พื้นหลัง: ภาพจริง (Pixabay ติดแท็ก Everest/Khumbu) ตัดชนตรงต้นวลี; ช่วงหักมุมเป็นขาวดำมืด
-SHOTS = [('px-9879110.jpg', 0.0, 6.35, 'open'), ('px-413.jpg', 6.35, 12.6, ''), ('px-3872286.jpg', 12.6, 17.6, ''),
-         ('px-5328691.jpg', 17.6, 21.2, ''), ('px-4477525.jpg', 21.2, 24.05, ''), ('px-10548389.jpg', 24.05, 27.7, ''),
+SHOTS = [('px-10548389.jpg', 0.0, 6.35, 'open'), ('px-413.jpg', 6.35, 12.6, ''), ('px-3872286.jpg', 12.6, 17.6, ''),
+         ('px-5328691.jpg', 17.6, 21.2, ''), ('px-4477525.jpg', 21.2, 24.05, ''), ('px-1768095.jpg', 24.05, 27.7, ''),
          ('px-89590.jpg', 27.7, 38.55, 'dark'), ('px-7692599.jpg', 38.55, END, '')]
 def run(c): subprocess.run(c, check=True)
 inputs, fc = [], []
 for i, (f, s, e, mode) in enumerate(SHOTS):
     d = e - s; n = round(d*30)
-    inputs += ['-loop', '1', '-t', f'{d:.3f}', '-i', str(F/f)]
+    inputs += ['-framerate', '30', '-loop', '1', '-t', f'{d:.3f}', '-i', str(F/f)]
     z = (f"if(lt(on,6),1.18-0.12*pow(on/6,0.5),1.06+0.04*on/{n})" if mode == 'open' else f"1.0+0.06*on/{n}")
     g = 'eq=brightness=-0.16:saturation=0.15:contrast=1.1' if mode == 'dark' else 'eq=brightness=-0.10:saturation=1.05'
     fc.append(f"[{i}:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30,{g},gblur=sigma=1.5,setsar=1,trim=0:{d:.3f}[b{i}]")
@@ -33,8 +33,8 @@ fc.append(f"[{vo}:a]aresample=48000,asplit[va][vb];[va]atrim=0:{GAP_AT},asetpts=
           f"[vb]atrim={GAP_AT},asetpts=PTS-STARTPTS,adelay={int(GAP*1000)}|{int(GAP*1000)}[v_b];[v_a][v_b]concat=n=2:v=0:a=1,apad=whole_dur={END}[voice]")
 # พื้นเสียง: ลมภูเขาจริง (ถึงหักมุม แล้วกลับมาเบาๆ ตอนจบ) + บรรยากาศมืดช่วงหักมุม
 inputs += ['-i', str(A/'audio/wind.mp3'), '-i', str(A/'audio/dark.mp3')]; wi, di = k+2, k+3
-fc.append(f"[{wi}:a]aresample=48000,atrim=0:{END},volume=-6dB,volume='if(between(t,{T-0.4:.2f},{C['stamp']:.2f}),0,1)':eval=frame,afade=t=out:st={END-1.2:.2f}:d=1.2[wind]")
-fc.append(f"[{di}:a]aresample=48000,atrim=0:{C['stamp']-T+0.5:.2f},adelay={int(T*1000)}|{int(T*1000)},afade=t=in:st={T:.2f}:d=0.3,afade=t=out:st={C['stamp']-0.3:.2f}:d=0.8[dark]")
+fc.append(f"[{wi}:a]aresample=48000,atrim=0:{END},volume=9dB,volume='if(between(t,{T-0.4:.2f},{C['stamp']:.2f}),0,1)':eval=frame,afade=t=out:st={END-1.2:.2f}:d=1.2[wind]")
+fc.append(f"[{di}:a]aresample=48000,volume=-16dB,atrim=0:{C['stamp']-T+0.5:.2f},adelay={int(T*1000)}|{int(T*1000)},afade=t=in:st={T:.2f}:d=0.3,afade=t=out:st={C['stamp']-0.3:.2f}:d=0.8[dark]")
 sfx = [(0.0, PACK/'whoosh.wav', 0.5)]
 for r in ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r9', 'total']:
     sfx.append((C[r], SFX/'click/kenney-interface-tick-001.ogg', 0.45))

@@ -31,3 +31,7 @@
 - px-10548389.jpg: Robert_K via Pixabay https://pixabay.com/photos/mount-everest-lhotse-himalayas-10548389/
 - px-7692599.jpg: pulkit_pithva via Pixabay https://pixabay.com/photos/achievement-climbing-everest-7692599/
 - px-1768095.jpg: gillpoh via Pixabay https://pixabay.com/photos/nepal-everest-base-camp-khumbu-1768095/
+- wind.mp3: "Ambient Wind *Real Wind*" (CC0) Freesound https://freesound.org/s/172666/
+- dark.mp3: "Dark Ambient backgrounding 001" (CC0) Freesound https://freesound.org/s/238251/
+- SFX: CC0 library .claude/skills/sound-effects/sfx (kenney, freesound CC0)
+- vo-th.mp3: ElevenLabs TTS (Liam, eleven_v3) — เทส ผู้ใช้สั่ง 2026-12-08
