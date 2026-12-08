@@ -33,6 +33,10 @@ short กับ long จากหัวข้อเดียวกัน: ทำ
 6. reviewer เปิดเฟรมที่ `word_at + 0.1` ของทุกช็อต: ภาพต้องตรงกับคำ และเฟรม `hit_at` ต้องเห็น action
 
 ## ชุดเครื่องมือเสริม (ใช้เมื่อช่วยงานได้ ไม่บังคับ)
+- `tools/autoclip.py <โฟลเดอร์> [--format short|long] [--look clean|warm|film|pastel]`: สคริปต์กลาง โยนเสียงพากย์ + รูป/คลิป
+  (+ `cues.txt` คำที่แต่ละภาพตัดเข้า, `bgm.mp3`, `*.cube` LUT ของเราเอง) ลงโฟลเดอร์ รันทีเดียวได้ `_out/out.mp4`
+  ถอดเสียงเป็นเวลาก่อนวางภาพ, ภาพนิ่ง Ken Burns, ตัดชน, ซับ Kanit, คุมโทนทั้งคลิปด้วย LUT, -14 LUFS / ≤ -1.5 dBTP
+  ตรวจภาพที่ `.autoclip/check.jpg` ทุกครั้ง ใช้กับงานภาพนิ่ง/คลิปเร็วๆ ส่วนงานที่ต้องมี motion graphic ยังใช้ HyperFrames ตามเดิม
 - `tools/trim_silence.sh in.mp3 out.mp3`: ตัดช่วงเงียบในเสียงพากย์ให้กระชับ **ทำก่อน `tools/words.sh` เสมอ**
 - `assets/vendor/`: rough.js (ลายเส้นวาดมือ), flubber (morph รูปทรง), d3-shape (กราฟ/โดนัท), ไอคอน lucide ~70 อัน ดู `assets/vendor/README.md`
 - ถอดเสียงมีอยู่แล้ว (ElevenLabs scribe ใน `words.sh`) และจังหวะเพลงอยู่ใน skill `sound-effects` จึงไม่เพิ่ม faster-whisper/librosa
