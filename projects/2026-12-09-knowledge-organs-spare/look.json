@@ -1,0 +1,19 @@
+{
+  "template": "brainrot-v3",
+  "palette": "sunrise-coral",
+  "font": "sarabun",
+  "caption": "pop",
+  "opening": "question",
+  "cover": "card",
+  "transition": "slide",
+  "music_mood": "upbeat",
+  "voice": "liam",
+  "music_file": "music-el-organs.mp3",
+  "cover_text": "ตัดทิ้งได้ แต่ยังอยู่ได้",
+  "why": "ห้องวางแผน 2026-12-09: ภาคต่อ palmaris = คุมตัวแปรให้เหมือนคลิปที่ชนะ -> ใช้ look ชุดเดียวกับ palmaris (sunrise-coral/sarabun/pop/question/card/slide) ตั้งใจซ้ำ ไม่ผ่าน look.py pick; เพลงใหม่ (ElevenLabs sound-generation loop 117 BPM เพราะ Music API ต้องจ่ายเงิน, Openverse 429)",
+  "atempo": 1.2,
+  "vo_lufs": -18,
+  "pause_max": 0.2,
+  "pause_db": -35,
+  "tts_model": "eleven_v3"
+}
