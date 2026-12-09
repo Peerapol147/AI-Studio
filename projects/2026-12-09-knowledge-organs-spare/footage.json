@@ -1,0 +1,75 @@
+{
+ "hook": {
+  "src": "assets/footage/px/1463369.jpg"
+ },
+ "alive": {
+  "src": "assets/footage/px/v119967.mp4"
+ },
+ "guess": {
+  "src": "graphic"
+ },
+ "q_app": {
+  "src": "assets/footage/px/40607.png"
+ },
+ "q_spl": {
+  "src": "assets/footage/px/9333958.jpg"
+ },
+ "q_gb": {
+  "src": "assets/footage/px/6694036.png"
+ },
+ "which": {
+  "src": "graphic"
+ },
+ "reveal": {
+  "src": "graphic"
+ },
+ "sick": {
+  "src": "assets/footage/px/1463369.jpg"
+ },
+ "app": {
+  "src": "assets/footage/px/40607.png"
+ },
+ "noneed": {
+  "src": "assets/footage/px/40607.png"
+ },
+ "safe": {
+  "src": "assets/footage/px/1463369.jpg"
+ },
+ "gb": {
+  "src": "assets/footage/px/3332302.jpg"
+ },
+ "rice": {
+  "src": "assets/footage/px/7249273.jpg"
+ },
+ "spleen": {
+  "src": "assets/footage/px/9333958.jpg"
+ },
+ "ribs": {
+  "src": "assets/footage/px/2931058.png"
+ },
+ "liver": {
+  "src": "assets/footage/px/6694036.png"
+ },
+ "twist": {
+  "src": "assets/footage/px/9333958.jpg"
+ },
+ "wbc": {
+  "src": "assets/footage/px/7118470.jpg"
+ },
+ "blood": {
+  "src": "assets/footage/px/v21617.mp4"
+ },
+ "germ": {
+  "src": "assets/footage/px/v83237.mp4"
+ },
+ "vax": {
+  "src": "assets/footage/px/v72551.mp4",
+  "action_at": 1.6
+ },
+ "score": {
+  "src": "graphic"
+ },
+ "loop": {
+  "src": "assets/footage/px/1463369.jpg"
+ }
+}
