@@ -1,0 +1,226 @@
+[
+ {
+  "t": 1.78,
+  "type": "scene_cut",
+  "desc": "slide: hook -> try it",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -22
+ },
+ {
+  "t": 3.3,
+  "type": "hover_or_small_ui",
+  "desc": "thumb label pops (นิ้วโป้ง)",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 3.7,
+  "type": "hover_or_small_ui",
+  "desc": "little-finger label pops (นิ้วก้อย)",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 3.92,
+  "type": "appear",
+  "desc": "thumb pad touches little-finger pad, pulse",
+  "sfx": "kit/click.ogg",
+  "gain": -20
+ },
+ {
+  "t": 4.34,
+  "type": "movement",
+  "desc": "wrist flexes toward the body (งอ)",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -27
+ },
+ {
+  "t": 5.92,
+  "type": "appear",
+  "desc": "3 on สาม",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -14
+ },
+ {
+  "t": 6.96,
+  "type": "appear",
+  "desc": "2 on สอง",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -14
+ },
+ {
+  "t": 7.92,
+  "type": "appear",
+  "desc": "1 on หนึ่ง",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -13
+ },
+ {
+  "t": 8.86,
+  "type": "scene_cut",
+  "desc": "slide: reveal",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -22
+ },
+ {
+  "t": 9.14,
+  "type": "reveal",
+  "desc": "tendon lights up on นูน",
+  "sfx": "impact/fs524817.ogg",
+  "gain": -20
+ },
+ {
+  "t": 10.58,
+  "type": "appear",
+  "desc": "tag อะไหล่ drops on its string",
+  "sfx": "pop/kenney-interface-drop-002.ogg",
+  "gain": -16
+ },
+ {
+  "t": 10.86,
+  "type": "success",
+  "desc": "tag pops + sparkles on อะไหล่",
+  "sfx": "kit/pop.ogg",
+  "gain": -18
+ },
+ {
+  "t": 11.48,
+  "type": "scene_cut",
+  "desc": "slide: explain (x-ray, scan line)",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -23
+ },
+ {
+  "t": 11.84,
+  "type": "hover_or_small_ui",
+  "desc": "tendon draws on เส้นเอ็น",
+  "sfx": "kit/tick.ogg",
+  "gain": -21
+ },
+ {
+  "t": 12.8,
+  "type": "appear",
+  "desc": "meter ใช้งานน้อยมาก",
+  "sfx": "kit/pop.ogg",
+  "gain": -20
+ },
+ {
+  "t": 14.0,
+  "type": "movement",
+  "desc": "spare tendon floats up",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -26
+ },
+ {
+  "t": 14.62,
+  "type": "hover_or_small_ui",
+  "desc": "spare lands in the gap",
+  "sfx": "kit/click.ogg",
+  "gain": -19
+ },
+ {
+  "t": 15.26,
+  "type": "success",
+  "desc": "ต่อแล้ว pill",
+  "sfx": "kit/pop.ogg",
+  "gain": -20
+ },
+ {
+  "t": 15.9,
+  "type": "scene_cut",
+  "desc": "slide: twist",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -21
+ },
+ {
+  "t": 16.34,
+  "type": "hover_or_small_ui",
+  "desc": "ไม่มี cross",
+  "sfx": "kit/tick.ogg",
+  "gain": -20
+ },
+ {
+  "t": 18.1,
+  "type": "appear",
+  "desc": "pill ข้างเดียว",
+  "sfx": "pop/kenney-interface-drop-002.ogg",
+  "gain": -18
+ },
+ {
+  "t": 19.84,
+  "type": "hover_or_small_ui",
+  "desc": "squeeze pulse",
+  "sfx": "kit/tick.ogg",
+  "gain": -21
+ },
+ {
+  "t": 20.28,
+  "type": "success",
+  "desc": "pill ปกติ",
+  "sfx": "kit/pop.ogg",
+  "gain": -19
+ },
+ {
+  "t": 21.24,
+  "type": "scene_cut",
+  "desc": "slide: share",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -22
+ },
+ {
+  "t": 21.36,
+  "type": "movement",
+  "desc": "ball flies",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -25
+ },
+ {
+  "t": 22.48,
+  "type": "appear",
+  "desc": "elbow ring on ข้อศอก",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -16
+ },
+ {
+  "t": 23.0,
+  "type": "movement",
+  "desc": "spare flies to the elbow",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -26
+ },
+ {
+  "t": 24.1,
+  "type": "success",
+  "desc": "ซ่อม pill",
+  "sfx": "kit/pop.ogg",
+  "gain": -20
+ },
+ {
+  "t": 24.66,
+  "type": "scene_cut",
+  "desc": "slide: cta 0/1/2",
+  "sfx": "kit/whoosh.ogg",
+  "gain": -22
+ },
+ {
+  "t": 25.76,
+  "type": "appear",
+  "desc": "card 0 on ศูนย์",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -14
+ },
+ {
+  "t": 26.3,
+  "type": "appear",
+  "desc": "card 1 on หนึ่ง",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -14
+ },
+ {
+  "t": 26.92,
+  "type": "appear",
+  "desc": "card 2 on สอง",
+  "sfx": "pop/fs-824189-pop-in-sfx.ogg",
+  "gain": -13
+ }
+]
