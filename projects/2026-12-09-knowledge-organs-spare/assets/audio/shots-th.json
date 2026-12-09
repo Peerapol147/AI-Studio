@@ -1,253 +1,253 @@
 {
  "lang": "th",
  "lead": 0.08,
- "duration": 25.808,
+ "duration": 25.649,
  "inputs": {
-  "shots.json": "6d25cfdb370e1be3f7ab822976ac025a1f4c2fc0ba056779d67700d380d4438d",
-  "footage.json": "64e2d8f81aea521cafbd4c380a0cdc1c7f5ea73ec6f27f5cdf2c88a10ca38d8b",
-  "assets/audio/words.json": "75e62f976a6e0cec2eeb4866fb06adf4ccf83f1b3ad123306c4695e0f3db7044"
+  "shots.json": "cc188db9ad3471e3b1c54d69788f5b6f38b1c3cb3eb2df79c983ad6d405cf722",
+  "footage.json": "829ab38a4ea99c3946174d7f37189e7c749aa1df3b9f9962fe57fb8dbd3594e6",
+  "assets/audio/words.json": "10c961ca4ee033761854714ef1e639900ef3b709c489bfdc79ff0a73639802b3"
  },
  "shots": [
   {
    "id": "hook",
    "src": "assets/footage/px/1463369.jpg",
-   "cue": "สามอย่าง",
-   "word_at": 0.04,
+   "cue": "อวัยวะ",
+   "word_at": 0.06,
    "start": 0.0,
    "beat": "hook",
-   "end": 1.58,
-   "dur": 1.58
+   "end": 1.7,
+   "dur": 1.7
   },
   {
    "id": "alive",
    "src": "assets/footage/px/v119967.mp4",
    "cue": "แต่เรา",
-   "word_at": 1.66,
-   "start": 1.58,
+   "word_at": 1.78,
+   "start": 1.7,
    "beat": "hook",
-   "end": 2.7,
-   "dur": 1.12
+   "end": 2.88,
+   "dur": 1.18
   },
   {
    "id": "guess",
    "src": "graphic",
    "cue": "ลองทาย",
-   "word_at": 2.78,
-   "start": 2.7,
+   "word_at": 2.96,
+   "start": 2.88,
    "beat": "setup",
-   "end": 3.66,
-   "dur": 0.96
+   "end": 3.9,
+   "dur": 1.02
   },
   {
    "id": "q_app",
    "src": "assets/footage/px/40607.png",
    "cue": "ไส้ติ่ง",
-   "word_at": 3.74,
-   "start": 3.66,
+   "word_at": 3.98,
+   "start": 3.9,
    "beat": "setup",
-   "end": 4.36,
-   "dur": 0.7
+   "end": 4.54,
+   "dur": 0.64
   },
   {
    "id": "q_spl",
    "src": "assets/footage/px/9333958.jpg",
    "cue": "ม้าม",
-   "word_at": 4.44,
-   "start": 4.36,
+   "word_at": 4.62,
+   "start": 4.54,
    "beat": "setup",
-   "end": 4.78,
-   "dur": 0.42
+   "end": 4.9,
+   "dur": 0.36
   },
   {
    "id": "q_gb",
    "src": "assets/footage/px/6694036.png",
    "cue": "ถุงน้ำดี",
-   "word_at": 4.86,
-   "start": 4.78,
+   "word_at": 4.98,
+   "start": 4.9,
    "beat": "setup",
-   "end": 5.42,
-   "dur": 0.64
+   "end": 5.58,
+   "dur": 0.68
   },
   {
    "id": "which",
    "src": "graphic",
    "cue": "อันไหน",
-   "word_at": 5.5,
-   "start": 5.42,
+   "word_at": 5.66,
+   "start": 5.58,
    "beat": "setup",
-   "end": 6.34,
-   "dur": 0.92
+   "end": 6.48,
+   "dur": 0.9
   },
   {
    "id": "reveal",
    "src": "graphic",
    "cue": "เฉลย",
-   "word_at": 6.42,
-   "start": 6.34,
+   "word_at": 6.56,
+   "start": 6.48,
    "beat": "reveal",
-   "end": 7.78,
-   "dur": 1.44
+   "end": 7.58,
+   "dur": 1.1
   },
   {
    "id": "sick",
-   "src": "assets/footage/px/1463369.jpg",
+   "src": "graphic",
    "cue": "ถ้ามัน",
-   "word_at": 7.86,
-   "start": 7.78,
+   "word_at": 7.66,
+   "start": 7.58,
    "beat": "explain",
-   "end": 9.44,
+   "end": 9.24,
    "dur": 1.66
   },
   {
    "id": "app",
    "src": "assets/footage/px/40607.png",
    "cue": "ไส้ติ่งเนี่ย",
-   "word_at": 9.52,
-   "start": 9.44,
+   "word_at": 9.32,
+   "start": 9.24,
    "beat": "explain",
-   "end": 10.52,
-   "dur": 1.08
+   "end": 10.34,
+   "dur": 1.1
   },
   {
    "id": "noneed",
    "src": "assets/footage/px/40607.png",
    "cue": "ไม่ต้องใช้",
-   "word_at": 10.6,
-   "start": 10.52,
+   "word_at": 10.42,
+   "start": 10.34,
    "beat": "explain",
-   "end": 11.14,
-   "dur": 0.62
+   "end": 11.06,
+   "dur": 0.72
   },
   {
    "id": "safe",
    "src": "assets/footage/px/1463369.jpg",
    "cue": "ตัดไป",
-   "word_at": 11.22,
-   "start": 11.14,
+   "word_at": 11.14,
+   "start": 11.06,
    "beat": "explain",
-   "end": 12.36,
-   "dur": 1.22
+   "end": 12.18,
+   "dur": 1.12
   },
   {
    "id": "gb",
    "src": "assets/footage/px/3332302.jpg",
    "cue": "ถุงน้ำดีตัด",
-   "word_at": 12.44,
-   "start": 12.36,
+   "word_at": 12.26,
+   "start": 12.18,
    "beat": "explain",
-   "end": 13.28,
-   "dur": 0.92
+   "end": 13.06,
+   "dur": 0.88
   },
   {
    "id": "rice",
    "src": "assets/footage/px/7249273.jpg",
    "cue": "กินข้าว",
-   "word_at": 13.36,
-   "start": 13.28,
+   "word_at": 13.14,
+   "start": 13.06,
    "beat": "explain",
-   "end": 14.34,
-   "dur": 1.06
+   "end": 14.08,
+   "dur": 1.02
   },
   {
    "id": "spleen",
    "src": "assets/footage/px/9333958.jpg",
    "cue": "ม้ามเท่า",
-   "word_at": 14.42,
-   "start": 14.34,
+   "word_at": 14.16,
+   "start": 14.08,
    "beat": "explain",
-   "end": 15.0,
-   "dur": 0.66
+   "end": 14.78,
+   "dur": 0.7
   },
   {
    "id": "ribs",
    "src": "assets/footage/px/2931058.png",
    "cue": "ใต้ซี่โครง",
-   "word_at": 15.08,
-   "start": 15.0,
+   "word_at": 14.86,
+   "start": 14.78,
    "beat": "explain",
-   "end": 16.56,
-   "dur": 1.56
+   "end": 16.26,
+   "dur": 1.48
   },
   {
    "id": "liver",
    "src": "assets/footage/px/6694036.png",
    "cue": "ตับก็",
-   "word_at": 16.64,
-   "start": 16.56,
+   "word_at": 16.34,
+   "start": 16.26,
    "beat": "explain",
-   "end": 17.86,
-   "dur": 1.3
+   "end": 17.52,
+   "dur": 1.26
   },
   {
    "id": "twist",
    "src": "assets/footage/px/9333958.jpg",
    "cue": "แต่ม้าม",
-   "word_at": 17.94,
-   "start": 17.86,
+   "word_at": 17.6,
+   "start": 17.52,
    "beat": "twist",
-   "end": 19.06,
-   "dur": 1.2
+   "end": 18.7,
+   "dur": 1.18
   },
   {
    "id": "wbc",
    "src": "assets/footage/px/7118470.jpg",
    "cue": "มันคอย",
-   "word_at": 19.14,
-   "start": 19.06,
+   "word_at": 18.78,
+   "start": 18.7,
    "beat": "twist",
-   "end": 19.82,
-   "dur": 0.76
+   "end": 19.48,
+   "dur": 0.78
   },
   {
    "id": "blood",
    "src": "assets/footage/px/v21617.mp4",
    "cue": "ในเลือด",
-   "word_at": 19.9,
-   "start": 19.82,
+   "word_at": 19.56,
+   "start": 19.48,
    "beat": "twist",
-   "end": 20.42,
+   "end": 20.08,
    "dur": 0.6
   },
   {
    "id": "germ",
    "src": "assets/footage/px/v83237.mp4",
    "cue": "ไม่มีมัน",
-   "word_at": 20.5,
-   "start": 20.42,
+   "word_at": 20.16,
+   "start": 20.08,
    "beat": "twist",
-   "end": 21.88,
-   "dur": 1.46
+   "end": 21.66,
+   "dur": 1.58
   },
   {
    "id": "vax",
    "src": "assets/footage/px/v72551.mp4",
    "cue": "หมอเลย",
-   "word_at": 21.96,
-   "start": 21.88,
+   "word_at": 21.74,
+   "start": 21.66,
    "beat": "share",
-   "end": 23.36,
-   "dur": 1.48,
+   "end": 23.18,
+   "dur": 1.52,
    "media_start": 1.52
   },
   {
    "id": "score",
    "src": "graphic",
    "cue": "ทายถูก",
-   "word_at": 23.44,
-   "start": 23.36,
+   "word_at": 23.26,
+   "start": 23.18,
    "beat": "cta",
-   "end": 25.08,
-   "dur": 1.72
+   "end": 24.92,
+   "dur": 1.74
   },
   {
    "id": "loop",
    "src": "assets/footage/px/1463369.jpg",
    "cue": "พิมพ์",
-   "word_at": 25.16,
-   "start": 25.08,
+   "word_at": 25.0,
+   "start": 24.92,
    "beat": "loop",
-   "end": 25.808,
-   "dur": 0.728
+   "end": 25.649,
+   "dur": 0.729
   }
  ]
 }
