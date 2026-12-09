@@ -63,7 +63,21 @@ function germEl(svg,r=34){const g=el(svg,'g',{}); let d='';
   return {set(x,y,s,o){g.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) scale(${f3(s)})`); g.style.opacity=f3(o);}};}
 
 const UP=[];
-let DUR=25.8;
+let DUR=25.633;
+/* r2 (2026-12-09): the voice was re-recorded (new hook "อวัยวะบางอย่าง…"): every overlay below is still written in the
+   r1 word times; OLD(t) maps the new clip time onto the r1 time with anchors = (r1 word/shot time, r2 time) taken
+   from words.json / shots-th.json of both takes, so each overlay still lands on its word. */
+const R1DUR=25.8;
+const ANCH=[[0,0],[1.58,1.70],[2.70,2.88],[2.78,2.96],[3.66,3.90],[3.74,3.98],[4.36,4.54],[4.44,4.62],[4.78,4.90],[4.86,4.98],
+  [5.42,5.58],[5.50,5.66],[6.34,6.48],[6.42,6.56],[7.14,7.04],[7.44,7.24],[7.78,7.58],[7.86,7.66],[8.08,7.92],[8.40,8.24],[8.86,8.70],
+  [9.10,8.88],[9.44,9.24],[9.52,9.32],[10.52,10.34],[10.60,10.42],[11.14,11.06],[11.22,11.14],[11.72,11.62],[12.36,12.18],[12.44,12.26],
+  [12.86,12.64],[13.28,13.06],[13.36,13.14],[13.80,13.54],[14.34,14.08],[14.42,14.16],[14.80,14.56],[15.0,14.78],[15.08,14.86],
+  [15.64,15.40],[16.56,16.26],[16.64,16.34],[16.90,16.58],[17.86,17.52],[17.94,17.60],[18.60,18.26],[19.06,18.70],[19.14,18.78],
+  [19.48,19.12],[19.82,19.48],[19.90,19.56],[20.42,20.08],[20.50,20.16],[21.06,20.68],[21.88,21.66],[22.34,22.14],[22.80,22.62],
+  [23.36,23.18],[24.42,24.24],[24.55,24.40],[24.66,24.49],[24.76,24.58],[25.08,24.92]];
+function OLD(t){ if(t<=0) return t; const n=ANCH.length;
+  for(let i=1;i<n;i++){const [o1,n1]=ANCH[i]; if(t<=n1){const [o0,n0]=ANCH[i-1]; return o0+(o1-o0)*(t-n0)/(n1-n0);}}
+  const [o0,n0]=ANCH[n-1]; return o0+(R1DUR-o0)*(t-n0)/(DUR-n0);}   // last anchor -> end of clip
 
 /* ---------- hook 0-1.58 + loop 25.08-end: abdomen picture (1463369), the three organs glow; spleen is not in this
    picture -> small spleen cutout (9333958) under the ribs on the person's LEFT = right of the screen.
@@ -74,11 +88,15 @@ function hookOv(id,phase){const k=fr(id); if(!k) return;
   const sp1=cutImg(k,'assets/spleen-cut.png',150,1);
   const G={app:glowEl(k,120),gb:glowEl(k,120),spl:glowEl(k,140)};
   const R={app:ovalEl(k.svg,62,82,11),gb:ovalEl(k.svg,74,66,11),spl:ovalEl(k.svg,98,92,11)};
+  // r2 (review r1 🔴): no organ is named on frame 0, each glow only asks "?" (the guess game is not answered up front)
+  const QB={app:[70,-70],gb:[78,-62],spl:[-96,-70]}, Q={};
+  Object.keys(QB).forEach(n=>{Q[n]=div(k.s,'qb','?','');});
   UP.push(t=>{const tt=phase(t), c=n=>1-Math.cos((tt+n*0.53)*Math.PI*2/1.6);
     const a=P('app'), g=P('gb'), s=P('spl');
     place(sp1,s.x,s.y+6,1,-24);
     G.app.set(a.x,a.y,0.55+0.2*c(0)/2,1+0.04*c(0)); G.gb.set(g.x,g.y,0.55+0.2*c(1)/2,1+0.04*c(1)); G.spl.set(s.x,s.y,0.5+0.2*c(2)/2,1+0.04*c(2));
-    R.app.set(a.x,a.y-8,1,1+0.03*c(0),18); R.gb.set(g.x,g.y,1,1+0.03*c(1)); R.spl.set(s.x,s.y+4,1,1+0.03*c(2),-20);});}
+    R.app.set(a.x,a.y-8,1,1+0.03*c(0),18); R.gb.set(g.x,g.y,1,1+0.03*c(1)); R.spl.set(s.x,s.y+4,1,1+0.03*c(2),-20);
+    [['app',a,0],['gb',g,1],['spl',s,2]].forEach(([n,p,i])=>place(Q[n],p.x+QB[n][0],p.y+QB[n][1],1+0.06*c(i),-6+12*(i%2)));});}
 
 /* ---------- guess / which / reveal / score: the three real organs as cards (appendix 40607, spleen 9333958,
    liver + gallbladder 6694036) */
@@ -124,12 +142,10 @@ const headT=(h,t,at)=>{const a=sp(t,at,18,0.6); h.style.opacity=f3(clamp(a*3)); 
 
 /* ---------- q_app 3.66 / app 9.44 / noneed 10.52: appendix in the line drawing (40607, English labels painted out) */
 (function(){const k=fr('q_app'); if(!k) return; const p=pt('q_app',388,925); const O=ovalEl(k.svg,92,120,12);
-  const L=label(k.s,'ไส้ติ่ง','acc',p.x+170,p.y-250,72); const A=arrowEl(k.svg,11);
-  UP.push(t=>{O.set(p.x,p.y,eo((t-3.70)/0.3),1+0.03*Math.sin(t*8),-25); popIn(L,t,3.74,99,-3);
-    A.set({x:p.x+110,y:p.y-195},{x:p.x+62,y:p.y-118},eo((t-3.84)/0.2),-14);});})();
+  // r2: no "ไส้ติ่ง" pill (the caption already says it, review r1)
+  UP.push(t=>{O.set(p.x,p.y,eo((t-3.70)/0.3),1+0.03*Math.sin(t*8),-25);});})();
 (function(){const k=fr('app'); if(!k) return; const p=pt('app',388,925); const O=ovalEl(k.svg,120,170,13);
-  const L=label(k.s,'ไส้ติ่ง','acc',540,360,80);
-  UP.push(t=>{O.set(p.x,p.y,eo((t-9.50)/0.32),1+0.03*Math.sin(t*8),-25); popIn(L,t,9.54,99,-2);});})();
+  UP.push(t=>{O.set(p.x,p.y,eo((t-9.50)/0.32),1+0.03*Math.sin(t*8),-25);});})();
 (function(){const k=fr('noneed'); if(!k) return; const p=pt('noneed',388,925); const O=ovalEl(k.svg,70,92,11,'var(--paper)');
   const X=lineEl(k.svg,`M${p.x-60},${p.y-60} L${p.x+60},${p.y+60} M${p.x+60},${p.y-60} L${p.x-60},${p.y+60}`,14,'var(--warn)');
   const L=label(k.s,'ไม่ต้องใช้','neu',p.x+40,p.y-300,74); const A=arrowEl(k.svg,11);
@@ -140,21 +156,18 @@ const headT=(h,t,at)=>{const a=sp(t,at,18,0.6); h.style.opacity=f3(clamp(a*3)); 
 (function(){const k=fr('q_spl'); if(!k) return; const p=pt('q_spl',790,650); const O=ovalEl(k.svg,330,440,13);
   UP.push(t=>{O.set(p.x,p.y,eo((t-4.40)/0.25),1+0.02*Math.sin(t*9),-18);});})();
 (function(){const k=fr('q_gb'); if(!k) return; const p=pt('q_gb',520,850); const O=ovalEl(k.svg,170,120,13);
-  const L=label(k.s,'ถุงน้ำดี','acc',p.x+60,p.y-560,76); const A=arrowEl(k.svg,12);
-  UP.push(t=>{O.set(p.x,p.y,eo((t-4.84)/0.28),1+0.03*Math.sin(t*9),-8); popIn(L,t,4.86,99,-3);
-    A.set({x:p.x+40,y:p.y-500},{x:p.x+10,y:p.y-135},eo((t-4.96)/0.22),30);});})();
+  UP.push(t=>{O.set(p.x,p.y,eo((t-4.84)/0.28),1+0.03*Math.sin(t*9),-8);});})();
 
-/* ---------- sick 7.78: the appendix in 1463369 (drawn dark red = the marked one) close; "ป่วย" 8.08, "พัง" 8.40,
-   "ตัด" 8.86 a dashed cut line across its base, "ออก" 9.10 "ตัดออก" pill */
-(function(){const k=fr('sick'); if(!k) return; const p=pt('sick',466,925), b=pt('sick',449,889);
-  const O=ovalEl(k.svg,110,150,13,'var(--warn)'); const G=glowEl(k,210);
-  const L1=label(k.s,'ป่วย','wrn',p.x+260,p.y-130,76), L2=label(k.s,'พัง','wrn',p.x+250,p.y+40,76);
-  const CUT=lineEl(k.svg,`M${f1(b.x-150)},${f1(b.y+70)} L${f1(b.x+150)},${f1(b.y-70)}`,12,'var(--text)');
-  const L3=label(k.s,'ตัดออก','acc',b.x-60,b.y-200,74);
-  UP.push(t=>{O.set(p.x,p.y,eo((t-7.84)/0.3),1+0.05*Math.sin(t*10),-25); G.set(p.x,p.y,0.35+0.25*(0.5+0.5*Math.sin(t*9)),1);
-    popIn(L1,t,8.06,99,-4); popIn(L2,t,8.40,99,3);
-    CUT.set(eo((t-8.86)/0.3));
-    popIn(L3,t,9.10,99,-3);});})();
+/* ---------- sick 7.58 (r2, review r1): the three guess cards again, "ป่วย" 8.08 / "พัง" 8.40 pills (r1 times, OLD()),
+   "ตัด" 8.86 a dashed cut line runs across ALL three cards; the caption says "ตัดออก" */
+(function(){const R=cardRow('sick'); if(!R) return; R.head.style.display='none';
+  R.slot.classList.add('sickbg');   // r2: own look (red backdrop, bigger cards) so it does not read as the reveal again
+  const L1=label(R.row,'ป่วย','wrn',360,390,84), L2=label(R.row,'พัง','wrn',720,390,84);   // no "ตัดออก" pill: the caption says it (review r1 label rule)
+  const sv=el(R.row,'svg',{class:'gsvg',viewBox:'0 0 1080 1920',width:1080,height:1920}); sv.style.zIndex='5';
+  const CUT=lineEl(sv,'M30,800 L1050,740',14,'var(--text)');
+  UP.push(t=>{R.cs.forEach((c,i)=>{const cut=clamp((t-8.86-i*0.08)/0.12); cardT(c.c,1,1.1,[-2,1,2][i]+(t>8.9?3*Math.sin(t*9+i):0),0);
+      c.q.style.opacity='0'; c.c.classList.toggle('sick',t>=8.06);});
+    popIn(L1,t,8.06,99,-5); popIn(L2,t,8.40,99,4); CUT.set(eo((t-8.86)/0.3));});})();
 
 /* ---------- safe 11.14: same abdomen, the appendix fades out ("ตัดไป" 11.22) -> dashed ghost + "ไม่อันตราย ✓" 11.72 */
 (function(){const k=fr('safe'); if(!k) return; const p=pt('safe',466,925);
@@ -198,8 +211,8 @@ const headT=(h,t,at)=>{const a=sp(t,at,18,0.6); h.style.opacity=f3(clamp(a*3)); 
   const s1=cutImg(k,'assets/spleen-cut.png',170,1); s1.style.filter='grayscale(1) opacity(.7)';
   const A=arrowEl(k.svg,14); const L=label(k.s,'ตับรับงานแทน','acc',600,960,72);
   UP.push(t=>{G.set(p.x,p.y,eo((t-16.62)/0.3)*(0.42+0.12*Math.sin(t*6)),1);
-    const a=sp(t,16.62,14,0.7); place(s1,170,330,0.7+0.3*clamp(a),-20,clamp(a*3));
-    A.set({x:250,y:390},{x:p.x-150,y:p.y-110},eo((t-16.92)/0.3),-60); popIn(L,t,16.96,99,-2);});})();
+    const a=sp(t,16.62,14,0.7); place(s1,910,330,0.7+0.3*clamp(a),-20,clamp(a*3));
+    A.set({x:840,y:400},{x:p.x+90,y:p.y-110},eo((t-16.92)/0.3),60); popIn(L,t,16.96,99,-2);});})();
 
 /* ---------- twist 17.86 (slide): the spleen again + red warning triangle "แต่" 17.94, "ไม่ฟรี!" 18.60 */
 (function(){const k=fr('twist'); if(!k) return; const W=warnEl(k.svg); const L=label(k.s,'ไม่ฟรี!','wrn',300,520,96);
@@ -209,14 +222,12 @@ const headT=(h,t,at)=>{const a=sp(t,at,18,0.6); h.style.opacity=f3(clamp(a*3)); 
 /* ---------- wbc 19.06: neutrophil (7118470); germs drift in, "สู้" 19.48 they pop */
 (function(){const k=fr('wbc'); if(!k) return; const c=pt('wbc',620,640);
   const gs=[[-520,-430],[540,-300],[-480,420],[520,470]].map(()=>germEl(k.svg,34));
-  const L=label(k.s,'สู้เชื้อโรค','acc',540,300,84);
   const st=[[-520,-430],[540,-300],[-480,420],[520,470]];
   UP.push(t=>{st.forEach((d,i)=>{const u=clamp((t-19.06)/0.5), dd=lerp(1,0.62,eo(u)), q=clamp((t-19.46-i*0.04)/0.14);
-      gs[i].set(c.x+d[0]*dd,c.y+d[1]*dd,(1-q)*(1+0.5*q)+0.0001,1-q);}); popIn(L,t,19.48,99,-3);});})();
+      gs[i].set(c.x+d[0]*dd,c.y+d[1]*dd,(1-q)*(1+0.5*q)+0.0001,1-q);});});})();
 
 /* ---------- blood 19.82 (v21617): "ในเลือด" pill */
-(function(){const k=fr('blood'); if(!k) return; const L=label(k.s,'ในเลือด','neu',540,360,84);
-  UP.push(t=>{popIn(L,t,19.90,99,-2);});})();
+
 
 /* ---------- germ 20.42 (v83237 virus among red cells): "ไม่มีม้าม" 20.5 (spleen cutout crossed), "ติดเชื้อ" 21.06 ↑ */
 (function(){const k=fr('germ'); if(!k) return; const s1=cutImg(k,'assets/spleen-cut.png',190,1);
@@ -227,19 +238,20 @@ const headT=(h,t,at)=>{const a=sp(t,at,18,0.6); h.style.opacity=f3(clamp(a*3)); 
 
 /* ---------- vax 21.88 (v72551, needle into the upper arm): "ฉีดวัคซีน" 22.34 pill + arrow to the needle tip,
    "ก่อนผ่า" 22.80 second line */
-(function(){const k=fr('vax'); if(!k) return; const L=label(k.s,'ฉีดวัคซีน','acc',420,420,84), L2=label(k.s,'ก่อนผ่าตัด','neu',470,560,66);
-  const A=arrowEl(k.svg,13);
-  UP.push(t=>{popIn(L,t,22.32,99,-3); popIn(L2,t,22.80,99,2); A.set({x:420,y:650},{x:470,y:1010},eo((t-22.40)/0.25),-40);});})();
+(function(){const k=fr('vax'); if(!k) return; const A=arrowEl(k.svg,13); const O=ovalEl(k.svg,110,90,11);
+  // r2: captions of this shot sit at the top (episode.css #c28/#c29), the needle tip stays clear
+  UP.push(t=>{A.set({x:470,y:560},{x:450,y:960},eo((t-22.40)/0.25),-40); O.set(455,1075,eo((t-22.40)/0.3),1+0.04*Math.sin(t*9),-10);});})();
 
 /* ---------- hook + loop (defined last so they draw over nothing else) */
 hookOv('hook',t=>t);
-hookOv('loop',t=>t-DUR);
+hookOv('loop',t=>t-R1DUR);   // OLD(DUR) = R1DUR: last frame = frame 0
 
 /* ---------- overlay layer (#epi): dark bed under the captions (white text never on white pictures) */
 const epi=$('epi'); const bed=div(epi,'capbed','','');
 window.EPI=function(t,h){ if(h&&h.DUR) DUR=h.DUR;
   bed.style.opacity=f3(clamp((t-0.08)/0.06)*(1-clamp((t-(DUR-0.2))/0.1)));   // frame 0 / last frame = clean cover
-  for(const u of UP) u(t);
+  bed.style.top=(t>=21.66&&t<23.26)?'190px':'';                             // r2: vax captions at the top
+  const to=OLD(t); for(const u of UP) u(to);
   // loop seam: the title's breathing runs on t - DUR after it springs back, so the last frame = frame 0 exactly
   if(t>=DUR-0.3){const ti=$('title'), m=/scale\(([\d.]+)\)/.exec(ti.style.transform||''), br=1+0.02*(1-Math.cos(t*Math.PI*2/1.6)), br2=1+0.02*(1-Math.cos((t-DUR)*Math.PI*2/1.6));
     if(m) ti.style.transform=`scale(${(parseFloat(m[1])/br*br2).toFixed(4)})`;}

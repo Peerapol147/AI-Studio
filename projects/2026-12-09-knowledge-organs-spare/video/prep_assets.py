@@ -143,6 +143,7 @@ VIDEOS = {
 }
 
 MAP = {}
+FADE_LOW = {'safe': (1080, 1420), 'safe2': (1080, 1420)}
 
 
 def still(name):
@@ -155,6 +156,12 @@ def still(name):
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     layer.paste(sc, (round(ox), round(oy)), sc)
     c.alpha_composite(layer)
+    if name in FADE_LOW:   # r2 (review r1): no empty white lower half -> the drawing fades into the palette backdrop
+        import numpy as np
+        y0, y1 = FADE_LOW[name]
+        a = np.clip((np.arange(H) - y0) / (y1 - y0), 0, 1)
+        m = Image.fromarray((np.repeat(a[:, None], W, 1) * 255).astype('uint8'), 'L')
+        c.paste(canvas('warm').convert('RGBA'), (0, 0), m)
     tmp = A / f'_{name}.png'
     c.convert('RGB').save(tmp)
     grade(tmp, A / f'{name}.jpg')

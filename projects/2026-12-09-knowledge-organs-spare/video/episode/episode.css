@@ -32,3 +32,12 @@
 .head em{font-style:normal;color:var(--accent)}
 .cnt{position:absolute;left:390px;top:260px;width:300px;height:300px;border-radius:50%;background:var(--panel);box-shadow:0 0 0 9px var(--ink),0 0 0 19px var(--accent);opacity:0}
 .cnt .n{position:absolute;left:0;top:0;width:300px;height:300px;text-align:center;font-weight:700;font-size:230px;line-height:280px;color:var(--accent);opacity:0}
+/* r2: frame-0 "?" bubbles on the three glows (no organ is named before the guess) */
+.qb{position:absolute;z-index:3;width:84px;height:84px;margin:0;border-radius:50%;background:var(--panel);box-shadow:0 0 0 6px var(--accent),0 8px 18px rgba(0,0,0,.4);
+  color:var(--accent);font-weight:700;font-size:64px;line-height:80px;text-align:center}
+/* r2: sick cards get a warm-red rim */
+.card.sick{box-shadow:0 0 0 7px var(--ink),0 0 0 17px var(--warn),0 18px 40px rgba(0,0,0,.45)}
+/* r2 (review r1): vax captions at the top so the bed does not cover the needle tip */
+#root #c28,#root #c29{top:330px}
+.sickbg .gbg{background:radial-gradient(ellipse 75% 50% at 50% 46%,color-mix(in srgb,var(--warn) 70%,var(--bg)) 0%,var(--bg) 100%)}
+.sickbg .card{top:560px}

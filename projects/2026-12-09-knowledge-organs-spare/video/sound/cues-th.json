@@ -1,12 +1,54 @@
 {
-  "note": "organs-spare SFX: only on-screen events (brief 2026-12-09: 5-8 cues, no anime wow, no whoosh per cut). sfx = path under .claude/skills/sound-effects/sfx/ (CC0, manifest.json has the credits). t = seconds in the clip, gain = dB on the -3 dBFS-peak file before the master gain.",
-  "cues": [
-    {"t": 6.34, "type": "reveal", "what": "flash into the reveal cards (\"เฉลย\")", "sfx": "impact/kenney-impact-impactsoft-heavy-000.ogg", "gain": -16},
-    {"t": 7.08, "type": "check", "what": "first tick stamps on the cards (\"ได้หมด\")", "sfx": "ding/kenney-interface-confirmation-001.ogg", "gain": -15},
-    {"t": 7.38, "type": "check", "what": "third tick, all three cards lit", "sfx": "ding/kenney-interface-confirmation-002.ogg", "gain": -15},
-    {"t": 11.68, "type": "check", "what": "\"ไม่อันตราย ✓\" pill after the appendix fades out", "sfx": "ding/fs-634690-lil-pip.ogg", "gain": -16},
-    {"t": 17.92, "type": "warn", "what": "red warning triangle on \"แต่ม้าม\" (twist)", "sfx": "impact/fs745291.ogg", "gain": -14},
-    {"t": 24.40, "type": "count", "what": "counter shows 0 (\"ศูนย์\")", "sfx": "pop/kenney-interface-pluck-001.ogg", "gain": -15},
-    {"t": 24.74, "type": "count", "what": "counter lands on 3 (\"สาม\")", "sfx": "pop/kenney-interface-pluck-002.ogg", "gain": -14}
-  ]
+ "note": "organs-spare SFX: only on-screen events (brief 2026-12-09: 5-8 cues, no anime wow, no whoosh per cut). sfx = path under .claude/skills/sound-effects/sfx/ (CC0, manifest.json has the credits). t = seconds in the clip, gain = dB on the -3 dBFS-peak file before the master gain. r2: times moved to the re-recorded voice (shots-th.json r2).",
+ "cues": [
+  {
+   "t": 6.48,
+   "type": "reveal",
+   "what": "flash into the reveal cards (\"เฉลย\")",
+   "sfx": "impact/kenney-impact-impactsoft-heavy-000.ogg",
+   "gain": -16
+  },
+  {
+   "t": 7.0,
+   "type": "check",
+   "what": "first tick stamps on the cards (\"ได้หมด\")",
+   "sfx": "ding/kenney-interface-confirmation-001.ogg",
+   "gain": -15
+  },
+  {
+   "t": 7.2,
+   "type": "check",
+   "what": "third tick, all three cards lit",
+   "sfx": "ding/kenney-interface-confirmation-002.ogg",
+   "gain": -15
+  },
+  {
+   "t": 11.58,
+   "type": "check",
+   "what": "\"ไม่อันตราย ✓\" pill after the appendix fades out",
+   "sfx": "ding/fs-634690-lil-pip.ogg",
+   "gain": -16
+  },
+  {
+   "t": 17.58,
+   "type": "warn",
+   "what": "red warning triangle on \"แต่ม้าม\" (twist)",
+   "sfx": "impact/fs745291.ogg",
+   "gain": -14
+  },
+  {
+   "t": 24.22,
+   "type": "count",
+   "what": "counter shows 0 (\"ศูนย์\")",
+   "sfx": "pop/kenney-interface-pluck-001.ogg",
+   "gain": -15
+  },
+  {
+   "t": 24.56,
+   "type": "count",
+   "what": "counter lands on 3 (\"สาม\")",
+   "sfx": "pop/kenney-interface-pluck-002.ogg",
+   "gain": -14
+  }
+ ]
 }

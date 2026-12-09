@@ -1,106 +1,15 @@
-[
- {
-  "file": "assets/footage/px/1463369.jpg",
-  "title": "ภาพวาดกายวิภาคช่องท้อง: ตับ ถุงน้ำดี ลำไส้ใหญ่ ไส้ติ่ง (มีเครื่องหมายแดงที่ไส้ติ่ง)",
-  "creator": "Elionas2 (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/illustrations/offal-marking-medical-colon-liver-1463369/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/2931058.png",
-  "title": "ภาพลายเส้นซี่โครง",
-  "creator": "b0red (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/vectors/ribs-front-rib-cage-ribs-rib-2931058/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/3332302.jpg",
-  "title": "ภาพวาดตับ + ถุงน้ำดี (เขียว ใต้ตับ)",
-  "creator": "LillyCantabile (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/illustrations/liver-organ-anatomy-brown-3332302/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/40607.jpg",
-  "title": "ภาพลายเส้นลำไส้ใหญ่ ระบุ Appendix/Cecum",
-  "creator": "Clker-Free-Vector-Images (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/vectors/digestive-organs-stomach-colon-40607/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/41529.jpg",
-  "title": "แผนภาพระบบย่อยอาหาร (สำรอง)",
-  "creator": "Clker-Free-Vector-Images (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/vectors/digestive-system-human-digestion-41529/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/6694036.png",
-  "title": "ภาพวาดตับ + ถุงน้ำดี (เขียว)",
-  "creator": "Eksavang (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/illustrations/liver-anatomy-body-part-medical-6694036/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/7118470.jpg",
-  "title": "ภาพวาดเม็ดเลือดขาว neutrophil",
-  "creator": "envandrare (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/illustrations/neutrophil-leukocyte-7118470/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/7249273.jpg",
-  "title": "ภาพถ่ายคนกินข้าวด้วยตะเกียบ",
-  "creator": "joannawielgosz (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/photos/chicken-asian-cuisine-food-7249273/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/9333958.jpg",
-  "title": "ภาพวาดม้ามพร้อมหลอดเลือด",
-  "creator": "envandrare (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/illustrations/spleen-organ-anatomy-body-human-9333958/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/v119967.mp4",
-  "title": "แอนิเมชันร่างกายโปร่งทั้งตัว อวัยวะภายใน",
-  "creator": "olenchic (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/videos/id-119967/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/v21617.mp4",
-  "title": "แอนิเมชันเม็ดเลือดแดงในหลอดเลือด",
-  "creator": "allinonemovie (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/videos/id-21617/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/v72551.mp4",
-  "title": "วิดีโอจริง ฉีดวัคซีนที่ต้นแขน (เวียดนาม)",
-  "creator": "tomalauphi (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/videos/id-72551/",
-  "isAiGenerated": false
- },
- {
-  "file": "assets/footage/px/v83237.mp4",
-  "title": "แอนิเมชันไวรัสลอยในเลือด",
-  "creator": "MilanWulf (Pixabay)",
-  "license": "Pixabay Content License",
-  "url": "https://pixabay.com/videos/id-83237/",
-  "isAiGenerated": false
- }
-]
+{
+ "footage/px/1463369.jpg": "- 1463369.jpg: ภาพวาดกายวิภาคช่องท้อง: ตับ ถุงน้ำดี ลำไส้ใหญ่ ไส้ติ่ง (มีเครื่องหมายแดงที่ไส้ติ่ง) — Elionas2 (Pixabay) — Pixabay Content License https://pixabay.com/illustrations/offal-marking-medical-colon-liver-1463369/ (AI: ไม่)",
+ "footage/px/2931058.png": "- 2931058.png: ภาพลายเส้นซี่โครง — b0red (Pixabay) — Pixabay Content License https://pixabay.com/vectors/ribs-front-rib-cage-ribs-rib-2931058/ (AI: ไม่)",
+ "footage/px/3332302.jpg": "- 3332302.jpg: ภาพวาดตับ + ถุงน้ำดี (เขียว ใต้ตับ) — LillyCantabile (Pixabay) — Pixabay Content License https://pixabay.com/illustrations/liver-organ-anatomy-brown-3332302/ (AI: ไม่)",
+ "footage/px/40607.jpg": "- 40607.jpg: ภาพลายเส้นลำไส้ใหญ่ ระบุ Appendix/Cecum — Clker-Free-Vector-Images (Pixabay) — Pixabay Content License https://pixabay.com/vectors/digestive-organs-stomach-colon-40607/ (AI: ไม่)",
+ "footage/px/41529.jpg": "- 41529.jpg: แผนภาพระบบย่อยอาหาร (สำรอง) — Clker-Free-Vector-Images (Pixabay) — Pixabay Content License https://pixabay.com/vectors/digestive-system-human-digestion-41529/ (AI: ไม่)",
+ "footage/px/6694036.png": "- 6694036.png: ภาพวาดตับ + ถุงน้ำดี (เขียว) — Eksavang (Pixabay) — Pixabay Content License https://pixabay.com/illustrations/liver-anatomy-body-part-medical-6694036/ (AI: ไม่)",
+ "footage/px/7118470.jpg": "- 7118470.jpg: ภาพวาดเม็ดเลือดขาว neutrophil — envandrare (Pixabay) — Pixabay Content License https://pixabay.com/illustrations/neutrophil-leukocyte-7118470/ (AI: ไม่)",
+ "footage/px/7249273.jpg": "- 7249273.jpg: ภาพถ่ายคนกินข้าวด้วยตะเกียบ — joannawielgosz (Pixabay) — Pixabay Content License https://pixabay.com/photos/chicken-asian-cuisine-food-7249273/ (AI: ไม่)",
+ "footage/px/9333958.jpg": "- 9333958.jpg: ภาพวาดม้ามพร้อมหลอดเลือด — envandrare (Pixabay) — Pixabay Content License https://pixabay.com/illustrations/spleen-organ-anatomy-body-human-9333958/ (AI: ไม่)",
+ "footage/px/v119967.mp4": "- v119967.mp4: แอนิเมชันร่างกายโปร่งทั้งตัว อวัยวะภายใน — olenchic (Pixabay) — Pixabay Content License https://pixabay.com/videos/id-119967/ (AI: ไม่)",
+ "footage/px/v21617.mp4": "- v21617.mp4: แอนิเมชันเม็ดเลือดแดงในหลอดเลือด — allinonemovie (Pixabay) — Pixabay Content License https://pixabay.com/videos/id-21617/ (AI: ไม่)",
+ "footage/px/v72551.mp4": "- v72551.mp4: วิดีโอจริง ฉีดวัคซีนที่ต้นแขน (เวียดนาม) — tomalauphi (Pixabay) — Pixabay Content License https://pixabay.com/videos/id-72551/ (AI: ไม่)",
+ "footage/px/v83237.mp4": "- v83237.mp4: แอนิเมชันไวรัสลอยในเลือด — MilanWulf (Pixabay) — Pixabay Content License https://pixabay.com/videos/id-83237/ (AI: ไม่)"
+}
