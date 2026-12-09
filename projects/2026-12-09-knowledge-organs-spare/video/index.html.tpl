@@ -79,7 +79,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="title">
 %%TITLE%%
 </div>
-<div id="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>ลองทำตาม #1</span></div>
 <div id="caps">
 %%CAPS%%
 </div>
@@ -87,7 +86,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 %%MUSIC%%
 </div>
 
-<script src="episode/hand.js"></script>
+<script src="episode/plates.js"></script>
 <script src="episode/episode.js"></script>
 <script>
 /* Brainrot v3: closed-form motion, everything a function of t (seek-safe). Look (palette/font/caption/opening/
@@ -104,7 +103,9 @@ const FASTB={hook:1,twist:1};
 const XF=0.12;
 // entry of shot s (the look's transition; fast beats always get it, hold beats get a soft 0.1 s match)
 // the look's transition: inside hook/twist and wherever the beat changes; other cuts inside one beat = soft match
-const kind=(s,prev)=>(s.beat==='loop')?'match':(FASTB[s.beat]||s.beat!==prev.beat)?TR:'match';
+// organs-spare (brief 2026-12-09): hard cuts everywhere; transitions only at the two section seams:
+// "เฉลย" (reveal) = flash, "แต่ม้าม" (twist) = the look's transition (slide)
+const kind=(s,prev)=>s.id==='reveal'?'flash':s.id==='twist'?TR:'cut';
 SC.forEach((s,i)=>{s.next=SC[i+1]; s.el=$('sh-'+s.id); s.kb=$('kb-'+s.id); s.el.style.zIndex=String(i+1); s.k=i?kind(s,SC[i-1]):'none';});
 function sceneState(s,t){
   if(t<s.a) return null;
@@ -123,18 +124,15 @@ function scenes(t){
     if(!r){s.el.style.opacity='0';return;}
     s.el.style.opacity=r.o.toFixed(4); s.el.style.transform=`translate(${f2(r.tx)}px,${f2(r.ty)}px) scale(${r.sc.toFixed(4)})`;
     const uu=clamp((t-s.a)/Math.max(0.3,s.b-s.a));
+    // the hook is the ONE camera move of the clip (push-in 1.00 -> 1.06); every other shot holds its framing
     if(s.beat==='hook'&&s.still){ s.kb.style.transform=`scale(${lerp(1.0,1.06,uu).toFixed(5)})`; return; }
-    if(s.beat==='loop'){ s.kb.style.transform=`scale(${lerp(1.06,1.0,uu).toFixed(5)})`; return; } // ends on the frame-0 scale
-    if(FASTB[s.beat]){ const k=lerp(1.04,1.12,eio(uu)), rr=lerp(0.8,-0.8,uu), dx=12*Math.sin(t*1.9+s.a), dy=9*Math.cos(t*1.4+s.a);
-      s.kb.style.transform=`translate(${f2(dx)}px,${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`; }
-    else { const k=lerp(1.0,1.08,eio(uu)), dy=-18*uu, rr=lerp(-0.5,0.5,uu);  // hold: 8 % push + 1 deg drift, no cut
-      s.kb.style.transform=`translateY(${f2(dy)}px) rotate(${rr.toFixed(3)}deg) scale(${k.toFixed(5)})`; }
+    s.kb.style.transform='none';   // loop ends on the frame-0 picture at scale 1.0
   });
   $('flash').style.opacity=f2(clamp(fl));
 }
 // hook title: full from frame 0 (no fade-in), breathes, leaves at the end of the hook, springs back for the loop seam
 function title(t){
-  const he=D.hookEnd, back=DUR-0.3;
+  const he=SC.length>1?SC[1].a:D.hookEnd, back=DUR-0.3;   // organs-spare: title leaves at the first cut (alive = body shot)
   let v=1; if(t>=he&&t<back) v=1-clamp((t-he)/0.12); if(t>=back) v=S(t-back,22,0.7);
   const br=1+0.02*(1-Math.cos(t*Math.PI*2/1.6));
   $('title').style.opacity=f2(clamp(v)); $('tshade').style.opacity=f2(clamp(v));

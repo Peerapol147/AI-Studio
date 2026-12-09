@@ -1,9 +1,9 @@
-/* Palmaris test ("ลองทำตาม #1") v3 edit: episode graphics for the brainrot-v3 template, 21 shots.
-   Everything is a pure function of t (seek-safe). Colours come only from the look's CSS variables.
-   Every shot is footage (3D hands keyed onto the palette's warm gradient, x-ray, surgery, mug, baseball photos);
-   each gets an overlay layer inside its own push layer (#kb-<id>). A shot "camera" (fr) moves the <video>/<img>
-   and its overlay together, so overlay coordinates are plate pixels (1080x1920) and stay on the picture.
-   Word times: assets/audio/words.json; shot starts/ends: assets/audio/shots-th.json. */
+/* organs-spare ("อวัยวะไหนตัดทิ้งได้ แล้วยังอยู่ได้", sequel of palmaris): episode graphics for the brainrot-v3 template.
+   Everything is a pure function of t (seek-safe). Colours come only from the look's CSS variables (episode.css).
+   Every shot is a real Pixabay picture (plates from prep_assets.py); overlays are written in SOURCE pixels of the
+   footage file and mapped onto the plate with window.PLATES (episode/plates.js), so rings sit on the organ.
+   No camera moves here: the hook push-in (template) is the only zoom of the clip; overlays only pop / pulse / draw.
+   Word times: assets/audio/words.json; shot starts: assets/audio/shots-th.json. */
 (function(){
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
@@ -11,296 +11,237 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
 const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)}, eio=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
 const S=(tau,w,z)=>{if(tau<=0)return 0; if(z<1){const wd=w*Math.sqrt(1-z*z);
   return 1-Math.exp(-z*w*tau)*(Math.cos(wd*tau)+z*w/wd*Math.sin(wd*tau));} return 1-Math.exp(-w*tau)*(1+w*tau);};
-const sp=(t,at,w=16,z=0.62)=>S(t-at,w,z);          // spring 0 -> 1 starting at word time `at`
-const bump=(t,at,k=6)=>t>=at?Math.exp(-(t-at)*k):0;  // 1 at the word, decays
-const P=(x,y)=>({x,y}), lp=(a,b,u)=>P(lerp(a.x,b.x,u),lerp(a.y,b.y,u));
+const sp=(t,at,w=16,z=0.62)=>S(t-at,w,z);
+const bump=(t,at,k=6)=>t>=at?Math.exp(-(t-at)*k):0;
 const f1=v=>v.toFixed(1), f3=v=>v.toFixed(3);
+const PL=window.PLATES||{};
+const pt=(id,x,y)=>{const m=PL[id]; return {x:m.ox+m.s*x,y:m.oy+m.s*y};};   // source pixel -> plate pixel
+const sc=id=>PL[id].s;
 function el(parent,tag,attrs,style){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);
   if(style)e.setAttribute('style',style); parent.appendChild(e); return e;}
 function div(parent,cls,html,style){const e=document.createElement('div'); e.className=cls; e.innerHTML=html; if(style)e.setAttribute('style',style); parent.appendChild(e); return e;}
 const INK='stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round';
 const ACC='stroke:var(--accent);fill:none;stroke-linecap:round;stroke-linejoin:round';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
-/* shot frame: overlay layer + camera. cam(fx,fy,X,Y,s,r): plate point (fx,fy) lands on screen (X,Y), scale s, rotate r deg */
-function fr(id){const kb=$('kb-'+id); if(!kb) return null; const media=kb.querySelector('video,img');
-  const s=div(kb,'ov','',''); if(UPIDS[id]) div(s,'topfade','',''); const svg=el(s,'svg',{class:'gsvg',viewBox:'0 0 1080 1920',width:1080,height:1920});
-  if(media) media.style.transformOrigin='0 0'; s.style.transformOrigin='0 0';
-  return {s,svg,media,cam(fx,fy,X,Y,sc,r=0){const tf=`translate(${f1(X)}px,${f1(Y)}px) rotate(${(r||0).toFixed(2)}deg) scale(${f3(sc)}) translate(${f1(-fx)}px,${f1(-fy)}px)`;
-    if(media) media.style.transform=tf; s.style.transform=tf;}};}
-function label(parent,txt,cls,x,y,size){return div(parent,'lab '+cls,txt,`left:${x}px;top:${y}px;font-size:${size||52}px`);}
-// label springs in at `at` (scale counter-acts the shot camera scale `k` so text keeps its size)
-const popIn=(e,t,at,k=1,out=99,rot=0)=>{const a=sp(t,at,20,0.55), o=1-clamp((t-out)/0.15); e.style.opacity=f3(clamp(a*3)*o);
-  e.style.transform=`translate(-50%,-50%) rotate(${rot}deg) scale(${f3((0.6+0.4*a)/k)})`;};
-function ringEl(svg,r,w=13){const g=el(svg,'g',{}); const a=el(g,'circle',{r,pathLength:1},INK+`;stroke-width:${w*2};stroke-dasharray:1 1`), b=el(g,'circle',{r,pathLength:1},ACC+`;stroke-width:${w};stroke-dasharray:1 1`);
-  return {g,set(x,y,u,s=1){g.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) scale(${f3(s)})`); g.style.opacity=u>0.001?'1':'0'; [a,b].forEach(c=>c.style.strokeDashoffset=f3(1-clamp(u)));}};}
-function ovalEl(svg,rx,ry,w=13){const g=el(svg,'g',{}); const d=`M0,${-ry} A${rx},${ry} 0 1 1 0,${ry} A${rx},${ry} 0 1 1 0,${-ry}`;
-  const a=el(g,'path',{d,pathLength:1},INK+`;stroke-width:${w*2};stroke-dasharray:1 1`), b=el(g,'path',{d,pathLength:1},ACC+`;stroke-width:${w};stroke-dasharray:1 1`);
-  return {g,set(x,y,u,s=1){g.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) scale(${f3(s)})`); g.style.opacity=u>0.001?'1':'0'; [a,b].forEach(c=>c.style.strokeDashoffset=f3(1-clamp(u)));}};}
-function lineEl(svg,d,w=18,col='var(--accent)'){const g=el(svg,'g',{}); const i=el(g,'path',{d,pathLength:1},INK+`;stroke-width:${w+16};stroke-dasharray:1 1`), a=el(g,'path',{d,pathLength:1},`stroke:${col};fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:${w};stroke-dasharray:1 1`);
-  return {g,i,a,set(u,o=1){[i,a].forEach(e=>e.style.strokeDashoffset=f3(1-clamp(u))); g.style.opacity=f3(u>0.001?o:0);},d(dd){i.setAttribute('d',dd);a.setAttribute('d',dd);}};}
-// glowing tendon: soft wide glow + ink border + accent core, drawn from one end (u) and shimmering (sh)
-function tendon(svg,d,w=20){const glow=el(svg,'path',{d},ACC+`;stroke-width:${w*3.6};opacity:0`); const L=lineEl(svg,d,w);
-  const shine=el(svg,'path',{d,pathLength:1},`stroke:#fff;fill:none;stroke-linecap:round;stroke-width:${w*0.45};stroke-dasharray:.12 1;opacity:0`);
-  return {set(u,t,glo=1){L.set(u); glow.style.opacity=f3(0.28*clamp(u*3)*glo); shine.style.opacity=f3(u>=1?0.85:0); shine.style.strokeDashoffset=f3(1.1-((t*0.9)%1.25));},L};}
-// "อะไหล่" spare-part tag: card with a punched hole, hangs from a string tied at (ax, ay)
-function tagEl(parent,svg,txt,size){const str=el(svg,'path',{},INK+';stroke-width:8;opacity:0'); const str2=el(svg,'path',{},'stroke:var(--accent2);fill:none;stroke-width:3.5;opacity:0');
-  const tg=div(parent,'tag',`<i></i><span>${txt}</span>`,`font-size:${size||84}px`);
-  return {set(ax,ay,len,ang,u,k=1){const r=ang*Math.PI/180, hx=ax+Math.sin(r)*len, hy=ay+Math.cos(r)*len;
-      tg.style.opacity=f3(clamp(u*4)); tg.style.left=f1(hx)+'px'; tg.style.top=f1(hy)+'px';
-      tg.style.transform=`translate(-50%,-12%) rotate(${(-ang).toFixed(2)}deg) scale(${f3((0.5+0.5*clamp(u))/k)})`;
-      const d=`M${f1(ax)},${f1(ay)} L${f1(hx)},${f1(hy)}`; [str,str2].forEach(e=>{e.setAttribute('d',d); e.style.opacity=f3(clamp(u*4));});}};}
+/* overlay layer inside the shot's push layer (#kb-<id>): moves with the plate */
+function fr(id){const kb=$('kb-'+id); if(!kb) return null; const s=div(kb,'ov','','');
+  const svg=el(s,'svg',{class:'gsvg',viewBox:'0 0 1080 1920',width:1080,height:1920});
+  const defs=el(svg,'defs',{}); const g=el(defs,'radialGradient',{id:'gl-'+id});
+  el(g,'stop',{offset:'0'},'stop-color:var(--accent);stop-opacity:.85'); el(g,'stop',{offset:'.55'},'stop-color:var(--accent);stop-opacity:.35');
+  el(g,'stop',{offset:'1'},'stop-color:var(--accent);stop-opacity:0');
+  return {s,svg,kb,glowId:'gl-'+id};}
+function label(parent,txt,cls,x,y,size){return div(parent,'lab '+cls,txt,`left:${x}px;top:${y}px;font-size:${size||64}px`);}
+const popIn=(e,t,at,out=99,rot=0)=>{const a=sp(t,at,20,0.55), o=1-clamp((t-out)/0.12); e.style.opacity=f3(clamp(a*3)*o);
+  e.style.transform=`translate(-50%,-50%) rotate(${rot}deg) scale(${f3(0.6+0.4*a)})`;};
+function ovalEl(svg,rx,ry,w=13,col='var(--accent)'){const g=el(svg,'g',{}); const d=`M0,${-ry} A${rx},${ry} 0 1 1 0,${ry} A${rx},${ry} 0 1 1 0,${-ry}`;
+  const a=el(g,'path',{d,pathLength:1},INK+`;stroke-width:${w*2};stroke-dasharray:1 1`), b=el(g,'path',{d,pathLength:1},`stroke:${col};fill:none;stroke-linecap:round;stroke-width:${w};stroke-dasharray:1 1`);
+  return {g,a,b,set(x,y,u,s=1,rot=0){g.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${f3(s)})`); g.style.opacity=u>0.001?'1':'0'; [a,b].forEach(c=>c.style.strokeDashoffset=f3(1-clamp(u)));}};}
+function lineEl(svg,d,w=16,col='var(--accent)'){const g=el(svg,'g',{}); const i=el(g,'path',{d,pathLength:1},INK+`;stroke-width:${w+14};stroke-dasharray:1 1`), a=el(g,'path',{d,pathLength:1},`stroke:${col};fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:${w};stroke-dasharray:1 1`);
+  return {g,set(u,o=1){[i,a].forEach(e=>e.style.strokeDashoffset=f3(1-clamp(u))); g.style.opacity=f3(u>0.001?o:0);},d(dd){i.setAttribute('d',dd);a.setAttribute('d',dd);}};}
+function glowEl(k,r){const c=el(k.svg,'circle',{r,cx:0,cy:0,fill:`url(#${k.glowId})`},'mix-blend-mode:screen;opacity:0'); return {set(x,y,o,s=1){c.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) scale(${f3(s)})`); c.style.opacity=f3(o);}};}
+// arrow from a to b (quadratic, bend = sideways offset of the control point) drawn by u
+function arrowEl(svg,w=12){const L=lineEl(svg,'M0,0',w), H=lineEl(svg,'M0,0',w);
+  return {set(a,b,u,bend=0){const mx=(a.x+b.x)/2, my=(a.y+b.y)/2, dx=b.x-a.x, dy=b.y-a.y, n=Math.hypot(dx,dy)||1;
+    const cx=mx-dy/n*bend, cy=my+dx/n*bend; L.d(`M${f1(a.x)},${f1(a.y)} Q${f1(cx)},${f1(cy)} ${f1(b.x)},${f1(b.y)}`); L.set(u);
+    const tx=b.x-cx, ty=b.y-cy, tn=Math.hypot(tx,ty)||1, ux=tx/tn, uy=ty/tn, hl=34;
+    H.d(`M${f1(b.x-ux*hl-uy*hl*0.7)},${f1(b.y-uy*hl+ux*hl*0.7)} L${f1(b.x)},${f1(b.y)} L${f1(b.x-ux*hl+uy*hl*0.7)},${f1(b.y-uy*hl-ux*hl*0.7)}`); H.set(u>=0.98?1:0);}};}
+function cutImg(k,src,w,z){const d=div(k.s,'cut',`<img src="${src}" style="width:${w}px"/>`,''); if(z) d.style.zIndex=z; return d;}
+const place=(e,x,y,s,r=0,o=1)=>{e.style.left=f1(x)+'px'; e.style.top=f1(y)+'px'; e.style.opacity=f3(o);
+  e.style.transform=`translate(-50%,-50%) rotate(${f1(r)}deg) scale(${f3(s)})`;};
+// warning triangle (brief: twist = red triangle-alert), drawn: fill --warn, ink border, ink "!"
+function warnEl(svg){const g=el(svg,'g',{});
+  el(g,'path',{d:'M0,-118 L132,104 L-132,104 Z'},'fill:var(--warn);stroke:var(--ink);stroke-width:20;stroke-linejoin:round');
+  el(g,'path',{d:'M0,-40 L0,30'},'stroke:var(--text);stroke-width:26;stroke-linecap:round');
+  el(g,'circle',{cx:0,cy:70,r:15},'fill:var(--text)');
+  return {set(x,y,s,o=1,r=0){g.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) scale(${f3(s)})`); g.style.opacity=f3(o);}};}
+// small germ: spiky disc
+function germEl(svg,r=34){const g=el(svg,'g',{}); let d='';
+  for(let i=0;i<8;i++){const a=i*Math.PI/4; d+=`M${f1(Math.cos(a)*r*0.8)},${f1(Math.sin(a)*r*0.8)} L${f1(Math.cos(a)*r*1.35)},${f1(Math.sin(a)*r*1.35)} `;}
+  el(g,'path',{d},'stroke:var(--ink);stroke-width:14;stroke-linecap:round'); el(g,'path',{d},'stroke:var(--warn);stroke-width:7;stroke-linecap:round');
+  el(g,'circle',{r},'fill:var(--warn);stroke:var(--ink);stroke-width:8');
+  return {set(x,y,s,o){g.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) scale(${f3(s)})`); g.style.opacity=f3(o);}};}
 
 const UP=[];
-/* ---------- coordinates on the plates (1080x1920 px, measured on the plate frames) ---------- */
-// palm-v.mp4 (32187 upright, thumb on the left): wrist below the palm heel, fades out at Y ~1460
-const PALM={thumb:P(108,486),pinky:P(918,702),wrist:P(500,1340),tTop:P(496,1160),tBot:P(506,1470)};
-const TEND=`M${PALM.tTop.x},${PALM.tTop.y} C${PALM.tTop.x+4},${PALM.tTop.y+110} ${PALM.tBot.x-4},${PALM.tBot.y-110} ${PALM.tBot.x},${PALM.tBot.y}`;
-// up-v.mp4 (32185 upright, thumb on the right)
-const UPH={wrist:P(540,1340),tTop:P(540,1150),tBot:P(545,1470)};
-// 32185 fingertips key badly (ragged): shots on up-v fade the plate top (Y < ~420) into the backdrop
-const UPIDS={ask:1,none:1};
-const UTEND=`M${UPH.tTop.x},${UPH.tTop.y} C${UPH.tTop.x+2},${UPH.tTop.y+110} ${UPH.tBot.x-2},${UPH.tBot.y-110} ${UPH.tBot.x},${UPH.tBot.y}`;
+let DUR=25.8;
 
+/* ---------- hook 0-1.58 + loop 25.08-end: abdomen picture (1463369), the three organs glow; spleen is not in this
+   picture -> small spleen cutout (9333958) under the ribs on the person's LEFT = right of the screen.
+   loop runs the same function on tt = t - DUR so the last frame = frame 0 (pulses are 1 - cos, zero at tt = 0). */
+const HK={app:[465,925], gb:[497,445], spl:[915,372]};
+function hookOv(id,phase){const k=fr(id); if(!k) return;
+  const P=n=>pt('hook',HK[n][0],HK[n][1]);
+  const sp1=cutImg(k,'assets/spleen-cut.png',150,1);
+  const G={app:glowEl(k,120),gb:glowEl(k,120),spl:glowEl(k,140)};
+  const R={app:ovalEl(k.svg,62,82,11),gb:ovalEl(k.svg,74,66,11),spl:ovalEl(k.svg,98,92,11)};
+  UP.push(t=>{const tt=phase(t), c=n=>1-Math.cos((tt+n*0.53)*Math.PI*2/1.6);
+    const a=P('app'), g=P('gb'), s=P('spl');
+    place(sp1,s.x,s.y+6,1,-24);
+    G.app.set(a.x,a.y,0.55+0.2*c(0)/2,1+0.04*c(0)); G.gb.set(g.x,g.y,0.55+0.2*c(1)/2,1+0.04*c(1)); G.spl.set(s.x,s.y,0.5+0.2*c(2)/2,1+0.04*c(2));
+    R.app.set(a.x,a.y-8,1,1+0.03*c(0),18); R.gb.set(g.x,g.y,1,1+0.03*c(1)); R.spl.set(s.x,s.y+4,1,1+0.03*c(2),-20);});}
 
+/* ---------- guess / which / reveal / score: the three real organs as cards (appendix 40607, spleen 9333958,
+   liver + gallbladder 6694036) */
+const CARDS=[['assets/app-cut.jpg','ไส้ติ่ง'],['assets/spleen-cut.png','ม้าม'],['assets/liver-cut.png','ถุงน้ำดี']];
+const CX=[222,540,858];
+function cardRow(id){const slot=$('g-'+id); if(!slot) return null; div(slot,'gbg','',''); const row=div(slot,'row','','');
+  const cs=CARDS.map(([src,nm],i)=>{const c=div(row,'card',`<img src="${src}" alt=""/><div class="nm">${nm}</div><div class="q">?</div><div class="ok">${CHECK}</div>`,`left:${CX[i]}px`);
+    return {c,q:c.querySelector('.q'),ok:c.querySelector('.ok')};});
+  const head=div(row,'head','','');
+  return {slot,row,cs,head};}
+const cardT=(c,o,s,r=0,y=0)=>{c.style.opacity=f3(o); c.style.transform=`translateY(${f1(y)}px) rotate(${f1(r)}deg) scale(${f3(s)})`;};
+const headT=(h,t,at)=>{const a=sp(t,at,18,0.6); h.style.opacity=f3(clamp(a*3)); h.style.transform=`scale(${f3(0.7+0.3*a)})`;};
 
-/* ---------- pinch / tip / flex / count / count2 / count1 (1.78-8.86): one jointed hand rig (episode/hand.js) ----------
-   The pose is ONE function of global t shared by the six shots, so a cut never changes the hand, only the camera.
-   "ประกบ" 2.80 thumb sweeps across the palm + pinky curls in; pads meet at 3.92 ("นิ้วก้อย" 3.84-4.10) with a spring
-   press + accent pulse; "แล้วงอ" 4.32 wrist flexes toward the body, "นิดนึง" 4.96 a little more; the palmaris ridge
-   rises in steps (4.45 / 4.96 / สาม 5.92 / สอง 6.96 / หนึ่ง 7.92); the held pose breathes + trembles. */
-const TOUCH=3.92;
-function handPose(t){
-  const o=eio((t-2.80)/(TOUCH-2.80)), op=eio((t-2.90)/(TOUCH-2.90));
-  const dt=t-TOUCH, press=dt>0?9*Math.exp(-dt*6)*Math.sin(dt*19):0;
-  const env=clamp((t-1.9)/0.2)*(1-clamp((t-2.7)/0.2)), wig=[0,1,2,3].map(i=>3.2*env*Math.sin(t*10+i*1.4));
-  const br=t>5.4?Math.sin((t-5.4)*Math.PI*2/1.5):0, trem=t>4.9?0.35*Math.sin(t*23.1)+0.25*Math.sin(t*31.7+1):0;
-  const flex=34*eio((t-4.32)/0.6)+7*sp(t,4.96,12,0.5)+1.6*br+trem;
-  const tendon=0.45*eo((t-4.45)/0.5)+0.16*sp(t,4.96,12,0.6)+0.13*sp(t,5.92,14,0.5)+0.13*sp(t,6.96,14,0.5)+0.13*sp(t,7.92,14,0.5);
-  return {o,op,press,wig,spread:0.25*env,flex,tendon,pulse:dt>0?Math.exp(-dt*3.2):0,ring:dt>0?S(dt,13,0.42):0,br,trem};}
-// camera per shot: wrist lands on screen (X,Y), scale S, view yaw / pitch / roll (deg)
-const CAMS={
-  pinch:t=>{const u=sp(t,1.80,9,0.78); return {X:540,Y:lerp(2050,1290,u),S:1.06,yaw:lerp(-14,4,u),pitch:0,roll:lerp(-8,0,u)};},
-  tip:t=>{const u=eio((t-2.72)/1.5); return {X:lerp(540,470,u),Y:lerp(1290,1420,u),S:lerp(1.06,1.34,u),yaw:lerp(4,-6,u),pitch:lerp(0,-6,u),roll:0};},
-  flex:t=>{const u=eio((t-4.3)/1.3); return {X:lerp(470,530,u),Y:lerp(1420,900,u),S:lerp(1.34,1.08,u),yaw:lerp(-6,-12,u),pitch:lerp(-6,8,u),roll:lerp(0,-3,u)};},
-  count:t=>{const u=eio((t-5.84)/1.04); return {X:450,Y:lerp(800,770,u),S:lerp(0.98,1.04,u),yaw:lerp(10,4,u),pitch:6,roll:lerp(4,2,u)};},
-  count2:t=>{const u=eio((t-6.88)/0.96); return {X:lerp(600,620,u),Y:720,S:lerp(1.32,1.42,u),yaw:lerp(-20,-16,u),pitch:4,roll:lerp(9,7,u)};},
-  count1:t=>{const u=eio((t-7.84)/1.02); return {X:560,Y:lerp(470,440,u),S:lerp(2.0,2.15,u),yaw:lerp(-14,-10,u),pitch:12,roll:2};},
-};
-const RIGIDS=Object.keys(CAMS);
-RIGIDS.forEach(id=>{const k=fr(id); if(!k||k.media) return; const kb=$('kb-'+id);
-  kb.insertBefore(div(kb,'rigbg','',''),kb.firstChild);
-  const R=window.HandRig(k.svg), labs={};
-  if(id==='pinch') labs.go=label(k.s,'ลองเลย!','acc',540,470,78);
-  if(id==='tip'){labs.th=label(k.s,'นิ้วโป้ง','acc',0,0,56); labs.pk=label(k.s,'นิ้วก้อย','acc',0,0,56);}
-  if(id==='flex') labs.fl=label(k.s,'งอเข้าหาตัว','acc',540,470,64);
-  UP.push(t=>{kb.style.transform='none';                      // the rig owns the camera (no template push = no jump at cuts)
-    const P=handPose(t), C=CAMS[id](t); C.Y+=6*P.br+1.5*P.trem; const r=R.draw({...P,...C});
-    if(labs.go){popIn(labs.go,t,1.86,1,99,-4); if(t>2.1) labs.go.style.transform+=` translateY(${f1(8*Math.sin((t-2.1)*9))}px)`;}
-    if(labs.th){labs.th.style.left=f1(r.thumbTip.x-150)+'px'; labs.th.style.top=f1(r.thumbTip.y+120)+'px'; popIn(labs.th,t,3.30);
-      labs.pk.style.left=f1(Math.min(880,r.pinkyTip.x+170))+'px'; labs.pk.style.top=f1(r.pinkyTip.y-130)+'px'; popIn(labs.pk,t,3.70);}
-    if(labs.fl){popIn(labs.fl,t,4.46,1,99,-3);}});});
+(function(){const R=cardRow('guess'); if(!R) return; R.head.innerHTML='ลองทาย<em>เร็วๆ!</em>';
+  UP.push(t=>{headT(R.head,t,2.74);
+    R.cs.forEach((c,i)=>{const a=sp(t,2.80+i*0.1,17,0.55); cardT(c.c,clamp(a*3),0.5+0.5*a,[-4,2,4][i]*(1-a)+[-2,1,2][i],0);
+      c.q.style.transform=`translateY(${f1(-8*Math.abs(Math.sin((t-2.8)*5+i)))}px)`;});});})();
 
-/* ---------- hook 0-1.78 + loop 27.42-28.3: the same jointed hand rig (episode/hand.js) in the finished test pose
-   (thumb pad on pinky pad, wrist flexed, palmaris ridge raised) big in frame, ring on the tendon = frame 0 / cover.
-   loop runs the same function on tt = t - DUR (<= 0) so the last frame = frame 0; all motion is periodic with zero
-   slope at tt = 0 (1 - cos), the one-off ring kick is hook only (tt > 0). Defined after handPose/HandRig below. */
-/* cover v2 (cover = card, after the channel's best covers): the hand sits UPRIGHT (no roll) palm-side in its own light
-   card under the title card, whole hand inside the card, wrist + raised palmaris ridge above the caption band; accent
-   ring on the ridge + "อะไหล่" tag with an arrow (like the knee-crack cover). Captions of the hook/loop move below the card. */
-const HCARD={x:60,y:721,w:960,h:685};
-const HOOKCAM={X:581,Y:1212,S:0.5,yaw:-4,pitch:2,roll:0};
-function hookRig(id,phase){const k=fr(id); if(!k||k.media) return; const kb=$('kb-'+id);
-  kb.insertBefore(div(kb,'rigbg','',''),kb.firstChild);
-  const card=div(k.s,'hcard','',`left:${HCARD.x}px;top:${HCARD.y}px;width:${HCARD.w}px;height:${HCARD.h}px`); k.s.insertBefore(card,k.svg);
-  k.svg.style.clipPath=`inset(${HCARD.y}px ${1080-HCARD.x-HCARD.w}px ${1920-HCARD.y-HCARD.h}px ${HCARD.x}px round 40px)`;
-  const R=window.HandRig(k.svg);
-  // raised palmaris ridge, stronger than the rig's own (cover reads at thumbnail size): soft shadow + bright crest
-  const fd=el(k.svg,'defs',{}), fb=el(fd,'filter',{id:'hkb'+id,x:'-100%',y:'-20%',width:'300%',height:'140%'}); el(fb,'feGaussianBlur',{stdDeviation:5});
-  const rSh=el(k.svg,'path',{},`fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:20;opacity:.32;filter:url(#hkb${id})`),
-    rHi=el(k.svg,'path',{},`fill:none;stroke:#fff6ea;stroke-linecap:round;stroke-width:14;opacity:.9;filter:url(#hkb${id})`);
-  const O=ovalEl(k.svg,56,84,13);
-  const AR=lineEl(k.svg,'M0,0',12), head=lineEl(k.svg,'M0,0',12);
-  const L=label(k.s,'เส้นนี้','acc hk',0,0,36);
-  UP.push(t=>{kb.style.transform='none';
-    const tt=phase(t), c1=1-Math.cos(tt*Math.PI*2/1.6), c2=1-Math.cos(tt*Math.PI*2/3.2);   // 0 at tt = 0
-    const hit=tt>0?bump(tt,0.78,4):0;                       // "อะไหล่สำรอง" 0.74: ring + tag kick once (hook only)
-    const P={o:1,op:1,press:0,wig:[0,0,0,0],spread:0,flex:40+1.5*c1,tendon:1,pulse:0,ring:0};
-    const C={...HOOKCAM,Y:HOOKCAM.Y-3*c1,S:HOOKCAM.S*(1+0.01*c2),roll:0.8*Math.sin(tt*Math.PI*2/3.2)*Math.sin(tt*Math.PI*2/3.2)};
-    const r=R.draw({...P,...C}); const w=r.wrist, d=r.tendon;
-    const ox=lerp(w.x,d.x,0.5), oy=lerp(w.y,d.y,0.5), rx=(u,dx)=>`${f1(lerp(w.x,d.x,u)+dx)},${f1(lerp(w.y,d.y,u))}`;
-    rSh.setAttribute('d',`M${rx(0.05,9)} Q${rx(0.6,13)} ${rx(1.6,9)}`); rHi.setAttribute('d',`M${rx(0.05,-2)} Q${rx(0.6,1)} ${rx(1.6,-2)}`);
-    O.set(ox,oy,1,1); O.g.setAttribute('transform',`translate(${f1(ox)} ${f1(oy)}) scale(${f3(1+0.04*c1+0.16*hit)})`);
-    // small "เส้นนี้" pill right of the ring (<= 1/3 of the title size), short arrow onto the ring's right edge
-    const lx=ox+230, ly=oy-60+3*c1-6*hit; L.style.opacity='1'; L.style.left=f1(lx)+'px'; L.style.top=f1(ly)+'px';
-    L.style.transform=`translate(-50%,-50%) rotate(-4deg) scale(${f3(1+0.08*hit)})`;
-    const ax=lx-80, ay=ly+20, ex=ox+72, ey=oy-4;
-    AR.d(`M${f1(ax)},${f1(ay)} Q${f1(ex+40)},${f1(ay+6)} ${f1(ex)},${f1(ey)}`); AR.set(1);
-    head.d(`M${f1(ex+34)},${f1(ey-24)} L${f1(ex)},${f1(ey)} L${f1(ex+38)},${f1(ey+20)}`); head.set(1);});}
-hookRig('hook',t=>t);
-hookRig('loop',t=>t-window.__DUR);
+(function(){const R=cardRow('which'); if(!R) return; R.head.innerHTML='อันไหน<em>ตัดได้?</em>';
+  UP.push(t=>{headT(R.head,t,5.46);
+    R.cs.forEach((c,i)=>{cardT(c.c,1,1,[-2,1,2][i]+1.5*Math.sin(t*7+i*2),0);
+      const on=Math.floor((t-5.42)/0.15+i)%2===0; c.q.style.opacity=on?'1':'0.25';
+      c.q.style.transform=`scale(${on?1.12:0.95})`;});});})();
 
-/* see 8.86-10.48: push into the wrist, "เส้นนูน" 9.12 the tendon draws, "ข้อมือ" 9.70 the ring draws, label */
-(function(){const k=fr('see'); if(!k) return; const T=tendon(k.svg,TEND,20), R=ovalEl(k.svg,100,220,11);
-  const L=label(k.s,'เส้นนี้!','acc',PALM.wrist.x+170,PALM.wrist.y-250,64);
-  UP.push(t=>{const u=eio((t-8.86)/1.62); k.cam(PALM.wrist.x,PALM.wrist.y-80,540,lerp(1000,900,u),lerp(1.15,1.6,u),lerp(-2,1,u));
-    T.set(eio((t-9.12)/0.4),t); R.set(PALM.wrist.x,PALM.wrist.y-30,eo((t-9.7)/0.35),1+0.04*Math.sin(t*7));
-    popIn(L,t,9.2,lerp(1.15,1.6,u)); if(t>9.4) L.style.transform+=` translateY(${f1(10*Math.sin(t*7))}px)`;});})();
+(function(){const R=cardRow('reveal'); if(!R) return; R.head.innerHTML='เฉลย';
+  const head2=div(R.row,'head','<em>ได้หมด!</em>','');
+  const AT=[7.10,7.24,7.40];
+  UP.push(t=>{headT(R.head,t,6.38); if(t>=7.10) R.head.style.opacity='0'; headT(head2,t,7.10);
+    R.cs.forEach((c,i)=>{const a=sp(t,AT[i],20,0.5); cardT(c.c,1,1+0.06*bump(t,AT[i],7),[-2,1,2][i],0);
+      c.q.style.opacity=t<AT[i]?'1':'0'; c.ok.style.opacity=f3(clamp(a*3)); c.ok.style.transform=`scale(${f3(lerp(1.8,1,clamp(a)))})`;
+      c.c.classList.toggle('lit',t>=AT[i]);});});})();
 
-/* spare 10.48-11.48: extreme close-up on the wrist, tendon lit; "นี่แหละ" 10.56 the "อะไหล่" tag drops on a string
-   tied to the tendon and swings (damped); "อะไหล่" 10.86 it pops + sparkles */
-(function(){const k=fr('spare'); if(!k) return; const T=tendon(k.svg,TEND,20); const G=tagEl(k.s,k.svg,'อะไหล่',92);
-  const sparks=[0,1,2,3,4,5].map(()=>el(k.svg,'path',{d:'M0,-26 L0,26 M-26,0 L26,0'},ACC+';stroke-width:9;opacity:0'));
-  UP.push(t=>{const u=eio((t-10.48)/1.0), K=lerp(1.9,2.1,u); k.cam(PALM.wrist.x,PALM.wrist.y-60,560,560,K,lerp(4,6,u));
-    T.set(1,t,1);
-    const drop=sp(t,10.56,11,0.5), ang=t<10.56?0:28*Math.exp(-(t-10.56)*3.2)*Math.cos((t-10.56)*9);
-    G.set(PALM.wrist.x+6,PALM.wrist.y-40,lerp(40,150,clamp(drop)),ang,drop,K/(1+0.12*bump(t,10.86,5)));
-    sparks.forEach((s,i)=>{const a=i*1.047+0.4, q=clamp((t-10.86)/0.5), r=60+160*eo(q);
-      s.setAttribute('transform',`translate(${f1(PALM.wrist.x+6+Math.cos(a)*r/K*1.4)} ${f1(PALM.wrist.y+60+Math.sin(a)*r/K*1.4)}) scale(${f3((1-q)/K*1.6)}) rotate(${f1(q*90)})`);
-      s.style.opacity=f3(q>0&&q<1?1:0);});});})();
+(function(){const R=cardRow('score'); if(!R) return;
+  const cnt=div(R.row,'cnt','<div class="n">?</div><div class="n">0</div><div class="n">1</div><div class="n">2</div><div class="n">3</div>','');
+  const ns=[...cnt.querySelectorAll('.n')];
+  const NT=[23.36,24.42,24.55,24.66,24.76];        // ? / ศูนย์ 24.42 ... สาม 24.76 (count runs up to 3)
+  UP.push(t=>{const a0=sp(t,23.40,16,0.6); cnt.style.opacity=f3(clamp(a0*3)); cnt.style.transform=`scale(${f3(0.7+0.3*a0)})`;
+    let j=0; NT.forEach((at,i)=>{if(t>=at) j=i;});
+    ns.forEach((n,i)=>{const a=sp(t,NT[i],22,0.5); n.style.opacity=i===j?'1':'0'; n.style.transform=`scale(${f3(i===j?0.6+0.4*a:1)})`;});
+    R.cs.forEach((c,i)=>{const at=NT[i+2]; const a=sp(t,at,20,0.5); cardT(c.c,1,1+0.06*bump(t,at,7),[-2,1,2][i]+1.2*Math.sin(t*5+i),0);
+      c.q.style.opacity=t<at?'1':'0'; c.ok.style.opacity=f3(clamp(a*3)); c.ok.style.transform=`scale(${f3(lerp(1.8,1,clamp(a)))})`;
+      c.c.classList.toggle('lit',t>=at);});});})();
 
-/* muscle 11.48-12.22 (x-ray, upright): scan line sweeps; "เส้นเอ็น" 11.82 the tendon draws from the wrist down the forearm */
-const XR={top:P(624,990),bot:P(606,1300),mus:P(602,1400)};
-const XTEND=`M${XR.top.x},${XR.top.y} C${XR.top.x-4},${XR.top.y+100} ${XR.bot.x+4},${XR.bot.y-100} ${XR.bot.x},${XR.bot.y}`;
-const MUSD=`M${XR.bot.x},${XR.bot.y-20} C${XR.bot.x+52},${XR.bot.y+40} ${XR.bot.x+58},${XR.bot.y+150} ${XR.bot.x-4},${XR.bot.y+235} C${XR.bot.x-64},${XR.bot.y+150} ${XR.bot.x-52},${XR.bot.y+40} ${XR.bot.x},${XR.bot.y-20}Z`;
-function xfade(k){div(k.s,'xfade','','');}
-(function(){const k=fr('muscle'); if(!k) return; xfade(k); const scan=div(k.s,'scan','',''); const T=tendon(k.svg,XTEND,16);
-  const L=label(k.s,'เส้นเอ็น','acc',XR.top.x+190,XR.top.y-170,72);
-  UP.push(t=>{const u=eio((t-11.48)/0.74); k.cam(560,1000,540,960,lerp(1.0,1.06,u));
-    const sc=clamp((t-11.48)/0.5); scan.style.transform=`translateY(${f1(lerp(-120,1500,sc))}px)`; scan.style.opacity=f3(sc>0&&sc<1?1:0);
-    T.set(eio((t-11.82)/0.3),t); popIn(L,t,11.86);});})();
-/* weak 12.22-13.66 (same x-ray, later, punched in on the forearm): muscle belly fills on "ที่ร่างกาย" 12.3, "แทบไม่ต้องพึ่ง"
-   12.78 the use meter drains and the muscle greys out */
-(function(){const k=fr('weak'); if(!k) return; xfade(k); const T=tendon(k.svg,XTEND,16);
-  const mus=el(k.svg,'path',{d:MUSD},'fill:var(--accent);stroke:var(--ink);stroke-width:10;opacity:0');
-  const card=div(k.s,'meter','<div class="mt">ใช้งานน้อยมาก</div><div class="bar"><i></i></div>','');
-  UP.push(t=>{const u=eio((t-12.22)/1.44), K=lerp(1.45,1.6,u); k.cam(XR.bot.x,XR.bot.y-40,520,900,K,lerp(-3,-1,u));
-    T.set(1,t,1-0.6*eio((t-12.9)/0.5)); const m=clamp(sp(t,12.3,13,0.6)), dim=eio((t-12.95)/0.5);
-    mus.style.opacity=f3(m*(1-0.65*dim)); mus.setAttribute('transform',`translate(${XR.bot.x} ${XR.bot.y+110}) scale(${f3(0.5+0.5*m-0.12*dim)}) translate(${-XR.bot.x} ${-XR.bot.y-110})`);
-    const a=sp(t,12.78,16,0.6); card.style.opacity=f3(clamp(a*3)); card.style.transform=`translate(-50%,-50%) scale(${f3((0.7+0.3*a)/K)})`;
-    card.style.left=f1(XR.bot.x)+'px'; card.style.top=f1(XR.bot.y-300)+'px';
-    card.querySelector('i').style.transform=`scaleX(${f3(lerp(1,0.1,eio((t-12.95)/0.6)))})`;});})();
+/* ---------- q_app 3.66 / app 9.44 / noneed 10.52: appendix in the line drawing (40607, English labels painted out) */
+(function(){const k=fr('q_app'); if(!k) return; const p=pt('q_app',388,925); const O=ovalEl(k.svg,92,120,12);
+  const L=label(k.s,'ไส้ติ่ง','acc',p.x+170,p.y-250,72); const A=arrowEl(k.svg,11);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-3.70)/0.3),1+0.03*Math.sin(t*8),-25); popIn(L,t,3.74,99,-3);
+    A.set({x:p.x+110,y:p.y-195},{x:p.x+62,y:p.y-118},eo((t-3.84)/0.2),-14);});})();
+(function(){const k=fr('app'); if(!k) return; const p=pt('app',388,925); const O=ovalEl(k.svg,120,170,13);
+  const L=label(k.s,'ไส้ติ่ง','acc',540,360,80);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-9.50)/0.32),1+0.03*Math.sin(t*8),-25); popIn(L,t,9.54,99,-2);});})();
+(function(){const k=fr('noneed'); if(!k) return; const p=pt('noneed',388,925); const O=ovalEl(k.svg,70,92,11,'var(--paper)');
+  const X=lineEl(k.svg,`M${p.x-60},${p.y-60} L${p.x+60},${p.y+60} M${p.x+60},${p.y-60} L${p.x-60},${p.y+60}`,14,'var(--warn)');
+  const L=label(k.s,'ไม่ต้องใช้','neu',p.x+40,p.y-300,74); const A=arrowEl(k.svg,11);
+  UP.push(t=>{O.set(p.x,p.y,1,1,-25); X.set(eo((t-10.66)/0.25)); popIn(L,t,10.60,99,-3);
+    A.set({x:p.x+20,y:p.y-240},{x:p.x+6,y:p.y-110},eo((t-10.70)/0.2),10);});})();
 
-/* graft 13.66-14.42 (surgical team): "เอาไปใช้" 14.04 a lit spare tendon with its tag floats up into the frame */
-(function(){const k=fr('graft'); if(!k) return; const sd=lineEl(k.svg,'M0,0 L1,1',24); const G=tagEl(k.s,k.svg,'อะไหล่',64);
-  UP.push(t=>{const u=eio((t-13.66)/0.76); k.cam(540,960,540,960,lerp(1.0,1.08,u),lerp(1,-1,u));
-    const q=clamp(sp(t,13.74,9,0.75)), y=lerp(2000,880,q), bob=10*Math.sin(t*6);
-    sd.d(`M${f1(330)},${f1(y+60+bob)} C470,${f1(y-30+bob)} 610,${f1(y+90+bob)} 750,${f1(y+bob)}`); sd.set(1,q>0.01?1:0);
-    G.set(600,y+bob,90,8*Math.sin(t*5),q);});})();
+/* ---------- q_spl 4.36: the spleen (9333958) "ม้าม" 4.44 ring; q_gb 4.78: liver 6694036, ring on the GREEN gallbladder */
+(function(){const k=fr('q_spl'); if(!k) return; const p=pt('q_spl',790,650); const O=ovalEl(k.svg,330,440,13);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-4.40)/0.25),1+0.02*Math.sin(t*9),-18);});})();
+(function(){const k=fr('q_gb'); if(!k) return; const p=pt('q_gb',520,850); const O=ovalEl(k.svg,170,120,13);
+  const L=label(k.s,'ถุงน้ำดี','acc',p.x+60,p.y-560,76); const A=arrowEl(k.svg,12);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-4.84)/0.28),1+0.03*Math.sin(t*9),-8); popIn(L,t,4.86,99,-3);
+    A.set({x:p.x+40,y:p.y-500},{x:p.x+10,y:p.y-135},eo((t-4.96)/0.22),30);});})();
 
-/* fix 14.42-15.9 (surgeon + repair panel): torn tendon; "ซ่อม" 14.5 the spare drops into the gap, stitches, a pulse runs
-   the joined line, "ได้" 15.24 "ต่อแล้ว ✓" */
-(function(){const k=fr('fix'); if(!k) return; const v=k.svg;
-  el(v,'rect',{x:70,y:720,width:940,height:380,rx:44},'fill:var(--panel);stroke:var(--ink);stroke-width:10;opacity:.95');
-  const rope=(x1,x2)=>{const g=el(v,'g',{}); el(g,'line',{x1,y1:900,x2,y2:900},'stroke:var(--ink);stroke-width:74;stroke-linecap:round');
-    el(g,'line',{x1,y1:900,x2,y2:900},'stroke:var(--accent2);stroke-width:56;stroke-linecap:round');
-    [-14,0,14].forEach(dy=>el(g,'line',{x1,y1:900+dy,x2,y2:900+dy},'stroke:var(--bg2);stroke-width:5;stroke-dasharray:26 14')); return g;};
-  rope(160,440); rope(640,920);
-  const fray=el(v,'path',{d:'M452,880 l22,-14 M452,900 l26,0 M452,920 l22,14 M628,880 l-22,-14 M628,900 l-26,0 M628,920 l-22,14'},'stroke:var(--accent2);stroke-width:7;fill:none;stroke-linecap:round');
-  const Lb=label(k.s,'เอ็นขาด','neu',540,780,50);
-  const sd=lineEl(v,'M0,0 L1,1',40);
-  const st=el(v,'path',{d:'M440,866 l14,68 M470,866 l14,68 M596,866 l14,68 M626,866 l14,68'},'stroke:var(--ink);stroke-width:9;fill:none;stroke-linecap:round;opacity:0');
-  const pulse=el(v,'path',{d:'M160,900 L920,900',pathLength:1},'stroke:var(--text);stroke-width:22;fill:none;stroke-linecap:round;stroke-dasharray:.12 1;opacity:0');
-  const Lk=label(k.s,'ต่อแล้ว ✓','acc',540,1040,60);
-  UP.push(t=>{const u0=eio((t-14.42)/1.48); k.cam(540,700,540,700,lerp(1.0,1.05,u0));
-    const u=clamp(sp(t,14.52,9,0.7)); const a=lp(P(330,560),P(410,900),u), b=lp(P(750,600),P(670,900),u);
-    sd.d(`M${f1(a.x)},${f1(a.y)} L${f1(b.x)},${f1(b.y)}`); sd.set(1,1);
-    fray.style.opacity=f3(1-clamp((u-0.85)*6)); Lb.style.opacity=f3(1-clamp((t-14.6)/0.15)); Lb.style.transform='translate(-50%,-50%)';
-    st.style.opacity=f3(clamp((t-14.85)/0.1));
-    const pu=((t-15.0)/0.5); pulse.style.opacity=pu>0&&pu<1.6?'1':'0'; pulse.style.strokeDashoffset=f3(1.1-1.2*(pu%1));
-    popIn(Lk,t,15.26);});})();
+/* ---------- sick 7.78: the appendix in 1463369 (drawn dark red = the marked one) close; "ป่วย" 8.08, "พัง" 8.40,
+   "ตัด" 8.86 a dashed cut line across its base, "ออก" 9.10 "ตัดออก" pill */
+(function(){const k=fr('sick'); if(!k) return; const p=pt('sick',466,925), b=pt('sick',449,889);
+  const O=ovalEl(k.svg,110,150,13,'var(--warn)'); const G=glowEl(k,210);
+  const L1=label(k.s,'ป่วย','wrn',p.x+260,p.y-130,76), L2=label(k.s,'พัง','wrn',p.x+250,p.y+40,76);
+  const CUT=lineEl(k.svg,`M${f1(b.x-150)},${f1(b.y+70)} L${f1(b.x+150)},${f1(b.y-70)}`,12,'var(--text)');
+  const L3=label(k.s,'ตัดออก','acc',b.x-60,b.y-200,74);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-7.84)/0.3),1+0.05*Math.sin(t*10),-25); G.set(p.x,p.y,0.35+0.25*(0.5+0.5*Math.sin(t*9)),1);
+    popIn(L1,t,8.06,99,-4); popIn(L2,t,8.40,99,3);
+    CUT.set(eo((t-8.86)/0.3));
+    popIn(L3,t,9.10,99,-3);});})();
 
-/* none 15.9-17.32 (two hands): left wrist tendon draws + "มี"; "ไม่มี" 16.32 right wrist empty dotted line + "ไม่มี" */
-(function(){const k=fr('none'); if(!k) return;
-  const La=label(k.s,'มี ✓','acc',300,580,64), Lb=label(k.s,'ไม่มี','neu',780,580,64);
-  const ten=lineEl(k.svg,'M262,900 C258,960 254,1020 250,1080',15);
-  const emp=el(k.svg,'path',{d:'M818,900 C822,960 826,1020 830,1080'},'stroke:var(--accent2);stroke-width:9;fill:none;stroke-linecap:round;stroke-dasharray:3 22;opacity:0');
-  const x=lineEl(k.svg,'M770,940 L870,1040 M870,940 L770,1040',14,'var(--accent2)');
-  const r1=ringEl(k.svg,96,12);
-  UP.push(t=>{const u=eio((t-15.9)/1.42); k.cam(540,900,540,900,lerp(1.04,1.12,u),lerp(-1,1,u));
-    ten.set(eio((t-16.0)/0.3)); r1.set(262,990,eo((t-16.05)/0.3),1+0.05*Math.sin(t*7));
-    emp.style.opacity=f3(clamp((t-16.34)/0.2)); x.set(eo((t-16.4)/0.25)); popIn(La,t,16.0); popIn(Lb,t,16.34);});})();
+/* ---------- safe 11.14: same abdomen, the appendix fades out ("ตัดไป" 11.22) -> dashed ghost + "ไม่อันตราย ✓" 11.72 */
+(function(){const k=fr('safe'); if(!k) return; const p=pt('safe',466,925);
+  const im=div(k.s,'layer','<img src="assets/safe2.jpg" style="width:1080px;height:1920px;display:block"/>','opacity:0');
+  const O=ovalEl(k.svg,80,110,11); const gh=el(k.svg,'path',{d:`M${f1(p.x-22)},${f1(p.y-66)} L${f1(p.x+20)},${f1(p.y+62)}`},'stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:14 14;fill:none;opacity:0');
+  const L=label(k.s,`ไม่อันตราย <span style="display:inline-block;width:.8em;height:.8em;vertical-align:-.08em">${CHECK}</span>`,'acc',540,560,78);
+  UP.push(t=>{const f=eio((t-11.26)/0.45); im.style.opacity=f3(f); O.set(p.x,p.y,eo((t-11.18)/0.25),1,-20);
+    gh.style.opacity=f3(f>0.6?clamp((f-0.6)*2.5):0); popIn(L,t,11.70,99,-3);});})();
 
-/* one 17.32-18.84 (the same person's two palms): top "มี ✓" line draws 17.7, bottom "ไม่มี" 18.0, "ข้างเดียว" pill */
-(function(){const k=fr('one'); if(!k) return;
-  const Lt=label(k.s,'ข้างเดียว!','acc',540,1000,66), La=label(k.s,'ข้างนี้มี','acc',780,300,56), Lb=label(k.s,'ข้างนี้ไม่มี','neu',300,1460,56);
-  const ten=lineEl(k.svg,'M800,640 C880,628 980,612 1090,600',15);
-  const emp=el(k.svg,'path',{d:'M280,1760 C200,1748 100,1732 -10,1720'},'stroke:var(--accent2);stroke-width:9;fill:none;stroke-linecap:round;stroke-dasharray:3 22;opacity:0');
-  UP.push(t=>{const u=eio((t-17.32)/1.52); k.cam(540,960,540,960,lerp(1.0,1.07,u),lerp(1,-1,u));
-    ten.set(eio((t-17.7)/0.3)); emp.style.opacity=f3(clamp((t-18.0)/0.15));
-    popIn(La,t,17.72); popIn(Lb,t,18.02); popIn(Lt,t,18.1,1,99,-3);});})();
+/* ---------- gb 12.36: liver drawing 3332302, green gallbladder under it; ring "ถุงน้ำดี" 12.44; "ตัด" 12.86 dashed */
+(function(){const k=fr('gb'); if(!k) return; const p=pt('gb',405,738); const O=ovalEl(k.svg,150,105,12);
+  const L=label(k.s,'ถุงน้ำดี','acc',p.x+330,p.y-40,72);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-12.42)/0.3),1+0.03*Math.sin(t*8),-12);
+    const cut=t>=12.86; O.b.style.strokeDasharray=cut?'.04 .03':'1 1'; if(cut){O.b.style.strokeDashoffset=f3(-(t-12.86)*0.3);}
+    popIn(L,t,12.48,99,-3);});})();
 
-/* grip 18.84-19.76 (hand takes the mug): ring on the hand on "จับ" 19.18 */
-const GRIPP=P(300,640);
-(function(){const k=fr('grip'); if(!k) return; const R=ringEl(k.svg,150,12);
-  UP.push(t=>{const u=eio((t-18.84)/0.92); k.cam(GRIPP.x,GRIPP.y,540,lerp(700,680,u),lerp(1.0,1.1,u)); R.set(GRIPP.x,GRIPP.y,eo((t-19.18)/0.3),1+0.06*Math.sin(t*8));});})();
+/* ---------- rice 13.28: real photo, "กินข้าว" 13.36 ring on the bowl, "ปกติ" 13.80 pill */
+(function(){const k=fr('rice'); if(!k) return; const p=pt('rice',700,600); const O=ovalEl(k.svg,380,150,12);
+  const L=label(k.s,`กินได้ปกติ <span style="display:inline-block;width:.8em;height:.8em;vertical-align:-.08em">${CHECK}</span>`,'acc',540,250,74);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-13.36)/0.35),1+0.02*Math.sin(t*8),-4); popIn(L,t,13.80,99,-2);
+});})();
 
-/* squeeze 19.76-21.24 (hands round a warm mug): squeeze pulses on "บีบ" 19.84, "ปกติ" 20.26 pill */
-const SQ=P(600,1000);
-(function(){const k=fr('squeeze'); if(!k) return; const rs=[0,1,2].map(()=>ringEl(k.svg,120,10)); const ok=label(k.s,'ปกติ ✓','acc',700,660,72);
-  UP.push(t=>{const u=eio((t-19.76)/1.48); k.cam(SQ.x,SQ.y,560,lerp(860,820,u),lerp(1.0,1.12,u),lerp(-1,1,u));
-    rs.forEach((r,i)=>{const q=((t-19.84-i*0.22)/0.7); const on=q>0&&t<21.2; const qq=q%1; r.set(SQ.x,SQ.y,on?1:0,0.7+0.9*qq); r.g.style.opacity=f3(on?(1-qq):0);});
-    popIn(ok,t,20.28,lerp(1.0,1.12,u),99,-5);});})();
+/* ---------- spleen 14.34: "ม้าม" 14.42 ring, "กำปั้น" 14.80 pill "≈ กำปั้น" + a fist-sized bracket */
+(function(){const k=fr('spleen'); if(!k) return; const p=pt('spleen',790,650); const O=ovalEl(k.svg,250,330,12);
+  const L=label(k.s,'≈ กำปั้น','acc',820,560,84);
+  const br=lineEl(k.svg,`M${f1(p.x+290)},${f1(p.y-300)} L${f1(p.x+330)},${f1(p.y-300)} L${f1(p.x+330)},${f1(p.y+300)} L${f1(p.x+290)},${f1(p.y+300)}`,10);
+  UP.push(t=>{O.set(p.x,p.y,eo((t-14.40)/0.3),1+0.02*Math.sin(t*8),-18); br.set(eo((t-14.80)/0.2)); popIn(L,t,14.80,99,-3);});})();
 
-/* ball 21.24-22.38 (pitcher photo card): push in; "นักเบสบอล" 21.32 the ball leaves the hand on a dashed arc */
-const BHAND=P(30,370);
-(function(){const k=fr('ball'); if(!k) return;
-  const arc=el(k.svg,'path',{d:`M${BHAND.x+20},${BHAND.y+10} C200,170 620,120 1060,330`,pathLength:1},ACC+';stroke-width:12;stroke-dasharray:.05 .035;opacity:0');
-  const ball=el(k.svg,'circle',{r:26},'fill:var(--text);stroke:var(--ink);stroke-width:8;opacity:0');
-  UP.push(t=>{const u=eio((t-21.24)/1.14); k.cam(400,600,540,800,lerp(1.05,1.18,u),lerp(-1,1,u));
-    const au=clamp((t-21.34)/0.7); arc.style.opacity=au>0?'1':'0'; arc.style.strokeDashoffset=f3(1-au);
-    const pt=au>0?arc.getPointAtLength(arc.getTotalLength()*eo(au)):null; ball.style.opacity=pt?'1':'0';
-    if(pt){ball.setAttribute('cx',f1(pt.x));ball.setAttribute('cy',f1(pt.y));}});})();
+/* ---------- ribs 15.0: rib cage (2931058) as cream x-ray lines; "ใต้ซี่โครง" 15.08 the spleen slides in under the
+   LEFT ribs of the person = right of the screen; "ซ้าย" 15.64 pill + arrow */
+(function(){const k=fr('ribs'); if(!k) return; const p=pt('ribs',800,820);
+  const s1=cutImg(k,'assets/spleen-cut.png',230,1); const G=glowEl(k,170);
+  const L=label(k.s,'ซ้าย','acc',p.x-150,p.y-360,90); const A=arrowEl(k.svg,12);
+  const L2=label(k.s,'ซี่โครง','neu',290,400,60);
+  UP.push(t=>{const a=sp(t,15.08,11,0.75); place(s1,lerp(1300,p.x,clamp(a)),p.y,1,lerp(10,-22,clamp(a)),1);
+    G.set(p.x,p.y,clamp((t-15.4)/0.3)*(0.45+0.15*Math.sin(t*7)),1); popIn(L2,t,15.12,99,-3);
+    popIn(L,t,15.62,99,-4); A.set({x:p.x-130,y:p.y-290},{x:p.x-40,y:p.y-150},eo((t-15.72)/0.22),-20);});})();
 
-/* elbow 22.38-24.66 (other pitcher, full frame): punch to the throwing elbow; "ข้อศอก" 22.46 ring + label; "เจ็บ" flash;
-   "หมอก็เอาเส้นนี้" 22.96 the lit spare flies in; "ซ่อม" 23.84 it wraps the elbow (figure-8), "ซ่อมแล้ว ✓" */
-const ELB=P(305,738);
-(function(){const k=fr('elbow'); if(!k) return; const v=k.svg;
-  const R=ringEl(v,110,11); const L=label(k.s,'ข้อศอก','acc',ELB.x+250,ELB.y-190,64);
-  const sd=lineEl(v,'M0,0 L1,1',18); const wrap=lineEl(v,`M${ELB.x-120},${ELB.y+50} Q${ELB.x},${ELB.y-40} ${ELB.x+120},${ELB.y+30}`,18);
-  const stit=el(v,'path',{d:`M${ELB.x-70},${ELB.y-14} l10,34 M${ELB.x},${ELB.y-30} l0,36 M${ELB.x+70},${ELB.y-12} l-10,34`},'stroke:var(--ink);stroke-width:8;fill:none;stroke-linecap:round;opacity:0');
-  const ok=label(k.s,'ซ่อม ✓','acc',ELB.x+250,ELB.y+200,60);
-  UP.push(t=>{const z=eio((t-22.38)/0.5), z2=eio((t-22.9)/1.76), K=lerp(1.25,1.75,z)+0.15*z2;
-    k.cam(ELB.x,ELB.y,lerp(460,420,z),lerp(820,760,z),K,lerp(0,-3,z2));
-    R.set(ELB.x,ELB.y,eo((t-22.46)/0.3)*(1-clamp((t-23.8)/0.15)),(1+0.08*Math.sin(t*9))/K*1.5); popIn(L,t,22.5,K,23.0);
-    const q=clamp(sp(t,23.0,7,0.75)); const a=lp(P(1200,ELB.y-500),P(ELB.x-90,ELB.y-60),q), b=lp(P(1500,ELB.y-380),P(ELB.x+90,ELB.y+90),q);
-    sd.d(`M${f1(a.x)},${f1(a.y)} L${f1(b.x)},${f1(b.y)}`); sd.set(t>=22.98&&t<23.86?1:0);
-    wrap.set(eo((t-23.84)/0.3)); stit.style.opacity=f3(clamp((t-24.1)/0.1)); popIn(ok,t,24.1,K);});})();
+/* ---------- liver 16.56: liver (6694036) glows; "รับงาน" 16.90 a small grey spleen hands its job over (arrow) */
+(function(){const k=fr('liver'); if(!k) return; const p=pt('liver',690,620); const G=glowEl(k,460);
+  const s1=cutImg(k,'assets/spleen-cut.png',170,1); s1.style.filter='grayscale(1) opacity(.7)';
+  const A=arrowEl(k.svg,14); const L=label(k.s,'ตับรับงานแทน','acc',600,960,72);
+  UP.push(t=>{G.set(p.x,p.y,eo((t-16.62)/0.3)*(0.42+0.12*Math.sin(t*6)),1);
+    const a=sp(t,16.62,14,0.7); place(s1,170,330,0.7+0.3*clamp(a),-20,clamp(a*3));
+    A.set({x:250,y:390},{x:p.x-150,y:p.y-110},eo((t-16.92)/0.3),-60); popIn(L,t,16.96,99,-2);});})();
 
-/* ask 24.66-27.42 (hand dimmed behind): 0 / 1 / 2 cards bob, each pops on its word */
-(function(){const k=fr('ask'); if(!k) return; div(k.s,'dimall','','');
-  const cards=['0','1','2'].map((n,i)=>div(k.s,'numcard',n,`left:${190+i*240}px`));
-  UP.push(t=>{const u=eio((t-24.66)/2.76); k.cam(560,900,540,960,lerp(1.0,1.1,u),lerp(-1,1,u));
-    [25.76,26.3,26.92].forEach((at,i)=>{const c=cards[i], a=sp(t,at-0.04,18,0.55), q=clamp((t-24.74-i*0.1)/0.25), K=lerp(1.0,1.1,u);
-      c.style.opacity=f3(Math.max(q*0.9,clamp(a*3))); const nxt=[26.3,26.92,99][i]-0.04; c.classList.toggle('on',t>=at-0.04&&(t<nxt||i===2));
-      c.style.transform=`translateY(${f1(t<at-0.04?16*Math.sin(t*5+i*1.3):-10*Math.exp(-(t-at)*4))}px) scale(${f3((t>=at-0.04?0.85+0.15*a+0.06*Math.exp(-(t-at)*5):0.85+0.1*eo(q))/K)})`;});});})();
+/* ---------- twist 17.86 (slide): the spleen again + red warning triangle "แต่" 17.94, "ไม่ฟรี!" 18.60 */
+(function(){const k=fr('twist'); if(!k) return; const W=warnEl(k.svg); const L=label(k.s,'ไม่ฟรี!','wrn',300,520,96);
+  UP.push(t=>{const a=sp(t,17.96,15,0.45); W.set(810,500,(0.5+0.5*a)*(1+0.05*Math.sin((t-18)*9)),clamp(a*3),6*Math.sin(t*5));
+    popIn(L,t,18.58,99,-6);});})();
 
-/* ---------- overlay layer (#epi) ---------- */
-const epi=$('epi');
-const bed=div(epi,'capbed','','');                                         // dark bed under the captions (white text never on white)
-const cnt=div(epi,'','<div class="disc"></div>','');cnt.id='cnt';
-cnt.setAttribute('data-motion-blur','off');   // the disc jumps place at each count cut: render blur smeared it across both places (ghost)
-const cs=el(cnt,'svg',{viewBox:'0 0 400 400'});
-const cr=el(cs,'circle',{cx:200,cy:200,r:178,pathLength:1,transform:'rotate(-90 200 200)'},ACC+';stroke-width:16;stroke-dasharray:1 1');
-const nums=['3','2','1'].map(n=>div(cnt,'n',n));
-const badge=$('badge');
-const HARD=[['count',5.84],['count2',6.88],['count1',7.84]];
-const CNT=[5.92,6.96,7.92], CNTPOS=[[660,190],[30,620],[640,300]];   // the disc changes place with each framing
-window.EPI=function(t,h){ if(h) window.__DUR=h.DUR; const DD=window.__DUR||99;
-  bed.style.opacity=f3(clamp((t-0.08)/0.06)*(1-clamp((t-(DD-0.2))/0.1)));   // frame 0 / last frame = clean cover
-  bed.style.top=(t<1.86||t>=26.7)?'1400px':'';                              // hook / loop captions sit below the hand card
-  const bp=DD/Math.max(1,Math.round(DD/1.6));                              // whole cycles in the clip: last frame = frame 0
-  badge.style.transform=`scale(${f3(1+0.015*(1-Math.cos(t*Math.PI*2/bp)))})`;
-  const ci=clamp((t-5.84)/0.12)*(1-clamp((t-8.8)/0.06));
-  const j=t<6.88?0:t<7.84?1:2; cnt.style.left=CNTPOS[j][0]+'px'; cnt.style.top=CNTPOS[j][1]+'px';
-  cnt.style.opacity=f3(ci); cnt.style.transform=`scale(${f3(0.8+0.2*eo((t-5.84)/0.2))}) rotate(${f1(4*Math.sin(t*3))}deg)`;
-  cr.style.strokeDashoffset=f3(clamp((t-5.92)/2.9));
-  CNT.forEach((at,i)=>{const nx=[6.96,7.92,8.86][i], on=t>=at-0.03&&t<nx-0.03, a=sp(t,at-0.03,22,0.45);
-    nums[i].style.opacity=on?f3(clamp(a*4)):'0'; nums[i].style.transform=`translateY(${f1(-14*Math.abs(Math.sin((t-at)*5))*Math.exp(-(t-at)*1.5))}px) scale(${f3(0.5+0.5*a)})`;});
+/* ---------- wbc 19.06: neutrophil (7118470); germs drift in, "สู้" 19.48 they pop */
+(function(){const k=fr('wbc'); if(!k) return; const c=pt('wbc',620,640);
+  const gs=[[-520,-430],[540,-300],[-480,420],[520,470]].map(()=>germEl(k.svg,34));
+  const L=label(k.s,'สู้เชื้อโรค','acc',540,300,84);
+  const st=[[-520,-430],[540,-300],[-480,420],[520,470]];
+  UP.push(t=>{st.forEach((d,i)=>{const u=clamp((t-19.06)/0.5), dd=lerp(1,0.62,eo(u)), q=clamp((t-19.46-i*0.04)/0.14);
+      gs[i].set(c.x+d[0]*dd,c.y+d[1]*dd,(1-q)*(1+0.5*q)+0.0001,1-q);}); popIn(L,t,19.48,99,-3);});})();
+
+/* ---------- blood 19.82 (v21617): "ในเลือด" pill */
+(function(){const k=fr('blood'); if(!k) return; const L=label(k.s,'ในเลือด','neu',540,360,84);
+  UP.push(t=>{popIn(L,t,19.90,99,-2);});})();
+
+/* ---------- germ 20.42 (v83237 virus among red cells): "ไม่มีม้าม" 20.5 (spleen cutout crossed), "ติดเชื้อ" 21.06 ↑ */
+(function(){const k=fr('germ'); if(!k) return; const s1=cutImg(k,'assets/spleen-cut.png',190,1);
+  const X=lineEl(k.svg,'M150,310 L370,530 M370,310 L150,530',16,'var(--warn)');
+  const L=label(k.s,'ไม่มีม้าม','neu',260,640,66); const L2=label(k.s,'ติดเชื้อง่าย ↑','wrn',560,1000,78);
+  UP.push(t=>{const a=sp(t,20.48,16,0.6); place(s1,260,420,0.6+0.4*clamp(a),-18,clamp(a*3)); X.set(eo((t-20.62)/0.2));
+    popIn(L,t,20.56,99,-3); popIn(L2,t,21.06,99,-3); if(t>21.2) L2.style.transform+=` translateY(${f1(-8*Math.abs(Math.sin((t-21.2)*6)))}px)`;});})();
+
+/* ---------- vax 21.88 (v72551, needle into the upper arm): "ฉีดวัคซีน" 22.34 pill + arrow to the needle tip,
+   "ก่อนผ่า" 22.80 second line */
+(function(){const k=fr('vax'); if(!k) return; const L=label(k.s,'ฉีดวัคซีน','acc',420,420,84), L2=label(k.s,'ก่อนผ่าตัด','neu',470,560,66);
+  const A=arrowEl(k.svg,13);
+  UP.push(t=>{popIn(L,t,22.32,99,-3); popIn(L2,t,22.80,99,2); A.set({x:420,y:650},{x:470,y:1010},eo((t-22.40)/0.25),-40);});})();
+
+/* ---------- hook + loop (defined last so they draw over nothing else) */
+hookOv('hook',t=>t);
+hookOv('loop',t=>t-DUR);
+
+/* ---------- overlay layer (#epi): dark bed under the captions (white text never on white pictures) */
+const epi=$('epi'); const bed=div(epi,'capbed','','');
+window.EPI=function(t,h){ if(h&&h.DUR) DUR=h.DUR;
+  bed.style.opacity=f3(clamp((t-0.08)/0.06)*(1-clamp((t-(DUR-0.2))/0.1)));   // frame 0 / last frame = clean cover
   for(const u of UP) u(t);
-  // count / count2 / count1: hard cut (the template's 0.1 s match fade between two rig drawings read as a ghost hand)
-  HARD.forEach(([id,a])=>{const e=$('sh-'+id); if(e&&t>=a&&t<a+0.12) e.style.opacity='1';});
   // loop seam: the title's breathing runs on t - DUR after it springs back, so the last frame = frame 0 exactly
-  if(t>=DD-0.3){const ti=$('title'), m=/scale\(([\d.]+)\)/.exec(ti.style.transform||''), br=1+0.02*(1-Math.cos(t*Math.PI*2/1.6)), br2=1+0.02*(1-Math.cos((t-DD)*Math.PI*2/1.6));
+  if(t>=DUR-0.3){const ti=$('title'), m=/scale\(([\d.]+)\)/.exec(ti.style.transform||''), br=1+0.02*(1-Math.cos(t*Math.PI*2/1.6)), br2=1+0.02*(1-Math.cos((t-DUR)*Math.PI*2/1.6));
     if(m) ti.style.transform=`scale(${(parseFloat(m[1])/br*br2).toFixed(4)})`;}
 };
 })();

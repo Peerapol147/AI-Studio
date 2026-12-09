@@ -4,13 +4,13 @@
  "duration": 25.808,
  "inputs": {
   "shots.json": "6d25cfdb370e1be3f7ab822976ac025a1f4c2fc0ba056779d67700d380d4438d",
-  "footage.json": null,
+  "footage.json": "64e2d8f81aea521cafbd4c380a0cdc1c7f5ea73ec6f27f5cdf2c88a10ca38d8b",
   "assets/audio/words.json": "75e62f976a6e0cec2eeb4866fb06adf4ccf83f1b3ad123306c4695e0f3db7044"
  },
  "shots": [
   {
    "id": "hook",
-   "src": null,
+   "src": "assets/footage/px/1463369.jpg",
    "cue": "สามอย่าง",
    "word_at": 0.04,
    "start": 0.0,
@@ -20,7 +20,7 @@
   },
   {
    "id": "alive",
-   "src": null,
+   "src": "assets/footage/px/v119967.mp4",
    "cue": "แต่เรา",
    "word_at": 1.66,
    "start": 1.58,
@@ -30,7 +30,7 @@
   },
   {
    "id": "guess",
-   "src": null,
+   "src": "graphic",
    "cue": "ลองทาย",
    "word_at": 2.78,
    "start": 2.7,
@@ -40,7 +40,7 @@
   },
   {
    "id": "q_app",
-   "src": null,
+   "src": "assets/footage/px/40607.png",
    "cue": "ไส้ติ่ง",
    "word_at": 3.74,
    "start": 3.66,
@@ -50,7 +50,7 @@
   },
   {
    "id": "q_spl",
-   "src": null,
+   "src": "assets/footage/px/9333958.jpg",
    "cue": "ม้าม",
    "word_at": 4.44,
    "start": 4.36,
@@ -60,7 +60,7 @@
   },
   {
    "id": "q_gb",
-   "src": null,
+   "src": "assets/footage/px/6694036.png",
    "cue": "ถุงน้ำดี",
    "word_at": 4.86,
    "start": 4.78,
@@ -70,7 +70,7 @@
   },
   {
    "id": "which",
-   "src": null,
+   "src": "graphic",
    "cue": "อันไหน",
    "word_at": 5.5,
    "start": 5.42,
@@ -80,7 +80,7 @@
   },
   {
    "id": "reveal",
-   "src": null,
+   "src": "graphic",
    "cue": "เฉลย",
    "word_at": 6.42,
    "start": 6.34,
@@ -90,7 +90,7 @@
   },
   {
    "id": "sick",
-   "src": null,
+   "src": "assets/footage/px/1463369.jpg",
    "cue": "ถ้ามัน",
    "word_at": 7.86,
    "start": 7.78,
@@ -100,7 +100,7 @@
   },
   {
    "id": "app",
-   "src": null,
+   "src": "assets/footage/px/40607.png",
    "cue": "ไส้ติ่งเนี่ย",
    "word_at": 9.52,
    "start": 9.44,
@@ -110,7 +110,7 @@
   },
   {
    "id": "noneed",
-   "src": null,
+   "src": "assets/footage/px/40607.png",
    "cue": "ไม่ต้องใช้",
    "word_at": 10.6,
    "start": 10.52,
@@ -120,7 +120,7 @@
   },
   {
    "id": "safe",
-   "src": null,
+   "src": "assets/footage/px/1463369.jpg",
    "cue": "ตัดไป",
    "word_at": 11.22,
    "start": 11.14,
@@ -130,7 +130,7 @@
   },
   {
    "id": "gb",
-   "src": null,
+   "src": "assets/footage/px/3332302.jpg",
    "cue": "ถุงน้ำดีตัด",
    "word_at": 12.44,
    "start": 12.36,
@@ -140,7 +140,7 @@
   },
   {
    "id": "rice",
-   "src": null,
+   "src": "assets/footage/px/7249273.jpg",
    "cue": "กินข้าว",
    "word_at": 13.36,
    "start": 13.28,
@@ -150,7 +150,7 @@
   },
   {
    "id": "spleen",
-   "src": null,
+   "src": "assets/footage/px/9333958.jpg",
    "cue": "ม้ามเท่า",
    "word_at": 14.42,
    "start": 14.34,
@@ -160,7 +160,7 @@
   },
   {
    "id": "ribs",
-   "src": null,
+   "src": "assets/footage/px/2931058.png",
    "cue": "ใต้ซี่โครง",
    "word_at": 15.08,
    "start": 15.0,
@@ -170,7 +170,7 @@
   },
   {
    "id": "liver",
-   "src": null,
+   "src": "assets/footage/px/6694036.png",
    "cue": "ตับก็",
    "word_at": 16.64,
    "start": 16.56,
@@ -180,7 +180,7 @@
   },
   {
    "id": "twist",
-   "src": null,
+   "src": "assets/footage/px/9333958.jpg",
    "cue": "แต่ม้าม",
    "word_at": 17.94,
    "start": 17.86,
@@ -190,7 +190,7 @@
   },
   {
    "id": "wbc",
-   "src": null,
+   "src": "assets/footage/px/7118470.jpg",
    "cue": "มันคอย",
    "word_at": 19.14,
    "start": 19.06,
@@ -200,7 +200,7 @@
   },
   {
    "id": "blood",
-   "src": null,
+   "src": "assets/footage/px/v21617.mp4",
    "cue": "ในเลือด",
    "word_at": 19.9,
    "start": 19.82,
@@ -210,7 +210,7 @@
   },
   {
    "id": "germ",
-   "src": null,
+   "src": "assets/footage/px/v83237.mp4",
    "cue": "ไม่มีมัน",
    "word_at": 20.5,
    "start": 20.42,
@@ -220,17 +220,18 @@
   },
   {
    "id": "vax",
-   "src": null,
+   "src": "assets/footage/px/v72551.mp4",
    "cue": "หมอเลย",
    "word_at": 21.96,
    "start": 21.88,
    "beat": "share",
    "end": 23.36,
-   "dur": 1.48
+   "dur": 1.48,
+   "media_start": 1.52
   },
   {
    "id": "score",
-   "src": null,
+   "src": "graphic",
    "cue": "ทายถูก",
    "word_at": 23.44,
    "start": 23.36,
@@ -240,7 +241,7 @@
   },
   {
    "id": "loop",
-   "src": null,
+   "src": "assets/footage/px/1463369.jpg",
    "cue": "พิมพ์",
    "word_at": 25.16,
    "start": 25.08,
