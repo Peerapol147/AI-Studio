@@ -1,0 +1,99 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "songkran",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-proud/covers/photos/songkran.jpg",
+   "natural_w": 1280,
+   "natural_h": 852,
+   "scale": 2.347417840375587,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": 20,
+   "y": 1096.0625,
+   "w": 1040,
+   "h": 823.921875,
+   "font_px": 16,
+   "overflow": false,
+   "role": "tomyum",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-proud/covers/photos/tomyum-cut.png",
+   "natural_w": 1160,
+   "natural_h": 919,
+   "scale": 0.8965417573449401,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "มรดกยูเนสโก",
+   "x": 627.9246215820312,
+   "y": 746.168701171875,
+   "w": 404.58819580078125,
+   "h": 113.66259765625,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ต้มยำกุ้ง",
+   "x": 261.24334716796875,
+   "y": 191.9014434814453,
+   "w": 556.86962890625,
+   "h": 177,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "แค่อันดับ 5!?",
+   "x": 115.28524780273438,
+   "y": 410.38092041015625,
+   "w": 849.8326416015625,
+   "h": 125.00003051757812,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "รู้ไหม?",
+   "x": 52.79789733886719,
+   "y": 53.65220260620117,
+   "w": 201.54483032226562,
+   "h": 98.69558715820312,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/ai-studio/projects/2026-12-10-knowledge-thai-proud/look.json",
+  "lines": [
+   "ต้มยำกุ้ง",
+   "*แค่อันดับ 5!?*"
+  ],
+  "palette": "night-violet",
+  "font": "kanit",
+  "vars": {
+   "--bg": "#0B1026",
+   "--bg2": "#3A2477",
+   "--ink": "#10080A",
+   "--text": "#FFFFFF",
+   "--accent": "#FFE14D",
+   "--accent2": "#FF6FAE",
+   "--panel": "#1A1440",
+   "--font": "'Kanit'",
+   "--tw": "900"
+  }
+ }
+}

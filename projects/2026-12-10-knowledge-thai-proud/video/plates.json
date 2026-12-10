@@ -1,123 +1,112 @@
 {
- "grade": "eq=contrast=1.06:saturation=1.1",
- "_note": "full-frame cover plates (tools/plates.py). Fitted / split / cell plates (abc, sign, r4 handwriting, B/P halves, r2 cells) are made by prep_plates.sh (fit on a blurred copy of the same picture, or black pad) with the same grade; listed under _custom for the reviewer.",
+ "grade": "eq=contrast=1.06:saturation=1.1,colorbalance=rm=0.03:bm=-0.03",
+ "_note": "thai-proud: full-frame cover plates (tools/plates.py). Re-framed / blurred backdrops for graphic shots / thumbnails are made by prep_plates.sh with the same grade; listed under _custom for the reviewer. Each footage file feeds <= 2 plates (thumbnails in the r5_unesco list are counted too).",
  "plates": {
   "flag": {
+   "src": "assets/footage/pixabay-132233.mp4",
+   "ss": 0,
+   "dur": 1.4
+  },
+  "tomyum": {
+   "src": "assets/footage/pixabay-2251015.jpg"
+  },
+  "song": {
+   "src": "assets/footage/pixabay-7147058.jpg"
+  },
+  "nuad": {
+   "src": "assets/footage/pixabay-4800866.jpg"
+  },
+  "khon": {
+   "src": "assets/footage/pixabay-2889130.jpg"
+  },
+  "court": {
+   "src": "assets/footage/pixabay-10323739.jpg"
+  },
+  "feather": {
+   "src": "assets/footage/pixabay-1521342.jpg"
+  },
+  "cinema": {
+   "src": "assets/footage/pixabay-2502213.jpg"
+  },
+  "ticket": {
+   "src": "assets/footage/pixabay-5663525.jpg"
+  },
+  "flagcta": {
    "src": "assets/footage/pixabay-244977.mp4",
    "ss": 0,
-   "dur": 3.8
-  },
-  "farang": {
-   "src": "assets/footage/pixabay-152203.mp4",
-   "ss": 0,
-   "dur": 2.7
-  },
-  "kai": {
-   "src": "assets/footage/pixabay-190144.mp4",
-   "ss": 0,
-   "dur": 7.9
-  },
-  "owl": {
-   "src": "assets/footage/pixabay-116657.mp4",
-   "ss": 0,
-   "dur": 7.5
-  },
-  "read": {
-   "src": "assets/footage/pixabay-122233.mp4",
-   "ss": 0,
-   "dur": 2.4
-  },
-  "learn": {
-   "src": "assets/footage/pixabay-296169.mp4",
-   "ss": 0,
-   "dur": 2.9
-  },
-  "hard": {
-   "src": "assets/footage/pixabay-39700.mp4",
-   "ss": 0,
-   "dur": 3.6
-  },
-  "night": {
-   "src": "assets/footage/pixabay-86350.mp4",
-   "ss": 0,
-   "dur": 2.6
-  },
-  "aerial": {
-   "src": "assets/footage/pixabay-86394.mp4",
-   "ss": 0,
-   "dur": 3.1
-  },
-  "river": {
-   "src": "assets/footage/pixabay-30450.mp4",
-   "ss": 0,
-   "dur": 2.7
-  },
-  "palace": {
-   "src": "assets/footage/pixabay-7997042.jpg"
+   "dur": 3.0
   }
  },
  "_custom": {
-  "r4hand": {
-   "src": "assets/footage/pixabay-9234.mp4",
-   "ss": 0,
-   "dur": 3.4,
-   "how": "crop x0-800 y110-510, width 1080 at y 500, lighten-blended over the blurred darkened sign (pixabay-1668143)"
-  },
-  "abc": {
-   "src": "assets/footage/pixabay-925017.jpg",
-   "how": "1000x1000 at y 380 on blurred darkened copy"
-  },
-  "sign": {
-   "src": "assets/footage/pixabay-1668143.jpg",
-   "how": "width 1080 at y 360 on blurred darkened copy"
-  },
-  "bee": {
-   "src": "assets/footage/pixabay-1350096.jpg",
-   "how": "half 1080x960, left 900 px crop, black pad"
-  },
-  "pee": {
-   "src": "assets/footage/pixabay-3195053.jpg",
-   "how": "half 1080x960, fit, black pad"
-  },
-  "skyline": {
-   "src": "assets/footage/pixabay-381015.mp4",
+  "khondance": {
+   "src": "assets/footage/pixabay-374828.mp4",
    "ss": 0,
    "dur": 2.2,
-   "how": "HDR (PQ/BT.2020) source tone-mapped to SDR BT.709 (zscale + hable), cover 1080x1920"
+   "how": "2x crop on the two dancers (1080x1920 at 540,1230 of the 2160x3840 source) -> hook_people"
   },
-  "marketbg": {
-   "src": "assets/footage/pixabay-44662.mp4",
-   "ss": 0,
-   "dur": 2.6,
-   "how": "r2 backdrop: cover, boxblur 14, darkened"
+  "hookbg": {
+   "src": "assets/footage/pixabay-7147058.jpg",
+   "how": "cover, blurred + darkened (songkran colours) backdrop of hook_last"
   },
-  "galangal_full": {
-   "src": "assets/footage/pixabay-3270069.jpg",
-   "how": "cover 1080x1920 (r2_words ข่า)"
+  "unescobg": {
+   "src": "assets/footage/pixabay-4916416.jpg",
+   "how": "cover, blurred + darkened backdrop of r5_unesco"
   },
-  "trade_full": {
-   "src": "assets/footage/pixabay-44662.mp4",
-   "ss": 7.6,
-   "dur": 1.0,
-   "how": "cover 1080x1920, crop on the vendor (r2_words ค้า)"
+  "th_tomyum": {
+   "src": "assets/footage/pixabay-2251015.jpg",
+   "how": "300x300 thumbnail in the r5_unesco list"
   },
-  "leg_full": {
-   "src": "assets/footage/pixabay-109139.mp4",
-   "ss": 0,
-   "dur": 1.0,
-   "how": "cover 1080x1920, before the black cat walks in (r2_words ขา)"
+  "th_song": {
+   "src": "assets/footage/pixabay-4916416.jpg",
+   "how": "300x300 thumbnail"
   },
-  "kabg": {
-   "src": "assets/footage/pixabay-122233.mp4",
-   "ss": 2.0,
-   "dur": 1.0,
-   "how": "blurred darkened backdrop of the คา card"
+  "th_nuad": {
+   "src": "assets/footage/pixabay-2371842.jpg",
+   "how": "300x300 thumbnail"
   },
-  "khabg": {
-   "src": "assets/footage/pixabay-296169.mp4",
-   "ss": 3.0,
-   "dur": 1.0,
-   "how": "blurred darkened backdrop of the ข้า card"
+  "th_khon": {
+   "src": "assets/footage/pixabay-2889149.jpg",
+   "how": "300x300 thumbnail"
+  },
+  "cannes1": {
+   "src": "assets/footage/pixabay-392720.jpg",
+   "how": "height 1920, crop on the Festival de Cannes sign -> r4"
+  },
+  "cannes2": {
+   "src": "assets/footage/pixabay-392720.jpg",
+   "how": "height 2600, tight crop on the red stairs -> r4_gp"
+  },
+  "flag17": {
+   "src": "assets/footage/pixabay-244977.mp4",
+   "ss": 4.5,
+   "dur": 1.4,
+   "how": "cover, darkened -> r4_first backdrop"
+  },
+  "court2": {
+   "src": "assets/footage/pixabay-10323739.jpg",
+   "how": "height 2800, tight crop on the standing shuttle -> r3_young"
+  },
+  "cinema2": {
+   "src": "assets/footage/pixabay-2502213.jpg",
+   "how": "left crop (seats), light blur, darkened -> r2_first"
+  },
+  "hollywood": {
+   "src": "assets/footage/pixabay-3782913.jpg",
+   "how": "fit width 1080 at y 470 on a blurred darkened copy -> r2_oscar"
+  },
+  "bridgebg": {
+   "src": "assets/footage/pixabay-2889149.jpg",
+   "how": "cover, heavy blur, darkened (gold/green costume texture) -> bridge"
+  },
+  "r1bg": {
+   "src": "assets/footage/pixabay-132233.mp4",
+   "ss": 4,
+   "dur": 6.0,
+   "how": "cover, blurred + darkened flag -> r1, r1_nipun, r1_gold, r1_world"
+  },
+  "medal": {
+   "src": "assets/footage/pixabay-2163345.png",
+   "how": "scaled to 560 px wide, alpha kept"
   }
  }
 }

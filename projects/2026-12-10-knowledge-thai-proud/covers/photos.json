@@ -1,0 +1,105 @@
+{
+ "photos": [
+  {
+   "role": "khon",
+   "file": "photos/khon.jpg",
+   "source": "pixabay",
+   "id": "2889149",
+   "page": "https://pixabay.com/photos/pantomime-ramayana-siam-get-dressed-2889149/",
+   "title": "Thai khon performer with Hanuman mask Photo",
+   "author": "setthayos",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 854,
+   "note": "A hero: real khon performer with mask (rank 5, โขน)",
+   "cutout": "photos/khon-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    113,
+    64,
+    1272,
+    854
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.005,
+   "touch": [
+    "bottom"
+   ]
+  },
+  {
+   "role": "flag",
+   "file": "photos/flag.jpg",
+   "source": "pixabay",
+   "id": "2130218",
+   "page": "https://pixabay.com/photos/thailand-flag-asia-thai-palace-2130218/",
+   "title": "Thai national flag in sky photo",
+   "author": "spaway",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 820,
+   "note": "A bg: real Thai flag"
+  },
+  {
+   "role": "tomyum",
+   "file": "photos/tomyum.jpg",
+   "source": "pixabay",
+   "id": "2251015",
+   "page": "https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/",
+   "title": "Tom yum goong with prawns in bowl photo",
+   "author": "Waratharn",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 960,
+   "note": "B hero: real tom yum kung (rank 5)",
+   "cutout": "photos/tomyum-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    99,
+    10,
+    1259,
+    929
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.004,
+   "touch": []
+  },
+  {
+   "role": "songkran",
+   "file": "photos/songkran.jpg",
+   "source": "pixabay",
+   "id": "7147058",
+   "page": "https://pixabay.com/photos/songkran-festival-thailand-holiday-7147058/",
+   "title": "Songkran street celebration in Thailand, photo",
+   "author": "zixww2020",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 852,
+   "note": "B bg: real songkran street"
+  },
+  {
+   "role": "temple",
+   "file": "photos/temple.jpg",
+   "source": "pixabay",
+   "id": "658885",
+   "page": "https://pixabay.com/photos/temple-thailand-the-scenery-658885/",
+   "title": "Ornate temple tower in Bangkok photo",
+   "author": "chmxyz",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 857,
+   "height": 1280,
+   "note": "A bg: real temple tower, Bangkok"
+  }
+ ]
+}

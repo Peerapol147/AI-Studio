@@ -1,134 +1,98 @@
 {
   "template": "brainrot-v3",
-  "palette": "ocean-teal",
-  "font": "prompt",
-  "caption": "underline",
-  "opening": "pov",
-  "cover": "tilt",
-  "transition": "zoom",
-  "music_mood": "quirky",
+  "palette": "sunrise-coral",
+  "font": "kanit",
+  "caption": "pop",
+  "opening": "midstory",
+  "cover": "card",
+  "transition": "flash",
+  "music_mood": "upbeat",
   "voice": "liam",
   "tts_model": "eleven_v3",
   "atempo": 1.2,
   "pause_max": 0.2,
   "pause_db": -35,
   "vo_lufs": -18,
-  "cover_palette": "ocean-teal",
+  "cover_palette": "night-violet",
   "fx": {
     "text": [
-      "bounce",
-      "scalein",
-      "typewriter"
-    ],
-    "hit": [
-      "scalein",
+      "typewriter",
       "slam"
     ],
-    "impact": "shake",
+    "hit": [
+      "slam",
+      "pop"
+    ],
+    "impact": "punch",
     "cut": [
-      "blur",
-      "whip"
+      "glitch",
+      "kick"
     ],
     "ramp": "off",
-    "beat": "pulse",
+    "beat": "edge",
     "sticker": [
+      "burst",
+      "badge",
       "tag"
     ],
-    "camera": "mixed",
-    "frame": "polaroid"
+    "camera": "push",
+    "frame": "card"
   },
   "music_file": "music-jamendo-367026.mp3",
-  "cover_text": "คนไทยทำได้ / ฝรั่งทำไม่เป็น!?",
-  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน",
+  "cover_text": "ทั้งโลกยอมรับ / ฝีมือคนไทย *5 เรื่อง*",
+  "why": "editor 2026-12-10: look.py pick ไม่ซ้ำตอน thai-only (palette/font/caption/opening/cover/transition/fx); เพลงคงตามผู้กำกับ (music_file); ห้องวางแผน: ซูมแค่ช็อตแรก ที่เหลือคัทชน (episode.json motion)",
   "covers": [
     {
       "id": "a",
       "layout": "hero",
       "lines": [
-        "คนไทยชิลๆ",
-        "*ฝรั่งทำไม่เป็น*"
+        "คนไทยเก่ง",
+        "*ระดับโลก!*"
       ],
       "draft": [
-        "5 อย่างที่คนไทยทำได้ แต่ฝรั่งส่วนใหญ่ทำไม่เป็น",
-        "คนไทยทำได้ / ฝรั่งทำไม่เป็น (ซ้ำคำ ทำ)"
+        "5 เรื่องที่ทั้งโลกยอมรับฝีมือคนไทย",
+        "ทั้งโลกยอมรับ / ฝีมือคนไทย (ซ้ำเฟรม 0)"
       ],
-      "badge": "จัดอันดับ 5 ข้อ",
-      "tags": [
-        {
-          "text": "ก ไก่",
-          "tone": "white"
-        }
-      ],
+      "badge": "ข้อ 1 น้อยคนรู้",
+      "tags": [],
       "photos": {
-        "hero": "rooster",
-        "bg": "flag"
+        "hero": "khon",
+        "bg": "temple"
       },
-      "grade": "teal-orange",
+      "grade": "warm",
       "pos": {
-        "bg": "50% 50%",
+        "bg": "50% 30%",
         "blur": 3,
-        "tags": [
-          {
-            "left": 70,
-            "right": "auto",
-            "top": 900,
-            "transform": "rotate(-4deg)"
-          }
-        ],
-        "arrow": {
-          "from": [
-            230,
-            1010
-          ],
-          "to": [
-            470,
-            1150
-          ],
-          "bend": 0.35
-        }
+        "arrow": false
       },
       "edge_checked": true
     },
     {
       "id": "b",
-      "layout": "zoom",
+      "layout": "hero",
       "lines": [
-        "ขา ข่า ข้า",
-        "*คนละความหมาย!?*"
+        "ต้มยำกุ้ง",
+        "*แค่อันดับ 5!?*"
       ],
       "draft": [
-        "คำเดียวแต่มีห้าความหมาย คนไทยแยกได้",
-        "คำเดียว / 5 ความหมาย!? (รอบแรก: ผู้ตรวจ — สะกดต่างกัน ไม่ใช่คำเดียว)"
+        "ต้มยำกุ้งที่ยูเนสโกขึ้นทะเบียน ยังได้แค่อันดับห้า",
+        "ต้มยำกุ้ง / ยังแค่อันดับ 5"
       ],
       "badge": "รู้ไหม?",
-      "tags": [],
-      "photos": {
-        "hero": "galangal",
-        "bg": "market",
-        "zoom": "market"
-      },
-      "grade": "warm",
-      "pos": {
-        "bg": "50% 50%",
-        "ring": {
-          "left": 560,
-          "top": 640,
-          "width": 440,
-          "height": 440
-        },
-        "zoom": "50% 60%",
-        "zoomScale": 1.6,
-        "arrow": {
-          "from": [
-            700,
-            1090
-          ],
-          "to": [
-            560,
-            1300
-          ],
-          "bend": -0.35
+      "tags": [
+        {
+          "text": "มรดกยูเนสโก",
+          "tone": "white"
         }
+      ],
+      "photos": {
+        "hero": "tomyum",
+        "bg": "songkran"
+      },
+      "grade": "teal-orange",
+      "pos": {
+        "bg": "12% 30%",
+        "blur": 6
       },
       "edge_checked": true
     }

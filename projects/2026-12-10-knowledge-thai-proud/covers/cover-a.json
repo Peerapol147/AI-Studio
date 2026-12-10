@@ -1,0 +1,89 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "temple",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-proud/covers/photos/temple.jpg",
+   "natural_w": 857,
+   "natural_h": 1280,
+   "scale": 1.5625,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": 20,
+   "y": 1211.109375,
+   "w": 1040,
+   "h": 708.875,
+   "font_px": 16,
+   "overflow": false,
+   "role": "khon",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-proud/covers/photos/khon-cut.png",
+   "natural_w": 1159,
+   "natural_h": 790,
+   "scale": 0.8973101265822785,
+   "loaded": true
+  },
+  {
+   "kind": "text",
+   "text": "คนไทยเก่ง",
+   "x": 196.3948516845703,
+   "y": 193.50247192382812,
+   "w": 686.582275390625,
+   "h": 125,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ระดับโลก!",
+   "x": 226.74856567382812,
+   "y": 415.2730407714844,
+   "w": 626.921630859375,
+   "h": 124.00003051757812,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "ข้อ 1 น้อยคนรู้",
+   "x": 53.096466064453125,
+   "y": 46.81388473510742,
+   "w": 357.86956787109375,
+   "h": 112.37222290039062,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/ai-studio/projects/2026-12-10-knowledge-thai-proud/look.json",
+  "lines": [
+   "คนไทยเก่ง",
+   "*ระดับโลก!*"
+  ],
+  "palette": "night-violet",
+  "font": "kanit",
+  "vars": {
+   "--bg": "#0B1026",
+   "--bg2": "#3A2477",
+   "--ink": "#10080A",
+   "--text": "#FFFFFF",
+   "--accent": "#FFE14D",
+   "--accent2": "#FF6FAE",
+   "--panel": "#1A1440",
+   "--font": "'Kanit'",
+   "--tw": "900"
+  }
+ }
+}

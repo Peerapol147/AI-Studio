@@ -25,3 +25,12 @@
 - music-jamendo-367026.mp3: "Drink's Afterhouse" by Felixjd (CC BY 3.0) https://www.jamendo.com/track/367026 (ไลเซนส์ยืนยันจากตอน 2026-12-03-2027; หน้า track ตอนนี้เปิดไม่ได้: Jamendo API suspended)
 
 <!-- auto-credits:end -->
+
+## ปก A/B (covers/photos.json)
+- ปก A (khon): Thai khon performer with Hanuman mask, photo by setthayos via Pixabay (Pixabay Content License) https://pixabay.com/photos/pantomime-ramayana-siam-get-dressed-2889149/ [ตัดพื้นหลัง ปรับสี ตัดต่อรวมภาพ]
+- ปก A (temple): Ornate temple tower in Bangkok, photo by chmxyz via Pixabay (Pixabay Content License) https://pixabay.com/photos/temple-thailand-the-scenery-658885/ [ครอป ปรับสี]
+- ปก B (tomyum): photo by Waratharn via Pixabay (Pixabay Content License) https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/ [ตัดพื้นหลัง ปรับสี]
+- ปก B (songkran): photo by zixww2020 via Pixabay (Pixabay Content License) https://pixabay.com/photos/songkran-festival-thailand-holiday-7147058/ [ครอป เบลอ ปรับสี]
+
+## SFX
+- เสียงเอฟเฟกต์ทั้งหมดจากคลัง CC0 ของ skill sound-effects (Freesound CC0 / Kenney CC0) รายการใน renders/sound-th/SOUND.md
