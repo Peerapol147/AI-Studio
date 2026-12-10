@@ -125,4 +125,4 @@
 ## ด่านหัวข้อ
 - ตัวเลขว้าว: เหรียญทองคณิตศาสตร์โอลิมปิก 4 ครั้งติด (2011-2014) ทั้งโลกตลอด 67 ปีมีแค่ 9 คนที่ได้ ≥4 ทอง ✅ (หนุน: หลานม่าทำเงินกว่า 2,000 ล้านบาท ✅)
 - เดิมพัน: ความภูมิใจในฝีมือคนไทย — คนดูรู้จักต้มยำกุ้ง/หลานม่า/น้องเมย์ อยู่แล้ว แต่ไม่รู้ว่าเด็กไทยอยู่ในกลุ่ม 9 คนของโลก → ส่งต่อให้เพื่อน + พิมพ์ข้อที่ตกหล่น
-- ภาพ: (เติมหลัง footage โหลด)
+- ภาพ: assets/footage/pixabay-132233.mp4, assets/footage/pixabay-244977.mp4, assets/footage/pixabay-374828.mp4, assets/footage/pixabay-2251015.jpg, assets/footage/pixabay-7147058.jpg, assets/footage/pixabay-4800866.jpg, assets/footage/pixabay-2889130.jpg (ช็อต r4 r4_gp r3 r3_age r2 r2_oscar r1 r1_nipun ยังไม่มีภาพ: Openverse/Wikimedia 429)
