@@ -54,5 +54,19 @@
   "credit": "NASA/KSC",
   "source": "https://images.nasa.gov/details/KSC-20211123-MH-AJW01-0001-SpaceX_DART_Isolated_Launch_Views_WON_3290675",
   "license": "NASA media, not copyrighted"
+ },
+ {
+  "file": "assets/footage/dart_anim.mp4",
+  "what": "NASA CG animation: DART spacecraft approaching the Didymos/Dimorphos asteroid pair (from NASA explainer video, Spanish captions cropped out)",
+  "credit": "NASA (NASA Goddard Space Flight Center, via NASA Image and Video Library; DART mission: NASA / Johns Hopkins APL)",
+  "source": "https://images.nasa.gov/details/DART_explainer_video",
+  "license": "NASA media, not copyrighted (NASA media usage guidelines); NASA does not state an individual animator credit on the record"
+ },
+ {
+  "file": "assets/footage/orbit_anim.mp4",
+  "what": "NASA CG animation: Dimorphos orbiting Didymos (from NASA explainer video, Spanish captions cropped out)",
+  "credit": "NASA (NASA Goddard Space Flight Center, via NASA Image and Video Library; DART mission: NASA / Johns Hopkins APL)",
+  "source": "https://images.nasa.gov/details/DART_explainer_video",
+  "license": "NASA media, not copyrighted (NASA media usage guidelines); NASA does not state an individual animator credit on the record"
  }
 ]
