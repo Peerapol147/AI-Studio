@@ -47,5 +47,12 @@
   "credit": "NASA",
   "source": "https://images.nasa.gov/details/DART%20Recap%20Video",
   "license": "NASA media, not copyrighted"
+ },
+ {
+  "file": "assets/footage/launch_flight.mp4",
+  "what": "Falcon 9 in flight carrying DART, 24 Nov 2021 (tracking camera, isolated launch views)",
+  "credit": "NASA/KSC",
+  "source": "https://images.nasa.gov/details/KSC-20211123-MH-AJW01-0001-SpaceX_DART_Isolated_Launch_Views_WON_3290675",
+  "license": "NASA media, not copyrighted"
  }
 ]
