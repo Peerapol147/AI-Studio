@@ -8,7 +8,7 @@
 |---|---|---|
 | 1. หัวข้อ + brief | ผู้กำกับ | `brief.md`: ช่อง, ภาษา, รูปแบบ short/long, มุมเล่า, คนดู, hook |
 | 2. หาข้อมูล | `researcher` | `research.md`: ข้อเท็จจริงพร้อมลิงก์แหล่งที่มา |
-| 3. บท + สตอรีบอร์ด + จังหวะ + หน้าตา | ผู้กำกับ + skill `yt-hook-scripter` (hook 3 วิ short / 30 วิ long) | `script.md` (บทพากย์แยกฉาก) — ช่อง knowledge: ผ่านขั้นเกลาภาษาพูด (channels/knowledge/style.md) ก่อนล็อกบท, `storyboard.md` (ฉาก, ภาพ, **คำที่ตัดเข้า**, motion, เสียง), `shots.json` (ช็อตละ 1 แถว: คำที่ตัดเข้า + คำที่ action ลง ทั้ง th/en + `beat`; `topic`), `look.json` (`tools/look.py pick`/`check`, ดู `docs/editing-v3.md`) |
+| 3. บท + สตอรีบอร์ด + จังหวะ + หน้าตา | ผู้กำกับ + skill `yt-hook-scripter` (hook 3 วิ short / 30 วิ long) + คลัง `docs/hooks/` | `script.md` (บทพากย์แยกฉาก) — ช่อง knowledge: ผ่านขั้นเกลาภาษาพูด (channels/knowledge/style.md) ก่อนล็อกบท, `storyboard.md` (ฉาก, ภาพ, **คำที่ตัดเข้า**, motion, เสียง), `shots.json` (ช็อตละ 1 แถว: คำที่ตัดเข้า + คำที่ action ลง ทั้ง th/en + `beat`; `topic`), `look.json` (`tools/look.py pick`/`check`, ดู `docs/editing-v3.md`) |
 | 4. footage และเสียง (พร้อมกัน) | `footage` + `voice` | `assets/footage/` + `footage.json` (`src`/`action_at` ต่อ id ช็อต), `assets/CREDITS.md` (สร้างจาก `assets/credits/*.json`), `assets/audio/` (vo + `words*.json` จาก `tools/words.sh`) |
 | 5. motion + ตัดต่อ + ซับ + ภาพปก | `editor` (short ช่องความรู้: `templates/brainrot-v3/` ตาม look.json) (เฟรม 0 ข้อความ = `look.json` cover_text = `episode.json` title; **ปกที่อัป = 2 แบบ A/B แยกจากเฟรม 0** ตาม `look.json` covers: `video/cover.html` → `tools/cover_shot.js` → `tools/cover_check.py`, style.md 9a) | โปรเจกต์ HyperFrames ใน `video/`, ไฟล์ `renders/*.mp4` |
 | 6. ตรวจ | `reviewer` | `review.md` (รวมเช็กลิสต์ตัดต่อ v3: `tools/look.py check --final`, `tools/pacing.py`, เล่นท้ายต่อหัว): ผ่าน หรือรายการที่ต้องแก้ (วนกลับไปขั้นที่เกี่ยวข้อง สูงสุด 2 รอบ) |
@@ -40,6 +40,7 @@ short กับ long จากหัวข้อเดียวกัน: ทำ
 6. reviewer เปิดเฟรมที่ `word_at + 0.1` ของทุกช็อต: ภาพต้องตรงกับคำ และเฟรม `hit_at` ต้องเห็น action
 
 ## ชุดเครื่องมือเสริม (ใช้เมื่อช่วยงานได้ ไม่บังคับ)
+- `tools/tiktok_study.py`: เรียน hook/โครงจากช่อง TikTok (Apify + ถอดเสียง) ผลเขียนลง `docs/hooks/` ดู `docs/hooks/README.md`
 - `tools/trim_silence.sh in.mp3 out.mp3`: ตัดช่วงเงียบในเสียงพากย์ให้กระชับ **ทำก่อน `tools/words.sh` เสมอ**
 - `assets/vendor/`: rough.js (ลายเส้นวาดมือ), flubber (morph รูปทรง), d3-shape (กราฟ/โดนัท), ไอคอน lucide ~70 อัน ดู `assets/vendor/README.md`
 - ถอดเสียงมีอยู่แล้ว (ElevenLabs scribe ใน `words.sh`) และจังหวะเพลงอยู่ใน skill `sound-effects` จึงไม่เพิ่ม faster-whisper/librosa
