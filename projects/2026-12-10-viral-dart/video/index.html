@@ -75,107 +75,130 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .hud-tm::before { content: "~"; }
 
 
+/* v2 (2026-12-10 rewrite): question cards, hook text, hope bars */
+.t0a { font-size: 84px; }
+.t0b { font-size: 120px; }
+.t0c { margin-top: 26px; font: 900 64px/1.25 "PromptX"; color: #fff; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+.qcard { position: absolute; left: 50px; right: 50px; top: 420px; text-align: center; }
+.qcard span { display: inline-block; font: 900 84px/1.2 "PromptX"; color: #111; background: var(--yellow); padding: 14px 34px 24px; border-radius: 22px; border: 6px solid #000; box-shadow: 0 12px 0 #000; transform: rotate(-2deg); }
+.hp-t { position: absolute; top: 230px; left: 0; right: 0; text-align: center; font: 900 72px "PromptX"; color: #fff; }
+.hp-row { position: absolute; left: 60px; right: 60px; display: flex; flex-direction: column; gap: 10px; }
+#hope-r1 { top: 400px; } #hope-r2 { top: 640px; }
+.hp-l { font: 700 52px "PromptX"; color: var(--hud); }
+.hp-bar { height: 70px; border-radius: 12px; width: 0; }
+.hp-bar.a { background: #9aa4b1; } .hp-bar.b { background: var(--yellow); }
+.hp-v { font: 900 80px "PromptX"; color: #fff; } .hp-v.y { color: var(--yellow); }
+.hp-img { position: absolute; left: 0; top: 1000px; width: 1080px; height: 560px; object-fit: cover; }
+.hp-cap { position: absolute; left: 0; right: 0; top: 1570px; text-align: center; font: 700 40px "PromptX"; color: #cfd8e3; }
+
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="44.58" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="53.8" data-width="1080" data-height="1920">
 <div id="shake">
-<video id="hook-v" class="clip dracoimg" src="assets/draco.mp4" data-start="0.0" data-duration="3.52" data-media-start="76.0" data-playback-rate="1.6" data-track-index="2" muted playsinline style="z-index:10"></video>
-<video id="launch-v" class="clip fullv" src="assets/launch.mp4" data-start="3.52" data-duration="4.18" data-media-start="1.3" data-track-index="2" muted playsinline style="object-position:40% 50%;z-index:11"></video>
-<video id="earth-v" class="clip fullv" src="assets/earth.mp4" data-start="7.7" data-duration="3.22" data-media-start="0.2" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:12"></video>
-<video id="trail-v" class="clip fullv" src="assets/launch_flight.mp4" data-start="10.92" data-duration="1.88" data-media-start="0.3" data-track-index="2" muted playsinline style="object-position:55% 50%;z-index:13"></video>
-<div id="trail-tag" class="clip tag" data-start="10.92" data-duration="1.88" data-track-index="4" style="z-index:90">ซ้อมครั้งแรกของมนุษย์</div>
-<video id="target-v" class="clip dracoimg" src="assets/draco.mp4" data-start="12.8" data-duration="3.179" data-media-start="8.0" data-playback-rate="3.0" data-track-index="2" muted playsinline style="z-index:14"></video>
-<div id="target-ret" class="clip reticle" data-start="12.8" data-duration="3.179" data-track-index="3" style="z-index:54"><i></i><i></i><i></i><i></i></div>
-<div id="target-tag" class="clip tag" data-start="12.8" data-duration="3.179" data-track-index="4" style="z-index:90">กว้าง 160 ม.</div>
-<video id="selfaim-v" class="clip dracoimg" src="assets/draco.mp4" data-start="15.979" data-duration="2.441" data-media-start="40.0" data-playback-rate="2.5" data-track-index="2" muted playsinline style="z-index:15"></video>
-<div id="selfaim-ret" class="clip reticle" data-start="15.979" data-duration="2.441" data-track-index="3" style="z-index:55"><i></i><i></i><i></i><i></i></div>
-<div id="selfaim-tag" class="clip tag" data-start="15.979" data-duration="2.441" data-track-index="4" style="z-index:90">ไม่มีคนบังคับ</div>
-<video id="approach-v" class="clip dracoimg" src="assets/draco.mp4" data-start="18.42" data-duration="1.76" data-media-start="62.0" data-playback-rate="17.0" data-track-index="2" muted playsinline style="z-index:16"></video>
-<div id="last" class="clip shot draco" data-start="20.18" data-duration="2.48" data-track-index="1" style="z-index:17"><img id="last-img" class="dracoimg" src="assets/draco_last.jpg" alt=""></div>
-<div id="lost" class="clip shot lost" data-start="22.66" data-duration="1.1" data-track-index="1" style="z-index:18"><div class="noise" id="lost-noise"></div><div class="lostbox" id="lost-box">● สัญญาณขาด</div></div>
-<video id="control-v" class="clip fullv" src="assets/control_room.mp4" data-start="23.76" data-duration="1.46" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:55% 0%;z-index:19"></video>
-<video id="plume-v" class="clip fullv" src="assets/liciacube.mp4" data-start="25.22" data-duration="1.12" data-media-start="1.8" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:20"></video>
-<div id="plume-tag" class="clip tag" data-start="25.22" data-duration="1.12" data-track-index="4" style="z-index:90">ภาพจากยาน LICIACube</div>
-<div id="orbit" class="clip shot orbit" data-start="26.34" data-duration="1.44" data-track-index="1" style="z-index:21"><svg viewBox="-540 -600 1080 1200" class="osvg"><defs><radialGradient id="gorbit" cx="35%" cy="35%"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs><ellipse cx="0" cy="0" rx="380" ry="150" class="orb-old" id="orbit-old"/><circle cx="0" cy="0" r="120" fill="url(#gorbit)"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text><g id="orbit-moon"><circle cx="380" cy="0" r="30" fill="#bdbdbd"/></g></svg><div class="clock" id="orbit-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="orbit-ckv">11 ชม. 55 นาที</span></div><div class="goal" id="orbit-goal">เป้า: เปลี่ยนแค่ 73 วิ</div></div>
-<video id="ask-v" class="clip fullv" src="assets/telescope_trail.mp4" data-start="27.78" data-duration="3.12" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:70% 40%;z-index:22"></video>
-<div id="ask-tag" class="clip tag" data-start="27.78" data-duration="3.12" data-track-index="4" style="z-index:90">เป้า: เร็วขึ้นแค่ 73 วิ</div>
-<div id="result" class="clip shot orbit" data-start="30.9" data-duration="2.54" data-track-index="1" style="z-index:23"><svg viewBox="-540 -600 1080 1200" class="osvg"><defs><radialGradient id="gresult" cx="35%" cy="35%"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs><ellipse cx="0" cy="0" rx="380" ry="150" class="orb-old" id="result-old"/><ellipse cx="0" cy="0" rx="352" ry="139" class="orb-new" id="result-new"/><circle cx="0" cy="0" r="120" fill="url(#gresult)"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text><g id="result-moon"><circle cx="352" cy="0" r="30" fill="#bdbdbd"/></g></svg><div class="clock" id="result-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="result-ckv">11 ชม. 55 นาที</span></div><div class="delta" id="result-delta">−32 นาที</div></div>
-<video id="beyond-v" class="clip fullv" src="assets/liciacube.mp4" data-start="33.44" data-duration="2.02" data-media-start="3.2" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:24"></video>
-<div id="beyond-tag" class="clip tag" data-start="33.44" data-duration="2.02" data-track-index="4" style="z-index:90">เกินเป้า 25 เท่า</div>
-<video id="hubble-v" class="clip fullv" src="assets/hubble_tail.mp4" data-start="35.46" data-duration="3.02" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:30% 0%;z-index:25"></video>
-<div id="hubble-tag" class="clip tag" data-start="35.46" data-duration="3.02" data-track-index="4" style="z-index:90">ภาพจากกล้องฮับเบิล</div>
-<div id="cta" class="clip shot draco" data-start="38.48" data-duration="6.1" data-track-index="1" style="z-index:26"><img id="cta-img" class="dracoimg dim" src="assets/draco_full.jpg" alt=""><img id="cta-img2" class="dracoimg dim" src="assets/draco_last.jpg" alt="" style="opacity:0"><div class="vote"><div class="vbtn yes" id="cta-y">รอด</div><div class="vbtn no" id="cta-n">ไม่รอด</div></div></div>
-<div id="speed" class="clip speed" data-start="3.52" data-duration="4.18" data-track-index="5" style="z-index:95"><span class="sp-l">ความเร็วตอนชน</span><span class="sp-v" id="spv">0</span><span class="sp-u">กม./ชม.</span></div>
-<div id="hook-hud" class="clip hud notop" data-start="0.0" data-duration="3.52" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
-<div id="target-hud" class="clip hud" data-start="12.8" data-duration="3.179" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
-<div id="selfaim-hud" class="clip hud" data-start="15.979" data-duration="2.441" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
-<div id="approach-hud" class="clip hud" data-start="18.42" data-duration="1.76" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
-<div id="last-hud" class="clip hud" data-start="20.18" data-duration="2.48" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
-<div id="title0" class="clip title0" data-start="0" data-duration="3.4" data-track-index="7" style="z-index:98"><div class="t0a">NASA ตั้งใจชนมัน</div><div class="t0b">22,000+ กม./ชม.</div></div>
-<div id="cap0" class="clip cap" data-start="0.06" data-duration="0.84" data-track-index="8" style="z-index:99"><span>นาซ่ายิงยาน</span></div>
-<div id="cap1" class="clip cap" data-start="0.9" data-duration="0.96" data-track-index="8" style="z-index:99"><span>ชนดาวเคราะห์น้อย</span></div>
-<div id="cap2" class="clip cap" data-start="1.86" data-duration="0.5" data-track-index="8" style="z-index:99"><span>แค่อยากรู้</span></div>
-<div id="cap3" class="clip cap" data-start="2.36" data-duration="1.2" data-track-index="8" style="z-index:99"><span>ว่ามันจะ<b>เบี้ยว</b>ไหม</span></div>
-<div id="cap4" class="clip cap" data-start="3.56" data-duration="0.44" data-track-index="8" style="z-index:99"><span>ยาน DART</span></div>
-<div id="cap5" class="clip cap" data-start="4.0" data-duration="0.74" data-track-index="8" style="z-index:99"><span>พุ่งเข้าไป</span></div>
-<div id="cap6" class="clip cap" data-start="4.74" data-duration="0.92" data-track-index="8" style="z-index:99"><span><b>22,000+</b></span></div>
-<div id="cap7" class="clip cap" data-start="5.66" data-duration="1.12" data-track-index="8" style="z-index:99"><span>กม./ชม.</span></div>
-<div id="cap8" class="clip cap" data-start="6.78" data-duration="0.96" data-track-index="8" style="z-index:99"><span>ชนทำไมล่ะ?</span></div>
-<div id="cap9" class="clip cap" data-start="7.74" data-duration="0.54" data-track-index="8" style="z-index:99"><span>ก็ถ้ามีหิน</span></div>
-<div id="cap10" class="clip cap" data-start="8.28" data-duration="1.02" data-track-index="8" style="z-index:99"><span>พุ่งมาหา<b>โลก</b>จริง</span></div>
-<div id="cap11" class="clip cap" data-start="9.3" data-duration="0.72" data-track-index="8" style="z-index:99"><span>ต้องรู้ว่าชนแล้ว</span></div>
-<div id="cap12" class="clip cap" data-start="10.02" data-duration="0.94" data-track-index="8" style="z-index:99"><span>มัน<b>เบี่ยง</b>ไหม</span></div>
-<div id="cap13" class="clip cap" data-start="10.96" data-duration="0.46" data-track-index="8" style="z-index:99"><span>นี่แหละ</span></div>
-<div id="cap14" class="clip cap" data-start="11.42" data-duration="0.68" data-track-index="8" style="z-index:99"><span>ซ้อมปกป้องโลก</span></div>
-<div id="cap15" class="clip cap" data-start="12.1" data-duration="0.74" data-track-index="8" style="z-index:99"><span><b>ครั้งแรก</b></span></div>
-<div id="cap16" class="clip cap" data-start="12.84" data-duration="0.58" data-track-index="8" style="z-index:99"><span>เป้าคือหิน</span></div>
-<div id="cap17" class="clip cap" data-start="13.42" data-duration="0.42" data-track-index="8" style="z-index:99"><span>กว้างแค่</span></div>
-<div id="cap18" class="clip cap" data-start="13.84" data-duration="0.82" data-track-index="8" style="z-index:99"><span><b>160 เมตร</b></span></div>
-<div id="cap19" class="clip cap" data-start="14.66" data-duration="0.52" data-track-index="8" style="z-index:99"><span>ไม่ได้อันตราย</span></div>
-<div id="cap20" class="clip cap" data-start="15.18" data-duration="0.839" data-track-index="8" style="z-index:99"><span>กับโลกนะ</span></div>
-<div id="cap21" class="clip cap" data-start="16.019" data-duration="0.421" data-track-index="8" style="z-index:99"><span>ช่วงท้าย</span></div>
-<div id="cap22" class="clip cap" data-start="16.44" data-duration="0.96" data-track-index="8" style="z-index:99"><span>ไม่มีคน<b>บังคับ</b></span></div>
-<div id="cap23" class="clip cap" data-start="17.4" data-duration="1.06" data-track-index="8" style="z-index:99"><span>ยานเล็งเอง</span></div>
-<div id="cap24" class="clip cap" data-start="18.46" data-duration="0.46" data-track-index="8" style="z-index:99"><span>ดูนี่</span></div>
-<div id="cap25" class="clip cap" data-start="18.92" data-duration="0.56" data-track-index="8" style="z-index:99"><span>หินใหญ่ขึ้น</span></div>
-<div id="cap26" class="clip cap" data-start="19.48" data-duration="0.74" data-track-index="8" style="z-index:99"><span>เรื่อยๆ</span></div>
-<div id="cap27" class="clip cap" data-start="20.22" data-duration="0.3" data-track-index="8" style="z-index:99"><span>ภาพนี้</span></div>
-<div id="cap28" class="clip cap" data-start="20.52" data-duration="1.0" data-track-index="8" style="z-index:99"><span>อีก <b>2 วิ</b>ชน</span></div>
-<div id="cap29" class="clip cap" data-start="21.52" data-duration="1.18" data-track-index="8" style="z-index:99"><span>ห่าง <b>12 กม.</b></span></div>
-<div id="cap30" class="clip cap" data-start="22.7" data-duration="0.5" data-track-index="8" style="z-index:99"><span>แล้วสัญญาณ</span></div>
-<div id="cap31" class="clip cap" data-start="23.2" data-duration="0.6" data-track-index="8" style="z-index:99"><span>ก็<b>ขาด</b></span></div>
-<div id="cap32" class="clip cap" data-start="23.8" data-duration="0.48" data-track-index="8" style="z-index:99"><span>ห้องควบคุม</span></div>
-<div id="cap33" class="clip cap" data-start="24.28" data-duration="0.98" data-track-index="8" style="z-index:99"><span><b>เฮลั่น</b>เลย</span></div>
-<div id="cap34" class="clip cap" data-start="25.26" data-duration="0.44" data-track-index="8" style="z-index:99"><span>แต่มัน<b>เบี้ยว</b></span></div>
-<div id="cap35" class="clip cap" data-start="25.7" data-duration="0.68" data-track-index="8" style="z-index:99"><span>จริงป่ะ?</span></div>
-<div id="cap36" class="clip cap" data-start="26.38" data-duration="0.76" data-track-index="8" style="z-index:99"><span>หินนี้วนรอบ</span></div>
-<div id="cap37" class="clip cap" data-start="27.14" data-duration="0.68" data-track-index="8" style="z-index:99"><span>ก้อนใหญ่</span></div>
-<div id="cap38" class="clip cap" data-start="27.82" data-duration="0.98" data-track-index="8" style="z-index:99"><span>นาซ่าขอแค่</span></div>
-<div id="cap39" class="clip cap" data-start="28.8" data-duration="0.78" data-track-index="8" style="z-index:99"><span>รอบนึงเร็วขึ้น</span></div>
-<div id="cap40" class="clip cap" data-start="29.58" data-duration="0.62" data-track-index="8" style="z-index:99"><span><b>73 วิ</b></span></div>
-<div id="cap41" class="clip cap" data-start="30.2" data-duration="0.74" data-track-index="8" style="z-index:99"><span>ก็พอ</span></div>
-<div id="cap42" class="clip cap" data-start="30.94" data-duration="0.86" data-track-index="8" style="z-index:99"><span>ผลออกมา</span></div>
-<div id="cap43" class="clip cap" data-start="31.8" data-duration="0.74" data-track-index="8" style="z-index:99"><span>เร็วขึ้นตั้ง</span></div>
-<div id="cap44" class="clip cap" data-start="32.54" data-duration="0.94" data-track-index="8" style="z-index:99"><span><b>32 นาที</b></span></div>
-<div id="cap45" class="clip cap" data-start="33.48" data-duration="0.52" data-track-index="8" style="z-index:99"><span>เกินเป้า</span></div>
-<div id="cap46" class="clip cap" data-start="34.0" data-duration="0.82" data-track-index="8" style="z-index:99"><span><b>25 เท่า</b></span></div>
-<div id="cap47" class="clip cap" data-start="34.82" data-duration="0.68" data-track-index="8" style="z-index:99"><span>เลย!</span></div>
-<div id="cap48" class="clip cap" data-start="35.5" data-duration="0.36" data-track-index="8" style="z-index:99"><span>ฮับเบิล</span></div>
-<div id="cap49" class="clip cap" data-start="35.86" data-duration="0.78" data-track-index="8" style="z-index:99"><span>ยังเห็นเศษหิน</span></div>
-<div id="cap50" class="clip cap" data-start="36.64" data-duration="0.72" data-track-index="8" style="z-index:99"><span>ลากหางยาว</span></div>
-<div id="cap51" class="clip cap" data-start="37.36" data-duration="1.16" data-track-index="8" style="z-index:99"><span>อย่างกับ<b>ดาวหาง</b></span></div>
-<div id="cap52" class="clip cap" data-start="38.52" data-duration="0.9" data-track-index="8" style="z-index:99"><span>ถ้ามีหินมาจริง</span></div>
-<div id="cap53" class="clip cap" data-start="39.42" data-duration="0.78" data-track-index="8" style="z-index:99"><span>ใช้วิธีนี้</span></div>
-<div id="cap54" class="clip cap" data-start="40.2" data-duration="1.0" data-track-index="8" style="z-index:99"><span>โลก<b>รอด</b>ไหม?</span></div>
-<div id="cap55" class="clip cap" data-start="41.2" data-duration="0.72" data-track-index="8" style="z-index:99"><span>พิมพ์มา</span></div>
-<div id="cap56" class="clip cap" data-start="41.92" data-duration="2.064" data-track-index="8" style="z-index:99"><span><b>รอด</b> หรือ <b>ไม่รอด</b></span></div>
+<video id="hook-v" class="clip dracoimg" src="assets/draco.mp4" data-start="0.0" data-duration="2.42" data-media-start="66.0" data-playback-rate="1.9" data-track-index="2" muted playsinline style="z-index:10"></video>
+<video id="launch-v" class="clip fullv" src="assets/launch.mp4" data-start="2.42" data-duration="1.16" data-media-start="0.6" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:11"></video>
+<video id="flight-v" class="clip fullv" src="assets/launch_flight.mp4" data-start="3.58" data-duration="1.72" data-media-start="1.0" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:12"></video>
+<video id="small-v" class="clip fullv" src="assets/dart_anim.mp4" data-start="5.3" data-duration="2.26" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:72% 50%;z-index:13"></video>
+<div id="small-tag" class="clip tag" data-start="5.3" data-duration="2.26" data-track-index="4" style="z-index:90">ยาน DART หนัก 570 กก.</div>
+<video id="target-v" class="clip dracoimg" src="assets/draco.mp4" data-start="7.56" data-duration="2.96" data-media-start="30.0" data-playback-rate="2.5" data-track-index="2" muted playsinline style="z-index:14"></video>
+<div id="target-ret" class="clip reticle" data-start="7.56" data-duration="2.96" data-track-index="3" style="z-index:54"><i></i><i></i><i></i><i></i></div>
+<div id="target-tag" class="clip tag" data-start="7.56" data-duration="2.96" data-track-index="4" style="z-index:90">หินเป้า กว้าง ~160 ม.</div>
+<video id="doubt-v" class="clip fullv" src="assets/dart_anim.mp4" data-start="10.52" data-duration="2.74" data-media-start="3.4" data-track-index="2" muted playsinline style="object-position:40% 50%;z-index:15"></video>
+<div id="doubt-q" class="clip qcard" data-start="10.52" data-duration="2.74" data-track-index="5" style="z-index:97"><span>ยานเล็กแค่นี้<br>ดันหินยักษ์ได้จริงเหรอ?</span></div>
+<video id="moon-v" class="clip fullv" src="assets/orbit_anim.mp4" data-start="13.26" data-duration="5.34" data-media-start="0.3" data-track-index="2" muted playsinline style="object-position:47% 50%;z-index:16"></video>
+<div id="moon-tag" class="clip tag" data-start="13.26" data-duration="5.34" data-track-index="4" style="z-index:90">หินคู่นี้ไม่มีภัยต่อโลก</div>
+<video id="aim-v" class="clip dracoimg" src="assets/draco.mp4" data-start="18.6" data-duration="1.28" data-media-start="46.0" data-playback-rate="3.0" data-track-index="2" muted playsinline style="z-index:17"></video>
+<div id="aim-ret" class="clip reticle" data-start="18.6" data-duration="1.28" data-track-index="3" style="z-index:57"><i></i><i></i><i></i><i></i></div>
+<div id="aim-q" class="clip qcard" data-start="18.6" data-duration="1.28" data-track-index="5" style="z-index:97"><span>จะชนโดนไหม?</span></div>
+<video id="approach-v" class="clip dracoimg" src="assets/draco.mp4" data-start="19.88" data-duration="3.46" data-media-start="58.0" data-playback-rate="8.0" data-track-index="2" muted playsinline style="z-index:18"></video>
+<div id="last" class="clip shot draco" data-start="23.34" data-duration="2.84" data-track-index="1" style="z-index:19"><img id="last-img" class="dracoimg" src="assets/draco_last.jpg" alt=""></div>
+<div id="lost" class="clip shot lost" data-start="26.18" data-duration="1.28" data-track-index="1" style="z-index:20"><div class="noise" id="lost-noise"></div><div class="lostbox" id="lost-box">● สัญญาณขาด</div></div>
+<video id="control-v" class="clip fullv" src="assets/control_room.mp4" data-start="27.46" data-duration="1.54" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:55% 0%;z-index:21"></video>
+<video id="plume-v" class="clip fullv" src="assets/liciacube.mp4" data-start="29.0" data-duration="2.62" data-media-start="0.5" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:22"></video>
+<div id="plume-q" class="clip qcard" data-start="29.0" data-duration="2.62" data-track-index="5" style="z-index:97"><span>หินโดนดันจริงไหม?<br>รู้ได้ยังไง?</span></div>
+<div id="orbit" class="clip shot orbit" data-start="31.62" data-duration="6.52" data-track-index="1" style="z-index:23"><svg viewBox="-540 -600 1080 1200" class="osvg"><defs><radialGradient id="gorbit" cx="35%" cy="35%"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs><ellipse cx="0" cy="0" rx="380" ry="150" class="orb-old" id="orbit-old"/><circle cx="0" cy="0" r="120" fill="url(#gorbit)"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text><g id="orbit-moon"><circle cx="380" cy="0" r="30" fill="#bdbdbd"/></g></svg><div class="clock" id="orbit-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="orbit-ckv">11 ชม. 55 นาที</span></div><div class="goal" id="orbit-goal">หลังชน เวลาเปลี่ยน = โดนดันจริง</div></div>
+<div id="result" class="clip shot orbit" data-start="38.14" data-duration="3.5" data-track-index="1" style="z-index:24"><svg viewBox="-540 -600 1080 1200" class="osvg"><defs><radialGradient id="gresult" cx="35%" cy="35%"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs><ellipse cx="0" cy="0" rx="380" ry="150" class="orb-old" id="result-old"/><ellipse cx="0" cy="0" rx="352" ry="139" class="orb-new" id="result-new"/><circle cx="0" cy="0" r="120" fill="url(#gresult)"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text><g id="result-moon"><circle cx="352" cy="0" r="30" fill="#bdbdbd"/></g></svg><div class="clock" id="result-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="result-ckv">11 ชม. 55 นาที</span></div><div class="delta" id="result-delta">−32 นาที</div></div>
+<div id="hope" class="clip shot orbit" data-start="41.64" data-duration="3.68" data-track-index="1" style="z-index:25"><div class="hp-t">เวลาที่ 1 รอบสั้นลง</div><div class="hp-row" id="hope-r1"><div class="hp-l">นาซ่าหวัง</div><div class="hp-bar a" id="hope-b1"></div><div class="hp-v">73 วิ</div></div><div class="hp-row" id="hope-r2"><div class="hp-l">ได้จริง</div><div class="hp-bar b" id="hope-b2"></div><div class="hp-v y">32 นาที</div></div><img class="hp-img" id="hope-img" src="assets/hubble_tail.jpg" alt=""><div class="hp-cap">ภาพฮับเบิลหลังชน: เศษหินลากหางยาว</div></div>
+<video id="earth-v" class="clip fullv" src="assets/earth.mp4" data-start="45.32" data-duration="3.28" data-media-start="0.2" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:26"></video>
+<div id="cta" class="clip shot draco" data-start="48.6" data-duration="5.2" data-track-index="1" style="z-index:27"><img id="cta-img" class="dracoimg dim" src="assets/draco_full.jpg" alt=""><img id="cta-img2" class="dracoimg dim" src="assets/draco_last.jpg" alt="" style="opacity:0"><div class="vote"><div class="vbtn yes" id="cta-y">รอด</div><div class="vbtn no" id="cta-n">ไม่รอด</div></div></div>
+<div id="cta-q" class="clip qcard" data-start="48.6" data-duration="2.8" data-track-index="5" style="z-index:97"><span>เรารอดไหม?</span></div>
+<div id="hook-hud" class="clip hud notop" data-start="0.0" data-duration="2.42" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
+<div id="target-hud" class="clip hud" data-start="7.56" data-duration="2.96" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
+<div id="aim-hud" class="clip hud" data-start="18.6" data-duration="1.28" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
+<div id="approach-hud" class="clip hud" data-start="19.88" data-duration="3.46" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
+<div id="last-hud" class="clip hud" data-start="23.34" data-duration="2.84" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
+<div id="title0" class="clip title0" data-start="0" data-duration="5.3" data-track-index="7" style="z-index:98"><div class="t0a">ถ้ามีหินยักษ์พุ่งมาชนโลก</div><div class="t0b">เราจะรอดไหม</div><div class="t0c" id="t0c">นาซ่าลองให้แล้ว<br>โดยการเอายานพุ่งชนมันเลย</div></div>
+<div id="cap0" class="clip cap" data-start="5.34" data-duration="0.56" data-track-index="8" style="z-index:99"><span>แต่ยานลำนี้</span></div>
+<div id="cap1" class="clip cap" data-start="5.9" data-duration="0.66" data-track-index="8" style="z-index:99"><span>เบากว่า<b>รถเก๋ง</b></span></div>
+<div id="cap2" class="clip cap" data-start="6.56" data-duration="1.04" data-track-index="8" style="z-index:99"><span>คันนึงด้วยซ้ำ</span></div>
+<div id="cap3" class="clip cap" data-start="7.6" data-duration="0.74" data-track-index="8" style="z-index:99"><span>ส่วนหินที่นาซ่า</span></div>
+<div id="cap4" class="clip cap" data-start="8.34" data-duration="0.96" data-track-index="8" style="z-index:99"><span>เลือกมาลองชนเนี่ย</span></div>
+<div id="cap5" class="clip cap" data-start="9.3" data-duration="0.88" data-track-index="8" style="z-index:99"><span>ใหญ่กว่า<b>สนามบอล</b></span></div>
+<div id="cap6" class="clip cap" data-start="10.18" data-duration="0.38" data-track-index="8" style="z-index:99"><span>อีก!</span></div>
+<div id="cap7" class="clip cap" data-start="10.56" data-duration="1.12" data-track-index="8" style="z-index:99"><span>แล้วยานเล็กแค่นี้</span></div>
+<div id="cap8" class="clip cap" data-start="11.68" data-duration="0.72" data-track-index="8" style="z-index:99"><span>จะไปดันหินยักษ์</span></div>
+<div id="cap9" class="clip cap" data-start="12.4" data-duration="0.9" data-track-index="8" style="z-index:99"><span>ได้<b>จริงเหรอ?</b></span></div>
+<div id="cap10" class="clip cap" data-start="13.3" data-duration="0.62" data-track-index="8" style="z-index:99"><span>แถมหินก้อนนี้</span></div>
+<div id="cap11" class="clip cap" data-start="13.92" data-duration="1.16" data-track-index="8" style="z-index:99"><span>ยังไม่อยู่นิ่งๆ นะ</span></div>
+<div id="cap12" class="clip cap" data-start="15.08" data-duration="0.76" data-track-index="8" style="z-index:99"><span>มัน<b>วนรอบ</b>หิน</span></div>
+<div id="cap13" class="clip cap" data-start="15.84" data-duration="0.42" data-track-index="8" style="z-index:99"><span>อีกก้อนที่</span></div>
+<div id="cap14" class="clip cap" data-start="16.26" data-duration="0.82" data-track-index="8" style="z-index:99"><span><b>ใหญ่ยิ่งกว่า</b></span></div>
+<div id="cap15" class="clip cap" data-start="17.08" data-duration="0.6" data-track-index="8" style="z-index:99"><span>เหมือนดวงจันทร์</span></div>
+<div id="cap16" class="clip cap" data-start="17.68" data-duration="0.96" data-track-index="8" style="z-index:99"><span>วนรอบโลก</span></div>
+<div id="cap17" class="clip cap" data-start="18.64" data-duration="1.28" data-track-index="8" style="z-index:99"><span>แล้วจะ<b>ชนโดน</b>ไหม?</span></div>
+<div id="cap18" class="clip cap" data-start="19.92" data-duration="0.62" data-track-index="8" style="z-index:99"><span>ดูนี่</span></div>
+<div id="cap19" class="clip cap" data-start="20.54" data-duration="0.42" data-track-index="8" style="z-index:99"><span><b>ภาพจริง</b></span></div>
+<div id="cap20" class="clip cap" data-start="20.96" data-duration="1.02" data-track-index="8" style="z-index:99"><span>จากกล้องบนยาน</span></div>
+<div id="cap21" class="clip cap" data-start="21.98" data-duration="0.56" data-track-index="8" style="z-index:99"><span>หินใหญ่ขึ้น</span></div>
+<div id="cap22" class="clip cap" data-start="22.54" data-duration="0.84" data-track-index="8" style="z-index:99"><span>เรื่อยๆ</span></div>
+<div id="cap23" class="clip cap" data-start="23.38" data-duration="0.58" data-track-index="8" style="z-index:99"><span>ภาพนี้ถ่าย</span></div>
+<div id="cap24" class="clip cap" data-start="23.96" data-duration="1.22" data-track-index="8" style="z-index:99"><span>ก่อนชนแค่ <b>2 วิ</b></span></div>
+<div id="cap25" class="clip cap" data-start="25.18" data-duration="0.38" data-track-index="8" style="z-index:99"><span>หลังจากนั้น</span></div>
+<div id="cap26" class="clip cap" data-start="25.56" data-duration="0.66" data-track-index="8" style="z-index:99"><span>แป๊บเดียว</span></div>
+<div id="cap27" class="clip cap" data-start="26.22" data-duration="0.68" data-track-index="8" style="z-index:99"><span>สัญญาณก็<b>ขาด</b></span></div>
+<div id="cap28" class="clip cap" data-start="26.9" data-duration="0.6" data-track-index="8" style="z-index:99"><span>ไปเลย</span></div>
+<div id="cap29" class="clip cap" data-start="27.5" data-duration="0.52" data-track-index="8" style="z-index:99"><span>ก็เพราะยาน</span></div>
+<div id="cap30" class="clip cap" data-start="28.02" data-duration="1.02" data-track-index="8" style="z-index:99"><span><b>ชนเข้าไปแล้ว</b>ไง</span></div>
+<div id="cap31" class="clip cap" data-start="29.04" data-duration="0.38" data-track-index="8" style="z-index:99"><span>แต่หินมัน</span></div>
+<div id="cap32" class="clip cap" data-start="29.42" data-duration="1.0" data-track-index="8" style="z-index:99"><span>โดนดัน<b>จริงไหม?</b></span></div>
+<div id="cap33" class="clip cap" data-start="30.42" data-duration="0.5" data-track-index="8" style="z-index:99"><span>แล้วจะรู้ได้</span></div>
+<div id="cap34" class="clip cap" data-start="30.92" data-duration="0.74" data-track-index="8" style="z-index:99"><span>ยังไงล่ะ?</span></div>
+<div id="cap35" class="clip cap" data-start="31.66" data-duration="0.62" data-track-index="8" style="z-index:99"><span>นักวิทยาศาสตร์</span></div>
+<div id="cap36" class="clip cap" data-start="32.28" data-duration="0.9" data-track-index="8" style="z-index:99"><span>ก็<b>จับเวลา</b>ดูว่า</span></div>
+<div id="cap37" class="clip cap" data-start="33.18" data-duration="0.82" data-track-index="8" style="z-index:99"><span>หินเล็กวนรอบ</span></div>
+<div id="cap38" class="clip cap" data-start="34.0" data-duration="0.74" data-track-index="8" style="z-index:99"><span>หินใหญ่ทีนึง</span></div>
+<div id="cap39" class="clip cap" data-start="34.74" data-duration="0.96" data-track-index="8" style="z-index:99"><span>นานแค่ไหน</span></div>
+<div id="cap40" class="clip cap" data-start="35.7" data-duration="0.46" data-track-index="8" style="z-index:99"><span>ถ้าหลังชน</span></div>
+<div id="cap41" class="clip cap" data-start="36.16" data-duration="0.76" data-track-index="8" style="z-index:99"><span><b>เวลาเปลี่ยน</b></span></div>
+<div id="cap42" class="clip cap" data-start="36.92" data-duration="0.36" data-track-index="8" style="z-index:99"><span>ก็แปลว่า</span></div>
+<div id="cap43" class="clip cap" data-start="37.28" data-duration="0.9" data-track-index="8" style="z-index:99"><span>โดนดันจริง</span></div>
+<div id="cap44" class="clip cap" data-start="38.18" data-duration="0.76" data-track-index="8" style="z-index:99"><span>ปรากฏว่า</span></div>
+<div id="cap45" class="clip cap" data-start="38.94" data-duration="0.84" data-track-index="8" style="z-index:99"><span>รอบนึงใช้เวลา</span></div>
+<div id="cap46" class="clip cap" data-start="39.78" data-duration="0.58" data-track-index="8" style="z-index:99"><span>น้อยลงตั้ง</span></div>
+<div id="cap47" class="clip cap" data-start="40.36" data-duration="0.78" data-track-index="8" style="z-index:99"><span><b>32 นาที</b></span></div>
+<div id="cap48" class="clip cap" data-start="41.14" data-duration="0.54" data-track-index="8" style="z-index:99"><span>แน่ะ!</span></div>
+<div id="cap49" class="clip cap" data-start="41.68" data-duration="0.7" data-track-index="8" style="z-index:99"><span>นาซ่าหวังไว้</span></div>
+<div id="cap50" class="clip cap" data-start="42.38" data-duration="0.68" data-track-index="8" style="z-index:99"><span>แค่ให้น้อยลง</span></div>
+<div id="cap51" class="clip cap" data-start="43.06" data-duration="0.72" data-track-index="8" style="z-index:99"><span><b>นาทีเดียว</b></span></div>
+<div id="cap52" class="clip cap" data-start="43.78" data-duration="0.5" data-track-index="8" style="z-index:99"><span>แต่มันลดไป</span></div>
+<div id="cap53" class="clip cap" data-start="44.28" data-duration="1.08" data-track-index="8" style="z-index:99"><span><b>เกินครึ่งชั่วโมง</b></span></div>
+<div id="cap54" class="clip cap" data-start="45.36" data-duration="0.62" data-track-index="8" style="z-index:99"><span>แต่ถ้าวันนึง</span></div>
+<div id="cap55" class="clip cap" data-start="45.98" data-duration="0.44" data-track-index="8" style="z-index:99"><span>มีหินที่</span></div>
+<div id="cap56" class="clip cap" data-start="46.42" data-duration="0.44" data-track-index="8" style="z-index:99"><span><b>ใหญ่กว่านี้</b></span></div>
+<div id="cap57" class="clip cap" data-start="46.86" data-duration="0.46" data-track-index="8" style="z-index:99"><span>มากๆ</span></div>
+<div id="cap58" class="clip cap" data-start="47.32" data-duration="0.66" data-track-index="8" style="z-index:99"><span>พุ่งมาชน<b>โลก</b></span></div>
+<div id="cap59" class="clip cap" data-start="47.98" data-duration="0.66" data-track-index="8" style="z-index:99"><span>จริงๆ</span></div>
+<div id="cap60" class="clip cap" data-start="48.64" data-duration="0.58" data-track-index="8" style="z-index:99"><span>เพื่อนๆ ว่า</span></div>
+<div id="cap61" class="clip cap" data-start="49.22" data-duration="1.1" data-track-index="8" style="z-index:99"><span>เราจะ<b>รอด</b>ไหม?</span></div>
+<div id="cap62" class="clip cap" data-start="50.32" data-duration="0.74" data-track-index="8" style="z-index:99"><span>พิมพ์มาเลย</span></div>
+<div id="cap63" class="clip cap" data-start="51.06" data-duration="2.14" data-track-index="8" style="z-index:99"><span><b>รอด</b> หรือ <b>ไม่รอด</b></span></div>
 </div>
 <div id="flash"></div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
-const IMPACT = 94.45, KMS = 6.258333333333334;
+const IMPACT = 93.0, KMS = 6.258333333333334;
 function hudFix(id, km, s) {
   const hud = document.getElementById(id + "-hud");
   hud.querySelector(".hud-dist").textContent = km; hud.querySelector(".hud-tm").textContent = s;
@@ -200,112 +223,128 @@ function orbitMoon(q, st, d, rx, ry) {
     el.setAttribute("transform", `translate(${rx * Math.cos(o.a) - rx},${ry * Math.sin(o.a)})`);
   } }, st);
 }
-tl.fromTo("#hook-v",{scale:1.0},{scale:1.22,duration:3.52,ease:"power1.in"},0.0);
-hudSeg("hook",0.0,3.52,76.0,1.6);
-tl.fromTo("#launch-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:4.18,ease:"none"},3.52);
-tl.fromTo("#earth-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:3.22,ease:"none"},7.7);
-tl.fromTo("#trail-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.88,ease:"none"},10.92);
-tl.fromTo("#trail-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},11.02);
-tl.fromTo("#target-v",{scale:1.9},{scale:2.13,duration:3.179,ease:"none"},12.8);
-hudSeg("target",12.8,3.179,8.0,3.0);
-tl.fromTo("#target-ret",{scale:1.8,opacity:0,rotation:45},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},12.8);
-tl.to("#target-ret",{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"},13.3);
-tl.fromTo("#target-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},12.9);
-tl.fromTo("#selfaim-v",{scale:1.6},{scale:1.79,duration:2.441,ease:"none"},15.979);
-hudSeg("selfaim",15.979,2.441,40.0,2.5);
-tl.fromTo("#selfaim-ret",{scale:1.8,opacity:0,rotation:45},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},15.979);
-tl.to("#selfaim-ret",{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"},16.479);
-tl.fromTo("#selfaim-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},16.079);
-hudSeg("approach",18.42,1.76,62.0,17.0);
-tl.fromTo("#last-img",{scale:1.0},{scale:1.06,duration:2.48,ease:"none"},20.18);
+tl.fromTo("#hook-v",{scale:1.0},{scale:1.22,duration:2.42,ease:"power1.in"},0.0);
+hudSeg("hook",0.0,2.42,66.0,1.9);
+tl.fromTo("#launch-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.16,ease:"none"},2.42);
+tl.fromTo("#flight-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.72,ease:"none"},3.58);
+tl.fromTo("#small-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:2.26,ease:"none"},5.3);
+tl.fromTo("#small-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},5.3999999999999995);
+tl.fromTo("#target-v",{scale:1.9},{scale:2.13,duration:2.96,ease:"none"},7.56);
+hudSeg("target",7.56,2.96,30.0,2.5);
+tl.fromTo("#target-ret",{scale:1.8,opacity:0,rotation:45},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},7.56);
+tl.to("#target-ret",{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"},8.059999999999999);
+tl.fromTo("#target-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},7.659999999999999);
+tl.fromTo("#doubt-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:2.74,ease:"none"},10.52);
+tl.fromTo("#doubt-q span",{scale:0.6,opacity:0,rotation:-4},{scale:1,opacity:1,rotation:-2,duration:0.3,ease:"back.out(2.2)"},10.57);
+tl.to("#doubt-q span",{scale:1.06,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"},11.12);
+tl.fromTo("#moon-v",{x:-18,scale:1.25,transformOrigin:"50% 0%"},{x:18,scale:1.25,duration:5.34,ease:"none"},13.26);
+tl.fromTo("#moon-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},13.36);
+tl.fromTo("#aim-v",{scale:1.5},{scale:1.68,duration:1.28,ease:"none"},18.6);
+hudSeg("aim",18.6,1.28,46.0,3.0);
+tl.fromTo("#aim-ret",{scale:1.8,opacity:0,rotation:45},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},18.6);
+tl.to("#aim-ret",{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"},19.1);
+tl.fromTo("#aim-q span",{scale:0.6,opacity:0,rotation:-4},{scale:1,opacity:1,rotation:-2,duration:0.3,ease:"back.out(2.2)"},18.650000000000002);
+tl.to("#aim-q span",{scale:1.06,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"},19.200000000000003);
+hudSeg("approach",19.88,3.46,58.0,8.0);
+tl.fromTo("#last-img",{scale:1.0},{scale:1.06,duration:2.84,ease:"none"},23.34);
 hudFix("last","12","2.0");
-tl.fromTo("#lost-box",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.18,ease:"power4.out"},22.78);
-tl.fromTo("#lost-noise",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px 900px",duration:1.1,ease:"steps(40)"},22.66);
-tl.to("#lost-box",{opacity:0.35,duration:0.25,yoyo:true,repeat:2,ease:"steps(1)"},23.06);
-tl.fromTo("#control-v",{x:-18,scale:1.75,transformOrigin:"50% 0%"},{x:18,scale:1.75,duration:1.46,ease:"none"},23.76);
-tl.fromTo("#plume-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.12,ease:"none"},25.22);
-tl.fromTo("#plume-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},25.32);
-orbitMoon("#orbit-moon",26.34,1.44,380,150);
-tl.fromTo("#orbit-goal",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},29.62);
-tl.fromTo("#ask-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:3.12,ease:"none"},27.78);
-tl.fromTo("#ask-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},27.880000000000003);
-orbitMoon("#result-moon",30.9,2.54,352,139);
-tl.set("#result-ckv",{textContent:"11 ชม. 23 นาที"},32.58);
-tl.fromTo("#result-delta",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)"},32.58);
-tl.fromTo("#result-ckv",{color:"#ffffff"},{color:"#ffd400",duration:0.2},32.58);
-tl.fromTo("#result-new",{opacity:0},{opacity:1,duration:0.3},32.58);
-tl.to("#result-old",{opacity:0.25,duration:0.3},32.58);
-tl.fromTo("#flash",{opacity:0.9},{opacity:0,duration:0.35,ease:"power2.out",immediateRender:false},32.58);
-tl.fromTo("#beyond-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:2.02,ease:"none"},33.44);
-tl.fromTo("#beyond-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},33.54);
-tl.fromTo("#hubble-v",{x:-18,scale:1.45,transformOrigin:"50% 0%"},{x:18,scale:1.45,duration:3.02,ease:"none"},35.46);
-tl.fromTo("#hubble-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},35.56);
-tl.fromTo("#cta-img",{scale:1.0},{scale:1.15,duration:6.1,ease:"none"},38.48);
-tl.set("#cta-img2",{opacity:1},41.53);
-tl.fromTo("#cta-img2",{scale:1.0},{scale:1.1,duration:3.05,ease:"none",immediateRender:false},41.53);
-tl.fromTo("#cta-y",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},41.96);
-tl.fromTo("#cta-n",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},42.21);
-countTo("#spv",0,22530,3.72,1.6600000000000001);
-tl.to("#title0",{opacity:0,y:-40,duration:0.25,ease:"power2.in"},3.13);
-tl.fromTo("#cap0 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},0.06);
-tl.fromTo("#cap1 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},0.9);
-tl.fromTo("#cap2 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},1.86);
-tl.fromTo("#cap3 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},2.36);
-tl.fromTo("#cap4 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},3.56);
-tl.fromTo("#cap5 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},4.0);
-tl.fromTo("#cap6 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},4.74);
-tl.fromTo("#cap7 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},5.66);
-tl.fromTo("#cap8 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},6.78);
-tl.fromTo("#cap9 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},7.74);
-tl.fromTo("#cap10 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},8.28);
-tl.fromTo("#cap11 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},9.3);
-tl.fromTo("#cap12 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},10.02);
-tl.fromTo("#cap13 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},10.96);
-tl.fromTo("#cap14 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},11.42);
-tl.fromTo("#cap15 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},12.1);
-tl.fromTo("#cap16 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},12.84);
-tl.fromTo("#cap17 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},13.42);
-tl.fromTo("#cap18 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},13.84);
-tl.fromTo("#cap19 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},14.66);
-tl.fromTo("#cap20 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},15.18);
-tl.fromTo("#cap21 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},16.019);
-tl.fromTo("#cap22 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},16.44);
-tl.fromTo("#cap23 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},17.4);
-tl.fromTo("#cap24 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},18.46);
-tl.fromTo("#cap25 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},18.92);
-tl.fromTo("#cap26 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},19.48);
-tl.fromTo("#cap27 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},20.22);
-tl.fromTo("#cap28 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},20.52);
-tl.fromTo("#cap29 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},21.52);
-tl.fromTo("#cap30 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},22.7);
-tl.fromTo("#cap31 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},23.2);
-tl.fromTo("#cap32 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},23.8);
-tl.fromTo("#cap33 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},24.28);
-tl.fromTo("#cap34 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},25.26);
-tl.fromTo("#cap35 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},25.7);
-tl.fromTo("#cap36 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},26.38);
-tl.fromTo("#cap37 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},27.14);
-tl.fromTo("#cap38 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},27.82);
-tl.fromTo("#cap39 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},28.8);
-tl.fromTo("#cap40 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},29.58);
-tl.fromTo("#cap41 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},30.2);
-tl.fromTo("#cap42 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},30.94);
-tl.fromTo("#cap43 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},31.8);
-tl.fromTo("#cap44 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},32.54);
-tl.fromTo("#cap45 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},33.48);
-tl.fromTo("#cap46 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},34.0);
-tl.fromTo("#cap47 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},34.82);
-tl.fromTo("#cap48 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},35.5);
-tl.fromTo("#cap49 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},35.86);
-tl.fromTo("#cap50 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},36.64);
-tl.fromTo("#cap51 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},37.36);
-tl.fromTo("#cap52 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},38.52);
-tl.fromTo("#cap53 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},39.42);
-tl.fromTo("#cap54 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},40.2);
-tl.fromTo("#cap55 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},41.2);
-tl.fromTo("#cap56 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},41.92);
-tl.fromTo("#flash",{opacity:1},{opacity:0,duration:0.4,ease:"power2.out",immediateRender:false},22.66);
-tl.fromTo("#shake",{x:-14,y:8},{x:0,y:0,duration:0.45,ease:"elastic.out(1,0.3)",immediateRender:false},22.66);
+tl.fromTo("#lost-box",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.18,ease:"power4.out"},26.3);
+tl.fromTo("#lost-noise",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px 900px",duration:1.28,ease:"steps(40)"},26.18);
+tl.to("#lost-box",{opacity:0.35,duration:0.25,yoyo:true,repeat:2,ease:"steps(1)"},26.58);
+tl.fromTo("#control-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.54,ease:"none"},27.46);
+tl.fromTo("#plume-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:2.62,ease:"none"},29.0);
+tl.fromTo("#plume-q span",{scale:0.6,opacity:0,rotation:-4},{scale:1,opacity:1,rotation:-2,duration:0.3,ease:"back.out(2.2)"},29.05);
+tl.to("#plume-q span",{scale:1.06,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"},29.6);
+orbitMoon("#orbit-moon",31.62,6.52,380,150);
+tl.fromTo("#orbit-goal",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},36.2);
+orbitMoon("#result-moon",38.14,3.5,352,139);
+tl.set("#result-ckv",{textContent:"11 ชม. 23 นาที"},40.4);
+tl.fromTo("#result-delta",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)"},40.4);
+tl.fromTo("#result-ckv",{color:"#ffffff"},{color:"#ffd400",duration:0.2},40.4);
+tl.fromTo("#result-new",{opacity:0},{opacity:1,duration:0.3},40.4);
+tl.to("#result-old",{opacity:0.25,duration:0.3},40.4);
+tl.fromTo("#flash",{opacity:0.9},{opacity:0,duration:0.35,ease:"power2.out",immediateRender:false},40.4);
+tl.fromTo("#hope-r1",{opacity:0,x:-60},{opacity:1,x:0,duration:0.3,ease:"power3.out"},41.69);
+tl.fromTo("#hope-b1",{width:0},{width:30,duration:0.4,ease:"power2.out"},43.1);
+tl.fromTo("#hope-r2",{opacity:0,x:-60},{opacity:1,x:0,duration:0.3,ease:"power3.out"},43.72);
+tl.fromTo("#hope-b2",{width:0},{width:780,duration:0.9,ease:"power3.out"},44.02);
+tl.fromTo("#hope-img",{scale:1.0,opacity:0.0},{scale:1.12,opacity:0.9,duration:3.68,ease:"none"},41.64);
+tl.fromTo("#earth-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:3.28,ease:"none"},45.32);
+tl.fromTo("#cta-img",{scale:1.0},{scale:1.15,duration:5.2,ease:"none"},48.6);
+tl.set("#cta-img2",{opacity:1},51.20);
+tl.fromTo("#cta-img2",{scale:1.0},{scale:1.1,duration:2.60,ease:"none",immediateRender:false},51.20);
+tl.fromTo("#cta-y",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},51.1);
+tl.fromTo("#cta-n",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},51.35);
+tl.fromTo("#cta-q span",{scale:0.6,opacity:0,rotation:-4},{scale:1,opacity:1,rotation:-2,duration:0.3,ease:"back.out(2.2)"},48.65);
+tl.to("#cta-q span",{scale:1.06,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"},49.2);
+tl.fromTo("#t0c",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},2.5);
+tl.to("#title0",{opacity:0,y:-40,duration:0.2,ease:"power2.in"},5.1);
+tl.fromTo("#cap0 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},5.34);
+tl.fromTo("#cap1 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},5.9);
+tl.fromTo("#cap2 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},6.56);
+tl.fromTo("#cap3 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},7.6);
+tl.fromTo("#cap4 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},8.34);
+tl.fromTo("#cap5 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},9.3);
+tl.fromTo("#cap6 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},10.18);
+tl.fromTo("#cap7 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},10.56);
+tl.fromTo("#cap8 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},11.68);
+tl.fromTo("#cap9 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},12.4);
+tl.fromTo("#cap10 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},13.3);
+tl.fromTo("#cap11 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},13.92);
+tl.fromTo("#cap12 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},15.08);
+tl.fromTo("#cap13 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},15.84);
+tl.fromTo("#cap14 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},16.26);
+tl.fromTo("#cap15 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},17.08);
+tl.fromTo("#cap16 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},17.68);
+tl.fromTo("#cap17 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},18.64);
+tl.fromTo("#cap18 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},19.92);
+tl.fromTo("#cap19 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},20.54);
+tl.fromTo("#cap20 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},20.96);
+tl.fromTo("#cap21 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},21.98);
+tl.fromTo("#cap22 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},22.54);
+tl.fromTo("#cap23 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},23.38);
+tl.fromTo("#cap24 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},23.96);
+tl.fromTo("#cap25 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},25.18);
+tl.fromTo("#cap26 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},25.56);
+tl.fromTo("#cap27 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},26.22);
+tl.fromTo("#cap28 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},26.9);
+tl.fromTo("#cap29 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},27.5);
+tl.fromTo("#cap30 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},28.02);
+tl.fromTo("#cap31 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},29.04);
+tl.fromTo("#cap32 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},29.42);
+tl.fromTo("#cap33 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},30.42);
+tl.fromTo("#cap34 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},30.92);
+tl.fromTo("#cap35 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},31.66);
+tl.fromTo("#cap36 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},32.28);
+tl.fromTo("#cap37 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},33.18);
+tl.fromTo("#cap38 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},34.0);
+tl.fromTo("#cap39 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},34.74);
+tl.fromTo("#cap40 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},35.7);
+tl.fromTo("#cap41 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},36.16);
+tl.fromTo("#cap42 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},36.92);
+tl.fromTo("#cap43 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},37.28);
+tl.fromTo("#cap44 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},38.18);
+tl.fromTo("#cap45 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},38.94);
+tl.fromTo("#cap46 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},39.78);
+tl.fromTo("#cap47 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},40.36);
+tl.fromTo("#cap48 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},41.14);
+tl.fromTo("#cap49 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},41.68);
+tl.fromTo("#cap50 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},42.38);
+tl.fromTo("#cap51 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},43.06);
+tl.fromTo("#cap52 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},43.78);
+tl.fromTo("#cap53 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},44.28);
+tl.fromTo("#cap54 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},45.36);
+tl.fromTo("#cap55 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},45.98);
+tl.fromTo("#cap56 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},46.42);
+tl.fromTo("#cap57 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},46.86);
+tl.fromTo("#cap58 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},47.32);
+tl.fromTo("#cap59 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},47.98);
+tl.fromTo("#cap60 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},48.64);
+tl.fromTo("#cap61 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},49.22);
+tl.fromTo("#cap62 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},50.32);
+tl.fromTo("#cap63 span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"},51.06);
+tl.fromTo("#flash",{opacity:1},{opacity:0,duration:0.4,ease:"power2.out",immediateRender:false},26.18);
+tl.fromTo("#shake",{x:-14,y:8},{x:0,y:0,duration:0.45,ease:"elastic.out(1,0.3)",immediateRender:false},26.18);
 window.__timelines["main"] = tl;
 </script>
 </body>

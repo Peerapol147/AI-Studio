@@ -52,23 +52,24 @@ def at(phrase, from_start=False):
 
 # ---------- shots: (id, cue, kind, params) ----------
 SHOTS = [
-    ("hook",     "นาซ่ายิงยาน",            "draco", dict(ms=76.0, rate=1.6, zoom=True)),
-    ("launch",   "ยานดาร์ทพุ่ง",          "video", dict(src="launch.mp4", ms=1.3, pos="40% 50%", speed=True)),
-    ("earth",    "ก็ถ้ามีหิน",              "video", dict(src="earth.mp4", ms=0.2, pos="50% 50%")),
-    ("trail",    "นี่แหละซ้อม",             "video", dict(src="launch_flight.mp4", ms=0.3, pos="55% 50%", tag="ซ้อมครั้งแรกของมนุษย์")),
-    ("target",   "เป้าคือหิน",              "draco", dict(ms=8.0, rate=3.0, reticle=True, tag="กว้าง 160 ม.", zs=1.9)),
-    ("selfaim",  "ช่วงท้าย",             "draco", dict(ms=40.0, rate=2.5, reticle=True, tag="ไม่มีคนบังคับ", zs=1.6)),
-    ("approach", "ดูนี่",                   "draco", dict(ms=62.0, rate=17.0)),
-    ("last",     "ภาพนี้อีก",             "draco", dict(ms=92.6, rate=0.0, last=True)),
-    ("lost",     "แล้วสัญญาณ",              "lost",  dict()),
-    ("control",  "ห้องควบคุม",              "video", dict(src="control_room.mp4", ms=0.0, pos="55% 0%", zoom0=1.75)),
-    ("plume",    "แต่มันเบี้ยว",             "video", dict(src="liciacube.mp4", ms=1.8, pos="50% 50%", tag="ภาพจากยาน LICIACube")),
-    ("orbit",    "หินนี้วนรอบ",             "orbit", dict()),
-    ("ask",      "นาซ่าเขาขอแค่",           "video", dict(src="telescope_trail.mp4", ms=0.0, pos="70% 40%", tag="เป้า: เร็วขึ้นแค่ 73 วิ")),
-    ("result",   "ผลออกมา",                "orbit2", dict()),
-    ("beyond",   "เกินเป้า",               "video", dict(src="liciacube.mp4", ms=3.2, pos="50% 50%", tag="เกินเป้า 25 เท่า")),
-    ("hubble",   "ฮับเบิล",                 "video", dict(src="hubble_tail.mp4", ms=0.0, pos="30% 0%", zoom0=1.45, tag="ภาพจากกล้องฮับเบิล")),
-    ("cta",      "ถ้ามีหินมาจริง",           "cta",   dict()),
+    ("hook",     "ถ้ามีหิน",                "draco", dict(ms=66.0, rate=1.9, zoom=True)),
+    ("launch",   "นาซ่าลองให้",            "video", dict(src="launch.mp4", ms=0.6, pos="50% 50%")),
+    ("flight",   "โดยการเอายาน",           "video", dict(src="launch_flight.mp4", ms=1.0, pos="50% 50%")),
+    ("small",    "แต่ยานลำนี้",              "video", dict(src="dart_anim.mp4", ms=0.0, pos="72% 50%", tag="ยาน DART หนัก 570 กก.")),
+    ("target",   "ส่วนหินที่นาซ่า",           "draco", dict(ms=30.0, rate=2.5, reticle=True, tag="หินเป้า กว้าง ~160 ม.", zs=1.9)),
+    ("doubt",    "แล้วยานเล็กแค่นี้",         "video", dict(src="dart_anim.mp4", ms=3.4, pos="40% 50%", q="ยานเล็กแค่นี้<br>ดันหินยักษ์ได้จริงเหรอ?")),
+    ("moon",     "แถมหินก้อนนี้",            "video", dict(src="orbit_anim.mp4", ms=0.3, pos="47% 50%", zoom0=1.25, tag="หินคู่นี้ไม่มีภัยต่อโลก")),
+    ("aim",      "แล้วจะชนโดน",             "draco", dict(ms=46.0, rate=3.0, reticle=True, zs=1.5, q="จะชนโดนไหม?")),
+    ("approach", "ดูนี่",                   "draco", dict(ms=58.0, rate=8.0)),
+    ("last",     "ภาพนี้ถ่าย",              "draco", dict(ms=91.2, rate=0.0, last=True)),
+    ("lost",     "สัญญาณก็ขาด",              "lost",  dict()),
+    ("control",  "ก็เพราะยานชน",            "video", dict(src="control_room.mp4", ms=0.0, pos="55% 0%", zoom0=1.0)),
+    ("plume",    "แต่หินมันโดนดัน",           "video", dict(src="liciacube.mp4", ms=0.5, pos="50% 50%", q="หินโดนดันจริงไหม?<br>รู้ได้ยังไง?")),
+    ("orbit",    "นักวิทยาศาสตร์",            "orbit", dict()),
+    ("result",   "ปรากฏว่า",                "orbit2", dict()),
+    ("hope",     "นาซ่าหวังไว้",              "hope",  dict()),
+    ("earth",    "แต่ถ้าวันนึง",              "video", dict(src="earth.mp4", ms=0.2, pos="50% 50%")),
+    ("cta",      "เพื่อนๆ ว่า",              "cta",   dict(q="เรารอดไหม?")),
 ]
 LEAD = 0.08
 shots = []
@@ -82,20 +83,22 @@ for i, s in enumerate(shots):
 
 # ---------- captions: (anchor in VO, display) ----------
 CAPS = [
-    ("นาซ่ายิงยาน", "นาซ่ายิงยาน"), ("ชนดาวเคราะห์น้อย", "ชนดาวเคราะห์น้อย"), ("แค่อยากรู้", "แค่อยากรู้"), ("ว่ามันจะเบี้ยวไหม", "ว่ามันจะ<b>เบี้ยว</b>ไหม"),
-    ("ยานดาร์ท", "ยาน DART"), ("พุ่งเข้าไปแบบ", "พุ่งเข้าไป"), ("สองหมื่นสองพันกว่า", "<b>22,000+</b>"), ("กิโลต่อชั่วโมง", "กม./ชม."),
-    ("ชนทำไมล่ะ", "ชนทำไมล่ะ?"), ("ก็ถ้ามีหิน", "ก็ถ้ามีหิน"), ("พุ่งมาหาโลกจริง", "พุ่งมาหา<b>โลก</b>จริง"), ("ต้องรู้ว่าชนแล้ว", "ต้องรู้ว่าชนแล้ว"), ("มันเบี่ยงไหม", "มัน<b>เบี่ยง</b>ไหม"),
-    ("นี่แหละ", "นี่แหละ"), ("ซ้อมปกป้องโลก", "ซ้อมปกป้องโลก"), ("ครั้งแรก", "<b>ครั้งแรก</b>"),
-    ("เป้าคือหิน", "เป้าคือหิน"), ("กว้างแค่", "กว้างแค่"), ("ร้อยหกสิบเมตร", "<b>160 เมตร</b>"), ("ไม่ได้อันตราย", "ไม่ได้อันตราย"), ("กับโลกนะ", "กับโลกนะ"),
-    ("ช่วงท้าย", "ช่วงท้าย"), ("ไม่มีคนบังคับ", "ไม่มีคน<b>บังคับ</b>"), ("ยานเล็งเอง", "ยานเล็งเอง"),
-    ("ดูนี่", "ดูนี่"), ("หินใหญ่ขึ้น", "หินใหญ่ขึ้น"), ("เรื่อยๆ", "เรื่อยๆ"), ("ภาพนี้", "ภาพนี้"), ("อีกสองวิชน", "อีก <b>2 วิ</b>ชน"), ("ห่างสิบสองกิโล", "ห่าง <b>12 กม.</b>"),
-    ("แล้วสัญญาณ", "แล้วสัญญาณ"), ("ก็ขาด", "ก็<b>ขาด</b>"),
-    ("ห้องควบคุม", "ห้องควบคุม"), ("เฮลั่นเลย", "<b>เฮลั่น</b>เลย"),
-    ("แต่มันเบี้ยว", "แต่มัน<b>เบี้ยว</b>"), ("จริงป่ะ", "จริงป่ะ?"), ("หินนี้วนรอบ", "หินนี้วนรอบ"), ("ก้อนใหญ่", "ก้อนใหญ่"),
-    ("นาซ่าเขาขอแค่", "นาซ่าขอแค่"), ("รอบนึงเร็วขึ้น", "รอบนึงเร็วขึ้น"), ("เจ็ดสิบสามวิ", "<b>73 วิ</b>"), ("ก็พอ", "ก็พอ"),
-    ("ผลออกมา", "ผลออกมา"), ("เร็วขึ้นตั้ง", "เร็วขึ้นตั้ง"), ("สามสิบสองนาที", "<b>32 นาที</b>"), ("เกินเป้า", "เกินเป้า"), ("กว่ายี่สิบห้าเท่า", "<b>25 เท่า</b>"), ("เลย", "เลย!"),
-    ("ฮับเบิล", "ฮับเบิล"), ("ยังเห็นเศษหิน", "ยังเห็นเศษหิน"), ("ลากหางยาว", "ลากหางยาว"), ("อย่างกับดาวหาง", "อย่างกับ<b>ดาวหาง</b>"),
-    ("ถ้ามีหินมาจริง", "ถ้ามีหินมาจริง"), ("ใช้วิธีนี้", "ใช้วิธีนี้"), ("โลกรอดไหม", "โลก<b>รอด</b>ไหม?"), ("พิมพ์มา", "พิมพ์มา"), ("รอดหรือไม่รอด", "<b>รอด</b> หรือ <b>ไม่รอด</b>"),
+    ("แต่ยานลำนี้", "แต่ยานลำนี้"), ("เบากว่ารถเก๋ง", "เบากว่า<b>รถเก๋ง</b>"), ("คันนึงด้วยซ้ำ", "คันนึงด้วยซ้ำ"),
+    ("ส่วนหินที่นาซ่า", "ส่วนหินที่นาซ่า"), ("เลือกมาลองชนเนี่ย", "เลือกมาลองชนเนี่ย"), ("ใหญ่กว่าสนามบอล", "ใหญ่กว่า<b>สนามบอล</b>"), ("อีก", "อีก!"),
+    ("แล้วยานเล็กแค่นี้", "แล้วยานเล็กแค่นี้"), ("จะไปดันหินยักษ์", "จะไปดันหินยักษ์"), ("ได้จริงเหรอ", "ได้<b>จริงเหรอ?</b>"),
+    ("แถมหินก้อนนี้", "แถมหินก้อนนี้"), ("ยังไม่อยู่นิ่งๆนะ", "ยังไม่อยู่นิ่งๆ นะ"), ("มันวนรอบหิน", "มัน<b>วนรอบ</b>หิน"), ("อีกก้อนที่", "อีกก้อนที่"), ("ใหญ่ยิ่งกว่า", "<b>ใหญ่ยิ่งกว่า</b>"),
+    ("เหมือนดวงจันทร์", "เหมือนดวงจันทร์"), ("วนรอบโลก", "วนรอบโลก"), ("แล้วจะชนโดนไหมเนี่ย", "แล้วจะ<b>ชนโดน</b>ไหม?"),
+    ("ดูนี่", "ดูนี่"), ("ภาพจริง", "<b>ภาพจริง</b>"), ("จากกล้องบนยาน", "จากกล้องบนยาน"), ("หินใหญ่ขึ้น", "หินใหญ่ขึ้น"), ("เรื่อยๆ", "เรื่อยๆ"),
+    ("ภาพนี้ถ่าย", "ภาพนี้ถ่าย"), ("ก่อนชนแค่สองวิ", "ก่อนชนแค่ <b>2 วิ</b>"), ("หลังจากนั้น", "หลังจากนั้น"), ("แป๊บเดียว", "แป๊บเดียว"),
+    ("สัญญาณก็ขาด", "สัญญาณก็<b>ขาด</b>"), ("ไปเลย", "ไปเลย"), ("ก็เพราะยาน", "ก็เพราะยาน"), ("ชนเข้าไปแล้วไง", "<b>ชนเข้าไปแล้ว</b>ไง"),
+    ("แต่หินมัน", "แต่หินมัน"), ("โดนดันจริงไหม", "โดนดัน<b>จริงไหม?</b>"), ("แล้วจะรู้ได้", "แล้วจะรู้ได้"), ("ยังไงล่ะ", "ยังไงล่ะ?"),
+    ("นักวิทยาศาสตร์", "นักวิทยาศาสตร์"), ("ก็จับเวลาดูว่า", "ก็<b>จับเวลา</b>ดูว่า"), ("หินเล็กวนรอบ", "หินเล็กวนรอบ"), ("หินใหญ่ทีนึง", "หินใหญ่ทีนึง"), ("นานแค่ไหน", "นานแค่ไหน"),
+    ("ถ้าหลังชน", "ถ้าหลังชน"), ("เวลาเปลี่ยน", "<b>เวลาเปลี่ยน</b>"), ("ก็แปลว่า", "ก็แปลว่า"), ("โดนดันจริง", "โดนดันจริง"),
+    ("ปรากฏว่า", "ปรากฏว่า"), ("รอบนึงใช้เวลา", "รอบนึงใช้เวลา"), ("น้อยลงตั้ง", "น้อยลงตั้ง"), ("สามสิบสองนาที", "<b>32 นาที</b>"), ("แน่ะ", "แน่ะ!"),
+    ("นาซ่าหวังไว้", "นาซ่าหวังไว้"), ("แค่ให้น้อยลง", "แค่ให้น้อยลง"), ("นาทีเดียว", "<b>นาทีเดียว</b>"),
+    ("แต่มันลดไป", "แต่มันลดไป"), ("เกินครึ่งชั่วโมง", "<b>เกินครึ่งชั่วโมง</b>"),
+    ("แต่ถ้าวันนึง", "แต่ถ้าวันนึง"), ("มีหินที่", "มีหินที่"), ("ใหญ่กว่านี้", "<b>ใหญ่กว่านี้</b>"), ("มากๆ", "มากๆ"), ("พุ่งมาชนโลก", "พุ่งมาชน<b>โลก</b>"), ("จริงๆ", "จริงๆ"),
+    ("เพื่อนๆว่า", "เพื่อนๆ ว่า"), ("เราจะรอดไหม", "เราจะ<b>รอด</b>ไหม?"), ("พิมพ์มาเลย", "พิมพ์มาเลย"), ("รอดหรือไม่รอด", "<b>รอด</b> หรือ <b>ไม่รอด</b>"),
 ]
 caps = []
 _cursor[0] = 0
@@ -109,13 +112,12 @@ for i, c in enumerate(caps):
 # key moments
 t_lost = next(s for s in shots if s["id"] == "lost")["start"]
 t_result = at("สามสิบสองนาที", from_start=True)
-t_speed = at("สองหมื่นสองพัน", from_start=True)
 
 json.dump(dict(dur=DUR, vo=DUR_VO, match=round(match_ratio, 3), shots=shots, caps=caps,
                t_lost=t_lost, t_result=t_result), open(f"{P}/assets/audio/timeline.json", "w"), ensure_ascii=False, indent=1)
 
 # ---------- html ----------
-IMPACT_CLIP_T = 94.45   # draco.mp4 time of impact (final full frame at 92.45 = T-2 s, NASA: 2 s / 12 km)
+IMPACT_CLIP_T = 93.0    # draco.mp4: final full frame appears at 91.0 = T-2 s (NASA: 2 s / 12 km) -> impact ~93.0
 KMS = 22530 / 3600      # km/s
 
 els, js = [], []
@@ -163,7 +165,7 @@ for i, s in enumerate(shots):
                    f'<circle cx="0" cy="0" r="120" fill="url(#g{sid})"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text>'
                    f'<g id="{sid}-moon"><circle cx="{352 if res else 380}" cy="0" r="30" fill="#bdbdbd"/></g></svg>'
                    f'<div class="clock" id="{sid}-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="{sid}-ckv">{"11 ชม. 55 นาที" if not res else "11 ชม. 55 นาที"}</span></div>'
-                   + (f'<div class="delta" id="{sid}-delta">−32 นาที</div>' if res else f'<div class="goal" id="{sid}-goal">เป้า: เปลี่ยนแค่ 73 วิ</div>') +
+                   + (f'<div class="delta" id="{sid}-delta">−32 นาที</div>' if res else f'<div class="goal" id="{sid}-goal">หลังชน เวลาเปลี่ยน = โดนดันจริง</div>') +
                    '</div>')
         rx, ry = (352, 139) if res else (380, 150)
         tw(f'orbitMoon("#{sid}-moon",{st},{d},{rx},{ry});')
@@ -175,7 +177,19 @@ for i, s in enumerate(shots):
             tw(f'tl.to("#{sid}-old",{{opacity:0.25,duration:0.3}},{t_result});')
             tw(f'tl.fromTo("#flash",{{opacity:0.9}},{{opacity:0,duration:0.35,ease:"power2.out",immediateRender:false}},{t_result});')
         else:
-            tw(f'tl.fromTo("#{sid}-goal",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.3,ease:"power3.out"}},{at("เจ็ดสิบสามวิ", from_start=True)});')
+            tw(f'tl.fromTo("#{sid}-goal",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.3,ease:"power3.out"}},{at("เวลาเปลี่ยน", from_start=True)});')
+    elif s["kind"] == "hope":
+        t_h1 = at("นาทีเดียว", from_start=True); t_h2 = at("เกินครึ่งชั่วโมง", from_start=True)
+        els.append(f'<div id="{sid}" class="clip shot orbit" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
+                   '<div class="hp-t">เวลาที่ 1 รอบสั้นลง</div>'
+                   f'<div class="hp-row" id="{sid}-r1"><div class="hp-l">นาซ่าหวัง</div><div class="hp-bar a" id="{sid}-b1"></div><div class="hp-v">73 วิ</div></div>'
+                   f'<div class="hp-row" id="{sid}-r2"><div class="hp-l">ได้จริง</div><div class="hp-bar b" id="{sid}-b2"></div><div class="hp-v y">32 นาที</div></div>'
+                   f'<img class="hp-img" id="{sid}-img" src="assets/hubble_tail.jpg" alt=""><div class="hp-cap">ภาพฮับเบิลหลังชน: เศษหินลากหางยาว</div></div>')
+        tw(f'tl.fromTo("#{sid}-r1",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.3,ease:"power3.out"}},{st+0.05});')
+        tw(f'tl.fromTo("#{sid}-b1",{{width:0}},{{width:30,duration:0.4,ease:"power2.out"}},{t_h1});')
+        tw(f'tl.fromTo("#{sid}-r2",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.3,ease:"power3.out"}},{t_h2-0.6});')
+        tw(f'tl.fromTo("#{sid}-b2",{{width:0}},{{width:780,duration:0.9,ease:"power3.out"}},{t_h2-0.3});')
+        tw(f'tl.fromTo("#{sid}-img",{{scale:1.0,opacity:0.0}},{{scale:1.12,opacity:0.9,duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "cta":
         els.append(f'<div id="{sid}" class="clip shot draco" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    f'<img id="{sid}-img" class="dracoimg dim" src="assets/draco_full.jpg" alt="">'
@@ -189,14 +203,11 @@ for i, s in enumerate(shots):
     if s.get("tag"):
         els.append(f'<div id="{sid}-tag" class="clip tag" data-start="{st}" data-duration="{d}" data-track-index="4" style="z-index:90">{html.escape(s["tag"])}</div>')
         tw(f'tl.fromTo("#{sid}-tag",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:0.3,ease:"power3.out"}},{st+0.1});')
-    if s.get("speed"):
-        pass
-
-# speed counter (launch+flight)
-sp0 = next(s for s in shots if s["id"] == "launch")["start"]
-sp1 = next(s for s in shots if s["id"] == "earth")["start"]
-els.append(f'<div id="speed" class="clip speed" data-start="{sp0}" data-duration="{round(sp1-sp0,3)}" data-track-index="5" style="z-index:95"><span class="sp-l">ความเร็วตอนชน</span><span class="sp-v" id="spv">0</span><span class="sp-u">กม./ชม.</span></div>')
-tw(f'countTo("#spv",0,22530,{sp0+0.2},{max(0.6,t_speed-sp0+0.4)});')
+    if s.get("q"):
+        qd = round(min(d, 2.8), 3)
+        els.append(f'<div id="{sid}-q" class="clip qcard" data-start="{st}" data-duration="{qd}" data-track-index="5" style="z-index:97"><span>{s["q"]}</span></div>')
+        tw(f'tl.fromTo("#{sid}-q span",{{scale:0.6,opacity:0,rotation:-4}},{{scale:1,opacity:1,rotation:-2,duration:0.3,ease:"back.out(2.2)"}},{st+0.05});')
+        tw(f'tl.to("#{sid}-q span",{{scale:1.06,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"}},{st+0.6});')
 
 # HUD frame for draco shots (one per draco shot)
 for s in shots:
@@ -209,9 +220,12 @@ for s in shots:
 
 # frame-0 title
 hook = shots[0]
-els.append(f'<div id="title0" class="clip title0" data-start="0" data-duration="{round(min(hook["dur"], 3.4),3)}" data-track-index="7" style="z-index:98">'
-           '<div class="t0a">NASA ตั้งใจชนมัน</div><div class="t0b">22,000+ กม./ชม.</div></div>')
-tw(f'tl.to("#title0",{{opacity:0,y:-40,duration:0.25,ease:"power2.in"}},{round(min(hook["dur"],3.4)-0.27,3)});')
+t0end = next(s for s in shots if s["id"] == "small")["start"]
+els.append(f'<div id="title0" class="clip title0" data-start="0" data-duration="{t0end}" data-track-index="7" style="z-index:98">'
+           '<div class="t0a">ถ้ามีหินยักษ์พุ่งมาชนโลก</div><div class="t0b">เราจะรอดไหม</div>'
+           '<div class="t0c" id="t0c">นาซ่าลองให้แล้ว<br>โดยการเอายานพุ่งชนมันเลย</div></div>')
+tw(f'tl.fromTo("#t0c",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.3,ease:"power3.out"}},{at("นาซ่าลองให้", from_start=True)});')
+tw(f'tl.to("#title0",{{opacity:0,y:-40,duration:0.2,ease:"power2.in"}},{round(t0end-0.2,3)});')
 
 # captions
 for i, c in enumerate(caps):
