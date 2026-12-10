@@ -24,7 +24,7 @@
 - อันดับ 1: ลิงก์อยู่ในคอมเมนต์แรก (กันสปอยล์)
 (รายได้ 73.8 ล้านดอลลาร์เป็นตัวเลขประมาณ แต่ละแหล่งรายงานต่างกันเล็กน้อย; แปลงเป็นบาทที่ราว 34 บาท/ดอลลาร์)
 
-เครดิตภาพ/วิดีโอ: Pixabay (Pixabay Content License) — Alexey_Hulsov, Derks24, Diablo79, Hermann, Irish83, Observateur, PabloJimeno, Portraitor, Premium_flag, Waratharn, olexlia, setthayos, sohrob, u_3qdydzteqv, weareaway, zixww2020 (ลิงก์ทุกรายการใน assets/CREDITS.md ของโปรเจกต์)
+เครดิตภาพ/วิดีโอ: Pixabay (Pixabay Content License) — Alexey_Hulsov, Derks24, Diablo79, Hermann, Irish83, Observateur, PabloJimeno, Portraitor, Premium_flag, Waratharn, chmxyz, olexlia, setthayos, sohrob, spaway, u_3qdydzteqv, weareaway, zixww2020 (ภาพปกบางภาพครอป ตัดพื้น ปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md และ covers/photos.json ของโปรเจกต์)
 ไม่มีภาพหรือคลิปจากภาพยนตร์ โฆษณา หรือโลโก้ของรายการใดๆ ในคลิป กราฟิกทั้งหมดทำขึ้นเอง
 เพลง: "Drink's Afterhouse" by Felixjd (CC BY 3.0) https://www.jamendo.com/track/367026
 เสียงพากย์สร้างด้วย AI (ElevenLabs)
