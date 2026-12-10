@@ -1,0 +1,67 @@
+@font-face { font-family: "PromptX"; font-weight: 700; src: url("assets/fonts/prompt-thai-700-normal.woff2") format("woff2"); unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "PromptX"; font-weight: 900; src: url("assets/fonts/prompt-thai-900-normal.woff2") format("woff2"); unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "PromptX"; font-weight: 700; src: url("assets/fonts/prompt-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "PromptX"; font-weight: 900; src: url("assets/fonts/prompt-latin-900-normal.woff2") format("woff2"); }
+:root { --hot: #ff3b2f; --amber: #ffb000; --yellow: #ffd400; --ink: #fff; --hud: #7cf7d4; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "PromptX", sans-serif; color: var(--ink); }
+#shake { position: absolute; inset: 0; }
+.shot { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.fullv { position: absolute; inset: -20px; width: 1120px; height: 1960px; object-fit: cover; }
+/* DRACO: square camera image centred, HUD bands above/below */
+.shot.draco { background: #000; }
+.dracoimg { position: absolute; left: 0; top: 190px; width: 1080px; height: 1360px; object-fit: cover; }
+.dracoimg.dim { opacity: 0.55; }
+.hud { position: absolute; inset: 0; pointer-events: none; }
+.hud-top { position: absolute; top: 120px; left: 80px; right: 80px; font: 700 34px "JetBrains Mono", "PromptX", monospace; letter-spacing: 1px; color: var(--hud); display: flex; align-items: center; gap: 14px; }
+.hud-top .rec { color: var(--hot); }
+.hud-top .live { margin-left: 10px; background: var(--hot); color: #fff; padding: 2px 16px; border-radius: 6px; font-family: "PromptX"; font-size: 32px; }
+.hud-bot { position: absolute; top: 215px; left: 70px; right: 70px; display: flex; justify-content: space-between; }
+.hud-bot div { display: flex; align-items: baseline; gap: 12px; }
+.hud-bot small { font: 700 32px "PromptX"; color: var(--hud); opacity: 0.85; }
+.hud-bot b { font: 700 64px "JetBrains Mono", monospace; color: #fff; font-variant-numeric: tabular-nums; }
+.br { position: absolute; width: 90px; height: 90px; }
+.br path { fill: none; stroke: var(--hud); stroke-width: 6; }
+.br.tl { left: 24px; top: 204px; } .br.tr { right: 24px; top: 204px; }
+.br.bl { left: 24px; top: 1446px; } .br.brr { right: 24px; top: 1446px; }
+.reticle { position: absolute; left: 390px; top: 720px; width: 300px; height: 300px; }
+.reticle i { position: absolute; width: 70px; height: 70px; border: 0 solid var(--hot); }
+.reticle i:nth-child(1) { left: 0; top: 0; border-left-width: 8px; border-top-width: 8px; }
+.reticle i:nth-child(2) { right: 0; top: 0; border-right-width: 8px; border-top-width: 8px; }
+.reticle i:nth-child(3) { left: 0; bottom: 0; border-left-width: 8px; border-bottom-width: 8px; }
+.reticle i:nth-child(4) { right: 0; bottom: 0; border-right-width: 8px; border-bottom-width: 8px; }
+.tag { position: absolute; left: 70px; top: 330px; background: var(--hot); color: #fff; font: 900 48px "PromptX"; padding: 6px 26px 10px; border-radius: 10px; transform: rotate(-2deg); }
+.speed { position: absolute; left: 0; right: 0; top: 340px; display: flex; flex-direction: column; align-items: center; text-shadow: 0 6px 24px rgba(0,0,0,.8); }
+.sp-l { font: 700 44px "PromptX"; color: var(--amber); }
+.sp-v { font: 900 170px "JetBrains Mono", monospace; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
+.sp-u { font: 900 64px "PromptX"; color: #fff; }
+.lost { background: #000; }
+.noise { position: absolute; inset: 0; opacity: 0.35;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 2px, rgba(0,0,0,0) 2px 5px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, rgba(0,0,0,0) 1px 3px); }
+.lostbox { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font: 900 110px "PromptX"; color: var(--hot); text-shadow: 0 0 40px rgba(255,59,47,.6); }
+.orbit { background: radial-gradient(ellipse at 50% 45%, #0c1a2e 0%, #000 70%); }
+.osvg { position: absolute; left: 0; top: 230px; width: 1080px; height: 1200px; }
+.orb-old { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 5; stroke-dasharray: 14 12; }
+.orb-new { fill: none; stroke: var(--yellow); stroke-width: 7; }
+.olab { fill: #cfd8e3; font: 700 40px "PromptX"; text-anchor: middle; }
+.clock { position: absolute; top: 140px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+.ck-l { font: 700 46px "PromptX"; color: var(--hud); }
+.ck-v { font: 900 104px "PromptX"; color: #fff; }
+.goal, .delta { position: absolute; left: 0; right: 0; top: 1480px; text-align: center; }
+.goal { font: 900 70px "PromptX"; color: var(--amber); }
+.delta { top: 1440px; font: 900 190px "PromptX"; color: var(--yellow); -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+.vote { position: absolute; left: 0; right: 0; top: 1270px; display: flex; justify-content: center; gap: 50px; }
+.vbtn { font: 900 96px "PromptX"; padding: 10px 60px 22px; border-radius: 28px; border: 6px solid #fff; }
+.vbtn.yes { background: #19b35a; } .vbtn.no { background: var(--hot); }
+.title0 { position: absolute; left: 0; right: 0; top: 170px; text-align: center; }
+.t0a { display: inline-block; font: 900 104px "PromptX"; color: #fff; background: var(--hot); padding: 0 30px 14px; border-radius: 16px; transform: rotate(-2deg); }
+.t0b { margin-top: 18px; font: 900 96px "PromptX"; color: var(--yellow); -webkit-text-stroke: 5px #000; paint-order: stroke fill; }
+.cap { position: absolute; left: 60px; right: 60px; top: 1090px; text-align: center; }
+.cap span { display: inline-block; font: 900 92px/1.15 "PromptX"; color: #fff; -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 8px 18px rgba(0,0,0,.7); }
+.cap b { color: var(--yellow); font-weight: 900; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 200; }
+
+.hud.notop .hud-top { display: none; }
+.hud-bot { text-shadow: 0 3px 10px #000; }
+.hud.notop .hud-bot { top: 1340px; }
