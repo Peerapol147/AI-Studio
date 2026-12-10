@@ -11,21 +11,21 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .fullv { position: absolute; inset: -20px; width: 1120px; height: 1960px; object-fit: cover; }
 /* DRACO: square camera image centred, HUD bands above/below */
 .shot.draco { background: #000; }
-.dracoimg { position: absolute; left: 0; top: 190px; width: 1080px; height: 1360px; object-fit: cover; }
+.dracoimg { position: absolute; left: 0; top: 190px; width: 1080px; height: 1600px; object-fit: cover; }
 .dracoimg.dim { opacity: 0.55; }
 .hud { position: absolute; inset: 0; pointer-events: none; }
 .hud-top { position: absolute; top: 120px; left: 80px; right: 80px; font: 700 34px "JetBrains Mono", "PromptX", monospace; letter-spacing: 1px; color: var(--hud); display: flex; align-items: center; gap: 14px; }
 .hud-top .rec { color: var(--hot); }
 .hud-top .live { margin-left: 10px; background: var(--hot); color: #fff; padding: 2px 16px; border-radius: 6px; font-family: "PromptX"; font-size: 32px; }
-.hud-bot { position: absolute; top: 215px; left: 70px; right: 70px; display: flex; justify-content: space-between; }
+.hud-bot { position: absolute; top: 215px; left: 70px; right: 70px; display: flex; justify-content: center; gap: 70px; }
 .hud-bot div { display: flex; align-items: baseline; gap: 12px; }
 .hud-bot small { font: 700 32px "PromptX"; color: var(--hud); opacity: 0.85; }
 .hud-bot b { font: 700 64px "JetBrains Mono", monospace; color: #fff; font-variant-numeric: tabular-nums; }
 .br { position: absolute; width: 90px; height: 90px; }
 .br path { fill: none; stroke: var(--hud); stroke-width: 6; }
 .br.tl { left: 24px; top: 204px; } .br.tr { right: 24px; top: 204px; }
-.br.bl { left: 24px; top: 1446px; } .br.brr { right: 24px; top: 1446px; }
-.reticle { position: absolute; left: 390px; top: 720px; width: 300px; height: 300px; }
+.br.bl { left: 24px; top: 1686px; } .br.brr { right: 24px; top: 1686px; }
+.reticle { position: absolute; left: 375px; top: 780px; width: 300px; height: 300px; }
 .reticle i { position: absolute; width: 70px; height: 70px; border: 0 solid var(--hot); }
 .reticle i:nth-child(1) { left: 0; top: 0; border-left-width: 8px; border-top-width: 8px; }
 .reticle i:nth-child(2) { right: 0; top: 0; border-right-width: 8px; border-top-width: 8px; }
@@ -33,7 +33,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .reticle i:nth-child(4) { right: 0; bottom: 0; border-right-width: 8px; border-bottom-width: 8px; }
 .tag { position: absolute; left: 70px; top: 330px; background: var(--hot); color: #fff; font: 900 48px "PromptX"; padding: 6px 26px 10px; border-radius: 10px; transform: rotate(-2deg); }
 .speed { position: absolute; left: 0; right: 0; top: 340px; display: flex; flex-direction: column; align-items: center; text-shadow: 0 6px 24px rgba(0,0,0,.8); }
-.sp-l { font: 700 44px "PromptX"; color: var(--amber); }
+.sp-l { font: 700 44px "PromptX"; color: #fff; background: rgba(0,0,0,.75); padding: 2px 22px 8px; border-radius: 10px; }
 .sp-v { font: 900 170px "JetBrains Mono", monospace; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
 .sp-u { font: 900 64px "PromptX"; color: #fff; }
 .lost { background: #000; }
@@ -65,3 +65,5 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .hud.notop .hud-top { display: none; }
 .hud-bot { text-shadow: 0 3px 10px #000; }
 .hud.notop .hud-bot { top: 1340px; }
+.hud-tm::before { content: "~"; }
+

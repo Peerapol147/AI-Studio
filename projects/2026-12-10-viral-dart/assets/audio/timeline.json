@@ -38,9 +38,9 @@
    "id": "trail",
    "start": 10.92,
    "kind": "video",
-   "src": "telescope_trail.mp4",
-   "ms": 0.0,
-   "pos": "70% 40%",
+   "src": "launch_flight.mp4",
+   "ms": 0.3,
+   "pos": "55% 50%",
    "tag": "ซ้อมครั้งแรกของมนุษย์",
    "end": 12.8,
    "dur": 1.88
@@ -53,6 +53,7 @@
    "rate": 3.0,
    "reticle": true,
    "tag": "กว้าง 160 ม.",
+   "zs": 1.9,
    "end": 15.979,
    "dur": 3.179
   },
@@ -64,6 +65,7 @@
    "rate": 2.5,
    "reticle": true,
    "tag": "ไม่มีคนบังคับ",
+   "zs": 1.6,
    "end": 18.42,
    "dur": 2.441
   },
@@ -125,9 +127,10 @@
   {
    "id": "ask",
    "start": 27.78,
-   "kind": "draco",
-   "ms": 30.0,
-   "rate": 2.0,
+   "kind": "video",
+   "src": "telescope_trail.mp4",
+   "ms": 0.0,
+   "pos": "70% 40%",
    "tag": "เป้า: เร็วขึ้นแค่ 73 วิ",
    "end": 30.9,
    "dur": 3.12

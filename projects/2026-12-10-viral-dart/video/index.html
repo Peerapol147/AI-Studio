@@ -18,21 +18,21 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .fullv { position: absolute; inset: -20px; width: 1120px; height: 1960px; object-fit: cover; }
 /* DRACO: square camera image centred, HUD bands above/below */
 .shot.draco { background: #000; }
-.dracoimg { position: absolute; left: 0; top: 190px; width: 1080px; height: 1360px; object-fit: cover; }
+.dracoimg { position: absolute; left: 0; top: 190px; width: 1080px; height: 1600px; object-fit: cover; }
 .dracoimg.dim { opacity: 0.55; }
 .hud { position: absolute; inset: 0; pointer-events: none; }
 .hud-top { position: absolute; top: 120px; left: 80px; right: 80px; font: 700 34px "JetBrains Mono", "PromptX", monospace; letter-spacing: 1px; color: var(--hud); display: flex; align-items: center; gap: 14px; }
 .hud-top .rec { color: var(--hot); }
 .hud-top .live { margin-left: 10px; background: var(--hot); color: #fff; padding: 2px 16px; border-radius: 6px; font-family: "PromptX"; font-size: 32px; }
-.hud-bot { position: absolute; top: 215px; left: 70px; right: 70px; display: flex; justify-content: space-between; }
+.hud-bot { position: absolute; top: 215px; left: 70px; right: 70px; display: flex; justify-content: center; gap: 70px; }
 .hud-bot div { display: flex; align-items: baseline; gap: 12px; }
 .hud-bot small { font: 700 32px "PromptX"; color: var(--hud); opacity: 0.85; }
 .hud-bot b { font: 700 64px "JetBrains Mono", monospace; color: #fff; font-variant-numeric: tabular-nums; }
 .br { position: absolute; width: 90px; height: 90px; }
 .br path { fill: none; stroke: var(--hud); stroke-width: 6; }
 .br.tl { left: 24px; top: 204px; } .br.tr { right: 24px; top: 204px; }
-.br.bl { left: 24px; top: 1446px; } .br.brr { right: 24px; top: 1446px; }
-.reticle { position: absolute; left: 390px; top: 720px; width: 300px; height: 300px; }
+.br.bl { left: 24px; top: 1686px; } .br.brr { right: 24px; top: 1686px; }
+.reticle { position: absolute; left: 375px; top: 780px; width: 300px; height: 300px; }
 .reticle i { position: absolute; width: 70px; height: 70px; border: 0 solid var(--hot); }
 .reticle i:nth-child(1) { left: 0; top: 0; border-left-width: 8px; border-top-width: 8px; }
 .reticle i:nth-child(2) { right: 0; top: 0; border-right-width: 8px; border-top-width: 8px; }
@@ -40,7 +40,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .reticle i:nth-child(4) { right: 0; bottom: 0; border-right-width: 8px; border-bottom-width: 8px; }
 .tag { position: absolute; left: 70px; top: 330px; background: var(--hot); color: #fff; font: 900 48px "PromptX"; padding: 6px 26px 10px; border-radius: 10px; transform: rotate(-2deg); }
 .speed { position: absolute; left: 0; right: 0; top: 340px; display: flex; flex-direction: column; align-items: center; text-shadow: 0 6px 24px rgba(0,0,0,.8); }
-.sp-l { font: 700 44px "PromptX"; color: var(--amber); }
+.sp-l { font: 700 44px "PromptX"; color: #fff; background: rgba(0,0,0,.75); padding: 2px 22px 8px; border-radius: 10px; }
 .sp-v { font: 900 170px "JetBrains Mono", monospace; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
 .sp-u { font: 900 64px "PromptX"; color: #fff; }
 .lost { background: #000; }
@@ -72,6 +72,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .hud.notop .hud-top { display: none; }
 .hud-bot { text-shadow: 0 3px 10px #000; }
 .hud.notop .hud-bot { top: 1340px; }
+.hud-tm::before { content: "~"; }
+
 
 </style>
 </head>
@@ -81,7 +83,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 <video id="hook-v" class="clip dracoimg" src="assets/draco.mp4" data-start="0.0" data-duration="3.52" data-media-start="76.0" data-playback-rate="1.6" data-track-index="2" muted playsinline style="z-index:10"></video>
 <video id="launch-v" class="clip fullv" src="assets/launch.mp4" data-start="3.52" data-duration="4.18" data-media-start="1.3" data-track-index="2" muted playsinline style="object-position:40% 50%;z-index:11"></video>
 <video id="earth-v" class="clip fullv" src="assets/earth.mp4" data-start="7.7" data-duration="3.22" data-media-start="0.2" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:12"></video>
-<video id="trail-v" class="clip fullv" src="assets/telescope_trail.mp4" data-start="10.92" data-duration="1.88" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:70% 40%;z-index:13"></video>
+<video id="trail-v" class="clip fullv" src="assets/launch_flight.mp4" data-start="10.92" data-duration="1.88" data-media-start="0.3" data-track-index="2" muted playsinline style="object-position:55% 50%;z-index:13"></video>
 <div id="trail-tag" class="clip tag" data-start="10.92" data-duration="1.88" data-track-index="4" style="z-index:90">ซ้อมครั้งแรกของมนุษย์</div>
 <video id="target-v" class="clip dracoimg" src="assets/draco.mp4" data-start="12.8" data-duration="3.179" data-media-start="8.0" data-playback-rate="3.0" data-track-index="2" muted playsinline style="z-index:14"></video>
 <div id="target-ret" class="clip reticle" data-start="12.8" data-duration="3.179" data-track-index="3" style="z-index:54"><i></i><i></i><i></i><i></i></div>
@@ -96,21 +98,20 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 <video id="plume-v" class="clip fullv" src="assets/liciacube.mp4" data-start="25.22" data-duration="1.12" data-media-start="1.8" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:20"></video>
 <div id="plume-tag" class="clip tag" data-start="25.22" data-duration="1.12" data-track-index="4" style="z-index:90">ภาพจากยาน LICIACube</div>
 <div id="orbit" class="clip shot orbit" data-start="26.34" data-duration="1.44" data-track-index="1" style="z-index:21"><svg viewBox="-540 -600 1080 1200" class="osvg"><defs><radialGradient id="gorbit" cx="35%" cy="35%"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs><ellipse cx="0" cy="0" rx="380" ry="150" class="orb-old" id="orbit-old"/><circle cx="0" cy="0" r="120" fill="url(#gorbit)"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text><g id="orbit-moon"><circle cx="380" cy="0" r="30" fill="#bdbdbd"/></g></svg><div class="clock" id="orbit-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="orbit-ckv">11 ชม. 55 นาที</span></div><div class="goal" id="orbit-goal">เป้า: เปลี่ยนแค่ 73 วิ</div></div>
-<video id="ask-v" class="clip dracoimg" src="assets/draco.mp4" data-start="27.78" data-duration="3.12" data-media-start="30.0" data-playback-rate="2.0" data-track-index="2" muted playsinline style="z-index:22"></video>
+<video id="ask-v" class="clip fullv" src="assets/telescope_trail.mp4" data-start="27.78" data-duration="3.12" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:70% 40%;z-index:22"></video>
 <div id="ask-tag" class="clip tag" data-start="27.78" data-duration="3.12" data-track-index="4" style="z-index:90">เป้า: เร็วขึ้นแค่ 73 วิ</div>
 <div id="result" class="clip shot orbit" data-start="30.9" data-duration="2.54" data-track-index="1" style="z-index:23"><svg viewBox="-540 -600 1080 1200" class="osvg"><defs><radialGradient id="gresult" cx="35%" cy="35%"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs><ellipse cx="0" cy="0" rx="380" ry="150" class="orb-old" id="result-old"/><ellipse cx="0" cy="0" rx="352" ry="139" class="orb-new" id="result-new"/><circle cx="0" cy="0" r="120" fill="url(#gresult)"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text><g id="result-moon"><circle cx="352" cy="0" r="30" fill="#bdbdbd"/></g></svg><div class="clock" id="result-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="result-ckv">11 ชม. 55 นาที</span></div><div class="delta" id="result-delta">−32 นาที</div></div>
 <video id="beyond-v" class="clip fullv" src="assets/liciacube.mp4" data-start="33.44" data-duration="2.02" data-media-start="3.2" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:24"></video>
 <div id="beyond-tag" class="clip tag" data-start="33.44" data-duration="2.02" data-track-index="4" style="z-index:90">เกินเป้า 25 เท่า</div>
 <video id="hubble-v" class="clip fullv" src="assets/hubble_tail.mp4" data-start="35.46" data-duration="3.02" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:30% 0%;z-index:25"></video>
 <div id="hubble-tag" class="clip tag" data-start="35.46" data-duration="3.02" data-track-index="4" style="z-index:90">ภาพจากกล้องฮับเบิล</div>
-<div id="cta" class="clip shot draco" data-start="38.48" data-duration="6.1" data-track-index="1" style="z-index:26"><img id="cta-img" class="dracoimg dim" src="assets/draco_full.jpg" alt=""><div class="vote"><div class="vbtn yes" id="cta-y">รอด</div><div class="vbtn no" id="cta-n">ไม่รอด</div></div></div>
+<div id="cta" class="clip shot draco" data-start="38.48" data-duration="6.1" data-track-index="1" style="z-index:26"><img id="cta-img" class="dracoimg dim" src="assets/draco_full.jpg" alt=""><img id="cta-img2" class="dracoimg dim" src="assets/draco_last.jpg" alt="" style="opacity:0"><div class="vote"><div class="vbtn yes" id="cta-y">รอด</div><div class="vbtn no" id="cta-n">ไม่รอด</div></div></div>
 <div id="speed" class="clip speed" data-start="3.52" data-duration="4.18" data-track-index="5" style="z-index:95"><span class="sp-l">ความเร็วตอนชน</span><span class="sp-v" id="spv">0</span><span class="sp-u">กม./ชม.</span></div>
 <div id="hook-hud" class="clip hud notop" data-start="0.0" data-duration="3.52" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="target-hud" class="clip hud" data-start="12.8" data-duration="3.179" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="selfaim-hud" class="clip hud" data-start="15.979" data-duration="2.441" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="approach-hud" class="clip hud" data-start="18.42" data-duration="1.76" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="last-hud" class="clip hud" data-start="20.18" data-duration="2.48" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
-<div id="ask-hud" class="clip hud" data-start="27.78" data-duration="3.12" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="title0" class="clip title0" data-start="0" data-duration="3.4" data-track-index="7" style="z-index:98"><div class="t0a">NASA ตั้งใจชนมัน</div><div class="t0b">22,000+ กม./ชม.</div></div>
 <div id="cap0" class="clip cap" data-start="0.06" data-duration="0.84" data-track-index="8" style="z-index:99"><span>นาซ่ายิงยาน</span></div>
 <div id="cap1" class="clip cap" data-start="0.9" data-duration="0.96" data-track-index="8" style="z-index:99"><span>ชนดาวเคราะห์น้อย</span></div>
@@ -205,10 +206,12 @@ tl.fromTo("#launch-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0
 tl.fromTo("#earth-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:3.22,ease:"none"},7.7);
 tl.fromTo("#trail-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.88,ease:"none"},10.92);
 tl.fromTo("#trail-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},11.02);
+tl.fromTo("#target-v",{scale:1.9},{scale:2.13,duration:3.179,ease:"none"},12.8);
 hudSeg("target",12.8,3.179,8.0,3.0);
 tl.fromTo("#target-ret",{scale:1.8,opacity:0,rotation:45},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},12.8);
 tl.to("#target-ret",{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"},13.3);
 tl.fromTo("#target-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},12.9);
+tl.fromTo("#selfaim-v",{scale:1.6},{scale:1.79,duration:2.441,ease:"none"},15.979);
 hudSeg("selfaim",15.979,2.441,40.0,2.5);
 tl.fromTo("#selfaim-ret",{scale:1.8,opacity:0,rotation:45},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},15.979);
 tl.to("#selfaim-ret",{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"},16.479);
@@ -224,7 +227,7 @@ tl.fromTo("#plume-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,
 tl.fromTo("#plume-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},25.32);
 orbitMoon("#orbit-moon",26.34,1.44,380,150);
 tl.fromTo("#orbit-goal",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},29.62);
-hudSeg("ask",27.78,3.12,30.0,2.0);
+tl.fromTo("#ask-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:3.12,ease:"none"},27.78);
 tl.fromTo("#ask-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},27.880000000000003);
 orbitMoon("#result-moon",30.9,2.54,352,139);
 tl.set("#result-ckv",{textContent:"11 ชม. 23 นาที"},32.58);
@@ -238,6 +241,8 @@ tl.fromTo("#beyond-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"powe
 tl.fromTo("#hubble-v",{x:-18,scale:1.45,transformOrigin:"50% 0%"},{x:18,scale:1.45,duration:3.02,ease:"none"},35.46);
 tl.fromTo("#hubble-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},35.56);
 tl.fromTo("#cta-img",{scale:1.0},{scale:1.15,duration:6.1,ease:"none"},38.48);
+tl.set("#cta-img2",{opacity:1},41.53);
+tl.fromTo("#cta-img2",{scale:1.0},{scale:1.1,duration:3.05,ease:"none",immediateRender:false},41.53);
 tl.fromTo("#cta-y",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},41.96);
 tl.fromTo("#cta-n",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},42.21);
 countTo("#spv",0,22530,3.72,1.6600000000000001);
