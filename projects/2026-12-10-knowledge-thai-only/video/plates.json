@@ -61,7 +61,7 @@
    "src": "assets/footage/pixabay-9234.mp4",
    "ss": 0,
    "dur": 3.4,
-   "how": "width 1080, black pad, top 430"
+   "how": "crop x0-800 y110-510, width 1080 at y 500, lighten-blended over the blurred darkened sign (pixabay-1668143)"
   },
   "abc": {
    "src": "assets/footage/pixabay-925017.jpg",
@@ -79,22 +79,6 @@
    "src": "assets/footage/pixabay-3195053.jpg",
    "how": "half 1080x960, fit, black pad"
   },
-  "galangal": {
-   "src": "assets/footage/pixabay-3270069.jpg",
-   "how": "cell 960x400 cover"
-  },
-  "trade": {
-   "src": "assets/footage/pixabay-44662.mp4",
-   "ss": 7.0,
-   "dur": 3.6,
-   "how": "cell 960x400 cover"
-  },
-  "leg": {
-   "src": "assets/footage/pixabay-109139.mp4",
-   "ss": 0.5,
-   "dur": 3.6,
-   "how": "cell 960x400 cover"
-  },
   "skyline": {
    "src": "assets/footage/pixabay-381015.mp4",
    "ss": 0,
@@ -106,6 +90,34 @@
    "ss": 0,
    "dur": 2.6,
    "how": "r2 backdrop: cover, boxblur 14, darkened"
+  },
+  "galangal_full": {
+   "src": "assets/footage/pixabay-3270069.jpg",
+   "how": "cover 1080x1920 (r2_words ข่า)"
+  },
+  "trade_full": {
+   "src": "assets/footage/pixabay-44662.mp4",
+   "ss": 7.6,
+   "dur": 1.0,
+   "how": "cover 1080x1920, crop on the vendor (r2_words ค้า)"
+  },
+  "leg_full": {
+   "src": "assets/footage/pixabay-109139.mp4",
+   "ss": 0,
+   "dur": 1.0,
+   "how": "cover 1080x1920, before the black cat walks in (r2_words ขา)"
+  },
+  "kabg": {
+   "src": "assets/footage/pixabay-122233.mp4",
+   "ss": 2.0,
+   "dur": 1.0,
+   "how": "blurred darkened backdrop of the คา card"
+  },
+  "khabg": {
+   "src": "assets/footage/pixabay-296169.mp4",
+   "ss": 3.0,
+   "dur": 1.0,
+   "how": "blurred darkened backdrop of the ข้า card"
   }
  }
 }

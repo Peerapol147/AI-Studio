@@ -14,9 +14,9 @@ function shotFx(s,t,uu){
     fg.style.transform=`translate(${f2(38*sg*d)}px,${f2(-16*d)}px) scale(${(1.06+0.09*d).toFixed(4)})`; }
   if(s.split){ const u=t-s.a;
     for(let k=0;k<2;k++){ const h=$(`half-${s.id}-${k}`); if(!h) continue;
-      const a=SC.indexOf(s)===0?1:S(u-0.09*k,20,0.78);
+      const a=(SC.indexOf(s)===0||D.camStatic)?1:S(u-0.09*k,20,0.78);   // thai-only: hard cut, halves do not slide
       h.style.transform=`translateX(${f2((k?1:-1)*1080*(1-a))}px)`;
-      h.firstElementChild.style.transform=`scale(${(1.03+0.07*uu).toFixed(4)}) translateY(${f2((k?-1:1)*14*uu)}px)`; } }
+      h.firstElementChild.style.transform=D.camStatic?`translateY(${f2((k?-1:1)*14*uu)}px)`:`scale(${(1.03+0.07*uu).toFixed(4)}) translateY(${f2((k?-1:1)*14*uu)}px)`; } }
 }
 // beat pulse / edge glow on the music grid (tools/beats.py)
 function beatPulse(t){

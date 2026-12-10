@@ -124,6 +124,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .cell .shade{position:absolute;left:0;top:0;width:490px;height:160px;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 62%)}
 .cell b{position:absolute;left:24px;top:-2px;font-weight:900;font-size:116px;line-height:1.25;color:var(--text);-webkit-text-stroke:18px var(--ink);paint-order:stroke fill}
 .cell small{position:absolute;right:18px;bottom:12px;font-weight:900;font-size:44px;line-height:1.2;padding:0 16px 4px;border-radius:14px;background:var(--accent);color:var(--ink)}
+/* r2_words (review round 1): one word = one full-screen real picture, hard cut on the voice */
+.wd{width:1080px;height:1920px;overflow:hidden;z-index:31}
+.wd video,.wd img{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.wsh{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.4))}
+.wbig{position:absolute;left:0;top:540px;width:1080px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 60%}
+.wbig b{font-weight:900;font-size:300px;line-height:1.2;color:var(--text);-webkit-text-stroke:28px var(--ink);paint-order:stroke fill;text-shadow:0 16px 0 rgba(0,0,0,.4)}
+.wbig small{margin-top:-6px;font-weight:900;font-size:62px;line-height:1.3;padding:0 30px 8px;border-radius:24px;background:var(--accent);color:var(--ink);box-shadow:0 0 0 7px var(--ink)}
+#wdots{left:0;top:1300px;width:1080px;display:flex;justify-content:center;gap:26px;z-index:32}
+#wdots i{font-style:normal;width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:60px;box-shadow:0 0 0 7px var(--ink)}
 /* r1 */
 #r1dark{width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.35) 0%,rgba(0,0,0,.78) 80%)}
 #big1{left:0;top:500px;width:1080px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 60%}
@@ -183,11 +192,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="gap" class="eg"><div class="row en"><i>Read</i><i>not</i><i>only</i><i>books</i></div><div class="row"><div class="th"><b>อย่าอ่านแต่หนังสือ</b><s id="gs0"></s><s id="gs1"></s><s id="gs2"></s></div></div></div>
 <div id="key" class="eg"><div class="kcap" id="keycap">เคาะวรรค<div class="x" id="keyx"></div></div></div>
 <div id="ka" class="eg"><b>คา</b><div class="dots"><i id="kd0">1</i><i id="kd1">2</i><i id="kd2">3</i><i id="kd3">4</i><i id="kd4">5</i></div></div>
-<div id="cell0" class="eg cell" style="left:40px;top:540px"><b>คา</b><small>ติดค้าง</small></div>
-<div id="cell1" class="eg cell" style="left:550px;top:540px"><img src="assets/galangal.jpg" alt=""/><div class="shade"></div><b>ข่า</b><small>สมุนไพร</small></div>
-<div id="cell2" class="eg cell" style="left:40px;top:710px"><b>ข้า</b><small>ฉัน</small></div>
-<div id="cell3" class="eg cell" style="left:550px;top:710px"><video id="cv3" class="clip" data-start="19.82" data-duration="3.06" data-media-start="0" data-track-index="11" muted playsinline src="assets/trade.mp4"></video><div class="shade"></div><b>ค้า</b><small>ค้าขาย</small></div>
-<div id="cell4" class="eg cell" style="left:295px;top:880px"><video id="cv4" class="clip" data-start="19.82" data-duration="3.06" data-media-start="0" data-track-index="12" muted playsinline src="assets/leg.mp4"></video><div class="shade"></div><b>ขา</b><small>ขาคน</small></div>
+<div id="wd0" class="eg wd"><video id="wv0" class="clip" data-start="19.82" data-duration="1.08" data-media-start="0" data-track-index="8" muted playsinline src="assets/kabg.mp4"></video><div class="wsh"></div><div class="wbig" id="wb0"><b>คา</b><small>ติดคา</small></div></div>
+<div id="wd1" class="eg wd"><img src="assets/galangal_full.jpg" alt=""/><div class="wsh"></div><div class="wbig" id="wb1"><b>ข่า</b><small>สมุนไพร</small></div></div>
+<div id="wd2" class="eg wd"><video id="wv2" class="clip" data-start="21.32" data-duration="0.62" data-media-start="0" data-track-index="8" muted playsinline src="assets/khabg.mp4"></video><div class="wsh"></div><div class="wbig" id="wb2"><b>ข้า</b><small>ฉัน (คำโบราณ)</small></div></div>
+<div id="wd3" class="eg wd"><video id="wv3" class="clip" data-start="21.9" data-duration="0.52" data-media-start="0" data-track-index="9" muted playsinline src="assets/trade_full.mp4"></video><div class="wsh"></div><div class="wbig" id="wb3"><b>ค้า</b><small>ค้าขาย</small></div></div>
+<div id="wd4" class="eg wd"><video id="wv4" class="clip" data-start="22.38" data-duration="0.54" data-media-start="0" data-track-index="8" muted playsinline src="assets/leg_full.mp4"></video><div class="wsh"></div><div class="wbig" id="wb4"><b>ขา</b><small>ขาคน</small></div></div>
+<div id="wdots" class="eg"><i id="wdt0">1</i><i id="wdt1">2</i><i id="wdt2">3</i><i id="wdt3">4</i><i id="wdt4">5</i></div>
 <div id="r1dark" class="eg"></div>
 <div id="big1" class="eg"><b>1</b></div>
 <div id="ribth" class="eg rib"><p id="ribth-p">กรุงเทพมหานคร อมรรัตนโกสินทร์ มหินทรายุธยา มหาดิลกภพ นพรัตนราชธานีบูรีรมย์ อุดมราชนิเวศน์มหาสถาน อมรพิมานอวตารสถิต สักกะทัตติยวิษณุกรรมประสิทธิ์</p></div>
@@ -373,9 +383,15 @@ function r2(t){
       el.textContent=num?String(k+1):'?'; el.style.background=num?'var(--accent)':'var(--text)';
       el.style.opacity=f2(clamp((t-a)/0.04)); el.style.transform=`scale(${(num?0.6+0.4*u:u).toFixed(4)}) rotate(${f2(num?0:8*Math.sin((t-a)*9))}deg)`; } }
   else show('ka',0);
-  const on=inS('r2_words',t);
-  [20.32,20.86,21.32,21.90,22.38].forEach((a,k)=>{ if(!on||t<a){ show('cell'+k,0); return; }
-    const q=pk(t,a,20,0.42); show('cell'+k,1,`scale(${(0.35+0.65*q).toFixed(4)}) rotate(${f2((k%2?3:-3)*(1-clamp(q)))}deg)`); });
+  const on=inS('r2_words',t), WT=[SH.r2_words.a,20.86,21.32,21.90,22.38], WB=[20.32,20.86,21.32,21.90,22.38];
+  let cur=-1; WT.forEach((a,k)=>{ if(on&&t>=a) cur=k; });
+  for(let k=0;k<5;k++){ if(k!==cur){ show('wd'+k,0); continue; } show('wd'+k,1);
+    const a=WB[k], q=pk(t,a,20,0.45), wb=$('wb'+k); wb.style.opacity=t>=a?'1':'0';
+    wb.style.transform=`scale(${(0.45+0.55*q).toFixed(4)}) rotate(${f2((k%2?3:-3)*(1-clamp(q)))}deg)`; }
+  if(!on){ show('wdots',0); } else { show('wdots',1);
+    for(let k=0;k<5;k++){ const el=$('wdt'+k), a=WB[k], done=t>=a, curk=done&&(k===4||t<WB[k+1]), u=pk(t,a,22,0.4);
+      el.style.background=curk?'var(--accent2)':done?'var(--accent)':'color-mix(in srgb,var(--ink) 70%,transparent)';
+      el.style.color=done?'var(--ink)':'var(--text)'; el.style.transform=`scale(${(curk?0.8+0.35*u:done?0.85:0.75).toFixed(4)})`; } }
 }
 function r1(t){
   if(inS('r1',t)){ show('r1dark',clamp((t-SH.r1.a)/0.1));
