@@ -289,7 +289,7 @@ def cut_kind(i, s, prev):
     else a hard cut."""
     if i == 0:
         return 'none'
-    if s['beat'] == 'loop':
+    if s['beat'] == 'loop' and s['id'] not in ENTER:
         return 'match'
     return KINDS[s['id']]
 
@@ -313,7 +313,7 @@ def plan_kinds():
         prev = SHOTS[i - 1] if i else None
         if i == 0:
             kinds[s['id']] = 'none'
-        elif s['beat'] == 'loop':
+        elif s['beat'] == 'loop' and s['id'] not in ENTER:
             kinds[s['id']] = 'match'
         elif s['id'] in ENTER:
             kinds[s['id']] = ENTER[s['id']]
@@ -525,7 +525,8 @@ def scenes():
         sid, a = s['id'], s['start']
         b = DUR if i == len(SHOTS) - 1 else SHOTS[i + 1]['start']
         loop = s['beat'] == 'loop'
-        pl = plate_of(hook_plate if loop else PLATES[sid])
+        own = loop and sid in PLATES        # thai-proud: the loop shot may name its own plate (director: cta flag, media_start)
+        pl = plate_of(PLATES[sid] if (own or not loop) else hook_plate)
         plate = pl['src']
         end = min(DUR, b + XF)
         inner, kind = '', 'video'
@@ -544,7 +545,7 @@ def scenes():
             kind = 'graphic'
             inner = f'<div class="gslot" id="g-{sid}"></div>'
         elif is_video(plate):
-            ms = round(hook_ms - (DUR - a), 3) if loop else (s.get('media_start') or 0)
+            ms = round(hook_ms - (DUR - a), 3) if (loop and not own) else (s.get('media_start') or 0)
             if ms < 0:
                 raise SystemExit(f'loop shot is {DUR - a:.2f} s but the hook media_start is {hook_ms}: pick a later hook '
                                  f'in-point (media_start >= loop length) so the last frame = frame 0')

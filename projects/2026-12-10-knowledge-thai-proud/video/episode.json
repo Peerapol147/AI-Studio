@@ -49,12 +49,18 @@
  "plates": {
   "hook": "assets/flag.mp4",
   "hook_people": "assets/khondance.mp4",
-  "hook_last": {"src": "assets/hookbg.jpg", "parallax": "off"},
+  "hook_last": {
+   "src": "assets/hookbg.jpg",
+   "parallax": "off"
+  },
   "r5": "assets/tomyum.jpg",
   "r5_song": "assets/song.jpg",
   "r5_nuad": "assets/nuad.jpg",
   "r5_khon": "assets/khon.jpg",
-  "r5_unesco": {"src": "assets/unescobg.jpg", "parallax": "off"},
+  "r5_unesco": {
+   "src": "assets/unescobg.jpg",
+   "parallax": "off"
+  },
   "r4": "assets/cannes1.jpg",
   "r4_field": "graphic",
   "r4_gp": "assets/cannes2.jpg",
@@ -64,24 +70,69 @@
   "r3_young": "assets/court2.jpg",
   "r2": "assets/cinema.jpg",
   "r2_money": "assets/ticket.jpg",
-  "r2_first": {"src": "assets/cinema2.jpg", "parallax": "off"},
-  "r2_oscar": {"src": "assets/hollywood.jpg", "parallax": "off"},
-  "bridge": {"src": "assets/bridgebg.jpg", "parallax": "off"},
+  "r2_first": {
+   "src": "assets/cinema2.jpg",
+   "parallax": "off"
+  },
+  "r2_oscar": {
+   "src": "assets/hollywood.jpg",
+   "parallax": "off"
+  },
+  "bridge": {
+   "src": "assets/bridgebg.jpg",
+   "parallax": "off"
+  },
   "r1": "assets/r1bg.mp4",
   "r1_nipun": "assets/r1bg.mp4",
   "r1_gold": "assets/r1bg.mp4",
   "r1_world": "assets/r1bg.mp4",
-  "cta": "assets/flagcta.mp4"
+  "cta": "assets/flagcta.mp4",
+  "loop": "assets/flagcta.mp4"
  },
  "vo": "assets/vo-th.mp3",
- "icons": ["trophy", "user", "map-pin", "message-circle"],
+ "icons": [
+  "trophy",
+  "user",
+  "map-pin",
+  "message-circle"
+ ],
  "punch": "off",
- "cap_motion": ["scalein", "scalein"],
- "motion": {"camera": "static", "cutfx": "off", "beat": "off", "frame": "full", "title_back": true},
+ "cap_motion": [
+  "scalein",
+  "scalein"
+ ],
+ "motion": {
+  "camera": "static",
+  "cutfx": "off",
+  "beat": "off",
+  "frame": "full",
+  "title_back": true
+ },
  "enter": {
-  "hook_people": "cut", "hook_last": "cut", "r5": "cut", "r5_song": "cut", "r5_nuad": "cut", "r5_khon": "cut",
-  "r5_unesco": "cut", "r4": "cut", "r4_field": "cut", "r4_gp": "cut", "r4_first": "cut", "r3": "cut", "r3_age": "cut",
-  "r3_young": "cut", "r2": "cut", "r2_money": "cut", "r2_first": "cut", "r2_oscar": "cut", "bridge": "cut",
-  "r1": "flash", "r1_nipun": "cut", "r1_gold": "cut", "r1_world": "cut", "cta": "cut"
+  "hook_people": "cut",
+  "hook_last": "cut",
+  "r5": "cut",
+  "r5_song": "cut",
+  "r5_nuad": "cut",
+  "r5_khon": "cut",
+  "r5_unesco": "cut",
+  "r4": "cut",
+  "r4_field": "cut",
+  "r4_gp": "cut",
+  "r4_first": "cut",
+  "r3": "cut",
+  "r3_age": "cut",
+  "r3_young": "cut",
+  "r2": "cut",
+  "r2_money": "cut",
+  "r2_first": "cut",
+  "r2_oscar": "cut",
+  "bridge": "cut",
+  "r1": "flash",
+  "r1_nipun": "cut",
+  "r1_gold": "cut",
+  "r1_world": "cut",
+  "cta": "cut",
+  "loop": "cut"
  }
 }

@@ -414,8 +414,8 @@ function cannes(t){
 function ratchanok(t){
   if(inS('r3',t)&&t>=15.72){ const q=pk(t,15.72,18,0.55); show('nm',1,`translateY(${f2(120*(1-q))}px)`); } else show('nm',0);
   if(inS('r3',t)) pop('tro',t,16.72,20,0.4,0.2); else show('tro',0);
-  if(inS('r3_age',t)){ const v=Math.round(18*eo(clamp((t-17.56)/0.62))), land=pk(t,18.18,22,0.3);
-    $('agen').textContent=String(v); show('age',clamp((t-17.52)/0.05),`scale(${(1+0.14*Math.sin(Math.PI*clamp(land))*(t>=18.18?1:0)).toFixed(4)})`);
+  if(inS('r3_age',t)){ const v=18, land=pk(t,17.56,20,0.4);   // director: 18 pops in, no counting (3->16->18 read as ageing)
+    $('agen').textContent=String(v); show('age',t>=17.56?1:0,`scale(${(0.3+0.7*land).toFixed(4)})`);
     pop('agec',t,17.74,22,0.45,0.4); }
   else { show('age',0); show('agec',0); }
   if(inS('r3_young',t)){ show('rec',1); const q=pk(t,18.56,22,0.4); $('recb').style.transform=`scale(${(0.3+0.7*q).toFixed(4)})`; $('recb').style.opacity=t>=18.56?'1':'0';
@@ -454,11 +454,11 @@ function nipun(t){
     pop('medc',t,28.46,22,0.45,0.4); }
   else { show('med',0); show('medc',0); }
   if(inS('r1_gold',t)){ show('g4',1);
-    for(let k=0;k<4;k++){ const a=29.60+k*0.10, el=$('g4'+k), q=pk(t,a,24,0.38); el.style.opacity=t>=a?'1':'0';
+    for(let k=0;k<4;k++){ const a=SH.r1_gold.a+k*0.09, el=$('g4'+k), q=pk(t,a,24,0.38); el.style.opacity=t>=a?'1':'0';
       el.style.transform=`translateY(${f2(-160*(1-q))}px) scale(${(0.6+0.4*q).toFixed(4)})`; } }
   else show('g4',0);
   if(inS('r1_world',t)){ show('p9',1);
-    for(let k=0;k<9;k++){ const a=30.40+k*0.05, el=$('p'+k), q=pk(t,a,22,0.45), th=k===4, s=th&&t>=30.98?0.08*(1-Math.cos((t-30.98)*7)):0;
+    for(let k=0;k<9;k++){ const a=SH.r1_world.a+k*0.05, el=$('p'+k), q=pk(t,a,22,0.45), th=k===4, s=th&&t>=30.98?0.08*(1-Math.cos((t-30.98)*7)):0;
       el.style.opacity=f2(clamp((t-a)/0.05)*(th||t<30.98?1:1-0.45*clamp((t-30.98)/0.3))); el.style.transform=`scale(${(0.2+0.8*q+s).toFixed(4)})`; }
     pop('w9',t,31.64,20,0.45,0.4); }
   else { show('p9',0); show('w9',0); }
