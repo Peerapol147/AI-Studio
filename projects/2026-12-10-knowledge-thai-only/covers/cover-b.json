@@ -1,0 +1,105 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "market",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-only/covers/photos/market.jpg",
+   "natural_w": 1280,
+   "natural_h": 854,
+   "scale": 2.34192037470726,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": -60,
+   "y": 1009.453125,
+   "w": 860,
+   "h": 910.53125,
+   "font_px": 16,
+   "overflow": false,
+   "role": "galangal",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-only/covers/photos/galangal-cut.png",
+   "natural_w": 1055,
+   "natural_h": 1117,
+   "scale": 0.8151577887197852,
+   "loaded": true
+  },
+  {
+   "kind": "photo",
+   "text": "",
+   "x": 560,
+   "y": 640,
+   "w": 440,
+   "h": 440,
+   "font_px": 16,
+   "overflow": false,
+   "role": "market",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-only/covers/photos/market.jpg",
+   "natural_w": 1280,
+   "natural_h": 854,
+   "scale": 0.7718969697974605,
+   "loaded": true
+  },
+  {
+   "kind": "text",
+   "text": "คำเดียว",
+   "x": 320.41204833984375,
+   "y": 192.93980407714844,
+   "w": 438.50115966796875,
+   "h": 112,
+   "font_px": 130,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "5 ความหมาย!?",
+   "x": 118.94403839111328,
+   "y": 400.07366943359375,
+   "w": 842.5514526367188,
+   "h": 93,
+   "font_px": 130,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "รู้ไหม?",
+   "x": 52.79789733886719,
+   "y": 53.65220260620117,
+   "w": 201.54483032226562,
+   "h": 98.69558715820312,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/ai-studio/projects/2026-12-10-knowledge-thai-only/look.json",
+  "lines": [
+   "คำเดียว",
+   "*5 ความหมาย!?*"
+  ],
+  "palette": "ocean-teal",
+  "font": "prompt",
+  "vars": {
+   "--bg": "#04202B",
+   "--bg2": "#0E6E80",
+   "--ink": "#03141B",
+   "--text": "#FFFFFF",
+   "--accent": "#5CF2E3",
+   "--accent2": "#FFB547",
+   "--panel": "#08323F",
+   "--font": "'Prompt'",
+   "--tw": "900"
+  }
+ }
+}

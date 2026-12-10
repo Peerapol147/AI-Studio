@@ -3,7 +3,7 @@
  "lead": 0.08,
  "duration": 34.727,
  "inputs": {
-  "shots.json": "8c57ab42684027e21fd0b38cc569b49044e2cb59bd63060409d69f3f583d939c",
+  "shots.json": "750bad750d9f4639219b4481eecfc879dae7e97d96e12f57934498b3b29c47a9",
   "footage.json": "a3692d4dd348b708e9883f6805b3b09b07c1e077ae09fd47ba612bcbc607ddd4",
   "assets/audio/words.json": "c208f87aa41a01428e8eb91559d927b443748b85e7a1a420d15b8ee5896f744f"
  },
@@ -225,7 +225,7 @@
    "cue": "ร้อยหกสิบแปด",
    "word_at": 29.4,
    "start": 29.32,
-   "beat": "reveal",
+   "beat": "twist",
    "end": 30.78,
    "dur": 1.46,
    "media_start": 0.92
@@ -236,7 +236,7 @@
    "cue": "แต่เรามีเพลง",
    "word_at": 30.86,
    "start": 30.78,
-   "beat": "twist",
+   "beat": "share",
    "end": 32.3,
    "dur": 1.52
   },
@@ -247,9 +247,19 @@
    "word_at": 32.38,
    "start": 32.3,
    "beat": "cta",
-   "end": 34.727,
-   "dur": 2.427,
+   "end": 34.02,
+   "dur": 1.72,
    "media_start": 0.92
+  },
+  {
+   "id": "loop",
+   "src": null,
+   "cue": "พิมพ์มาเลย",
+   "word_at": 34.1,
+   "start": 34.02,
+   "beat": "loop",
+   "end": 34.727,
+   "dur": 0.707
   }
  ]
 }

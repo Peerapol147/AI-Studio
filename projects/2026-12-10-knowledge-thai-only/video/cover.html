@@ -1,0 +1,230 @@
+<!doctype html>
+<!-- Cover (thumbnail to upload) v3.8 = PHOTO COMPOSITE (ผู้ใช้ 2026-11-30: "ปกโคตรจะกากเลยปกติอะ ใช้ภาพต่างๆ มาตัดต่อ
+     ทำสี ลูกเล่นให้โดดเด่น วางจัด Layout ให้ดี"; approved: handoff desert cover = camel across a night-sky/hot-sand seam,
+     never-colonized cover A = glowing subject + tilted word box + "รู้ไหม?" badge + hand-drawn arrow).
+     NOT: graphics/text on a flat colour field, SVG clip-art, cartoon flags, a yellow bar/arrow across the middle,
+     a plain background with no focal point, a bright washed-out photo.
+     Separate still from frame 0 (frame 0 still has to be understood in 1 s with the sound off). 2 variants (A/B).
+     EVERYTHING COMES FROM look.json "covers" + covers/photos.json, never typed here:
+       {"id": "a", "layout": "split|hero|zoom|versus", "lines": ["ความร้อน", "หนีไปไหน?"], "badge": "รู้ไหม?",
+        "tags": [{"text": "ตอนดึก", "tone": "cold"}, {"text": "ตอนบ่าย", "tone": "hot"}],
+        "photos": {"hero": "hero", "bg": "bg", "bg2": "bg2", "zoom": "zoom"},   (roles in covers/photos.json)
+        "grade": "cold-hot|teal-orange|warm|cold|night", "pos": {...optional nudges, see LAYOUTS below},
+        "draft": ["ข้อความก่อนเกลาภาษาพูด", ...]}
+     1. photos: python3 tools/cover_photos.py search/get/cutout (licence + AI check + rembg cut-out of the hero)
+     2. node tools/cover_shot.js video/cover.html <project>/covers a,b   (injects window.__COVER, measures, shoots)
+     3. python3 tools/cover_check.py <project> --final   then LOOK at covers/compare.png (200 px vs old covers)
+     Layouts: split   = 2 backgrounds top/bottom joined by a feathered glowing seam, hero across the seam (compare 2 states)
+              hero    = one big cut-out subject with rim light over a graded, darkened background + question
+              zoom    = hero + magnifier ring on the key detail (zoom photo; pos.zoom = the point, pos.zoomScale = how
+                        much to magnify it) + hand-drawn arrow (pos.arrow {from, to}: point it AT what the words name)
+              versus  = before/after or A vs B: diagonal split of bg | bg2, glowing seam, a tag per side;
+                        photos.hero2 = a second cut-out subject for the right side (hero goes left)
+     Opened by hand (no cover_shot.js) it shows a placeholder so a forgotten cover cannot pass as a real one.
+     Marks for cover_shot.js: data-cover="text" (one per line), "badge", "tag", "hero" (cut-out), "photo" (bg/bg2/zoom). -->
+<html lang="th"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<link rel="stylesheet" href="fonts/fonts.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070d}
+#root{--ink:#111;--accent:#FFD21F;--box1:#FFD21F;--box2:#FFFFFF;--hot:#FF9D1F;--cold:#3FD8FF;--rim:rgba(255,190,90,.9);
+  --tone-top:#0b3a7a;--tone-bot:#ff7a1a;--font:'Mitr';
+  position:relative;width:1080px;height:1920px;overflow:hidden;background:#05070d;font-family:'Mitr',var(--font),sans-serif}
+.L{position:absolute;inset:0}
+img.ph{position:absolute;display:block;object-fit:cover}
+/* colour grade: photo filter + split tone (soft-light) + darken edges (multiply) + light leak (screen) */
+.ph.bg{filter:saturate(1.15) contrast(1.18) brightness(.92)}
+.tone{mix-blend-mode:soft-light;opacity:.9;background:linear-gradient(var(--tone-top) 0%,transparent 48%,transparent 55%,var(--tone-bot) 100%)}
+.shade{background:radial-gradient(ellipse 80% 62% at 50% 52%,transparent 40%,color-mix(in srgb,var(--edge,#000) 78%,transparent) 100%),
+  linear-gradient(rgba(0,0,0,.55),transparent 26%,transparent 74%,rgba(0,0,0,.6))}
+.leak{mix-blend-mode:screen;background:radial-gradient(circle at var(--lx,88%) var(--ly,52%),rgba(255,240,190,.75) 0,rgba(255,170,60,.35) 15%,rgba(255,100,10,.12) 36%,transparent 60%)}
+.halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--rim) 0%,transparent 100%);opacity:.22;filter:blur(40px)}
+/* the subject sits IN the scene (review v3.8: a black aura + thick rim looked pasted on): scene light wraps in from
+   the edge (SVG filter #wrap-<slot>), the scene's grade tints the subject (same filter: soft-light tone inside its alpha; a CSS mask-image url is
+   blocked for file:// pages and would tint the whole box), a thin rim,
+   a soft contact shadow under it instead of a dark glow all round */
+img.hero{position:absolute;display:block;object-fit:contain;object-position:50% 100%}
+.contact{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:520px;z-index:5;pointer-events:none;
+  background:linear-gradient(transparent,rgba(0,0,0,.35) 45%,rgba(0,0,0,.72))}   /* no flat bright block at the bottom */
+.seam{position:absolute;left:0;width:1080px;height:12px;background:var(--hot);filter:blur(10px);opacity:.9;mix-blend-mode:screen}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#e8fbff;box-shadow:0 0 18px 6px rgba(150,230,255,.8)}
+/* text: words in tilted boxes (Mitr 700), like the approved covers */
+#title{position:absolute;left:0;right:0;top:190px;z-index:8;display:flex;flex-direction:column;align-items:center;gap:26px}
+.box{display:inline-block;font-family:'Mitr',sans-serif;font-weight:700;color:var(--ink);background:var(--box1);border-radius:22px;
+  padding:4px 40px 16px;line-height:1.12;white-space:nowrap;text-align:center;
+  box-shadow:0 0 0 8px var(--ink),0 18px 0 8px rgba(0,0,0,.45),0 0 60px color-mix(in srgb,var(--box1) 60%,transparent);transform:rotate(-3deg)}
+.box:nth-child(2){background:var(--box2);transform:rotate(2deg);box-shadow:0 0 0 8px var(--ink),0 18px 0 8px rgba(0,0,0,.45)}
+.box b{color:#d4161c}
+.box:nth-child(1) b{color:#b3001b}
+#badge{position:absolute;left:56px;top:62px;z-index:9;font-family:'Mitr',sans-serif;font-weight:700;font-size:48px;line-height:1;color:var(--ink);
+  background:var(--box1);padding:14px 32px 20px;border-radius:999px;box-shadow:0 0 0 6px var(--ink),0 10px 0 6px rgba(0,0,0,.4);transform:rotate(-5deg)}
+.tag{position:absolute;z-index:8;font-family:'Mitr',sans-serif;font-weight:700;font-size:60px;line-height:1.1;color:var(--ink);white-space:nowrap;
+  padding:6px 28px 14px;border-radius:16px;background:var(--box1);box-shadow:0 0 0 6px var(--ink),0 12px 0 6px rgba(0,0,0,.4)}
+.tag.cold{background:var(--cold);box-shadow:0 0 0 6px var(--ink),0 12px 0 6px rgba(0,0,0,.4),0 0 50px rgba(63,216,255,.65)}
+.tag.hot{background:var(--hot);box-shadow:0 0 0 6px var(--ink),0 12px 0 6px rgba(0,0,0,.4),0 0 50px rgba(255,140,30,.65)}
+.tag.white{background:#fff}.tag.red{background:#ff3b30;color:#fff}
+.ring{position:absolute;z-index:6;border-radius:50%;overflow:hidden;border:14px solid var(--box1);
+  box-shadow:0 0 0 8px var(--ink),0 0 70px color-mix(in srgb,var(--box1) 70%,transparent),inset 0 0 0 6px var(--ink),0 30px 50px rgba(0,0,0,.6)}
+.ring img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.25) contrast(1.15)}
+svg.arrow{position:absolute;inset:0;width:1080px;height:1920px;z-index:7;overflow:visible;pointer-events:none}
+#ph{position:absolute;left:80px;right:80px;top:900px;text-align:center;color:#888;font:700 60px sans-serif}
+</style></head><body>
+<div id="root"></div>
+<script>
+// injected by tools/cover_shot.js; the placeholder is only for opening the file by hand
+const C = window.__COVER || { lines: ['แก้ข้อความ', 'ใน look.json'], badge: '', layout: 'hero', photos: {}, tags: [], vars: {} };
+const root = document.getElementById('root');
+for (const [k, val] of Object.entries(C.vars || {})) root.style.setProperty(k, val);
+const P = C.photos || {}, pos = C.pos || {};
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const css = o => Object.entries(o || {}).map(([k, v]) => `${k}:${typeof v === 'number' ? v + 'px' : v}`).join(';');
+const lum = h => { const n = parseInt((h || '#000').replace('#', '').slice(0, 6), 16);
+  const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+// box colour = the look's accent when it is bright enough for black words, else the approved yellow
+if (C.vars && C.vars['--accent'] && lum(C.vars['--accent']) > .45) root.style.setProperty('--box1', C.vars['--accent']);
+const GRADES = {             // [tone top, tone bottom, rim light, light-leak x/y]
+  'cold-hot': ['#0b3a7a', '#ff7a1a', 'rgba(255,175,70,.95)', '90%', '50%'],
+  'teal-orange': ['#00525e', '#ff8a2a', 'rgba(255,200,120,.95)', '85%', '30%'],
+  'warm': ['#5a1a00', '#ff9a3c', 'rgba(255,190,90,.95)', '80%', '25%'],
+  'cold': ['#062a6e', '#1d7fd1', 'rgba(140,220,255,.95)', '15%', '20%'],
+  'night': ['#140a40', '#3a1a7a', 'rgba(170,150,255,.95)', '80%', '20%'],
+};
+const g = GRADES[C.grade] || GRADES[{ split: 'cold-hot', versus: 'cold-hot' }[C.layout] || 'teal-orange'];
+// the cover palette (look.json cover_palette, else palette; always dark) is mixed into the grade, so the same layout
+// looks different per episode: tone top <- bg2, tone bottom <- accent2, edge darkening <- bg
+const V = C.vars || {};
+const mix = (a, b, p) => b ? `color-mix(in srgb, ${a} ${p}%, ${b})` : a;
+root.style.setProperty('--tone-top', mix(g[0], V['--bg2'], 65)); root.style.setProperty('--tone-bot', mix(g[1], V['--accent2'], 75));
+root.style.setProperty('--edge', V['--bg'] ? mix('#000', V['--bg'], 70) : '#000');
+root.style.setProperty('--rim', g[2]); root.style.setProperty('--lx', g[3]); root.style.setProperty('--ly', g[4]);
+const img = (role, cls, st, kind = 'photo') => P[role]
+  ? `<img class="${cls}" data-cover="${kind}" data-role="${esc(P[role].role || role)}" src="${esc(P[role].src)}" style="${st}">` : '';
+const MG = {}, RIMC = {};          // per hero slot: feather masks, rim colour (filled by heroImg)
+const L = { split: split, hero: hero, zoom: zoom, versus: versus }[C.layout] || hero;
+let h = L() + '<div class="foot"></div>';
+h += `<div id="title">${(C.lines || []).map(l =>
+  `<div class="box" data-cover="text">${esc(l).replace(/\*([^*]+)\*/g, '<b>$1</b>')}</div>`).join('')}</div>`;
+if (C.badge) h += `<div id="badge" data-cover="badge">${esc(C.badge)}</div>`;
+if (!C.photos || !Object.keys(C.photos).length) h += '<div id="ph">ไม่มีภาพจริง: covers/photos.json + look.json covers[].photos</div>';
+root.innerHTML = h;
+fitTitle();
+
+function tags(spots) {
+  return (C.tags || []).slice(0, spots.length).map((t, i) => {
+    const s = { ...spots[i], ...((pos.tags || [])[i] || {}) };
+    return `<div class="tag ${esc(t.tone || '')}" data-cover="tag" style="${css(s)}">${esc(t.text)}</div>`;
+  }).join('');
+}
+function arrow(d, head) {       // hand-drawn: thick round stroke with a dark outline, like a marker
+  return `<svg class="arrow" viewBox="0 0 1080 1920"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="${d}" stroke="#111" stroke-width="30"/><path d="${head}" stroke="#111" stroke-width="30"/>
+    <path d="${d}" stroke="var(--box1)" stroke-width="16"/><path d="${head}" stroke="var(--box1)" stroke-width="16"/></g></svg>`;
+}
+function grade() { return '<div class="L tone"></div><div class="L leak"></div><div class="L shade"></div>'; }
+function heroImg(box, slot = 'hero') {
+  // The hero is drawn at its exact size inside `box` (contain, bottom-aligned). Sides where the photo frame cut the
+  // subject (photos.json "touch" from cover_photos.py cutout) must not show a straight line inside the picture:
+  // one side -> pinned to that cover edge; left AND right, or top -> feathered into the background (bottom: .foot).
+  const b = { ...box, ...(pos[slot] || {}) }, H = P[slot] || {}, t = H.touch || [];
+  let st;
+  if (H.w && H.h) {
+    const s = Math.min(b.width / H.w, b.height / H.h), dw = H.w * s, dh = H.h * s;
+    let x = b.left + (b.width - dw) / 2;
+    if (t.includes('left') && !t.includes('right')) x = 0;
+    else if (t.includes('right') && !t.includes('left')) x = 1080 - dw;
+    // a bottom cut must not end above the cover bottom, but may run past it (waist-up framing of a full-body photo)
+    const y = t.includes('bottom') ? Math.max(1920 - dh, b.top + b.height - dh) : b.top + b.height - dh;
+    // left AND right cut -> feather both sides; top cut (can never be pinned: the title is there) -> feather the top
+    const g = [];
+    if (t.includes('left') && t.includes('right')) g.push('linear-gradient(90deg,transparent,#000 140px,#000 calc(100% - 140px),transparent)');
+    if (t.includes('top')) g.push(`linear-gradient(transparent,#000 ${Math.round(dh * .12)}px)`);
+    const mg = g.join(','); MG[slot] = mg;
+    const mask = mg ? `;-webkit-mask-image:${mg};mask-image:${mg};-webkit-mask-composite:source-in;mask-composite:intersect` : '';
+    Object.assign(b, { left: x, top: y, width: dw, height: dh });
+    st = css(b) + mask;
+    // versus with 2 subjects: each one's rim light takes its side's tone (cold side = icy rim, hot side = warm rim)
+    const RIM = { cold: 'rgba(120,225,255,.95)', hot: 'rgba(255,175,70,.95)' };
+    const tone = C.layout === 'versus' && P.hero2 ? ((C.tags || [])[slot === 'hero2' ? 1 : 0] || {}).tone : '';
+    if (RIM[tone]) RIMC[slot] = RIM[tone];
+  } else st = css(b);
+  const rim = (H.w && H.h && RIMC[slot]) || g[2];
+  const r = Math.max(3, Math.round(b.width * .012));                // wrap depth scales with the drawn size
+  const fid = `wrap-${slot}`;
+  const filt = `<svg width="0" height="0" style="position:absolute"><filter id="${fid}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="erode" radius="${r}" result="er"/>
+    <feComposite in="SourceAlpha" in2="er" operator="out" result="band"/>
+    <feGaussianBlur in="band" stdDeviation="${r * 1.3}" result="soft"/>
+    <feComposite in="soft" in2="SourceAlpha" operator="in" result="inband"/>
+    <feFlood flood-color="${rim}" flood-opacity=".6"/><feComposite in2="inband" operator="in" result="wrap"/>
+    <feFlood style="flood-color:var(--tone-top)" flood-opacity=".5"/><feComposite in2="SourceAlpha" operator="in" result="tone"/>
+    <feBlend in="tone" in2="SourceGraphic" mode="soft-light" result="graded"/>
+    <feBlend in="wrap" in2="graded" mode="screen"/></filter></svg>`;
+  const look = `;filter:url(#${fid}) saturate(1.12) contrast(1.08)`;
+  const ground = !(t.includes('bottom')) ? `<div class="contact" style="left:${b.left + b.width * .1}px;top:${b.top + b.height - 40}px;width:${b.width * .8}px;height:80px"></div>` : '';
+  return filt + `<div class="halo" style="left:${b.left + b.width * .12}px;top:${b.top + b.height * .18}px;width:${b.width * .76}px;height:${b.height * .7}px"></div>`
+    + ground + img(slot, 'hero', st + look, 'hero');
+}
+function curve(from, to, bend = .35) {   // hand-drawn arrow from -> to (bend = how far the curve swings out)
+  const [x1, y1] = from, [x2, y2] = to, dx = x2 - x1, dy = y2 - y1;
+  const cx = (x1 + x2) / 2 - dy * bend, cy = (y1 + y2) / 2 + dx * bend;
+  const a = Math.atan2(y2 - cy, x2 - cx), L = 62, s = .5;
+  const h1 = [x2 - L * Math.cos(a - s), y2 - L * Math.sin(a - s)], h2 = [x2 - L * Math.cos(a + s), y2 - L * Math.sin(a + s)];
+  return arrow(`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${h1[0]} ${h1[1]} L ${x2} ${y2} L ${h2[0]} ${h2[1]}`);
+}
+function arrowAt(def) {                  // pos.arrow: false | {from:[x,y], to:[x,y], bend}
+  if (pos.arrow === false) return '';
+  const a = { ...def, ...(pos.arrow || {}) };
+  return curve(a.from, a.to, a.bend ?? .35);
+}
+function split() {             // top = state 1 (e.g. night), bottom = state 2 (e.g. hot day), hero across the seam
+  const seam = pos.seam || 1000;
+  const sp = [[90, 720], [250, 800], [430, 690], [780, 700], [940, 740], [160, 600], [990, 620]]
+    .map(([x, y]) => `<div class="spark" style="left:${x}px;top:${y * seam / 1000}px"></div>`).join('');
+  return img('bg', 'ph bg', `left:0;top:0;width:1080px;height:${seam + 260}px;object-position:${pos.bg || '50% 15%'}`)
+    + `<div class="L" style="background:linear-gradient(#082a6688,#0a2a6a22 30%,transparent 50%);box-shadow:inset 0 0 200px 20px rgba(110,215,255,.35)"></div>` + sp
+    + img('bg2', 'ph bg', `left:0;top:${seam - 260}px;width:1080px;height:${1920 - seam + 260}px;object-position:${pos.bg2 || '50% 60%'};`
+      + `-webkit-mask-image:linear-gradient(transparent 0,#000 260px);mask-image:linear-gradient(transparent 0,#000 260px)`)
+    + `<div class="seam" style="top:${seam - 30}px"></div>` + grade()
+    + heroImg({ left: 0, top: seam - 420, width: 1080, height: 1920 - seam + 420 })
+    + tags([{ right: 60, top: seam - 290, transform: 'rotate(3deg)' }, { left: 50, top: 1700, transform: 'rotate(-3deg)' }]);
+}
+function hero() {              // one big subject, darkened graded background, question on top
+  return img('bg', 'ph bg', `left:-40px;top:-40px;width:1160px;height:2000px;object-position:${pos.bg || '50% 50%'};filter:saturate(1.2) contrast(1.2) brightness(.7) blur(${pos.blur ?? 3}px)`)
+    + grade() + heroImg({ left: 20, top: 640, width: 1040, height: 1280 })
+    + tags([{ right: 50, top: 760, transform: 'rotate(4deg)' }, { left: 50, top: 1700, transform: 'rotate(-3deg)' }])
+    + ((C.tags || []).length ? arrowAt({ from: [900, 880], to: [780, 1090], bend: -.35 }) : '');
+}
+function zoom() {              // subject + magnifier ring on the detail that matters + hand-drawn arrow
+  const r = { left: 560, top: 700, width: 470, height: 470, ...(pos.ring || {}) };
+  return img('bg', 'ph bg', `left:-40px;top:-40px;width:1160px;height:2000px;object-position:${pos.bg || '50% 50%'};filter:saturate(1.15) contrast(1.2) brightness(.62) blur(${pos.blur ?? 4}px)`)
+    + grade() + heroImg({ left: -60, top: 700, width: 860, height: 1220 })
+    + (P.zoom ? `<div class="ring" style="${css(r)}">${img('zoom', '', `object-position:${pos.zoom || '50% 50%'};transform:scale(${pos.zoomScale || 1});transform-origin:${pos.zoom || '50% 50%'}`)}</div>` : '')
+    + tags([{ right: 50, top: r.top + r.height + 50, transform: 'rotate(3deg)' }, { left: 50, top: 1700, transform: 'rotate(-3deg)' }])
+    + arrowAt({ from: [r.left + 40, r.top + r.height * .8], to: [r.left - 150, r.top + r.height + 150], bend: .3 });
+}
+function versus() {            // before | after (or A vs B): diagonal split, glowing seam, a tag per side
+  const clipL = 'polygon(0 0,62% 0,38% 100%,0 100%)', clipR = 'polygon(62% 0,100% 0,100% 100%,38% 100%)';
+  // each side is tinted by its tag's tone (default left = cold, right = hot)
+  const TINT = { cold: '#0b3a7a', hot: '#ff7a1a', white: '#ffffff', red: '#d4161c' }, tg = C.tags || [];
+  const tl = TINT[(tg[0] || {}).tone] || TINT.cold, tr = TINT[(tg[1] || {}).tone] || TINT.hot;
+  return `<div class="L" style="clip-path:${clipL}">${img('bg', 'ph bg', `left:-200px;top:0;width:1080px;height:1920px;object-position:${pos.bg || '50% 50%'};filter:saturate(1.1) contrast(1.2) brightness(.8) hue-rotate(-12deg)`)}<div class="L" style="background:linear-gradient(${tl}99,${tl}33)"></div></div>`
+    + `<div class="L" style="clip-path:${clipR}">${img('bg2', 'ph bg', `left:200px;top:0;width:1080px;height:1920px;object-position:${pos.bg2 || '50% 50%'};filter:saturate(1.3) contrast(1.2) brightness(.95)`)}<div class="L" style="background:linear-gradient(${tr}44,${tr}77)"></div></div>`
+    + `<svg class="arrow" style="z-index:0" viewBox="0 0 1080 1920"><line x1="670" y1="0" x2="410" y2="1920" stroke="#fff" stroke-width="16" style="filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 40px var(--box1))"/></svg>`
+    + '<div class="L shade"></div>'
+    // one hero across the seam, or (photos.hero2) one subject per side: before | after, A vs B
+    + (P.hero2 ? heroImg({ left: -20, top: 760, width: 600, height: 1160 }) + heroImg({ left: 500, top: 700, width: 600, height: 1220 }, 'hero2')
+      : P.hero ? heroImg({ left: 140, top: 820, width: 800, height: 1100 }) : '')
+    + tags([{ left: 50, top: 1690, transform: 'rotate(-3deg)' }, { right: 50, top: 1690, transform: 'rotate(3deg)' }]);
+}
+function fitTitle() {          // biggest size (<= 150 px) that keeps every box inside 960 px
+  const boxes = [...document.querySelectorAll('#title .box')];
+  let fs = Math.min(150, (C.size || 150));
+  for (; fs > 70; fs -= 4) {
+    boxes.forEach(b => b.style.fontSize = fs + 'px');
+    if (boxes.every(b => b.offsetWidth <= 960)) break;
+  }
+}
+</script>
+</body></html>

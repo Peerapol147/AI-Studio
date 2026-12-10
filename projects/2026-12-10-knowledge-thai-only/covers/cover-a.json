@@ -1,0 +1,99 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "items": [
+  {
+   "kind": "photo",
+   "text": "",
+   "x": -40,
+   "y": -40,
+   "w": 1160,
+   "h": 2000,
+   "font_px": 16,
+   "overflow": false,
+   "role": "flag",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-only/covers/photos/flag.jpg",
+   "natural_w": 1280,
+   "natural_h": 820,
+   "scale": 2.4390243902439024,
+   "loaded": true
+  },
+  {
+   "kind": "hero",
+   "text": "",
+   "x": 20,
+   "y": 819.421875,
+   "w": 1040,
+   "h": 1100.5625,
+   "font_px": 16,
+   "overflow": false,
+   "role": "rooster",
+   "src": "file:///home/user/ai-studio/projects/2026-12-10-knowledge-thai-only/covers/photos/rooster-cut.png",
+   "natural_w": 601,
+   "natural_h": 636,
+   "scale": 1.730444182389937,
+   "loaded": true
+  },
+  {
+   "kind": "tag",
+   "text": "ก ไก่",
+   "x": 67.21112060546875,
+   "y": 894.0724487304688,
+   "w": 178.5308837890625,
+   "h": 97.8551025390625,
+   "font_px": 60,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "คนไทยชิลๆ",
+   "x": 176.0165557861328,
+   "y": 203.4348907470703,
+   "w": 727.3232421875,
+   "h": 114,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "text",
+   "text": "ฝรั่งทำไม่เป็น",
+   "x": 123.38969421386719,
+   "y": 373.4636993408203,
+   "w": 833.639404296875,
+   "h": 162.1999969482422,
+   "font_px": 150,
+   "overflow": false
+  },
+  {
+   "kind": "badge",
+   "text": "จัดอันดับ 5 ข้อ",
+   "x": 53.118019104003906,
+   "y": 46.320228576660156,
+   "w": 369.15460205078125,
+   "h": 113.35955047607422,
+   "font_px": 48,
+   "overflow": false
+  }
+ ],
+ "errors": [],
+ "look": {
+  "file": "/home/user/ai-studio/projects/2026-12-10-knowledge-thai-only/look.json",
+  "lines": [
+   "คนไทยชิลๆ",
+   "*ฝรั่งทำไม่เป็น*"
+  ],
+  "palette": "ocean-teal",
+  "font": "prompt",
+  "vars": {
+   "--bg": "#04202B",
+   "--bg2": "#0E6E80",
+   "--ink": "#03141B",
+   "--text": "#FFFFFF",
+   "--accent": "#5CF2E3",
+   "--accent2": "#FFB547",
+   "--panel": "#08323F",
+   "--font": "'Prompt'",
+   "--tw": "900"
+  }
+ }
+}

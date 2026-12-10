@@ -1,0 +1,90 @@
+{
+ "photos": [
+  {
+   "role": "rooster",
+   "file": "photos/rooster.jpg",
+   "source": "pixabay",
+   "id": "3741144",
+   "page": "https://pixabay.com/photos/chicken-animal-poultry-bird-farm-3741144/",
+   "title": "Colorful rooster on rural path photo",
+   "author": "Couleur",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 897,
+   "note": "A hero: real rooster (ก ไก่)",
+   "cutout": "photos/rooster-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    214,
+    127,
+    815,
+    763
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.0,
+   "touch": []
+  },
+  {
+   "role": "flag",
+   "file": "photos/flag.jpg",
+   "source": "pixabay",
+   "id": "2130218",
+   "page": "https://pixabay.com/photos/thailand-flag-asia-thai-palace-2130218/",
+   "title": "Thai national flag in sky photo",
+   "author": "spaway",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 820,
+   "note": "A bg: Thai flag in the sky"
+  },
+  {
+   "role": "galangal",
+   "file": "photos/galangal.jpg",
+   "source": "pixabay",
+   "id": "3270069",
+   "page": "https://pixabay.com/photos/galangal-herb-ginger-family-spice-3270069/",
+   "title": "Fresh galangal on leaf photo",
+   "author": "Suanpa",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 1119,
+   "note": "B hero: galangal rhizome (ข่า)",
+   "cutout": "photos/galangal-cut.png",
+   "cut_model": "birefnet-general-lite",
+   "cut_box": [
+    93,
+    0,
+    1148,
+    1117
+   ],
+   "defringe": true,
+   "shrink": 0,
+   "cut_holes": 0.009,
+   "touch": [
+    "top"
+   ]
+  },
+  {
+   "role": "market",
+   "file": "photos/market.jpg",
+   "source": "pixabay",
+   "id": "7484192",
+   "page": "https://pixabay.com/photos/market-thailand-fruits-bangkok-7484192/",
+   "title": "Thai market grocery stalls photo",
+   "author": "viarami",
+   "license": "Pixabay Content License",
+   "ai": "ok",
+   "ai_check": "Pixabay API isAiGenerated=False, tags/description checked",
+   "width": 1280,
+   "height": 854,
+   "note": "B bg: Thai market stalls (ค้า)"
+  }
+ ]
+}

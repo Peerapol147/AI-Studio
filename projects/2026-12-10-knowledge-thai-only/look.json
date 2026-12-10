@@ -39,5 +39,97 @@
   },
   "music_file": "music-jamendo-367026.mp3",
   "cover_text": "คนไทยทำได้ / ฝรั่งทำไม่เป็น!?",
-  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน"
+  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน",
+  "covers": [
+    {
+      "id": "a",
+      "layout": "hero",
+      "lines": [
+        "คนไทยชิลๆ",
+        "*ฝรั่งทำไม่เป็น*"
+      ],
+      "draft": [
+        "5 อย่างที่คนไทยทำได้ แต่ฝรั่งส่วนใหญ่ทำไม่เป็น",
+        "คนไทยทำได้ / ฝรั่งทำไม่เป็น (ซ้ำคำ ทำ)"
+      ],
+      "badge": "จัดอันดับ 5 ข้อ",
+      "tags": [
+        {
+          "text": "ก ไก่",
+          "tone": "white"
+        }
+      ],
+      "photos": {
+        "hero": "rooster",
+        "bg": "flag"
+      },
+      "grade": "teal-orange",
+      "pos": {
+        "bg": "50% 50%",
+        "blur": 3,
+        "tags": [
+          {
+            "left": 70,
+            "right": "auto",
+            "top": 900,
+            "transform": "rotate(-4deg)"
+          }
+        ],
+        "arrow": {
+          "from": [
+            230,
+            1010
+          ],
+          "to": [
+            470,
+            1150
+          ],
+          "bend": 0.35
+        }
+      },
+      "edge_checked": true
+    },
+    {
+      "id": "b",
+      "layout": "zoom",
+      "lines": [
+        "คำเดียว",
+        "*5 ความหมาย!?*"
+      ],
+      "draft": [
+        "คำเดียวแต่มีห้าความหมาย คนไทยแยกได้"
+      ],
+      "badge": "รู้ไหม?",
+      "tags": [],
+      "photos": {
+        "hero": "galangal",
+        "bg": "market",
+        "zoom": "market"
+      },
+      "grade": "warm",
+      "pos": {
+        "bg": "50% 50%",
+        "ring": {
+          "left": 560,
+          "top": 640,
+          "width": 440,
+          "height": 440
+        },
+        "zoom": "50% 60%",
+        "zoomScale": 1.6,
+        "arrow": {
+          "from": [
+            700,
+            1090
+          ],
+          "to": [
+            560,
+            1300
+          ],
+          "bend": -0.35
+        }
+      },
+      "edge_checked": true
+    }
+  ]
 }
