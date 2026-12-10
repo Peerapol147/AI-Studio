@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""สร้าง video/index.html (HyperFrames 1080x1920) จาก vo.txt + words.json + ตารางช็อตด้านล่าง
+เวลาทุกช็อต/ซับผูกกับคำพูด (จับคู่ตัวอักษรบทกับตัวอักษรที่ scribe ถอด) ไม่ตั้งเวลาเอง
+ใช้: python3 tools/build.py   (รันในโฟลเดอร์โปรเจกต์)  -> video/index.html + assets/audio/timeline.json
+"""
+import json, re, difflib, html, os, sys
+
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W = json.load(open(f"{P}/assets/audio/words.json"))
+VO = open(f"{P}/vo.txt", encoding="utf-8").read()
+DUR_VO = float(W.get("audio_duration_secs") or W["words"][-1]["end"])
+TAIL = 1.4  # ภาพค้างหลังพูดจบ (CTA)
+DUR = round(DUR_VO + TAIL, 2)
+
+# ---------- align script chars -> times ----------
+def norm(s):
+    s = re.sub(r"\[[^\]]*\]", "", s)
+    return re.sub(r"[\s\.\,\!\?…'\"“”]+", "", s)
+
+sc = []  # (char, start, end)
+for w in W["words"]:
+    if w.get("type") == "spacing": continue
+    txt = norm(w["text"])
+    if not txt: continue
+    n = len(txt); st, en = w["start"], w["end"]
+    for i, ch in enumerate(txt):
+        sc.append((ch, st + (en - st) * i / n, st + (en - st) * (i + 1) / n))
+S = "".join(c for c, _, _ in sc)
+T = norm(VO)
+sm = difflib.SequenceMatcher(None, T, S, autojunk=False)
+tmap = [None] * len(T)
+for a, b, n in sm.get_matching_blocks():
+    for k in range(n): tmap[a + k] = sc[b + k][1]
+# interpolate gaps
+known = [i for i, v in enumerate(tmap) if v is not None]
+for i in range(len(T)):
+    if tmap[i] is None:
+        lo = max([k for k in known if k < i], default=None); hi = min([k for k in known if k > i], default=None)
+        if lo is None: tmap[i] = tmap[hi]
+        elif hi is None: tmap[i] = tmap[lo]
+        else: tmap[i] = tmap[lo] + (tmap[hi] - tmap[lo]) * (i - lo) / (hi - lo)
+match_ratio = sum(n for *_, n in sm.get_matching_blocks()) / len(T)
+
+_cursor = [0]
+def at(phrase, from_start=False):
+    """time of the first char of phrase (searched forward from previous lookup)"""
+    p = norm(phrase)
+    i = T.find(p, 0 if from_start else _cursor[0])
+    if i < 0: sys.exit(f"cue not found: {phrase}")
+    _cursor[0] = i + 1
+    return round(tmap[i], 3)
+
+# ---------- shots: (id, cue, kind, params) ----------
+SHOTS = [
+    ("hook",     "นาซ่ายิงยาน",            "draco", dict(ms=66.0, rate=1.6, zoom=True)),
+    ("launch",   "ยานดาร์ทพุ่งชน",          "video", dict(src="launch.mp4", ms=1.2, pos="42% 50%", speed=True)),
+    ("flight",   "สองหมื่นสองพัน",          "video", dict(src="launch_flight.mp4", ms=0.5, pos="55% 50%", speed=True)),
+    ("earth",    "ก็ถ้ามีหิน",              "video", dict(src="earth.mp4", ms=0.2, pos="50% 50%")),
+    ("trail",    "นี่แหละซ้อม",             "video", dict(src="telescope_trail.mp4", ms=0.0, pos="70% 40%", tag="ซ้อมครั้งแรกของมนุษย์")),
+    ("target",   "เป้าคือหิน",              "draco", dict(ms=8.0, rate=3.0, reticle=True, tag="กว้าง 160 ม.")),
+    ("selfaim",  "แต่ตอนท้าย",             "draco", dict(ms=40.0, rate=2.5, reticle=True, tag="ไม่มีคนบังคับ")),
+    ("approach", "ดูนี่",                   "draco", dict(ms=62.0, rate=3.2)),
+    ("last",     "ภาพนี้เหลือ",             "draco", dict(ms=92.6, rate=0.0, last=True)),
+    ("lost",     "แล้วสัญญาณ",              "lost",  dict()),
+    ("control",  "ห้องควบคุม",              "video", dict(src="control_room.mp4", ms=0.0, pos="50% 30%")),
+    ("plume",    "แต่มันเบี้ยว",             "video", dict(src="liciacube.mp4", ms=0.6, pos="50% 50%", tag="ภาพจากยาน LICIACube")),
+    ("orbit",    "หินนี้วนรอบ",             "orbit", dict()),
+    ("result",   "ผลออกมา",                "orbit2", dict()),
+    ("hubble",   "ฮับเบิล",                 "video", dict(src="hubble_tail.mp4", ms=0.0, pos="40% 45%", tag="ภาพจากกล้องฮับเบิล")),
+    ("cta",      "ถ้ามีหินมาจริง",           "cta",   dict()),
+]
+LEAD = 0.08
+shots = []
+_cursor[0] = 0
+for sid, cue, kind, prm in SHOTS:
+    t = 0.0 if sid == "hook" else max(0, at(cue) - LEAD)
+    shots.append(dict(id=sid, start=round(t, 3), kind=kind, **prm))
+for i, s in enumerate(shots):
+    s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else DUR
+    s["dur"] = round(s["end"] - s["start"], 3)
+
+# ---------- captions: (anchor in VO, display) ----------
+CAPS = [
+    ("นาซ่ายิงยาน", "นาซ่ายิงยาน"), ("ชนดาวเคราะห์น้อย", "ชนดาวเคราะห์น้อย"), ("แค่อยากรู้", "แค่อยากรู้"), ("ว่ามันจะเบี้ยวไหม", "ว่ามันจะ<b>เบี้ยว</b>ไหม"),
+    ("ยานดาร์ท", "ยาน DART"), ("พุ่งชนแบบเต็มๆ", "พุ่งชนแบบเต็มๆ"), ("สองหมื่นสองพันกว่า", "<b>22,000+</b>"), ("กิโลต่อชั่วโมง", "กม./ชม."),
+    ("ชนทำไมล่ะ", "ชนทำไมล่ะ?"), ("ก็ถ้ามีหิน", "ก็ถ้ามีหิน"), ("พุ่งมาหาโลกจริง", "พุ่งมาหา<b>โลก</b>จริง"), ("ต้องรู้ว่า", "ต้องรู้ว่า"), ("มันเบี่ยงได้ป่ะ", "มัน<b>เบี่ยง</b>ได้ป่ะ"),
+    ("นี่แหละ", "นี่แหละ"), ("ซ้อมกันโลก", "ซ้อมกันโลก"), ("ครั้งแรก", "<b>ครั้งแรก</b>"),
+    ("เป้าคือหิน", "เป้าคือหิน"), ("กว้างแค่", "กว้างแค่"), ("ร้อยหกสิบเมตร", "<b>160 เมตร</b>"), ("ไม่ได้อันตราย", "ไม่ได้อันตราย"), ("กับโลกนะ", "กับโลกนะ"),
+    ("แต่ตอนท้าย", "แต่ตอนท้าย"), ("ไม่มีใครบังคับ", "ไม่มีใคร<b>บังคับ</b>"), ("ยานเล็งเอง", "ยานเล็งเอง"),
+    ("ดูนี่", "ดูนี่"), ("หินใหญ่ขึ้น", "หินใหญ่ขึ้น"), ("เรื่อยๆ", "เรื่อยๆ"), ("ภาพนี้", "ภาพนี้"), ("เหลือสองวิ", "เหลือ <b>2 วิ</b>"), ("ห่างสิบสองกิโล", "ห่าง <b>12 กม.</b>"),
+    ("แล้วสัญญาณ", "แล้วสัญญาณ"), ("ก็ขาด", "ก็<b>ขาด</b>"),
+    ("ห้องควบคุม", "ห้องควบคุม"), ("เฮลั่นเลย", "<b>เฮลั่น</b>เลย"),
+    ("แต่มันเบี้ยว", "แต่มัน<b>เบี้ยว</b>"), ("จริงป่ะ", "จริงป่ะ?"), ("หินนี้วนรอบ", "หินนี้วนรอบ"), ("ก้อนใหญ่", "ก้อนใหญ่"),
+    ("นาซ่าเขาขอแค่", "นาซ่าขอแค่"), ("รอบเปลี่ยน", "รอบเปลี่ยน"), ("เจ็ดสิบสามวิ", "<b>73 วิ</b>"), ("ก็พอ", "ก็พอ"),
+    ("ผลออกมา", "ผลออกมา"), ("สั้นลงตั้ง", "สั้นลงตั้ง"), ("สามสิบสองนาที", "<b>32 นาที</b>"), ("เกินเป้า", "เกินเป้า"), ("กว่ายี่สิบห้าเท่า", "<b>25 เท่า</b>"), ("เลย", "เลย!"),
+    ("ฮับเบิล", "ฮับเบิล"), ("ยังเห็นเศษหิน", "ยังเห็นเศษหิน"), ("ลากหางยาว", "ลากหางยาว"), ("อย่างกับดาวหาง", "อย่างกับ<b>ดาวหาง</b>"),
+    ("ถ้ามีหินมาจริง", "ถ้ามีหินมาจริง"), ("วิธีนี้รอดไหม", "วิธีนี้<b>รอด</b>ไหม?"), ("พิมพ์มา", "พิมพ์มา"), ("รอดหรือไม่รอด", "<b>รอด</b> หรือ <b>ไม่รอด</b>"),
+]
+caps = []
+_cursor[0] = 0
+for anc, disp in CAPS:
+    caps.append(dict(t=at(anc), html=disp, n=len(re.sub(r"<[^>]+>", "", disp))))
+for i, c in enumerate(caps):
+    nxt = caps[i + 1]["t"] if i + 1 < len(caps) else DUR_VO + 0.6
+    c["end"] = round(min(nxt, c["t"] + 2.2), 3)
+    c["t"] = round(max(0, c["t"] - 0.04), 3)
+
+# key moments
+t_lost = next(s for s in shots if s["id"] == "lost")["start"]
+t_result = at("สามสิบสองนาที", from_start=True)
+t_speed = at("สองหมื่นสองพัน", from_start=True)
+
+json.dump(dict(dur=DUR, vo=DUR_VO, match=round(match_ratio, 3), shots=shots, caps=caps,
+               t_lost=t_lost, t_result=t_result), open(f"{P}/assets/audio/timeline.json", "w"), ensure_ascii=False, indent=1)
+
+# ---------- html ----------
+IMPACT_CLIP_T = 94.45   # draco.mp4 time of impact (final full frame at 92.45 = T-2 s, NASA: 2 s / 12 km)
+KMS = 22530 / 3600      # km/s
+
+els, js = [], []
+def tw(s): js.append(s)
+
+for i, s in enumerate(shots):
+    sid, st, d = s["id"], s["start"], s["dur"]
+    z = 10 + i
+    if s["kind"] == "draco":
+        rate = s["rate"]
+        if rate == 0:
+            # held final frame: still image
+            els.append(f'<div id="{sid}" class="clip shot draco" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
+                       f'<img id="{sid}-img" class="dracoimg" src="assets/draco_last.jpg" alt=""></div>')
+            tw(f'tl.fromTo("#{sid}-img",{{scale:1.0}},{{scale:1.06,duration:{d},ease:"none"}},{st});')
+        else:
+            els.append(f'<div id="{sid}" class="clip shot draco" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
+                       f'<video id="{sid}-v" class="clip dracoimg" src="assets/draco.mp4" data-start="{st}" data-duration="{d}" data-media-start="{s["ms"]}" data-playback-rate="{rate}" data-track-index="2" muted playsinline></video></div>')
+            if s.get("zoom"):
+                tw(f'tl.fromTo("#{sid}-v",{{scale:1.0}},{{scale:1.22,duration:{d},ease:"power1.in"}},{st});')
+        # HUD readouts tick from media time
+        ms, r = s["ms"], (rate or 0)
+        tw(f'hudSeg("{sid}",{st},{d},{ms},{r});' if not s.get("last") else f'hudFix("{sid}","12","2.0");')
+        if s.get("reticle"):
+            els.append(f'<div id="{sid}-ret" class="clip reticle" data-start="{st}" data-duration="{d}" data-track-index="3" style="z-index:{z+40}"><i></i><i></i><i></i><i></i></div>')
+            tw(f'tl.fromTo("#{sid}-ret",{{scale:1.8,opacity:0,rotation:45}},{{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"}},{st});')
+            tw(f'tl.to("#{sid}-ret",{{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"}},{st+0.5});')
+    elif s["kind"] == "video":
+        els.append(f'<div id="{sid}" class="clip shot full" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
+                   f'<video id="{sid}-v" class="clip" src="assets/{s["src"]}" data-start="{st}" data-duration="{d}" data-media-start="{s["ms"]}" data-track-index="2" muted playsinline style="object-position:{s["pos"]}"></video></div>')
+        tw(f'tl.fromTo("#{sid}-v",{{x:-18}},{{x:18,duration:{d},ease:"none"}},{st});')
+    elif s["kind"] == "lost":
+        els.append(f'<div id="{sid}" class="clip shot lost" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
+                   f'<div class="noise" id="{sid}-noise"></div><div class="lostbox" id="{sid}-box">● สัญญาณขาด</div></div>')
+        tw(f'tl.fromTo("#{sid}-box",{{opacity:0,scale:1.3}},{{opacity:1,scale:1,duration:0.18,ease:"power4.out"}},{st+0.12});')
+        tw(f'tl.fromTo("#{sid}-noise",{{backgroundPosition:"0px 0px"}},{{backgroundPosition:"0px 900px",duration:{d},ease:"steps(40)"}},{st});')
+        tw(f'tl.to("#{sid}-box",{{opacity:0.35,duration:0.25,yoyo:true,repeat:{max(1,int(d/0.5))},ease:"steps(1)"}},{st+0.4});')
+    elif s["kind"] in ("orbit", "orbit2"):
+        res = s["kind"] == "orbit2"
+        els.append(f'<div id="{sid}" class="clip shot orbit" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
+                   f'<svg viewBox="-540 -600 1080 1200" class="osvg"><defs><radialGradient id="g{sid}" cx="35%" cy="35%"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs>'
+                   f'<ellipse cx="0" cy="0" rx="380" ry="150" class="orb-old" id="{sid}-old"/>'
+                   + (f'<ellipse cx="0" cy="0" rx="352" ry="139" class="orb-new" id="{sid}-new"/>' if res else '') +
+                   f'<circle cx="0" cy="0" r="120" fill="url(#g{sid})"/><text x="0" y="200" class="olab">ดิดิมอส 780 ม.</text>'
+                   f'<g id="{sid}-moon"><circle cx="{352 if res else 380}" cy="0" r="30" fill="#bdbdbd"/></g></svg>'
+                   f'<div class="clock" id="{sid}-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="{sid}-ckv">{"11 ชม. 55 นาที" if not res else "11 ชม. 55 นาที"}</span></div>'
+                   + (f'<div class="delta" id="{sid}-delta">−32 นาที</div>' if res else f'<div class="goal" id="{sid}-goal">เป้า: เปลี่ยนแค่ 73 วิ</div>') +
+                   '</div>')
+        rx, ry = (352, 139) if res else (380, 150)
+        tw(f'orbitMoon("#{sid}-moon",{st},{d},{rx},{ry});')
+        if res:
+            tw(f'tl.set("#{sid}-ckv",{{textContent:"11 ชม. 23 นาที"}},{t_result});')
+            tw(f'tl.fromTo("#{sid}-delta",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)"}},{t_result});')
+            tw(f'tl.fromTo("#{sid}-ckv",{{color:"#ffffff"}},{{color:"#ffd400",duration:0.2}},{t_result});')
+            tw(f'tl.fromTo("#{sid}-new",{{opacity:0}},{{opacity:1,duration:0.3}},{t_result});')
+            tw(f'tl.to("#{sid}-old",{{opacity:0.25,duration:0.3}},{t_result});')
+            tw(f'tl.fromTo("#flash",{{opacity:0.9}},{{opacity:0,duration:0.35,ease:"power2.out"}},{t_result});')
+        else:
+            tw(f'tl.fromTo("#{sid}-goal",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.3,ease:"power3.out"}},{at("เจ็ดสิบสามวิ", from_start=True)});')
+    elif s["kind"] == "cta":
+        els.append(f'<div id="{sid}" class="clip shot draco" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
+                   f'<img id="{sid}-img" class="dracoimg dim" src="assets/draco_full.jpg" alt="">'
+                   f'<div class="vote"><div class="vbtn yes" id="{sid}-y">รอด</div><div class="vbtn no" id="{sid}-n">ไม่รอด</div></div></div>')
+        tw(f'tl.fromTo("#{sid}-y",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.35,ease:"back.out(2)"}},{at("รอดหรือไม่รอด", from_start=True)});')
+        tw(f'tl.fromTo("#{sid}-n",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.35,ease:"back.out(2)"}},{at("รอดหรือไม่รอด", from_start=True)+0.25});')
+    if s.get("tag"):
+        els.append(f'<div id="{sid}-tag" class="clip tag" data-start="{st}" data-duration="{d}" data-track-index="4" style="z-index:90">{html.escape(s["tag"])}</div>')
+        tw(f'tl.fromTo("#{sid}-tag",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:0.3,ease:"power3.out"}},{st+0.1});')
+    if s.get("speed"):
+        pass
+
+# speed counter (launch+flight)
+sp0 = next(s for s in shots if s["id"] == "launch")["start"]
+sp1 = next(s for s in shots if s["id"] == "earth")["start"]
+els.append(f'<div id="speed" class="clip speed" data-start="{sp0}" data-duration="{round(sp1-sp0,3)}" data-track-index="5" style="z-index:95"><span class="sp-l">ความเร็วตอนชน</span><span class="sp-v" id="spv">0</span><span class="sp-u">กม./ชม.</span></div>')
+tw(f'countTo("#spv",0,22530,{sp0+0.2},{max(0.6,t_speed-sp0+0.4)});')
+
+# HUD frame for draco shots (one per draco shot)
+for s in shots:
+    if s["kind"] == "draco" and s["id"] not in ("cta",):
+        els.append(f'<div id="{s["id"]}-hud" class="clip hud" data-start="{s["start"]}" data-duration="{s["dur"]}" data-track-index="6" style="z-index:96">'
+                   '<div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div>'
+                   f'<div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div>'
+                   '<svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg>'
+                   '<svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>')
+
+# frame-0 title
+hook = shots[0]
+els.append(f'<div id="title0" class="clip title0" data-start="0" data-duration="{round(min(hook["dur"], 3.4),3)}" data-track-index="7" style="z-index:98">'
+           '<div class="t0a">NASA ชนมันตั้งใจ</div><div class="t0b">22,000+ กม./ชม.</div></div>')
+tw(f'tl.to("#title0",{{opacity:0,y:-40,duration:0.25,ease:"power2.in"}},{round(min(hook["dur"],3.4)-0.27,3)});')
+
+# captions
+for i, c in enumerate(caps):
+    els.append(f'<div id="cap{i}" class="clip cap" data-start="{c["t"]}" data-duration="{round(c["end"]-c["t"],3)}" data-track-index="8" style="z-index:99"><span>{c["html"]}</span></div>')
+    tw(f'tl.fromTo("#cap{i} span",{{scale:0.7,opacity:0}},{{scale:1,opacity:1,duration:0.14,ease:"back.out(3)"}},{c["t"]});')
+
+# flash on lost
+tw(f'tl.fromTo("#flash",{{opacity:1}},{{opacity:0,duration:0.4,ease:"power2.out"}},{t_lost});')
+tw(f'tl.fromTo("#shake",{{x:-14,y:8}},{{x:0,y:0,duration:0.45,ease:"elastic.out(1,0.3)"}},{t_lost});')
+
+CSS = open(f"{P}/tools/style.css").read()
+HTML = f"""<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+{CSS}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
+<div id="shake">
+{chr(10).join(els)}
+</div>
+<div id="flash"></div>
+</div>
+<script>
+const tl = gsap.timeline({{ paused: true }});
+const IMPACT = {IMPACT_CLIP_T}, KMS = {KMS};
+function hudFix(id, km, s) {{
+  const hud = document.getElementById(id + "-hud");
+  hud.querySelector(".hud-dist").textContent = km; hud.querySelector(".hud-tm").textContent = s;
+}}
+function hudSeg(id, st, d, ms, rate) {{
+  const o = {{ t: 0 }};
+  tl.fromTo(o, {{ t: 0 }}, {{ t: d, duration: d, ease: "none", onUpdate: () => {{
+    const mt = ms + rate * o.t, left = Math.max(0, IMPACT - mt);
+    const hud = document.getElementById(id + "-hud");
+    if (!hud) return;
+    hud.querySelector(".hud-dist").textContent = (left * KMS).toLocaleString("en-US", {{ maximumFractionDigits: 0 }});
+    hud.querySelector(".hud-tm").textContent = left.toFixed(1);
+  }} }}, st);
+}}
+function countTo(q, a, b, st, d) {{
+  const o = {{ v: a }}, el = document.querySelector(q);
+  tl.fromTo(o, {{ v: a }}, {{ v: b, duration: d, ease: "power2.out", onUpdate: () => {{ el.textContent = Math.round(o.v).toLocaleString("en-US"); }} }}, st);
+}}
+function orbitMoon(q, st, d, rx, ry) {{
+  const o = {{ a: 0 }}, el = document.querySelector(q);
+  tl.fromTo(o, {{ a: 0 }}, {{ a: Math.PI * 2 * d / 3.2, duration: d, ease: "none", onUpdate: () => {{
+    el.setAttribute("transform", `translate(${{rx * Math.cos(o.a) - rx}},${{ry * Math.sin(o.a)}})`);
+  }} }}, st);
+}}
+{chr(10).join(js)}
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
+"""
+os.makedirs(f"{P}/video", exist_ok=True)
+open(f"{P}/video/index.html", "w").write(HTML)
+print(f"dur {DUR}s vo {DUR_VO}s align {match_ratio:.3f}")
+for s in shots: print(f'{s["id"]:9} {s["start"]:6.2f} +{s["dur"]:.2f} {s["kind"]}')

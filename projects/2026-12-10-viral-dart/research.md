@@ -126,3 +126,6 @@
 ตัวเลขว้าว: ยาน 570 กก. ชน Dimorphos ที่กว่า 22,000 กม./ชม. วงโคจรสั้นลงราว 33 นาที เกินเป้า 73 วินาทีกว่า 25 เท่า (✅ NASA: 22,530 กม./ชม.; 32-33 นาที; >25 เท่า) ส่วน "6.1 กม./วิ" และ "ราคา ~1.1 หมื่นล้านบาท" ยังเป็น ⚠️
 เดิมพัน: ถ้ามีก้อนหินพุ่งเข้าหาโลกจริง มนุษย์ต้องรู้ล่วงหน้าและเบี่ยงทัน นี่คือการซ้อมจริงครั้งแรก (ไม่มีภัยต่อโลกในการทดสอบนี้ ✅)
 ภาพ: assets/footage/draco.mp4, assets/footage/liciacube.mp4, assets/footage/hubble_tail.mp4, assets/footage/launch.mp4
+
+- ✅ ช่วงท้ายยานเล็งเองด้วย SMART Nav ไม่มีคนบังคับ: https://www.nasa.gov/solar-system/smart-nav-giving-spacecraft-the-power-to-guide-themselves/ (เพิ่มโดยผู้กำกับตาม gate2)
+- ✅ ภาพห้องควบคุม APL คืนชน 26 ก.ย. 2022 (NASA DART Recap Video, ป้าย "DART impacts asteroid Dimorphos")
