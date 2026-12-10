@@ -16,7 +16,7 @@
 | r3 | อันดับสาม | กราฟิกพยัญชนะ ไฮไลต์ บ ป พ | - | ใช่ | เหมือน r5 |
 | r3_en | อังกฤษเขาแยก | assets/footage/pixabay-1350096.jpg (B), pixabay-3195053.jpg (P, key r3_en_p) | Pixabay | ใช่ | ตัวไม้ B และ P แยกไฟล์ |
 | r3_learn | ฝรั่งที่หัด | assets/footage/pixabay-296169.mp4 | Pixabay | ใช่ | นักเรียนต่างชาติจดโน้ตเรียน |
-| r2_words | อย่างคา | r2_galangal pixabay-3270069.jpg; r2_trade pixabay-44662.mp4; r2_leg pixabay-109139.mp4 | Pixabay | ใช่ | ข่า=เหง้าข่าจริง; ค้า=พ่อค้าไทยขายหมูปิ้ง 8.0 วิ; ขา=ขาคนเดิน |
+| r2_words | อย่างคา | 1 คำ 1 ภาพเต็มจอ: ข่า pixabay-3270069.jpg; ค้า pixabay-44662.mp4; ขา pixabay-109139.mp4; คา/ข้า การ์ดคำบนพื้นภาพจริงเบลอ | Pixabay | ใช่ | รอบแก้ตาม review รอบ 1 |
 | r2_hard | คนที่ภาษาแม่ | assets/footage/pixabay-39700.mp4 | Pixabay | ใช่ | หญิงใส่หูฟังตั้งใจฟัง |
 | r1 | แล้วอันดับหนึ่ง | assets/footage/pixabay-86350.mp4 | Pixabay | ใช่ | กรุงเทพกลางคืนมุมสูง |
 | r1_name | ชื่อเต็มกรุงเทพ | assets/footage/pixabay-381015.mp4 | Pixabay | ใช่ | เส้นขอบฟ้า+วัดกรุงเทพ 1080p |

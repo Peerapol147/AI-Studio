@@ -29,3 +29,9 @@
 - music-jamendo-367026.mp3: "Drink's Afterhouse" by Felixjd (CC BY 3.0) https://www.jamendo.com/track/367026 (ไลเซนส์ยืนยันจากตอน 2026-12-03-2027; หน้า track ตอนนี้เปิดไม่ได้: Jamendo API suspended)
 
 <!-- auto-credits:end -->
+
+## ปก (covers/photos.json)
+- ปก (rooster): Colorful rooster on rural path photo by Couleur via Pixabay (Pixabay Content License) https://pixabay.com/photos/chicken-animal-poultry-bird-farm-3741144/ [ตัดพื้นหลัง ปรับสี ตัดต่อรวมภาพ]
+- ปก (flag): Thai national flag in sky photo by spaway via Pixabay (Pixabay Content License) https://pixabay.com/photos/thailand-flag-asia-thai-palace-2130218/ [ครอป ปรับสี ตัดต่อรวมภาพ]
+- ปก (galangal): Fresh galangal on leaf photo by Suanpa via Pixabay (Pixabay Content License) https://pixabay.com/photos/galangal-herb-ginger-family-spice-3270069/ [ตัดพื้นหลัง ปรับสี ตัดต่อรวมภาพ]
+- ปก (market): Thai market grocery stalls photo by viarami via Pixabay (Pixabay Content License) https://pixabay.com/photos/market-thailand-fruits-bangkok-7484192/ [ครอป ปรับสี ตัดต่อรวมภาพ]
