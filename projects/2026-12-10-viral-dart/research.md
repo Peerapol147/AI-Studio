@@ -125,4 +125,4 @@
 ## ด่านหัวข้อ
 ตัวเลขว้าว: ยาน 570 กก. ชน Dimorphos ที่กว่า 22,000 กม./ชม. วงโคจรสั้นลงราว 33 นาที เกินเป้า 73 วินาทีกว่า 25 เท่า (✅ NASA: 22,530 กม./ชม.; 32-33 นาที; >25 เท่า) ส่วน "6.1 กม./วิ" และ "ราคา ~1.1 หมื่นล้านบาท" ยังเป็น ⚠️
 เดิมพัน: ถ้ามีก้อนหินพุ่งเข้าหาโลกจริง มนุษย์ต้องรู้ล่วงหน้าและเบี่ยงทัน นี่คือการซ้อมจริงครั้งแรก (ไม่มีภัยต่อโลกในการทดสอบนี้ ✅)
-ภาพ: assets/footage/draco.mp4 (DRACO 95 วิสุดท้ายก่อนชน), assets/footage/liciacube.mp4 (ฝุ่นพุ่งหลังชน), assets/footage/hubble_tail.mp4 (หางเศษหิน), assets/footage/launch.mp4 (Falcon 9 ปล่อย DART 24 พ.ย. 2021 เวลาไทย)
+ภาพ: assets/footage/draco.mp4, assets/footage/liciacube.mp4, assets/footage/hubble_tail.mp4, assets/footage/launch.mp4
