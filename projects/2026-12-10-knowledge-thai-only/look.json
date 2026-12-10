@@ -37,7 +37,7 @@
     "camera": "mixed",
     "frame": "polaroid"
   },
-  "music_file": null,
+  "music_file": "music-jamendo-367026.mp3",
   "cover_text": "คนไทยทำได้ / ฝรั่งทำไม่เป็น!?",
   "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน"
 }
