@@ -10,3 +10,4 @@ __pycache__/
 # hyperframes CLI cache / studio state (per machine, regenerated on every check/render)
 .hyperframes/
 projects/*/covers/photos/
+projects/2026-12-10-viral-dart/assets/audio/premix.wav
