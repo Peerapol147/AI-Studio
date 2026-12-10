@@ -1,0 +1,43 @@
+{
+  "template": "brainrot-v3",
+  "palette": "ocean-teal",
+  "font": "prompt",
+  "caption": "underline",
+  "opening": "pov",
+  "cover": "tilt",
+  "transition": "zoom",
+  "music_mood": "quirky",
+  "voice": "liam",
+  "tts_model": "eleven_v3",
+  "atempo": 1.2,
+  "pause_max": 0.2,
+  "pause_db": -35,
+  "vo_lufs": -18,
+  "cover_palette": "ocean-teal",
+  "fx": {
+    "text": [
+      "bounce",
+      "scalein",
+      "typewriter"
+    ],
+    "hit": [
+      "scalein",
+      "slam"
+    ],
+    "impact": "shake",
+    "cut": [
+      "blur",
+      "whip"
+    ],
+    "ramp": "off",
+    "beat": "pulse",
+    "sticker": [
+      "tag"
+    ],
+    "camera": "mixed",
+    "frame": "polaroid"
+  },
+  "music_file": null,
+  "cover_text": "คนไทยทำได้ / ฝรั่งทำไม่เป็น!?",
+  "why": "เลือกอัตโนมัติด้วย tools/look.py pick (ต่างจาก 3 ตอนล่าสุด) แก้ได้: อารมณ์เพลงให้เลือกตามแนวเรื่อง; เสียงพากย์ล็อกตามช่อง (looks.json channel_lock) ห้ามเปลี่ยน"
+}
