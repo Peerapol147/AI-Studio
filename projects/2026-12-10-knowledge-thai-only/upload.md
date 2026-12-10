@@ -21,7 +21,7 @@
 - ภาษาไทยไม่เว้นวรรคระหว่างคำ: Thai MNREAD 2024 (PMC11668221) https://pmc.ncbi.nlm.nih.gov/articles/PMC11668221/
 - ไทยแยก บ/ป/พ 3 เสียง อังกฤษแยก 2: (PMC10216538) https://pmc.ncbi.nlm.nih.gov/articles/PMC10216538/
 - คา ข่า ข้า ค้า ขา และคนที่ภาษาแม่ไม่มีวรรณยุกต์แยกเสียงได้ยาก: Kaan et al. 2008 BMC Neuroscience (PMC2483720) https://pmc.ncbi.nlm.nih.gov/articles/PMC2483720/
-- Guinness World Records: Longest place name https://www.guinnessworldrecords.com/world-records/67273-longest-place-name
+- อันดับ 1: Guinness World Records (ลิงก์อยู่ในคอมเมนต์แรก เพื่อไม่สปอยล์)
 
 เครดิตภาพ/วิดีโอ: Pixabay (Pixabay Content License) — AlexKopeykin, NickyPe, Sang_Soi, TheDigitalArtist, u_87zyvw82yc, 3005398, Danganhfoto, Premium_flag, padmajatutorials40, Peggy_Marco, geralt, Suanpa, Seaderen, StefWithAnF, My_Walking_Diary, analogicus, skyscrappers, thien_noip001, No-longer-here, Couleur, spaway, viarami (ลิงก์ทุกรายการใน assets/CREDITS.md ของโปรเจกต์)
 เพลง: "Drink's Afterhouse" by Felixjd (CC BY 3.0) https://www.jamendo.com/track/367026
@@ -34,6 +34,11 @@
 ## ข้อความปักหมุด (ก๊อปบล็อกนี้)
 ```
 ทำได้ครบ 5 ข้อไหม? แล้วมีอะไรอีกที่คนไทยทำได้แต่ฝรั่งทำไม่เป็น เสนอมาเลย 👇
+```
+
+## คอมเมนต์แรก (โพสต์หลังอัปโหลด แยกจากข้อความปักหมุด — แหล่งอันดับ 1)
+```
+แหล่งอันดับ 1 (ดูคลิปก่อนนะ): Guinness World Records https://www.guinnessworldrecords.com/world-records/67273-longest-place-name
 ```
 
 ## TikTok (ก๊อปบล็อกนี้)
