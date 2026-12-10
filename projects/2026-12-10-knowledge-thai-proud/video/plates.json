@@ -70,11 +70,11 @@
   },
   "cannes1": {
    "src": "assets/footage/pixabay-392720.jpg",
-   "how": "height 1920, crop on the Festival de Cannes sign -> r4"
+   "how": "crop 292x520 at (358,440) = below every sign/label (no Festival text, no palm logo), mirrored reflection digits + vacuum label soft-blurred, lanczos to 1080x1920 -> r4"
   },
   "cannes2": {
    "src": "assets/footage/pixabay-392720.jpg",
-   "how": "height 2600, tight crop on the red stairs -> r4_gp"
+   "how": "crop 292x520 at (560,440) = stairs + cleaner only (no sign/logo), vacuum label soft-blurred -> r4_gp"
   },
   "flag17": {
    "src": "assets/footage/pixabay-244977.mp4",
