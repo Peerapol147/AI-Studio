@@ -23,8 +23,8 @@
 - คา ข่า ข้า ค้า ขา และคนที่ภาษาแม่ไม่มีวรรณยุกต์แยกเสียงได้ยาก: Kaan et al. 2008 BMC Neuroscience (PMC2483720) https://pmc.ncbi.nlm.nih.gov/articles/PMC2483720/
 - Guinness World Records: Longest place name https://www.guinnessworldrecords.com/world-records/67273-longest-place-name
 
-เครดิตภาพ: (เติมจาก assets/CREDITS.md)
-เพลง: (เติมจาก assets/credits/music.json)
+เครดิตภาพ/วิดีโอ: Pixabay (Pixabay Content License) — AlexKopeykin, NickyPe, Sang_Soi, TheDigitalArtist, u_87zyvw82yc, 3005398, Danganhfoto, Premium_flag, padmajatutorials40, Peggy_Marco, geralt, Suanpa, Seaderen, StefWithAnF, My_Walking_Diary, analogicus, skyscrappers, thien_noip001, No-longer-here, Couleur, spaway, viarami (ลิงก์ทุกรายการใน assets/CREDITS.md ของโปรเจกต์)
+เพลง: "Drink's Afterhouse" by Felixjd (CC BY 3.0) https://www.jamendo.com/track/367026
 เสียงพากย์สร้างด้วย AI (ElevenLabs)
 
 #ความรู้ #คนไทย #ภาษาไทย #facts #shorts
