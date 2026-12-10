@@ -35,7 +35,8 @@
   "*168* ตัวอักษร|ร้อยหกสิบแปดตัวอักษร",
   "แต่เรามี*เพลง*/ไว้ร้องจำนี่แหละ|แต่เรามีเพลงไว้ร้องจำนี่แหละ",
   "ทำได้*กี่ข้อ*|ทำได้กี่ข้อ",
-  "หรือข้อไหนตกหล่น/*พิมพ์มาเลย*|หรือข้อไหนตกหล่นพิมพ์มาเลย"
+  "หรือข้อไหนตกหล่น|หรือข้อไหนตกหล่น",
+  "*พิมพ์มาเลย*|พิมพ์มาเลย"
  ],
  "plates": {
   "hook": "assets/flag.mp4",
@@ -74,7 +75,8 @@
    "src": "assets/palace.jpg",
    "parallax": "off"
   },
-  "cta": "assets/flag.mp4"
+  "cta": "assets/flag.mp4",
+  "loop": "assets/flag.mp4"
  },
  "vo": "assets/vo-th.mp3",
  "icons": [
@@ -91,7 +93,7 @@
   "cutfx": "off",
   "beat": "off",
   "frame": "full",
-  "title_back": false
+  "title_back": true
  },
  "enter": {
   "hook_farang": "cut",

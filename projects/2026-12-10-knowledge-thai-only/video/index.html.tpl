@@ -401,7 +401,7 @@ function song(t){
     show('note'+k,clamp(u/0.1),`rotate(${f2(12*Math.sin(u*6+k))}deg) scale(${(0.6+0.4*pk(t,SH.r1_song.a+0.15*k,18,0.4)).toFixed(4)})`); });
 }
 function cta(t){
-  if(t<SH.cta.a){ show('cta',0); return; }
+  if(t<SH.cta.a||t>=SH.cta.b){ show('cta',0); return; }   // loop shot: flag + hook title only (frame-0 seam)
   const q=pk(t,SH.cta.a+0.04,17,0.55); show('cta',1,`translateY(${f2(120*(1-q))}px) scale(${(0.9+0.1*q).toFixed(4)})`);
   for(let k=0;k<5;k++){ const a=SH.cta.a+0.12+k*0.06, it=$('it'+k); it.style.opacity=f2(clamp((t-a)/0.08)); it.style.transform=`translateX(${f2(-60*(1-eo((t-a)/0.2)))}px)`;
     const c=32.62+k*0.22, bx=$('bx'+k), on=t>=c, u=pk(t,c,24,0.4);
