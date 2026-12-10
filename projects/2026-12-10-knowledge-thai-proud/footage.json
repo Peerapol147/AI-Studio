@@ -46,5 +46,9 @@
  },
  "r2_oscar": {
   "src": "assets/footage/pixabay-3782913.jpg"
+ },
+ "loop": {
+  "src": "assets/footage/pixabay-244977.mp4",
+  "action_at": 0
  }
 }

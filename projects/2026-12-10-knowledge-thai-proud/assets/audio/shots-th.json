@@ -3,8 +3,8 @@
  "lead": 0.08,
  "duration": 34.914,
  "inputs": {
-  "shots.json": "2514d45963b0bbb1bbf0bf51a47bf25bdf07f1f34c5490915888975d0917534b",
-  "footage.json": "bd00f6ee5bff04bce5dd2db9e956ad0cbe669e5ce059633087be044287f3be41",
+  "shots.json": "4647eec2219d6898e5ba79b39d60e950e64df255aaa11d694275700df0513b08",
+  "footage.json": "1ada02ec667ebaf669afc0486f911727f6798f5180db7c4324240704f7a5c013",
   "assets/audio/words.json": "a811c7572f4a31db2f440570da5514c35e6a382f63379da5cf5fd6046cf1d38e"
  },
  "shots": [
@@ -236,7 +236,7 @@
    "cue": "สี่ปีติด",
    "word_at": 29.64,
    "start": 29.56,
-   "beat": "reveal",
+   "beat": "twist",
    "end": 30.32,
    "dur": 0.76
   },
@@ -246,7 +246,7 @@
    "cue": "หกสิบกว่าปี",
    "word_at": 30.4,
    "start": 30.32,
-   "beat": "reveal",
+   "beat": "share",
    "end": 32.64,
    "dur": 2.32
   },
@@ -257,9 +257,20 @@
    "word_at": 32.72,
    "start": 32.64,
    "beat": "cta",
-   "end": 34.914,
-   "dur": 2.274,
+   "end": 34.24,
+   "dur": 1.6,
    "media_start": 0.5
+  },
+  {
+   "id": "loop",
+   "src": "assets/footage/pixabay-244977.mp4",
+   "cue": "พิมพ์มาเลย",
+   "word_at": 34.32,
+   "start": 34.24,
+   "beat": "loop",
+   "end": 34.914,
+   "dur": 0.674,
+   "media_start": 3.0
   }
  ]
 }

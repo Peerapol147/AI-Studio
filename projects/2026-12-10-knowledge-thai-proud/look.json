@@ -96,5 +96,6 @@
       },
       "edge_checked": true
     }
-  ]
+  ],
+  "music_exception": "music_file ซ้ำตอน thai-only: ตอนนั้นถูกยกเลิก ไม่ได้เผยแพร่ ห้องวางแผน Creative #5 (2026-12-10) อนุญาตให้ใช้เพลงของตอนนั้นเป็นฐาน → คนดูไม่เคยได้ยินซ้ำ; look.py check --final ERROR ข้อนี้ยอมรับไว้"
 }
