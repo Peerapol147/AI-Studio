@@ -3,8 +3,8 @@
  "lead": 0.08,
  "duration": 34.914,
  "inputs": {
-  "shots.json": "8fcb890d2d69b6a734822b77d3b644f2936e0806278791da88fd90ab8d734696",
-  "footage.json": "b6fc5bf70ade4f256fcc8bb6410ce0dcea5d2a5741fe91d578010a0991ace84b",
+  "shots.json": "2514d45963b0bbb1bbf0bf51a47bf25bdf07f1f34c5490915888975d0917534b",
+  "footage.json": "bd00f6ee5bff04bce5dd2db9e956ad0cbe669e5ce059633087be044287f3be41",
   "assets/audio/words.json": "a811c7572f4a31db2f440570da5514c35e6a382f63379da5cf5fd6046cf1d38e"
  },
  "shots": [
@@ -92,7 +92,7 @@
   },
   {
    "id": "r4",
-   "src": null,
+   "src": "assets/footage/pixabay-392720.jpg",
    "cue": "อันดับสี่",
    "word_at": 9.86,
    "start": 9.78,
@@ -112,7 +112,7 @@
   },
   {
    "id": "r4_gp",
-   "src": null,
+   "src": "assets/footage/pixabay-392720.jpg",
    "cue": "GrandPrix",
    "word_at": 13.32,
    "start": 13.24,
@@ -132,7 +132,7 @@
   },
   {
    "id": "r3",
-   "src": null,
+   "src": "assets/footage/pixabay-10323739.jpg",
    "cue": "อันดับสาม",
    "word_at": 15.06,
    "start": 14.98,
@@ -142,7 +142,7 @@
   },
   {
    "id": "r3_age",
-   "src": null,
+   "src": "assets/footage/pixabay-1521342.jpg",
    "cue": "ตอนอายุแค่",
    "word_at": 17.58,
    "start": 17.5,
@@ -162,7 +162,7 @@
   },
   {
    "id": "r2",
-   "src": null,
+   "src": "assets/footage/pixabay-2502213.jpg",
    "cue": "อันดับสอง",
    "word_at": 20.2,
    "start": 20.12,
@@ -192,7 +192,7 @@
   },
   {
    "id": "r2_oscar",
-   "src": null,
+   "src": "assets/footage/pixabay-3782913.jpg",
    "cue": "เข้ารอบสิบห้า",
    "word_at": 24.5,
    "start": 24.42,

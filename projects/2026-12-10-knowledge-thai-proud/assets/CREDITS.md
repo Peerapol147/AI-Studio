@@ -6,12 +6,16 @@
 - pixabay-10323739.jpg: Irish83 (Pixabay Content License) https://pixabay.com/photos/badminton-shuttlecock-sport-game-10323739/
 - pixabay-132233.mp4: olexlia (Pixabay Content License) https://pixabay.com/videos/id-132233/
 - pixabay-1521342.jpg: Observateur (Pixabay Content License) https://pixabay.com/photos/badminton-shuttlecock-feathers-1521342/
+- pixabay-2163345.png: Alexey_Hulsov (Pixabay Content License) https://pixabay.com/illustrations/medal-gold-design-2163345/
 - pixabay-2251015.jpg: Waratharn (Pixabay Content License) https://pixabay.com/photos/spicy-prawn-soup-hot-and-sour-soup-2251015/
 - pixabay-2371842.jpg: weareaway (Pixabay Content License) https://pixabay.com/photos/thai-massage-massage-wellness-2371842/
 - pixabay-244977.mp4: Premium_flag (Pixabay Content License) https://pixabay.com/videos/id-244977/
+- pixabay-2502213.jpg: Derks24 (Pixabay Content License) https://pixabay.com/photos/movie-theater-room-movie-2502213/
 - pixabay-2889130.jpg: setthayos (Pixabay Content License) https://pixabay.com/photos/pantomime-ramayana-siam-get-dressed-2889130/
 - pixabay-2889149.jpg: setthayos (Pixabay Content License) https://pixabay.com/photos/pantomime-ramayana-siam-get-dressed-2889149/
 - pixabay-374828.mp4: u_3qdydzteqv (Pixabay Content License) https://pixabay.com/videos/id-374828/
+- pixabay-3782913.jpg: sohrob (Pixabay Content License) https://pixabay.com/photos/hollywood-hollywood-sign-los-angeles-3782913/
+- pixabay-392720.jpg: Hermann (Pixabay Content License) https://pixabay.com/photos/cleaning-stairs-cleanliness-man-392720/
 - pixabay-4800866.jpg: Diablo79 (Pixabay Content License) https://pixabay.com/photos/thai-massage-massage-wellness-4800866/
 - pixabay-4916416.jpg: Portraitor (Pixabay Content License) https://pixabay.com/photos/pattaya-thailand-asia-songkran-4916416/
 - pixabay-5663525.jpg: PabloJimeno (Pixabay Content License) https://pixabay.com/photos/popcorn-food-film-ticket-5663525/

@@ -1,11 +1,50 @@
 {
- "hook": {"src": "assets/footage/pixabay-132233.mp4", "action_at": 0},
- "hook_people": {"src": "assets/footage/pixabay-374828.mp4", "action_at": 0},
- "r5": {"src": "assets/footage/pixabay-2251015.jpg"},
- "r5_song": {"src": "assets/footage/pixabay-7147058.jpg"},
- "r5_nuad": {"src": "assets/footage/pixabay-4800866.jpg"},
- "r5_khon": {"src": "assets/footage/pixabay-2889130.jpg"},
- "r3_young": {"src": "assets/footage/pixabay-10323739.jpg"},
- "r2_money": {"src": "assets/footage/pixabay-5663525.jpg"},
- "cta": {"src": "assets/footage/pixabay-244977.mp4", "action_at": 0}
+ "hook": {
+  "src": "assets/footage/pixabay-132233.mp4",
+  "action_at": 0
+ },
+ "hook_people": {
+  "src": "assets/footage/pixabay-374828.mp4",
+  "action_at": 0
+ },
+ "r5": {
+  "src": "assets/footage/pixabay-2251015.jpg"
+ },
+ "r5_song": {
+  "src": "assets/footage/pixabay-7147058.jpg"
+ },
+ "r5_nuad": {
+  "src": "assets/footage/pixabay-4800866.jpg"
+ },
+ "r5_khon": {
+  "src": "assets/footage/pixabay-2889130.jpg"
+ },
+ "r3_young": {
+  "src": "assets/footage/pixabay-10323739.jpg"
+ },
+ "r2_money": {
+  "src": "assets/footage/pixabay-5663525.jpg"
+ },
+ "cta": {
+  "src": "assets/footage/pixabay-244977.mp4",
+  "action_at": 0
+ },
+ "r4": {
+  "src": "assets/footage/pixabay-392720.jpg"
+ },
+ "r4_gp": {
+  "src": "assets/footage/pixabay-392720.jpg"
+ },
+ "r3": {
+  "src": "assets/footage/pixabay-10323739.jpg"
+ },
+ "r3_age": {
+  "src": "assets/footage/pixabay-1521342.jpg"
+ },
+ "r2": {
+  "src": "assets/footage/pixabay-2502213.jpg"
+ },
+ "r2_oscar": {
+  "src": "assets/footage/pixabay-3782913.jpg"
+ }
 }
