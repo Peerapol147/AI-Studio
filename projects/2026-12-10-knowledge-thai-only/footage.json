@@ -1,0 +1,83 @@
+{
+ "hook": {
+  "src": "assets/footage/pixabay-244977.mp4",
+  "action_at": 1.0
+ },
+ "hook_farang": {
+  "src": "assets/footage/pixabay-152203.mp4",
+  "action_at": 1.0
+ },
+ "r5_kai": {
+  "src": "assets/footage/pixabay-190144.mp4",
+  "action_at": 7.0
+ },
+ "r5_owl": {
+  "src": "assets/footage/pixabay-116657.mp4",
+  "action_at": 6.5
+ },
+ "r5_26": {
+  "src": "assets/footage/pixabay-925017.jpg"
+ },
+ "r4": {
+  "src": "assets/footage/pixabay-9234.mp4",
+  "action_at": 1.0
+ },
+ "r4_text": {
+  "src": "assets/footage/pixabay-1668143.jpg"
+ },
+ "r4_read": {
+  "src": "assets/footage/pixabay-122233.mp4",
+  "action_at": 1.0
+ },
+ "r3_en": {
+  "src": "assets/footage/pixabay-1350096.jpg"
+ },
+ "r3_learn": {
+  "src": "assets/footage/pixabay-296169.mp4",
+  "action_at": 1.0
+ },
+ "r2_galangal": {
+  "src": "assets/footage/pixabay-3270069.jpg"
+ },
+ "r2_trade": {
+  "src": "assets/footage/pixabay-44662.mp4",
+  "action_at": 8.0
+ },
+ "r2_leg": {
+  "src": "assets/footage/pixabay-109139.mp4",
+  "action_at": 1.0
+ },
+ "r2_hard": {
+  "src": "assets/footage/pixabay-39700.mp4",
+  "action_at": 1.0
+ },
+ "r1": {
+  "src": "assets/footage/pixabay-86350.mp4",
+  "action_at": 1.0
+ },
+ "r1_name": {
+  "src": "assets/footage/pixabay-381015.mp4",
+  "action_at": 1.0
+ },
+ "r1_gwr": {
+  "src": "assets/footage/pixabay-86394.mp4",
+  "action_at": 1.0
+ },
+ "r1_168": {
+  "src": "assets/footage/pixabay-30450.mp4",
+  "action_at": 1.0
+ },
+ "r1_song": {
+  "src": "assets/footage/pixabay-7997042.jpg"
+ },
+ "cta": {
+  "src": "assets/footage/pixabay-244977.mp4",
+  "action_at": 1.0
+ },
+ "r3_en_p": {
+  "src": "assets/footage/pixabay-3195053.jpg"
+ },
+ "topic_bangkok": {
+  "src": "assets/footage/pixabay-7997042.jpg"
+ }
+}

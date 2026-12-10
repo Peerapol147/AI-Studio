@@ -3,30 +3,32 @@
  "lead": 0.08,
  "duration": 34.727,
  "inputs": {
-  "shots.json": "9095e9925e8b25b9f434b05e8e7c589fdbf0ecd9f0c2958585ac238f0d5cbb3a",
-  "footage.json": null,
+  "shots.json": "8c57ab42684027e21fd0b38cc569b49044e2cb59bd63060409d69f3f583d939c",
+  "footage.json": "a3692d4dd348b708e9883f6805b3b09b07c1e077ae09fd47ba612bcbc607ddd4",
   "assets/audio/words.json": "c208f87aa41a01428e8eb91559d927b443748b85e7a1a420d15b8ee5896f744f"
  },
  "shots": [
   {
    "id": "hook",
-   "src": null,
+   "src": "assets/footage/pixabay-244977.mp4",
    "cue": "ห้าอย่างนี้",
    "word_at": 0.06,
    "start": 0.0,
    "beat": "hook",
    "end": 1.38,
-   "dur": 1.38
+   "dur": 1.38,
+   "media_start": 0.94
   },
   {
    "id": "hook_farang",
-   "src": null,
+   "src": "assets/footage/pixabay-152203.mp4",
    "cue": "แต่ฝรั่ง",
    "word_at": 1.46,
    "start": 1.38,
    "beat": "hook",
    "end": 2.8,
-   "dur": 1.42
+   "dur": 1.42,
+   "media_start": 0.92
   },
   {
    "id": "r5",
@@ -40,23 +42,25 @@
   },
   {
    "id": "r5_kai",
-   "src": null,
+   "src": "assets/footage/pixabay-190144.mp4",
    "cue": "ท่องกไก่",
    "word_at": 3.54,
    "start": 3.46,
    "beat": "explain",
    "end": 4.08,
-   "dur": 0.62
+   "dur": 0.62,
+   "media_start": 6.92
   },
   {
    "id": "r5_owl",
-   "src": null,
+   "src": "assets/footage/pixabay-116657.mp4",
    "cue": "ฮนกฮูก",
    "word_at": 4.16,
    "start": 4.08,
    "beat": "explain",
    "end": 4.82,
-   "dur": 0.74
+   "dur": 0.74,
+   "media_start": 6.42
   },
   {
    "id": "r5_44",
@@ -70,7 +74,7 @@
   },
   {
    "id": "r5_26",
-   "src": null,
+   "src": "assets/footage/pixabay-925017.jpg",
    "cue": "อังกฤษเขา",
    "word_at": 6.02,
    "start": 5.94,
@@ -80,17 +84,18 @@
   },
   {
    "id": "r4",
-   "src": null,
+   "src": "assets/footage/pixabay-9234.mp4",
    "cue": "อันดับสี่",
    "word_at": 7.46,
    "start": 7.38,
    "beat": "explain",
    "end": 9.5,
-   "dur": 2.12
+   "dur": 2.12,
+   "media_start": 0.92
   },
   {
    "id": "r4_text",
-   "src": null,
+   "src": "assets/footage/pixabay-1668143.jpg",
    "cue": "ไทยนี่เขียน",
    "word_at": 9.58,
    "start": 9.5,
@@ -100,13 +105,14 @@
   },
   {
    "id": "r4_read",
-   "src": null,
+   "src": "assets/footage/pixabay-122233.mp4",
    "cue": "แต่เราก็อ่าน",
    "word_at": 11.12,
    "start": 11.04,
    "beat": "explain",
    "end": 12.08,
-   "dur": 1.04
+   "dur": 1.04,
+   "media_start": 0.92
   },
   {
    "id": "r3",
@@ -130,7 +136,7 @@
   },
   {
    "id": "r3_en",
-   "src": null,
+   "src": "assets/footage/pixabay-1350096.jpg",
    "cue": "อังกฤษเขาแยก",
    "word_at": 14.88,
    "start": 14.8,
@@ -140,13 +146,14 @@
   },
   {
    "id": "r3_learn",
-   "src": null,
+   "src": "assets/footage/pixabay-296169.mp4",
    "cue": "ฝรั่งที่หัด",
    "word_at": 16.18,
    "start": 16.1,
    "beat": "explain",
    "end": 17.72,
-   "dur": 1.62
+   "dur": 1.62,
+   "media_start": 0.92
   },
   {
    "id": "r2",
@@ -170,57 +177,62 @@
   },
   {
    "id": "r2_hard",
-   "src": null,
+   "src": "assets/footage/pixabay-39700.mp4",
    "cue": "คนที่ภาษาแม่",
    "word_at": 22.96,
    "start": 22.88,
    "beat": "explain",
    "end": 25.22,
-   "dur": 2.34
+   "dur": 2.34,
+   "media_start": 0.92
   },
   {
    "id": "r1",
-   "src": null,
+   "src": "assets/footage/pixabay-86350.mp4",
    "cue": "แล้วอันดับหนึ่ง",
    "word_at": 25.3,
    "start": 25.22,
    "beat": "reveal",
    "end": 26.52,
-   "dur": 1.3
+   "dur": 1.3,
+   "media_start": 0.92
   },
   {
    "id": "r1_name",
-   "src": null,
+   "src": "assets/footage/pixabay-381015.mp4",
    "cue": "ชื่อเต็มกรุงเทพ",
    "word_at": 26.6,
    "start": 26.52,
    "beat": "reveal",
    "end": 27.48,
-   "dur": 0.96
+   "dur": 0.96,
+   "media_start": 0.92
   },
   {
    "id": "r1_gwr",
-   "src": null,
+   "src": "assets/footage/pixabay-86394.mp4",
    "cue": "ที่กินเนสส์",
    "word_at": 27.56,
    "start": 27.48,
    "beat": "reveal",
    "end": 29.32,
-   "dur": 1.84
+   "dur": 1.84,
+   "media_start": 0.92
   },
   {
    "id": "r1_168",
-   "src": null,
+   "src": "assets/footage/pixabay-30450.mp4",
    "cue": "ร้อยหกสิบแปด",
    "word_at": 29.4,
    "start": 29.32,
    "beat": "reveal",
    "end": 30.78,
-   "dur": 1.46
+   "dur": 1.46,
+   "media_start": 0.92
   },
   {
    "id": "r1_song",
-   "src": null,
+   "src": "assets/footage/pixabay-7997042.jpg",
    "cue": "แต่เรามีเพลง",
    "word_at": 30.86,
    "start": 30.78,
@@ -230,13 +242,14 @@
   },
   {
    "id": "cta",
-   "src": null,
+   "src": "assets/footage/pixabay-244977.mp4",
    "cue": "ทำได้กี่ข้อ",
    "word_at": 32.38,
    "start": 32.3,
    "beat": "cta",
    "end": 34.727,
-   "dur": 2.427
+   "dur": 2.427,
+   "media_start": 0.92
   }
  ]
 }
