@@ -27,9 +27,9 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/audio/vo.mp3", "-i"
                 "-filter_complex", fc, "-map", "[m]", "-c:a", "pcm_s16le", "assets/audio/premix.wav"], check=True)
 # 2-pass loudnorm to -14 / TP -1.5
 out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", "assets/audio/premix.wav", "-af",
-                      "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+                      "loudnorm=I=-14:TP=-2.6:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 s = json.loads(out[out.rfind("{"):])
-filt = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={s['input_i']}:measured_TP={s['input_tp']}:measured_LRA={s['input_lra']}"
+filt = (f"loudnorm=I=-14:TP=-2.6:LRA=11:measured_I={s['input_i']}:measured_TP={s['input_tp']}:measured_LRA={s['input_lra']}"
         f":measured_thresh={s['input_thresh']}:offset={s['target_offset']}:linear=true,aresample=48000")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/audio/premix.wav", "-af", filt, "-c:a", "pcm_s16le", "assets/audio/mix.wav"], check=True)
 I, TP = lufs("assets/audio/mix.wav")

@@ -82,12 +82,12 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .qcard { position: absolute; left: 50px; right: 50px; top: 420px; text-align: center; }
 .qcard span { display: inline-block; font: 900 84px/1.2 "PromptX"; color: #111; background: var(--yellow); padding: 14px 34px 24px; border-radius: 22px; border: 6px solid #000; box-shadow: 0 12px 0 #000; transform: rotate(-2deg); }
 .hp-t { position: absolute; top: 230px; left: 0; right: 0; text-align: center; font: 900 72px "PromptX"; color: #fff; }
-.hp-row { position: absolute; left: 60px; right: 60px; display: flex; flex-direction: column; gap: 10px; }
-#hope-r1 { top: 400px; } #hope-r2 { top: 640px; }
+.hp-row { position: absolute; left: 60px; right: 60px; display: flex; flex-direction: column; gap: 6px; line-height: 1.15; }
+#hope-r1 { top: 380px; } #hope-r2 { top: 690px; }
 .hp-l { font: 700 52px "PromptX"; color: var(--hud); }
 .hp-bar { height: 70px; border-radius: 12px; width: 0; }
 .hp-bar.a { background: #9aa4b1; } .hp-bar.b { background: var(--yellow); }
-.hp-v { font: 900 80px "PromptX"; color: #fff; } .hp-v.y { color: var(--yellow); }
+.hp-v { font: 900 72px "PromptX"; color: #fff; } .hp-v.y { color: var(--yellow); }
 .hp-img { position: absolute; left: 0; top: 1000px; width: 1080px; height: 560px; object-fit: cover; }
 .hp-cap { position: absolute; left: 0; right: 0; top: 1570px; text-align: center; font: 700 40px "PromptX"; color: #cfd8e3; }
 
@@ -98,7 +98,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 <div id="shake">
 <video id="hook-v" class="clip dracoimg" src="assets/draco.mp4" data-start="0.0" data-duration="2.42" data-media-start="66.0" data-playback-rate="1.9" data-track-index="2" muted playsinline style="z-index:10"></video>
 <video id="launch-v" class="clip fullv" src="assets/launch.mp4" data-start="2.42" data-duration="1.16" data-media-start="0.6" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:11"></video>
-<video id="flight-v" class="clip fullv" src="assets/launch_flight.mp4" data-start="3.58" data-duration="1.72" data-media-start="1.0" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:12"></video>
+<video id="flight-v" class="clip dracoimg" src="assets/draco.mp4" data-start="3.58" data-duration="1.72" data-media-start="72.0" data-playback-rate="2.2" data-track-index="2" muted playsinline style="z-index:12"></video>
 <video id="small-v" class="clip fullv" src="assets/dart_anim.mp4" data-start="5.3" data-duration="2.26" data-media-start="0.0" data-track-index="2" muted playsinline style="object-position:72% 50%;z-index:13"></video>
 <div id="small-tag" class="clip tag" data-start="5.3" data-duration="2.26" data-track-index="4" style="z-index:90">ยาน DART หนัก 570 กก.</div>
 <video id="target-v" class="clip dracoimg" src="assets/draco.mp4" data-start="7.56" data-duration="2.96" data-media-start="30.0" data-playback-rate="2.5" data-track-index="2" muted playsinline style="z-index:14"></video>
@@ -124,6 +124,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 <div id="cta" class="clip shot draco" data-start="48.6" data-duration="5.2" data-track-index="1" style="z-index:27"><img id="cta-img" class="dracoimg dim" src="assets/draco_full.jpg" alt=""><img id="cta-img2" class="dracoimg dim" src="assets/draco_last.jpg" alt="" style="opacity:0"><div class="vote"><div class="vbtn yes" id="cta-y">รอด</div><div class="vbtn no" id="cta-n">ไม่รอด</div></div></div>
 <div id="cta-q" class="clip qcard" data-start="48.6" data-duration="2.8" data-track-index="5" style="z-index:97"><span>เรารอดไหม?</span></div>
 <div id="hook-hud" class="clip hud notop" data-start="0.0" data-duration="2.42" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
+<div id="flight-hud" class="clip hud" data-start="3.58" data-duration="1.72" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="target-hud" class="clip hud" data-start="7.56" data-duration="2.96" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="aim-hud" class="clip hud" data-start="18.6" data-duration="1.28" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
 <div id="approach-hud" class="clip hud" data-start="19.88" data-duration="3.46" data-track-index="6" style="z-index:96"><div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div><div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div><svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg><svg class="br bl" viewBox="0 0 80 80"><path d="M2 2v76h76"/></svg><svg class="br brr" viewBox="0 0 80 80"><path d="M78 2v76H2"/></svg></div>
@@ -226,7 +227,8 @@ function orbitMoon(q, st, d, rx, ry) {
 tl.fromTo("#hook-v",{scale:1.0},{scale:1.22,duration:2.42,ease:"power1.in"},0.0);
 hudSeg("hook",0.0,2.42,66.0,1.9);
 tl.fromTo("#launch-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.16,ease:"none"},2.42);
-tl.fromTo("#flight-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:1.72,ease:"none"},3.58);
+tl.fromTo("#flight-v",{scale:1.15},{scale:1.29,duration:1.72,ease:"none"},3.58);
+hudSeg("flight",3.58,1.72,72.0,2.2);
 tl.fromTo("#small-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:2.26,ease:"none"},5.3);
 tl.fromTo("#small-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},5.3999999999999995);
 tl.fromTo("#target-v",{scale:1.9},{scale:2.13,duration:2.96,ease:"none"},7.56);

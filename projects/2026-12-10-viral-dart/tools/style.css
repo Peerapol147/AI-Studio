@@ -75,11 +75,11 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .qcard { position: absolute; left: 50px; right: 50px; top: 420px; text-align: center; }
 .qcard span { display: inline-block; font: 900 84px/1.2 "PromptX"; color: #111; background: var(--yellow); padding: 14px 34px 24px; border-radius: 22px; border: 6px solid #000; box-shadow: 0 12px 0 #000; transform: rotate(-2deg); }
 .hp-t { position: absolute; top: 230px; left: 0; right: 0; text-align: center; font: 900 72px "PromptX"; color: #fff; }
-.hp-row { position: absolute; left: 60px; right: 60px; display: flex; flex-direction: column; gap: 10px; }
-#hope-r1 { top: 400px; } #hope-r2 { top: 640px; }
+.hp-row { position: absolute; left: 60px; right: 60px; display: flex; flex-direction: column; gap: 6px; line-height: 1.15; }
+#hope-r1 { top: 380px; } #hope-r2 { top: 690px; }
 .hp-l { font: 700 52px "PromptX"; color: var(--hud); }
 .hp-bar { height: 70px; border-radius: 12px; width: 0; }
 .hp-bar.a { background: #9aa4b1; } .hp-bar.b { background: var(--yellow); }
-.hp-v { font: 900 80px "PromptX"; color: #fff; } .hp-v.y { color: var(--yellow); }
+.hp-v { font: 900 72px "PromptX"; color: #fff; } .hp-v.y { color: var(--yellow); }
 .hp-img { position: absolute; left: 0; top: 1000px; width: 1080px; height: 560px; object-fit: cover; }
 .hp-cap { position: absolute; left: 0; right: 0; top: 1570px; text-align: center; font: 700 40px "PromptX"; color: #cfd8e3; }

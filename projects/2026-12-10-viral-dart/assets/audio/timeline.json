@@ -26,10 +26,10 @@
   {
    "id": "flight",
    "start": 3.58,
-   "kind": "video",
-   "src": "launch_flight.mp4",
-   "ms": 1.0,
-   "pos": "50% 50%",
+   "kind": "draco",
+   "ms": 72.0,
+   "rate": 2.2,
+   "zs": 1.15,
    "end": 5.3,
    "dur": 1.72
   },

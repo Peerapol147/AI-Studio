@@ -54,7 +54,7 @@ def at(phrase, from_start=False):
 SHOTS = [
     ("hook",     "ถ้ามีหิน",                "draco", dict(ms=66.0, rate=1.9, zoom=True)),
     ("launch",   "นาซ่าลองให้",            "video", dict(src="launch.mp4", ms=0.6, pos="50% 50%")),
-    ("flight",   "โดยการเอายาน",           "video", dict(src="launch_flight.mp4", ms=1.0, pos="50% 50%")),
+    ("flight",   "โดยการเอายาน",           "draco", dict(ms=72.0, rate=2.2, zs=1.15)),
     ("small",    "แต่ยานลำนี้",              "video", dict(src="dart_anim.mp4", ms=0.0, pos="72% 50%", tag="ยาน DART หนัก 570 กก.")),
     ("target",   "ส่วนหินที่นาซ่า",           "draco", dict(ms=30.0, rate=2.5, reticle=True, tag="หินเป้า กว้าง ~160 ม.", zs=1.9)),
     ("doubt",    "แล้วยานเล็กแค่นี้",         "video", dict(src="dart_anim.mp4", ms=3.4, pos="40% 50%", q="ยานเล็กแค่นี้<br>ดันหินยักษ์ได้จริงเหรอ?")),
