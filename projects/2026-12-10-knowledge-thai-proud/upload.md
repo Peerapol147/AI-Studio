@@ -13,7 +13,7 @@
 อันดับ 5 ต้มยำกุ้ง (2024) สงกรานต์ (2023) นวดไทย (2019) โขน (2018) ยูเนสโกขึ้นทะเบียนเป็นมรดกวัฒนธรรมที่จับต้องไม่ได้
 อันดับ 4 สนามฟุตบอลรูปร่างประหลาดในคลองเตย ได้กรังด์ปรีซ์ Cannes Lions ปี 2017 (สาขา Design) ครั้งแรกของไทย
 อันดับ 3 รัชนก อินทนนท์ แชมป์โลกแบดมินตันหญิงเดี่ยว 2013 ตอนอายุ 18 ปี อายุน้อยสุดเท่าที่เคยมี
-อันดับ 2 หลานม่า ทำเงินทั่วโลกราว 73.8 ล้านดอลลาร์ (กว่า 2,000 ล้านบาท) และเป็นหนังไทยเรื่องแรกที่เข้ารอบ 15 เรื่องสุดท้าย ออสการ์สาขาภาพยนตร์นานาชาติ
+อันดับ 2 หลานม่า ทำเงินทั่วโลกกว่า 2,000 ล้านบาท และเป็นหนังไทยเรื่องแรกที่เข้ารอบ 15 เรื่องสุดท้าย ออสการ์สาขาภาพยนตร์นานาชาติ
 อันดับ 1 ดูในคลิป
 
 แหล่งข้อมูล:
@@ -22,7 +22,7 @@
 - รัชนก: https://en.wikipedia.org/wiki/Ratchanok_Intanon · https://www.thestar.com.my/sport/badminton/2013/08/11/intanon-creates-history
 - หลานม่า: https://en.wikipedia.org/wiki/How_to_Make_Millions_Before_Grandma_Dies · https://deadline.com/2024/12/billkin-how-to-make-millions-before-grandma-dies-oscar-shortlist-thailand-uk-release-entrepreneurship-1236238661
 - อันดับ 1: ลิงก์อยู่ในคอมเมนต์แรก (กันสปอยล์)
-(รายได้ 73.8 ล้านดอลลาร์เป็นตัวเลขประมาณ แต่ละแหล่งรายงานต่างกันเล็กน้อย; แปลงเป็นบาทที่ราว 34 บาท/ดอลลาร์)
+(ตัวเลขรายได้แต่ละแหล่งต่างกันตามช่วงเวลาที่นับ: ประชาชาติธุรกิจรายงาน "กว่า 2,000 ล้านบาท" https://www.prachachat.net/d-life/news-1740167 · อมรินทร์ทีวี 1,925 ล้านบาท ณ ก.ย. 2024 ก่อนฉายเพิ่มในยุโรป/เกาหลี https://www.amarintv.com/spotlight/business-marketing/69512 · Wikipedia ราว 73.8 ล้านดอลลาร์)
 
 เครดิตภาพ/วิดีโอ: Pixabay (Pixabay Content License) — Alexey_Hulsov, Derks24, Diablo79, Hermann, Irish83, Observateur, PabloJimeno, Portraitor, Premium_flag, Waratharn, chmxyz, olexlia, setthayos, sohrob, spaway, u_3qdydzteqv, weareaway, zixww2020 (ภาพปกบางภาพครอป ตัดพื้น ปรับสี; ลิงก์ทุกรายการใน assets/CREDITS.md และ covers/photos.json ของโปรเจกต์)
 ไม่มีภาพหรือคลิปจากภาพยนตร์ โฆษณา หรือโลโก้ของรายการใดๆ ในคลิป กราฟิกทั้งหมดทำขึ้นเอง
