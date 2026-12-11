@@ -5,7 +5,7 @@
 | รายการ | ค่า |
 |---|---|
 | ไฟล์ | `renders/dart-th.mp4` (ไม่อยู่ใน git เพราะ *.mp4 ถูก ignore; ส่งผ่านแชต) |
-| sha256 | `SHA_PLACEHOLDER` |
+| sha256 | `9be3a2b82aa2eea79b41526fb93e6876aa8ec26007db9885ef20b282fe0aaa6c` |
 | ขนาด/ความยาว | 1080x1920, 30 fps, H.264 + AAC 48 kHz, **53.8 วิ** (เดิม 44.6 วิ) |
 | ความดัง | **-14.3 LUFS** integrated, true peak **-2.5 dBFS** (เป้า -14 / ≤ -1.5) |
 | เพลง vs พูด | เพลงต่ำกว่าเสียงพูด 19.5 LU (`assets/audio/MIX.md`) |
