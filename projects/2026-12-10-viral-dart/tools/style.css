@@ -65,7 +65,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .hud.notop .hud-top { display: none; }
 .hud-bot { text-shadow: 0 3px 10px #000; }
 .hud.notop .hud-bot { top: 1340px; }
-.hud-tm::before { content: "~"; }
+
 
 
 /* v2 (2026-12-10 rewrite): question cards, hook text, hope bars */

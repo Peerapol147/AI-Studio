@@ -72,7 +72,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .hud.notop .hud-top { display: none; }
 .hud-bot { text-shadow: 0 3px 10px #000; }
 .hud.notop .hud-bot { top: 1340px; }
-.hud-tm::before { content: "~"; }
+
 
 
 /* v2 (2026-12-10 rewrite): question cards, hook text, hope bars */
@@ -239,7 +239,7 @@ tl.fromTo("#target-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"powe
 tl.fromTo("#doubt-v",{x:-18,scale:1.0,transformOrigin:"50% 0%"},{x:18,scale:1.0,duration:2.74,ease:"none"},10.52);
 tl.fromTo("#doubt-q span",{scale:0.6,opacity:0,rotation:-4},{scale:1,opacity:1,rotation:-2,duration:0.3,ease:"back.out(2.2)"},10.57);
 tl.to("#doubt-q span",{scale:1.06,duration:0.5,yoyo:true,repeat:1,ease:"sine.inOut"},11.12);
-tl.fromTo("#moon-v",{scale:1.7,transformOrigin:"50% 50%"},{scale:1.90,duration:5.34,ease:"none"},13.26);
+tl.fromTo("#moon-v",{scale:1.1,transformOrigin:"50% 50%"},{scale:1.23,duration:5.34,ease:"none"},13.26);
 tl.fromTo("#moon-tag",{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,ease:"power3.out"},13.36);
 tl.fromTo("#aim-v",{scale:1.5},{scale:1.68,duration:1.28,ease:"none"},18.6);
 tl.fromTo("#aim-ret",{scale:1.8,opacity:0,rotation:45},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},18.6);

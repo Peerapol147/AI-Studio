@@ -58,7 +58,7 @@ SHOTS = [
     ("small",    "แต่ยานลำนี้",              "video", dict(src="dart_anim.mp4", ms=0.0, pos="72% 50%", tag="ยาน DART หนัก 570 กก.")),
     ("target",   "ส่วนหินที่นาซ่า",           "draco", dict(ms=30.0, rate=2.5, reticle=True, tag="หินเป้า กว้าง ~160 ม.", zs=1.9)),
     ("doubt",    "แล้วยานเล็กแค่นี้",         "video", dict(src="dart_anim.mp4", ms=3.4, pos="40% 50%", q="ยานเล็กแค่นี้<br>ดันหินยักษ์ได้จริงเหรอ?")),
-    ("moon",     "แถมหินก้อนนี้",            "video", dict(src="orbit_anim.mp4", ms=0.3, pos="50% 50%", zoom0=1.7, fit=True, tag="หินคู่นี้ไม่มีภัยต่อโลก")),
+    ("moon",     "แถมหินก้อนนี้",            "video", dict(src="orbit_anim.mp4", ms=0.3, pos="50% 50%", zoom0=1.1, fit=True, tag="หินคู่นี้ไม่มีภัยต่อโลก")),
     ("aim",      "แล้วจะชนโดน",             "draco", dict(ms=46.0, rate=3.0, reticle=True, zs=1.5, q="จะชนโดนไหม?")),
     ("approach", "ดูนี่",                   "draco", dict(ms=58.0, rate=8.0)),
     ("last",     "ภาพนี้ถ่าย",              "draco", dict(ms=91.2, rate=0.0, last=True)),
