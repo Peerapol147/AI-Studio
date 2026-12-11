@@ -23,16 +23,16 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #01030
 .tex { display: none; }
 </style></head>
 <body>
-<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="50.300">
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="49.710">
   <canvas id="gl" width="1080" height="1920"></canvas>
   <canvas id="ov" width="1080" height="1920"></canvas>
   <img id="day" class="tex" src="assets/day.jpg" alt="">
   <img id="night" class="tex" src="assets/night.jpg" alt="">
-  <audio id="mix" src="assets/audio.wav" data-start="0" data-duration="50.300" data-track-index="9"></audio>
+  <audio id="mix" src="assets/audio.wav" data-start="0" data-duration="49.710" data-track-index="9"></audio>
 </div>
 <script>
 (async () => {
-  const D = window.VM_DATA, DUR = 50.300;
+  const D = window.VM_DATA, DUR = 49.710;
   await Promise.all(["400", "700", "800", "900"].map((w) => document.fonts.load(`${w} 60px Kanit`, "กขคABC123")));
   const day = document.getElementById("day"), night = document.getElementById("night");
   await Promise.all([day.decode(), night.decode()]);

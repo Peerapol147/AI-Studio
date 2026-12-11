@@ -85,3 +85,9 @@ Blue Marble Earth NASA; Black Marble night lights Asia Thailand; 2011 Thailand f
   ข้าว → แอฟริกา (ลากอส) 6.52, 3.38 ; อินโดนีเซีย (จาการ์ตา) -6.21, 106.85
 
 ผลดิบ: research-raw.md
+
+## เพิ่มหลังรีวิวรอบ 1 (2026-12-11)
+| # | ข้อเท็จจริง | ปี | สถานะ | แหล่ง |
+|---|---|---|---|---|
+| B3c | ไทยส่งออกข้าว 7.9 ล้านตัน (เกินเป้า 7.5) มูลค่า ~148,204 ล้านบาท; FAO GIEWS ประมาณ 7.7 ล้านตัน (ปี 2024 = 9.9) ; reviewer: ปี 2025 ไทยราวอันดับ 3 รองอินเดีย/เวียดนาม (8.06) → คลิปพูดแค่ "ติดอันดับต้นๆ" | 2025 | ⚠️ snippet หลายแหล่งตรงกัน (กรมการค้าต่างประเทศ) | https://www.nationthailand.com/business/trade/40061515 ; https://en.vietnamplus.vn/thai-rice-exports-beat-target-at-79-million-tonnes-in-2025-post336611.vnp ; https://www.fao.org/giews/countrybrief/country.jsp?code=THA |
+| A3b | ส่วนแบ่ง HDD ไทยปี 2011: Wikipedia ~25% vs IHS/Computerworld 40-45% → คลิปใช้ค่าต่ำ "ราว 1 ใน 4" (ไม่พูดเกินแหล่งใด) | 2011 | ✅ Wiki / ⚠️ IHS | Wiki 2011 Thailand floods |

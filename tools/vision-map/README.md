@@ -26,7 +26,7 @@ node tools/vision-map/cover.cjs projects/<id>/video cover/cover-A.json cover/cov
   "vfov": 46, "subtitle_file": "subs.txt", "subtitleY": 1395,
   "subtitle_replace": {"หนึ่งในสี่": "1 ใน 4"},   // ซับเขียนตัวเลข ส่วนเสียงอ่านเป็นคำ
   "subtitle_highlight": ["1 ใน 4"],              // คำสีเหลืองในซับ
-  "credit": "ภาพดาวเทียม: NASA Blue Marble / Earth at Night", "watermark": "VISION",
+  "credit": "ภาพดาวเทียม: NASA Blue Marble", "watermark": "VISION",   // ใช้ fx.night = ใส่ "/ Earth at Night" ด้วย
   "camera": [   // จุดที่กล้อง "ถึง" ตามเวลา; ระหว่างจุดเคลื่อนนุ่ม (monotone cubic) ไม่มีเด้งเกิน
     {"t": 0, "lat": 14, "lon": 100.5, "alt": 2.35, "tilt": 0, "heading": 0, "dy": 120}
     // alt = ความสูงเป็นรัศมีโลก (3.3 = เห็นทั้งลูก, 0.5 = ประเทศไทยเต็มจอ, ต่ำกว่า ~0.4 ภาพเริ่มเบลอ)

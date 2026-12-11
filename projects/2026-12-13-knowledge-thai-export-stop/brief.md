@@ -14,3 +14,8 @@
 - เสียง: Liam TX3LPaxmHKxFdv7VOQHJ eleven_v3 (proxy ใส่ key), atempo ≤1.1 (writer.md); BGM สังเคราะห์เอง; master -14 LUFS TP ≤ -1.5
 - ห้าม: ภาพถ่ายทอดสด/โลโก้แบรนด์/เพลงติดลิขสิทธิ์; อัปโหลด/ตั้งเวลาโพสต์
 - ส่งมอบ: renders/*.mp4 + cover/*.jpg (git add -f) + upload.md + DELIVERY.md บน branch claude/ep-2026-12-13-thai-export-stop
+
+## ข้อยกเว้นจากสูตร v3.8 (ตั้งใจ ตาม brief ผู้ใช้/ห้องวางแผน 2026-12-11 เหมือนตอน mama-bridge)
+- ภาพ: สไตล์ใหม่ "แผนที่ดาวเทียม" ฉากเดียวต่อเนื่อง (ผู้ใช้สั่ง) แทน brainrot-v3/look.json/shots.json → "ภาพหลักเดิม >3 วิ" ใน contact_sheet เป็นธรรมชาติของสไตล์ (ทุกช่วงกล้องเคลื่อน + ของบนแผนที่เปลี่ยนทุก ≤3 วิ, camcheck ผ่าน)
+- เสียง: atempo 1.1 (writer.md ห้าม >1.1) ไม่ใช่ 1.2; master -14 LUFS TP ≤ -1.5 (brief ผู้ใช้) ไม่ใช่ -16; เพลงต่ำกว่าพูด 19 LU (vision-strategy §5 "~19-20 dB")
+- ความยาว ~50 วิ (brief ผู้ใช้: หลายข้อ ยืดได้ถึง ~50)
