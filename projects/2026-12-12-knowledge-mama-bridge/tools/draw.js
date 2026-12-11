@@ -67,12 +67,15 @@ function drawBus(x, y, ang) {   // x,y = ล้อหลัง
 // ---------- scenery ----------
 function canal(t, big) {
   const top = DY + 6, wy = DY + SIM.water, bed = DY + SIM.bed + 30;
-  // water
-  C.fillStyle = "#123a5c"; C.fillRect(SIM.X0 - 10, wy, SIM.X1 - SIM.X0 + 20, bed - wy);
+  // water (โปร่งให้เห็นคลองจริงข้างหลัง)
+  C.fillStyle = "rgba(18,58,92,0.55)"; C.fillRect(SIM.X0 - 10, wy, SIM.X1 - SIM.X0 + 20, bed - wy);
   // banks
-  for (const [x0, x1] of [[-20, SIM.X0 + 4], [SIM.X1 - 4, 1100]]) {
-    C.fillStyle = COL.bank; C.fillRect(x0, top, x1 - x0, bed - top + 80);
+  for (const [x0, x1, s] of [[-20, SIM.X0 + 4, 1], [SIM.X1 - 4, 1100, -1]]) {   // ตอม่อคอนกรีตริมคลอง
+    const g = C.createLinearGradient(0, top, 0, wy + 60); g.addColorStop(0, "rgba(150,160,175,0.95)"); g.addColorStop(1, "rgba(90,100,115,0.0)");
+    C.fillStyle = g; C.beginPath(); const xe = s > 0 ? x1 : x0;
+    C.moveTo(x0, top); C.lineTo(x1, top); C.lineTo(xe + s * 30, wy + 60); C.lineTo(s > 0 ? x0 : x1, wy + 60); C.closePath(); C.fill();
     C.fillStyle = COL.bankTop; C.fillRect(x0, top - 6, x1 - x0, 14);
+    C.strokeStyle = "rgba(255,255,255,0.18)"; C.lineWidth = 2; for (let k = 1; k < 4; k++) { C.beginPath(); C.moveTo(x0, top + k * 70); C.lineTo(x1, top + k * 70); C.stroke(); }
   }
   if (big) {   // บ้านริมคลองตัวเล็ก ให้เห็นว่าสะพานใหญ่
     for (let i = 0; i < 7; i++) {
@@ -181,44 +184,89 @@ function sceneContest(t, p, a0) {
   }
   if (tc >= p.t_num + 0.4) txt("= 452 เท่าของตัวเอง", 540, DY - 160, 54, "#fff", { w: 900 });
 }
+const SLOW = 0.6, SLOWK = 0.25;       // หลังเส้นขาด 0.6 วิแรก เล่นช้า 4 เท่า (สโลว์โมชัน)
+function simTime(local, failT) {
+  if (failT === null || local <= failT) return local;
+  const x = local - failT;
+  return x < SLOW ? failT + x * SLOWK : failT + SLOW * SLOWK + (x - SLOW);
+}
 function sceneSim(t, p) {
   const sc = SIM.scenes[p.scene], n = sc.frames.length;
-  const fi = clamp(Math.floor((t - p.t0) * SIM.fps), 0, n - 1), f = sc.frames[fi];
-  const shake = sc.fail_frame !== null && fi >= sc.fail_frame && fi < sc.fail_frame + 10 ? 10 * Math.sin(fi * 2.7) * (1 - (fi - sc.fail_frame) / 10) : 0;
+  const local = t - p.t0, failT = sc.fail_frame === null ? null : sc.fail_frame / SIM.fps;
+  const st = simTime(local, failT);
+  const fi = clamp(Math.floor(st * SIM.fps), 0, n - 1), f = sc.frames[fi];
+  const failed = failT !== null && local >= failT, since = failed ? local - failT : -1;
+  const rmax0 = failed ? 1.3 : f.rmax;
+  // ---- กล้อง: ซูมเข้าเส้นที่แดงสุด -> ค้างตอนขาด (สโลว์) -> ถอยออกให้เห็นทั้งสะพานพัง ----
+  let wi = 0, wr = -1; f.r.forEach((r, i) => { if (!f.dead.includes(i) && r > wr) { wr = r; wi = i; } });
+  if (failed) wi = sc.worst;
+  const m0 = SIM.mem[wi], fp = failed ? sc.frames[sc.fail_frame].p : f.p;
+  const fx = (fp[m0[0]][0] + fp[m0[1]][0]) / 2, fy = DY + (fp[m0[0]][1] + fp[m0[1]][1]) / 2;
+  let zk = clamp((rmax0 - 0.72) / 0.25, 0, 1);
+  if (failed) zk = since < SLOW ? 1 : 1 - ease((since - SLOW) / 0.7);
+  if (p.hud_end && t > p.hud_end) zk = 0;
+  const z = 1 + 0.32 * ease(zk), cx = lerp(540, clamp(fx, 400, 680), ease(zk)), cy = lerp(DY - 40, fy, ease(zk));
   const pz = p.hud_end && t > p.hud_end ? 1 + 0.12 * ease((t - p.hud_end) / 2.0) : 1;
-  C.save(); C.translate(shake, shake * 0.6); C.translate(540, DY + 120); C.scale(pz, pz); C.translate(-540, -DY - 120);
+  const sh = failed && since < 0.9 ? 22 * Math.sin(since * 70) * (1 - since / 0.9) : (rmax0 > 0.9 && !failed ? 2.5 * Math.sin(local * 60) : 0);
+  C.save(); C.translate(sh, sh * 0.6);
+  C.translate(540, DY - 40); C.scale(z * pz, z * pz); C.translate(-cx, -cy);
   canal(t, !!p.big);
   const P = f.p.map(q => [q[0], DY + q[1]]);
   SIM.mem.forEach((m, i) => { if (!f.dead.includes(i)) member(P[m[0]], P[m[1]], f.r[i], p.big ? 22 : 14, "noodle", 1, i); });
+  // ประกายตรงจุดที่เส้นขาด
+  for (const [bf, bm] of (sc.breaks || [])) {
+    const age = st - bf / SIM.fps; if (age < 0 || age > 0.35) continue;
+    const q = sc.frames[bf].p, mm = SIM.mem[bm], bx = (q[mm[0]][0] + q[mm[1]][0]) / 2, by = DY + (q[mm[0]][1] + q[mm[1]][1]) / 2;
+    C.save(); C.globalAlpha = 1 - age / 0.35; C.strokeStyle = "#fff6c0"; C.lineWidth = 5; C.lineCap = "round";
+    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 + bm, r1 = 10 + 200 * age, r2 = r1 + 50 * (1 - age / 0.35);
+      C.beginPath(); C.moveTo(bx + Math.cos(a) * r1, by + Math.sin(a) * r1); C.lineTo(bx + Math.cos(a) * r2, by + Math.sin(a) * r2); C.stroke(); }
+    C.restore();
+  }
   crumbs(f.c);
-  let onSpan = 0;
   for (const r of f.rid) {
     const [x, y, ang, kind] = r; const sy = DY + y;
-    if (x >= SIM.X0 && x <= SIM.X1) onSpan++;
     if (kind === "person") drawPerson(x, sy, ang, 1.15);
     else if (kind.startsWith("car")) { const row = +kind.slice(3); const k = Math.round((x - SIM.X0) / 105);
       drawCar(x + Math.sin(ang) * row * 40, sy - row * 40 * Math.cos(ang), ang, CARCOL[(k + row * 3) % 8], 1.0); }
-    else if (kind === "bus") drawBus(x, sy, ang);
+    else if (kind === "bus") { if (!failed && local > 0 && r[0] < SIM.X1) { C.save(); C.globalAlpha = 0.35; C.strokeStyle = "#fff"; C.lineWidth = 4;
+        for (let k = 0; k < 3; k++) { C.beginPath(); C.moveTo(x - 60 - k * 30, sy - 30 - k * 20); C.lineTo(x - 140 - k * 30, sy - 30 - k * 20); C.stroke(); } C.restore(); }
+      drawBus(x, sy, ang); }
   }
   waterTop(t);
+  // น้ำกระเด็น
+  for (const [sf, sx, pw] of (sc.splash || [])) {
+    const age = st - sf / SIM.fps; if (age < 0 || age > 1.2) continue;
+    const wy = DY + SIM.water;
+    C.save(); C.fillStyle = "rgba(210,240,255,0.9)";
+    for (let k = 0; k < 16; k++) { const h = hash(sf * 31 + k), vx = (h - 0.5) * 520 * pw, vy = -(380 + 520 * hash(k + sx)) * pw;
+      const x = sx + vx * age, y = wy + vy * age + 1300 * age * age; if (y > wy + 10) continue;
+      C.globalAlpha = 1 - age / 1.2; C.beginPath(); C.arc(x, y, 7 + 6 * hash(k * 3 + sf), 0, Math.PI * 2); C.fill(); }
+    C.globalAlpha = Math.max(0, 0.8 - age); C.strokeStyle = "#e6f6ff"; C.lineWidth = 5;
+    C.beginPath(); C.ellipse(sx, wy + 6, 30 + 220 * age * pw, 10 + 30 * age, 0, 0, Math.PI * 2); C.stroke();
+    C.restore();
+  }
   C.restore();
-  const failed = sc.fail_frame !== null && fi >= sc.fail_frame;
-  const rmax = failed ? 1.3 : f.rmax;
+  // แฟลชขาว + ขอบแดงตอนใกล้พิกัด
+  if (failed && since < 0.3) { C.fillStyle = `rgba(255,255,255,${0.75 * (1 - since / 0.3)})`; C.fillRect(0, 0, 1080, 1920); }
+  if (!failed && rmax0 > 0.85) { const a = 0.35 * clamp((rmax0 - 0.85) / 0.15, 0, 1) * (0.7 + 0.3 * Math.sin(local * 14));
+    const g = C.createRadialGradient(540, 960, 500, 540, 960, 1150); g.addColorStop(0, "rgba(255,0,0,0)"); g.addColorStop(1, `rgba(255,30,20,${a})`); C.fillStyle = g; C.fillRect(0, 0, 1080, 1920); }
+  if (failed && since < SLOW) txt("สโลว์", 980, 250, 34, "#fff", { w: 700, lw: 6, align: "right" });
+  const rmax = rmax0;
   if (p.hud_end && t > p.hud_end) return;
   gauge(rmax, 575);
   if (p.scene === "people") {
     const nP = f.rid.length; txt(`คนบนสะพาน ${nP} คน  ≈ ${Math.round(nP * 58.786)} กก.`, 540, 690, 52, nP >= 8 ? "#ff6b5f" : "#fff");
   } else if (p.scene === "cars") {
-    const nc = f.rid.filter(r => (t - p.t0) > 0).length; const shown = Math.min(43, f.rid.length);
+    const shown = Math.min(43, f.rid.length);
     txt(`รถเก๋ง ${shown} คัน ≈ ${shown} ตัน`, 540, 690, 56, "#fff");
     if (fi >= n - 22) txt("ยังไหว ✓", 540, 455, 90, "#7CFF8A");
   } else if (p.scene === "buses") {
     const nb = f.rid.filter(r => r[3] === "bus" && r[0] + 200 > SIM.X0).length;
     txt(`รถเมล์บนสะพาน ${nb} คัน ≈ ${nb * 18} ตัน`, 540, 690, 56, nb >= 3 ? "#ff6b5f" : "#fff");
   }
-  if (failed && fi < sc.fail_frame + 26) {
-    const k = (fi - sc.fail_frame) / SIM.fps; C.save(); C.translate(540, 470); C.rotate(-0.08); const s = backOut(k / 0.25); C.scale(s, s);
-    txt("พัง!", 0, 0, 150, "#ff3b2f", { lw: 24 }); C.restore();
+  if (failed && since < 1.1) {
+    C.save(); C.translate(540 + 8 * Math.sin(since * 50), 1200); C.rotate(-0.08); const s = backOut(since / 0.2) * (1 + 0.1 * Math.sin(since * 30)); C.scale(s, s);
+    txt("พัง!", 0, 0, 190, "#ff3b2f", { lw: 28 }); C.restore();
   }
 }
 function sceneGrow(t, a, b) {
@@ -318,7 +366,7 @@ function sceneEnd(t, a) {
     C.restore();
   }
 }
-const BACKDROP = { contest: 0.62, grow: 0.42, section: 0.7 };
+const BACKDROP = { contest: 0.62, grow: 0.42, section: 0.7, hook: 0.5, sim: 0.5, big: 0.5, end: 0.5 };
 function render(t) {
   let cur = null;
   for (const c of TLD.can) if (t >= c[1] && t < c[2]) cur = c;

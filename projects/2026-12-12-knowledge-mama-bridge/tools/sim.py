@@ -127,7 +127,7 @@ def collapse(pos0, broken0, riders, n_frames, seed=1, strain_break=0.035, roller
             crumbs.append(dict(x=c[0], y=c[1], vx=math.cos(ang) * sp, vy=math.sin(ang) * sp - 300, t0=fi,
                                rot=rnd(s + 0.7) * 6, len=10 + 14 * rnd(s + 0.9)))
     for m in broken0: spawn(m, 0)
-    stubs = {}
+    stubs = {}; wet = np.zeros(NN, bool); splashes = []
     for fi in range(n_frames):
         for _ in range(sub):
             vel = (pos - prev); prev = pos.copy()
@@ -154,6 +154,10 @@ def collapse(pos0, broken0, riders, n_frames, seed=1, strain_break=0.035, roller
                 a, b = MEM[m]; L = np.linalg.norm(pos[b] - pos[a])
                 if abs(L - rest[m]) / rest[m] > strain_break:
                     alive[m] = False; brk_events.append((m, fi)); spawn(m, fi)
+        for n_ in range(NN):     # จุดที่ตกถึงน้ำครั้งแรก -> น้ำกระเด็น
+            if not wet[n_] and pos[n_, 1] > WATER:
+                wet[n_] = True; vy = (pos[n_, 1] - prev[n_, 1]) * FPS * sub
+                splashes.append([fi, round(float(pos[n_, 0]), 1), round(min(1.0, max(0.3, vy / 900)), 2)])
         # crumbs
         cr = []
         for c in crumbs:
@@ -164,7 +168,7 @@ def collapse(pos0, broken0, riders, n_frames, seed=1, strain_break=0.035, roller
             alpha = max(0.0, 1 - t / 1.6)
             if alpha > 0: cr.append([round(x, 1), round(y, 1), round(c["rot"] + t * 8, 2), round(c["len"], 1), round(alpha, 2)])
         frames.append(dict(p=np.round(pos, 1).tolist(), dead=[int(m) for m in np.where(~alive)[0]], c=cr))
-    return frames, brk_events
+    return frames, brk_events, splashes
 
 
 def rider_xy(pos, x_rest):
@@ -195,7 +199,8 @@ def scenario(name, events, dur, cap_scale, vis_k, kind, seed):
             for x, e in rid:
                 if X0 <= x <= X1:
                     tt = (x - X0) / PW; i = min(int(tt), NP - 1); riders.append((i, tt - i, e["w"] / cap_scale * 60))
-            col, ev = collapse(pos_fail, [worst], riders, nF - fi, seed=seed)
+            col, ev, spl = collapse(pos_fail, [worst], riders, nF - fi, seed=seed)
+            splash = [[s[0] + fi, s[1], s[2]] for s in spl]; breaks = [[e[1] + fi, e[0]] for e in ev]
             for k, cf in enumerate(col):
                 rr = []
                 for x, e in rid:
@@ -212,7 +217,9 @@ def scenario(name, events, dur, cap_scale, vis_k, kind, seed):
             rr.append(xy + [e["kind"]])
         frames.append(dict(p=np.round(pos, 1).tolist(), r=np.round(np.minimum(r, 1.3), 2).tolist(), dead=[], c=[], rid=rr,
                            rmax=round(float(r.max()), 3)))
-    return dict(name=name, frames=frames, fail_frame=fail_at, kind=kind)
+    out_ = dict(name=name, frames=frames, fail_frame=fail_at, kind=kind)
+    if fail_at is not None: out_.update(splash=splash, breaks=breaks, worst=worst)
+    return out_
 
 
 BUS3_FROM = 1100.0
@@ -240,7 +247,7 @@ def main():
     ppl.append(dict(t_in=1.45, x_from=xp[7], x_to=xp[7], w=1.0, kind="person", walk=0.3))
     scale = peak_r(ppl, 4.0) / (8 * 58.786 / 443.58)   # คนที่ 8: 470.3/443.58 = 1.06
     print("people: peak 7 ->", round(peak_r(ppl[:7], 4.0, scale), 3), " 8 ->", round(peak_r(ppl, 4.0, scale), 3))
-    out["scenes"]["people"] = scenario("people", ppl, 4.0, scale, vis_k=sag_k([(x, 1.0) for x in xp], scale, 30), kind="person", seed=3)
+    out["scenes"]["people"] = scenario("people", ppl, 4.6, scale, vis_k=sag_k([(x, 1.0) for x in xp], scale, 30), kind="person", seed=3)
 
     # --- cars: 43 คัน ไหว (ratio ~0.95) --- (ฉากเริ่ม 28.60)
     cars = []; slots = []
@@ -268,7 +275,7 @@ def main():
     scale_b = peak_r(ev[:4], 6.8) / (36000 / 43376)        # 2 คัน = 36/43.4 ของพิกัด
     print("buses: 2 ->", round(peak_r(ev[:4], 6.8, scale_b), 3), " 3 ->", round(peak_r(ev, 6.8, scale_b), 3))
     two = [(bx[order_b[k]] + dx, 0.5) for k in range(2) for dx in (-90, 90)]
-    out["scenes"]["buses"] = scenario("buses", ev, 6.8, scale_b, vis_k=sag_k(two, scale_b, 30), kind="bus", seed=9)
+    out["scenes"]["buses"] = scenario("buses", ev, 7.6, scale_b, vis_k=sag_k(two, scale_b, 30), kind="bus", seed=9)
 
     os.makedirs(f"{P}/video/assets", exist_ok=True)
     json.dump(out, open(f"{P}/video/assets/sim.json", "w"), separators=(",", ":"))

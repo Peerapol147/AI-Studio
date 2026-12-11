@@ -109,6 +109,10 @@ h.append(f'''<!doctype html>
 <div id="tag-sim" class="simtag">ภาพจำลอง</div>
 ''')
 # ภาพจริงเป็นพื้นหลังใต้ canvas (canvas โปร่งในฉากเหล่านี้)
+for ci, c in enumerate(CAN):
+    if c[0] in ("hook", "sim", "big", "end"):
+        st, du = round(c[1], 3), round(c[2] - c[1], 3)
+        h.append(f'<video id="bk-{ci}" class="clip bkfull" src="assets/pixabay-44661.mp4" data-start="{st}" data-duration="{du}" data-media-start="{[0.5, 3.0, 6.0, 1.5][ci % 4]}" data-track-index="0" muted playsinline style="z-index:0"></video>')
 for c in CAN:
     if c[0] in ("contest", "grow", "section"):
         st, du = round(c[1], 3), round(c[2] - c[1], 3)
