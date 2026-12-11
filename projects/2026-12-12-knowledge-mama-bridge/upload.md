@@ -1,6 +1,6 @@
 # upload — สะพานมาม่า (ช่อง Vision @vision6498) · ห้ามทีมอัปโหลด ผู้ใช้อัปเอง
 
-ไฟล์: `renders/mama-bridge-th.mp4` · ปกหลัก: `cover/cover-A.jpg` (สำรอง `cover/cover-B.jpg`)
+ไฟล์: `renders/mama-bridge-th.mp4` · ปกหลัก: `cover/cover-B.jpg` (สำรอง `cover/cover-A.jpg`)
 
 ## ชื่อคลิป
 ```
