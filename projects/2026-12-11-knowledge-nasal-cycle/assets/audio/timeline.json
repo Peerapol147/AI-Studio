@@ -49,20 +49,24 @@
    "id": "q1",
    "cue": "แล้วทำไมข้าง",
    "start": 7.38,
-   "kind": "scope",
-   "mode": "intro",
+   "kind": "photo",
+   "src": "lake.jpg",
+   "pos": "64% 30%",
+   "org": "68% 40%",
+   "base": 1.25,
    "q": "ทำไมข้างนึง<br>ถึงโล่งกว่า?",
    "qn": 1,
-   "end": 8.92,
-   "dur": 1.54
+   "cred": "ภาพ: anuppanthi / Pixabay",
+   "end": 10.24,
+   "dur": 2.86
   },
   {
    "id": "anat",
-   "cue": "ในจมูกเรามี",
-   "start": 8.92,
+   "cue": "เหมือนฟองน้ำ",
+   "start": 10.24,
    "kind": "anat",
    "end": 11.16,
-   "dur": 2.24
+   "dur": 0.92
   },
   {
    "id": "swell",
@@ -70,8 +74,20 @@
    "start": 11.16,
    "kind": "nose",
    "mode": "swell",
+   "end": 13.1,
+   "dur": 1.94
+  },
+  {
+   "id": "stuffy",
+   "cue": "ลมก็ผ่านยาก",
+   "start": 13.1,
+   "kind": "video",
+   "src": "cold.mp4",
+   "ms": 0.4,
+   "pos": "50% 50%",
+   "cred": "วิดีโอ: Pixabay",
    "end": 14.02,
-   "dur": 2.86
+   "dur": 0.92
   },
   {
    "id": "q2",
@@ -114,32 +130,36 @@
    "id": "q3",
    "cue": "แต่ทำไมต้องสลับ",
    "start": 18.58,
-   "kind": "anat",
-   "nolab": true,
+   "kind": "video",
+   "src": "face_up.mp4",
+   "ms": 0.3,
+   "pos": "50% 50%",
+   "flip": true,
    "q": "ทำไม<br>ต้องสลับ?",
    "qn": 3,
-   "end": 19.82,
-   "dur": 1.24
+   "cred": "วิดีโอ: Pixabay",
+   "end": 21.56,
+   "dur": 2.98
   },
   {
    "id": "rest",
-   "cue": "ยังไม่มีใคร",
-   "start": 19.82,
+   "cue": "เดาว่า",
+   "start": 21.56,
    "kind": "nose",
    "mode": "alt",
    "end": 23.54,
-   "dur": 3.72
+   "dur": 1.98
   },
   {
    "id": "one",
    "cue": "ไม่ต้องรับลม",
    "start": 23.54,
    "kind": "photo",
-   "src": "lake.jpg",
-   "pos": "64% 30%",
-   "org": "68% 40%",
-   "base": 1.25,
-   "cred": "ภาพ: anuppanthi / Pixabay",
+   "src": "nostril.jpg",
+   "pos": "50% 30%",
+   "org": "51% 40%",
+   "base": 2.2,
+   "cred": "ภาพ: ramjain / Pixabay",
    "end": 25.12,
    "dur": 1.58
   },
@@ -163,20 +183,21 @@
    "start": 26.92,
    "kind": "scope",
    "mode": "sum",
-   "end": 30.52,
-   "dur": 3.6
+   "end": 28.96,
+   "dur": 2.04
   },
   {
-   "id": "norm",
-   "cue": "ยกเว้นตอนเดียว",
-   "start": 30.52,
+   "id": "breathe",
+   "cue": "เราเลยหายใจ",
+   "start": 28.96,
    "kind": "video",
    "src": "face_up.mp4",
-   "ms": 6.0,
+   "ms": 3.0,
    "pos": "50% 50%",
+   "flip": true,
    "cred": "วิดีโอ: Pixabay",
    "end": 31.46,
-   "dur": 0.94
+   "dur": 2.5
   },
   {
    "id": "cold",
@@ -187,17 +208,17 @@
    "ms": 1.2,
    "pos": "55% 50%",
    "cred": "วิดีโอ: Pixabay",
-   "end": 34.36,
-   "dur": 2.9
+   "end": 35.22,
+   "dur": 3.76
   },
   {
    "id": "study",
-   "cue": "มีงานวิจัย",
-   "start": 34.36,
+   "cue": "ชิ้นนึงพบว่า",
+   "start": 35.22,
    "kind": "scope",
    "mode": "cold",
    "end": 37.54,
-   "dur": 3.18
+   "dur": 2.32
   },
   {
    "id": "cold2",
@@ -212,9 +233,21 @@
    "dur": 2.5
   },
   {
-   "id": "cta",
+   "id": "ask",
    "cue": "แล้วตอนนี้",
    "start": 40.04,
+   "kind": "video",
+   "src": "face_up.mp4",
+   "ms": 4.6,
+   "pos": "50% 50%",
+   "cred": "วิดีโอ: Pixabay",
+   "end": 43.02,
+   "dur": 2.98
+  },
+  {
+   "id": "cta",
+   "cue": "ข้างซ้าย",
+   "start": 43.02,
    "kind": "photo",
    "src": "nostril.jpg",
    "pos": "50% 30%",
@@ -223,7 +256,7 @@
    "vote": true,
    "cred": "ภาพ: ramjain / Pixabay",
    "end": 45.77,
-   "dur": 5.73
+   "dur": 2.75
   }
  ],
  "caps": [
@@ -250,12 +283,6 @@
    "html": "<b>ทั้งวัน</b>เลย",
    "n": 10,
    "end": 7.38
-  },
-  {
-   "t": 8.96,
-   "html": "ในจมูกเรามี",
-   "n": 11,
-   "end": 9.62
   },
   {
    "t": 9.62,
@@ -322,18 +349,6 @@
    "html": "กลับมา<b>โล่งแทน</b>",
    "n": 13,
    "end": 18.58
-  },
-  {
-   "t": 19.86,
-   "html": "ยังไม่มีใคร",
-   "n": 11,
-   "end": 20.42
-  },
-  {
-   "t": 20.42,
-   "html": "รู้แน่",
-   "n": 6,
-   "end": 20.9
   },
   {
    "t": 20.9,

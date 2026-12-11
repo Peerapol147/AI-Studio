@@ -96,87 +96,90 @@ img.full { display: block; }
 <div id="nost-lr" class="clip lr hk" data-start="2.44" data-duration="2.52" data-track-index="4" style="z-index:90"><div class="chip l">ซ้าย <b>?</b></div><div class="chip r">ขวา <b>?</b></div></div>
 <video id="air-v" class="clip full" src="assets/face_up.mp4" data-start="4.96" data-duration="2.42" data-media-start="4.2" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:12"></video>
 <div id="air-lr" class="clip lr" data-start="4.96" data-duration="2.42" data-track-index="4" style="z-index:90"><div class="chip l" id="air-cl">ซ้าย <b>โล่ง</b></div><div class="chip r" id="air-cr">ขวา <b>แน่น</b></div></div>
-<div id="q1" class="clip shot scope" data-start="7.38" data-duration="1.54" data-track-index="1" style="z-index:13"><div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div><canvas id="q1-cv" width="1000" height="1000" class="sc-cv"></canvas><div class="sc-x" id="q1-x"></div></div>
-<div id="q1-q" class="clip qcard" data-start="7.38" data-duration="1.54" data-track-index="5" style="z-index:97"><div class="qn">คำถามที่ 1/4</div><span>ทำไมข้างนึง<br>ถึงโล่งกว่า?</span></div>
-<div id="anat" class="clip shot anat" data-start="8.92" data-duration="2.24" data-track-index="1" style="z-index:14"><div class="an-card" id="anat-card"><img src="assets/anatomy.png" alt=""><svg viewBox="0 0 642 665" class="an-hi"><ellipse id="anat-e1" cx="395" cy="335" rx="150" ry="34"/><ellipse id="anat-e2" cx="385" cy="422" rx="165" ry="38"/></svg></div><div class="an-lab" id="anat-lab">เนื้อเยื่อเหมือนฟองน้ำ<br><small>(เทอร์บิเนต)</small></div><div class="credit">ภาพ: Gänger &amp; Schindowski 2018, CC BY 4.0</div></div>
-<div id="swell" class="clip shot nose" data-start="11.16" data-duration="2.86" data-track-index="1" style="z-index:15"><div class="sc-head"><span class="dot"></span>หน้าตัดจมูก มองจากด้านหน้า · ภาพอธิบาย</div><svg viewBox="0 0 1000 1000" class="nsvg"><path class="wall" d="M500 120 L500 860"/><path class="wall" d="M180 160 C120 380 120 640 200 860 M820 160 C880 380 880 640 800 860"/><g id="swell-aL" class="air l"><path d="M340 900 L340 180"/><path d="M380 900 L380 180"/></g><g id="swell-aR" class="air r"><path d="M620 900 L620 180"/><path d="M660 900 L660 180"/></g><g id="swell-tL" class="turb l"><ellipse cx="215" cy="330" rx="60" ry="50"/><ellipse cx="225" cy="520" rx="80" ry="70"/><ellipse cx="230" cy="720" rx="85" ry="60"/></g><g id="swell-tR" class="turb r"><ellipse cx="785" cy="330" rx="60" ry="50"/><ellipse cx="775" cy="520" rx="80" ry="70"/><ellipse cx="770" cy="720" rx="85" ry="60"/></g><text x="300" y="960" class="nl l">ซ้าย</text><text x="700" y="960" class="nl r">ขวา</text></svg><div class="ntag" id="swell-tag"></div></div>
-<video id="q2-v" class="clip full" src="assets/face_up.mp4" data-start="14.02" data-duration="1.2" data-media-start="5.4" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:16"></video>
+<div id="q1" class="clip shot" data-start="7.38" data-duration="2.86" data-track-index="1" style="z-index:13"><img id="q1-img" class="full" src="assets/lake.jpg" style="object-position:64% 30%" alt=""></div>
+<div id="q1-q" class="clip qcard" data-start="7.38" data-duration="1.9" data-track-index="5" style="z-index:97"><div class="qn">คำถามที่ 1/4</div><span>ทำไมข้างนึง<br>ถึงโล่งกว่า?</span></div>
+<div id="anat" class="clip shot anat" data-start="10.24" data-duration="0.92" data-track-index="1" style="z-index:14"><div class="an-card" id="anat-card"><img src="assets/anatomy.png" alt=""><svg viewBox="0 0 642 665" class="an-hi"><ellipse id="anat-e1" cx="395" cy="335" rx="150" ry="34"/><ellipse id="anat-e2" cx="385" cy="422" rx="165" ry="38"/></svg></div><div class="an-lab" id="anat-lab">เนื้อเยื่อเหมือนฟองน้ำ<br><small>(เทอร์บิเนต)</small></div><div class="credit">ภาพ: Gänger &amp; Schindowski 2018, CC BY 4.0</div></div>
+<div id="swell" class="clip shot nose" data-start="11.16" data-duration="1.94" data-track-index="1" style="z-index:15"><div class="sc-head"><span class="dot"></span>หน้าตัดจมูก มองจากด้านหน้า · ภาพอธิบาย</div><svg viewBox="0 0 1000 1000" class="nsvg"><path class="wall" d="M500 120 L500 860"/><path class="wall" d="M180 160 C120 380 120 640 200 860 M820 160 C880 380 880 640 800 860"/><g id="swell-aL" class="air l"><path d="M340 900 L340 180"/><path d="M380 900 L380 180"/></g><g id="swell-aR" class="air r"><path d="M620 900 L620 180"/><path d="M660 900 L660 180"/></g><g id="swell-tL" class="turb l"><ellipse cx="215" cy="330" rx="60" ry="50"/><ellipse cx="225" cy="520" rx="80" ry="70"/><ellipse cx="230" cy="720" rx="85" ry="60"/></g><g id="swell-tR" class="turb r"><ellipse cx="785" cy="330" rx="60" ry="50"/><ellipse cx="775" cy="520" rx="80" ry="70"/><ellipse cx="770" cy="720" rx="85" ry="60"/></g><text x="300" y="960" class="nl l">ซ้าย</text><text x="700" y="960" class="nl r">ขวา</text></svg><div class="ntag" id="swell-tag"></div></div>
+<video id="stuffy-v" class="clip full" src="assets/cold.mp4" data-start="13.1" data-duration="0.92" data-media-start="0.4" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:16"></video>
+<video id="q2-v" class="clip full" src="assets/face_up.mp4" data-start="14.02" data-duration="1.2" data-media-start="5.4" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:17"></video>
 <div id="q2-q" class="clip qcard" data-start="14.02" data-duration="1.2" data-track-index="5" style="z-index:97"><div class="qn">คำถามที่ 2/4</div><span>มันสลับกัน<br>จริงเหรอ?</span></div>
-<div id="cycle" class="clip shot scope" data-start="15.22" data-duration="1.56" data-track-index="1" style="z-index:17"><div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div><canvas id="cycle-cv" width="1000" height="1000" class="sc-cv"></canvas><div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span></div><div class="sc-x" id="cycle-x"></div><div class="sc-note" id="cycle-note">1 รอบ ≈ 1.5-4 ชม. (แต่ละคนต่างกัน)</div></div>
-<video id="back-v" class="clip full" src="assets/face_up.mp4" data-start="16.78" data-duration="1.8" data-media-start="1.4" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:18"></video>
+<div id="cycle" class="clip shot scope" data-start="15.22" data-duration="1.56" data-track-index="1" style="z-index:18"><div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div><canvas id="cycle-cv" width="1000" height="1000" class="sc-cv"></canvas><div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span></div><div class="sc-x" id="cycle-x"></div><div class="sc-note" id="cycle-note">1 รอบ ≈ 1.5-4 ชม. (แต่ละคนต่างกัน)</div></div>
+<video id="back-v" class="clip full" src="assets/face_up.mp4" data-start="16.78" data-duration="1.8" data-media-start="1.4" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:19"></video>
 <div id="back-lr" class="clip lr" data-start="16.78" data-duration="1.8" data-track-index="4" style="z-index:90"><div class="chip l" id="back-cl">ซ้าย <b>แน่น</b></div><div class="chip r" id="back-cr">ขวา <b>โล่ง</b></div></div>
-<div id="q3" class="clip shot anat" data-start="18.58" data-duration="1.24" data-track-index="1" style="z-index:19"><div class="an-card" id="q3-card"><img src="assets/anatomy.png" alt=""><svg viewBox="0 0 642 665" class="an-hi"><ellipse id="q3-e1" cx="395" cy="335" rx="150" ry="34"/><ellipse id="q3-e2" cx="385" cy="422" rx="165" ry="38"/></svg></div><div class="an-lab" id="q3-lab">เนื้อเยื่อเหมือนฟองน้ำ<br><small>(เทอร์บิเนต)</small></div><div class="credit">ภาพ: Gänger &amp; Schindowski 2018, CC BY 4.0</div></div>
-<div id="q3-q" class="clip qcard" data-start="18.58" data-duration="1.24" data-track-index="5" style="z-index:97"><div class="qn">คำถามที่ 3/4</div><span>ทำไม<br>ต้องสลับ?</span></div>
-<div id="rest" class="clip shot nose" data-start="19.82" data-duration="3.72" data-track-index="1" style="z-index:20"><div class="sc-head"><span class="dot"></span>หน้าตัดจมูก มองจากด้านหน้า · ภาพอธิบาย</div><svg viewBox="0 0 1000 1000" class="nsvg"><path class="wall" d="M500 120 L500 860"/><path class="wall" d="M180 160 C120 380 120 640 200 860 M820 160 C880 380 880 640 800 860"/><g id="rest-aL" class="air l"><path d="M340 900 L340 180"/><path d="M380 900 L380 180"/></g><g id="rest-aR" class="air r"><path d="M620 900 L620 180"/><path d="M660 900 L660 180"/></g><g id="rest-tL" class="turb l"><ellipse cx="215" cy="330" rx="60" ry="50"/><ellipse cx="225" cy="520" rx="80" ry="70"/><ellipse cx="230" cy="720" rx="85" ry="60"/></g><g id="rest-tR" class="turb r"><ellipse cx="785" cy="330" rx="60" ry="50"/><ellipse cx="775" cy="520" rx="80" ry="70"/><ellipse cx="770" cy="720" rx="85" ry="60"/></g><text x="300" y="960" class="nl l">ซ้าย</text><text x="700" y="960" class="nl r">ขวา</text></svg><div class="ntag" id="rest-tag"></div></div>
-<div id="one" class="clip shot" data-start="23.54" data-duration="1.58" data-track-index="1" style="z-index:21"><img id="one-img" class="full" src="assets/lake.jpg" style="object-position:64% 30%" alt=""></div>
-<video id="q4-v" class="clip full" src="assets/phone.mp4" data-start="25.12" data-duration="1.8" data-media-start="0.5" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:22"></video>
+<video id="q3-v" class="clip full" src="assets/face_up.mp4" data-start="18.58" data-duration="2.98" data-media-start="0.3" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:20"></video>
+<div id="q3-q" class="clip qcard" data-start="18.58" data-duration="1.9" data-track-index="5" style="z-index:97"><div class="qn">คำถามที่ 3/4</div><span>ทำไม<br>ต้องสลับ?</span></div>
+<div id="rest" class="clip shot nose" data-start="21.56" data-duration="1.98" data-track-index="1" style="z-index:21"><div class="sc-head"><span class="dot"></span>หน้าตัดจมูก มองจากด้านหน้า · ภาพอธิบาย</div><svg viewBox="0 0 1000 1000" class="nsvg"><path class="wall" d="M500 120 L500 860"/><path class="wall" d="M180 160 C120 380 120 640 200 860 M820 160 C880 380 880 640 800 860"/><g id="rest-aL" class="air l"><path d="M340 900 L340 180"/><path d="M380 900 L380 180"/></g><g id="rest-aR" class="air r"><path d="M620 900 L620 180"/><path d="M660 900 L660 180"/></g><g id="rest-tL" class="turb l"><ellipse cx="215" cy="330" rx="60" ry="50"/><ellipse cx="225" cy="520" rx="80" ry="70"/><ellipse cx="230" cy="720" rx="85" ry="60"/></g><g id="rest-tR" class="turb r"><ellipse cx="785" cy="330" rx="60" ry="50"/><ellipse cx="775" cy="520" rx="80" ry="70"/><ellipse cx="770" cy="720" rx="85" ry="60"/></g><text x="300" y="960" class="nl l">ซ้าย</text><text x="700" y="960" class="nl r">ขวา</text></svg><div class="ntag" id="rest-tag"></div></div>
+<div id="one" class="clip shot" data-start="23.54" data-duration="1.58" data-track-index="1" style="z-index:22"><img id="one-img" class="full" src="assets/nostril.jpg" style="object-position:50% 30%" alt=""></div>
+<video id="q4-v" class="clip full" src="assets/phone.mp4" data-start="25.12" data-duration="1.8" data-media-start="0.5" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:23"></video>
 <div id="q4-q" class="clip qcard" data-start="25.12" data-duration="1.8" data-track-index="5" style="z-index:97"><div class="qn">คำถามที่ 4/4</div><span>ทำไมปกติ<br>ไม่ค่อยรู้ตัว?</span></div>
-<div id="sum" class="clip shot scope" data-start="26.92" data-duration="3.6" data-track-index="1" style="z-index:23"><div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div><canvas id="sum-cv" width="1000" height="1000" class="sc-cv"></canvas><div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span><span class="lg s">● รวม 2 ข้าง</span></div><div class="sc-x" id="sum-x"></div><div class="sc-note" id="sum-note">รวมแล้ว ≈ เท่าเดิม</div></div>
-<video id="norm-v" class="clip full" src="assets/face_up.mp4" data-start="30.52" data-duration="0.94" data-media-start="6.0" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:24"></video>
-<video id="cold-v" class="clip full" src="assets/cold.mp4" data-start="31.46" data-duration="2.9" data-media-start="1.2" data-track-index="2" muted playsinline style="object-position:55% 50%;z-index:25"></video>
-<div id="study" class="clip shot scope" data-start="34.36" data-duration="3.18" data-track-index="1" style="z-index:26"><div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div><canvas id="study-cv" width="1000" height="1000" class="sc-cv"></canvas><div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span></div><div class="sc-x" id="study-x"></div><div class="sc-note" id="study-note">งานวิจัยเล็กๆ (ปี 1996)</div></div>
-<video id="cold2-v" class="clip full" src="assets/cold.mp4" data-start="37.54" data-duration="2.5" data-media-start="3.6" data-track-index="2" muted playsinline style="object-position:55% 50%;z-index:27"></video>
-<div id="cta" class="clip shot" data-start="40.04" data-duration="5.73" data-track-index="1" style="z-index:28"><img id="cta-img" class="full" src="assets/nostril.jpg" style="object-position:50% 30%" alt=""></div>
-<div id="cta-vote" class="clip vote" data-start="40.04" data-duration="5.73" data-track-index="5" style="z-index:97"><div class="vq">ตอนนี้ข้างไหนโล่งกว่า?</div><div class="vrow"><div class="vbtn l" id="cta-vl">ข้างซ้าย</div><div class="vbtn r" id="cta-vr">ข้างขวา</div></div><div class="vs">พิมพ์มาคำเดียว</div></div>
+<div id="sum" class="clip shot scope" data-start="26.92" data-duration="2.04" data-track-index="1" style="z-index:24"><div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div><canvas id="sum-cv" width="1000" height="1000" class="sc-cv"></canvas><div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span><span class="lg s">● รวม 2 ข้าง</span></div><div class="sc-x" id="sum-x"></div><div class="sc-note" id="sum-note">รวมแล้ว ≈ เท่าเดิม</div></div>
+<video id="breathe-v" class="clip full" src="assets/face_up.mp4" data-start="28.96" data-duration="2.5" data-media-start="3.0" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:25"></video>
+<video id="cold-v" class="clip full" src="assets/cold.mp4" data-start="31.46" data-duration="3.76" data-media-start="1.2" data-track-index="2" muted playsinline style="object-position:55% 50%;z-index:26"></video>
+<div id="study" class="clip shot scope" data-start="35.22" data-duration="2.32" data-track-index="1" style="z-index:27"><div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div><canvas id="study-cv" width="1000" height="1000" class="sc-cv"></canvas><div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span></div><div class="sc-x" id="study-x"></div><div class="sc-note" id="study-note">งานวิจัยเล็กๆ (ปี 1996)</div></div>
+<video id="cold2-v" class="clip full" src="assets/cold.mp4" data-start="37.54" data-duration="2.5" data-media-start="3.6" data-track-index="2" muted playsinline style="object-position:55% 50%;z-index:28"></video>
+<video id="ask-v" class="clip full" src="assets/face_up.mp4" data-start="40.04" data-duration="2.98" data-media-start="4.6" data-track-index="2" muted playsinline style="object-position:50% 50%;z-index:29"></video>
+<div id="cta" class="clip shot" data-start="43.02" data-duration="2.75" data-track-index="1" style="z-index:30"><img id="cta-img" class="full" src="assets/nostril.jpg" style="object-position:50% 30%" alt=""></div>
+<div id="cta-vote" class="clip vote" data-start="43.02" data-duration="2.75" data-track-index="5" style="z-index:97"><div class="vq">ตอนนี้ข้างไหนโล่งกว่า?</div><div class="vrow"><div class="vbtn l" id="cta-vl">ข้างซ้าย</div><div class="vbtn r" id="cta-vr">ข้างขวา</div></div><div class="vs">พิมพ์มาคำเดียว</div></div>
 <div id="hook-cred" class="clip credit" data-start="0.0" data-duration="2.44" data-track-index="6" style="z-index:95">ภาพ: ramjain / Pixabay</div>
 <div id="nost-cred" class="clip credit" data-start="2.44" data-duration="2.52" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
 <div id="air-cred" class="clip credit" data-start="4.96" data-duration="2.42" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
+<div id="q1-cred" class="clip credit" data-start="7.38" data-duration="2.86" data-track-index="6" style="z-index:95">ภาพ: anuppanthi / Pixabay</div>
+<div id="stuffy-cred" class="clip credit" data-start="13.1" data-duration="0.92" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
 <div id="q2-cred" class="clip credit" data-start="14.02" data-duration="1.2" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
 <div id="back-cred" class="clip credit" data-start="16.78" data-duration="1.8" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
-<div id="one-cred" class="clip credit" data-start="23.54" data-duration="1.58" data-track-index="6" style="z-index:95">ภาพ: anuppanthi / Pixabay</div>
+<div id="q3-cred" class="clip credit" data-start="18.58" data-duration="2.98" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
+<div id="one-cred" class="clip credit" data-start="23.54" data-duration="1.58" data-track-index="6" style="z-index:95">ภาพ: ramjain / Pixabay</div>
 <div id="q4-cred" class="clip credit" data-start="25.12" data-duration="1.8" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
-<div id="norm-cred" class="clip credit" data-start="30.52" data-duration="0.94" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
-<div id="cold-cred" class="clip credit" data-start="31.46" data-duration="2.9" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
+<div id="breathe-cred" class="clip credit" data-start="28.96" data-duration="2.5" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
+<div id="cold-cred" class="clip credit" data-start="31.46" data-duration="3.76" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
 <div id="cold2-cred" class="clip credit" data-start="37.54" data-duration="2.5" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
-<div id="cta-cred" class="clip credit" data-start="40.04" data-duration="5.73" data-track-index="6" style="z-index:95">ภาพ: ramjain / Pixabay</div>
+<div id="ask-cred" class="clip credit" data-start="40.04" data-duration="2.98" data-track-index="6" style="z-index:95">วิดีโอ: Pixabay</div>
+<div id="cta-cred" class="clip credit" data-start="43.02" data-duration="2.75" data-track-index="6" style="z-index:95">ภาพ: ramjain / Pixabay</div>
 <div id="title0" class="clip title0" data-start="0" data-duration="4.96" data-track-index="7" style="z-index:98"><div class="t0a">ลองปิดจมูกทีละข้างดู</div><div class="t0b">ข้างนึง<em>โล่งกว่า</em>ใช่มั้ย?</div><div class="t0c" id="t0c">ส่วนใหญ่ไม่ได้ป่วยนะ</div></div>
 <div id="cap0" class="clip cap" data-start="5.0" data-duration="0.78" data-track-index="8" style="z-index:99"><span>จมูกคนส่วนใหญ่</span></div>
 <div id="cap1" class="clip cap" data-start="5.78" data-duration="0.52" data-track-index="8" style="z-index:99"><span>สลับกันโล่ง</span></div>
 <div id="cap2" class="clip cap" data-start="6.3" data-duration="0.4" data-track-index="8" style="z-index:99"><span>ทีละข้าง</span></div>
 <div id="cap3" class="clip cap" data-start="6.7" data-duration="0.68" data-track-index="8" style="z-index:99"><span><b>ทั้งวัน</b>เลย</span></div>
-<div id="cap4" class="clip cap" data-start="8.96" data-duration="0.66" data-track-index="8" style="z-index:99"><span>ในจมูกเรามี</span></div>
-<div id="cap5" class="clip cap" data-start="9.62" data-duration="0.66" data-track-index="8" style="z-index:99"><span>เนื้อเยื่อนุ่มๆ</span></div>
-<div id="cap6" class="clip cap" data-start="10.28" data-duration="0.92" data-track-index="8" style="z-index:99"><span>เหมือน<b>ฟองน้ำ</b></span></div>
-<div id="cap7" class="clip cap" data-start="11.2" data-duration="0.46" data-track-index="8" style="z-index:99"><span>พอเลือดไหล</span></div>
-<div id="cap8" class="clip cap" data-start="11.66" data-duration="0.56" data-track-index="8" style="z-index:99"><span>เข้าไปเยอะ</span></div>
-<div id="cap9" class="clip cap" data-start="12.22" data-duration="0.92" data-track-index="8" style="z-index:99"><span>มันก็<b>พองขึ้น</b></span></div>
-<div id="cap10" class="clip cap" data-start="13.14" data-duration="0.88" data-track-index="8" style="z-index:99"><span>ลมก็<b>ผ่านยาก</b></span></div>
-<div id="cap11" class="clip cap" data-start="15.26" data-duration="0.58" data-track-index="8" style="z-index:99"><span>จริงครับ</span></div>
-<div id="cap12" class="clip cap" data-start="15.84" data-duration="0.98" data-track-index="8" style="z-index:99"><span>อีก<b>ไม่กี่ชั่วโมง</b></span></div>
-<div id="cap13" class="clip cap" data-start="16.82" data-duration="0.54" data-track-index="8" style="z-index:99"><span>ข้างที่แน่น</span></div>
-<div id="cap14" class="clip cap" data-start="17.36" data-duration="0.34" data-track-index="8" style="z-index:99"><span>ก็มักจะ</span></div>
-<div id="cap15" class="clip cap" data-start="17.7" data-duration="0.88" data-track-index="8" style="z-index:99"><span>กลับมา<b>โล่งแทน</b></span></div>
-<div id="cap16" class="clip cap" data-start="19.86" data-duration="0.56" data-track-index="8" style="z-index:99"><span>ยังไม่มีใคร</span></div>
-<div id="cap17" class="clip cap" data-start="20.42" data-duration="0.48" data-track-index="8" style="z-index:99"><span>รู้แน่</span></div>
-<div id="cap18" class="clip cap" data-start="20.9" data-duration="0.1" data-track-index="8" style="z-index:99"><span>แต่</span></div>
-<div id="cap19" class="clip cap" data-start="21.0" data-duration="0.6" data-track-index="8" style="z-index:99"><span>นักวิทยาศาสตร์</span></div>
-<div id="cap20" class="clip cap" data-start="21.6" data-duration="0.68" data-track-index="8" style="z-index:99"><span>เดาว่า</span></div>
-<div id="cap21" class="clip cap" data-start="22.28" data-duration="0.56" data-track-index="8" style="z-index:99"><span>ให้แต่ละข้าง</span></div>
-<div id="cap22" class="clip cap" data-start="22.84" data-duration="0.74" data-track-index="8" style="z-index:99"><span>ได้<b>ผลัดกันพัก</b></span></div>
-<div id="cap23" class="clip cap" data-start="23.58" data-duration="0.6" data-track-index="8" style="z-index:99"><span>ไม่ต้องรับลม</span></div>
-<div id="cap24" class="clip cap" data-start="24.18" data-duration="0.94" data-track-index="8" style="z-index:99"><span>อยู่ข้างเดียวตลอด</span></div>
-<div id="cap25" class="clip cap" data-start="26.96" data-duration="0.3" data-track-index="8" style="z-index:99"><span>ก็เพราะ</span></div>
-<div id="cap26" class="clip cap" data-start="27.26" data-duration="0.64" data-track-index="8" style="z-index:99"><span>ข้างนึงแน่น</span></div>
-<div id="cap27" class="clip cap" data-start="27.9" data-duration="1.1" data-track-index="8" style="z-index:99"><span>อีกข้างก็โล่งแทน</span></div>
-<div id="cap28" class="clip cap" data-start="29.0" data-duration="0.7" data-track-index="8" style="z-index:99"><span>เราเลยหายใจได้</span></div>
-<div id="cap29" class="clip cap" data-start="29.7" data-duration="0.86" data-track-index="8" style="z-index:99"><span><b>เกือบเหมือนเดิม</b></span></div>
-<div id="cap30" class="clip cap" data-start="30.56" data-duration="0.94" data-track-index="8" style="z-index:99"><span>ยกเว้น<b>ตอนเดียว</b></span></div>
-<div id="cap31" class="clip cap" data-start="31.5" data-duration="0.899" data-track-index="8" style="z-index:99"><span>ก็คือตอน<b>เป็นหวัด</b></span></div>
-<div id="cap32" class="clip cap" data-start="32.399" data-duration="0.561" data-track-index="8" style="z-index:99"><span>เคยไหม</span></div>
-<div id="cap33" class="clip cap" data-start="32.96" data-duration="0.58" data-track-index="8" style="z-index:99"><span>ที่จมูกตัน</span></div>
-<div id="cap34" class="clip cap" data-start="33.54" data-duration="0.86" data-track-index="8" style="z-index:99"><span>อยู่<b>ข้างเดียว</b></span></div>
-<div id="cap35" class="clip cap" data-start="34.4" data-duration="0.86" data-track-index="8" style="z-index:99"><span>มีงานวิจัยเล็กๆ</span></div>
-<div id="cap36" class="clip cap" data-start="35.26" data-duration="0.94" data-track-index="8" style="z-index:99"><span>ชิ้นนึงพบว่า</span></div>
-<div id="cap37" class="clip cap" data-start="36.2" data-duration="0.62" data-track-index="8" style="z-index:99"><span>ตอนเป็นหวัด</span></div>
-<div id="cap38" class="clip cap" data-start="36.82" data-duration="0.76" data-track-index="8" style="z-index:99"><span>ข้างที่ตันอยู่</span></div>
-<div id="cap39" class="clip cap" data-start="37.58" data-duration="0.8" data-track-index="8" style="z-index:99"><span>จะตันกว่าปกติ</span></div>
-<div id="cap40" class="clip cap" data-start="38.38" data-duration="0.52" data-track-index="8" style="z-index:99"><span><b>เยอะ</b></span></div>
-<div id="cap41" class="clip cap" data-start="38.9" data-duration="0.6" data-track-index="8" style="z-index:99"><span>เราเลยรู้สึก</span></div>
-<div id="cap42" class="clip cap" data-start="39.5" data-duration="0.58" data-track-index="8" style="z-index:99"><span>ได้<b>ชัด</b></span></div>
-<div id="cap43" class="clip cap" data-start="40.08" data-duration="0.42" data-track-index="8" style="z-index:99"><span>แล้วตอนนี้</span></div>
-<div id="cap44" class="clip cap" data-start="40.5" data-duration="0.7" data-track-index="8" style="z-index:99"><span>ของเพื่อนๆ</span></div>
-<div id="cap45" class="clip cap" data-start="41.2" data-duration="0.98" data-track-index="8" style="z-index:99"><span>ข้างไหน<b>โล่งกว่า</b></span></div>
-<div id="cap46" class="clip cap" data-start="42.18" data-duration="2.0" data-track-index="8" style="z-index:99"><span>พิมพ์มาคำเดียว</span></div>
+<div id="cap4" class="clip cap" data-start="9.62" data-duration="0.66" data-track-index="8" style="z-index:99"><span>เนื้อเยื่อนุ่มๆ</span></div>
+<div id="cap5" class="clip cap" data-start="10.28" data-duration="0.92" data-track-index="8" style="z-index:99"><span>เหมือน<b>ฟองน้ำ</b></span></div>
+<div id="cap6" class="clip cap" data-start="11.2" data-duration="0.46" data-track-index="8" style="z-index:99"><span>พอเลือดไหล</span></div>
+<div id="cap7" class="clip cap" data-start="11.66" data-duration="0.56" data-track-index="8" style="z-index:99"><span>เข้าไปเยอะ</span></div>
+<div id="cap8" class="clip cap" data-start="12.22" data-duration="0.92" data-track-index="8" style="z-index:99"><span>มันก็<b>พองขึ้น</b></span></div>
+<div id="cap9" class="clip cap" data-start="13.14" data-duration="0.88" data-track-index="8" style="z-index:99"><span>ลมก็<b>ผ่านยาก</b></span></div>
+<div id="cap10" class="clip cap" data-start="15.26" data-duration="0.58" data-track-index="8" style="z-index:99"><span>จริงครับ</span></div>
+<div id="cap11" class="clip cap" data-start="15.84" data-duration="0.98" data-track-index="8" style="z-index:99"><span>อีก<b>ไม่กี่ชั่วโมง</b></span></div>
+<div id="cap12" class="clip cap" data-start="16.82" data-duration="0.54" data-track-index="8" style="z-index:99"><span>ข้างที่แน่น</span></div>
+<div id="cap13" class="clip cap" data-start="17.36" data-duration="0.34" data-track-index="8" style="z-index:99"><span>ก็มักจะ</span></div>
+<div id="cap14" class="clip cap" data-start="17.7" data-duration="0.88" data-track-index="8" style="z-index:99"><span>กลับมา<b>โล่งแทน</b></span></div>
+<div id="cap15" class="clip cap" data-start="20.9" data-duration="0.1" data-track-index="8" style="z-index:99"><span>แต่</span></div>
+<div id="cap16" class="clip cap" data-start="21.0" data-duration="0.6" data-track-index="8" style="z-index:99"><span>นักวิทยาศาสตร์</span></div>
+<div id="cap17" class="clip cap" data-start="21.6" data-duration="0.68" data-track-index="8" style="z-index:99"><span>เดาว่า</span></div>
+<div id="cap18" class="clip cap" data-start="22.28" data-duration="0.56" data-track-index="8" style="z-index:99"><span>ให้แต่ละข้าง</span></div>
+<div id="cap19" class="clip cap" data-start="22.84" data-duration="0.74" data-track-index="8" style="z-index:99"><span>ได้<b>ผลัดกันพัก</b></span></div>
+<div id="cap20" class="clip cap" data-start="23.58" data-duration="0.6" data-track-index="8" style="z-index:99"><span>ไม่ต้องรับลม</span></div>
+<div id="cap21" class="clip cap" data-start="24.18" data-duration="0.94" data-track-index="8" style="z-index:99"><span>อยู่ข้างเดียวตลอด</span></div>
+<div id="cap22" class="clip cap" data-start="26.96" data-duration="0.3" data-track-index="8" style="z-index:99"><span>ก็เพราะ</span></div>
+<div id="cap23" class="clip cap" data-start="27.26" data-duration="0.64" data-track-index="8" style="z-index:99"><span>ข้างนึงแน่น</span></div>
+<div id="cap24" class="clip cap" data-start="27.9" data-duration="1.1" data-track-index="8" style="z-index:99"><span>อีกข้างก็โล่งแทน</span></div>
+<div id="cap25" class="clip cap" data-start="29.0" data-duration="0.7" data-track-index="8" style="z-index:99"><span>เราเลยหายใจได้</span></div>
+<div id="cap26" class="clip cap" data-start="29.7" data-duration="0.86" data-track-index="8" style="z-index:99"><span><b>เกือบเหมือนเดิม</b></span></div>
+<div id="cap27" class="clip cap" data-start="30.56" data-duration="0.94" data-track-index="8" style="z-index:99"><span>ยกเว้น<b>ตอนเดียว</b></span></div>
+<div id="cap28" class="clip cap" data-start="31.5" data-duration="0.899" data-track-index="8" style="z-index:99"><span>ก็คือตอน<b>เป็นหวัด</b></span></div>
+<div id="cap29" class="clip cap" data-start="32.399" data-duration="0.561" data-track-index="8" style="z-index:99"><span>เคยไหม</span></div>
+<div id="cap30" class="clip cap" data-start="32.96" data-duration="0.58" data-track-index="8" style="z-index:99"><span>ที่จมูกตัน</span></div>
+<div id="cap31" class="clip cap" data-start="33.54" data-duration="0.86" data-track-index="8" style="z-index:99"><span>อยู่<b>ข้างเดียว</b></span></div>
+<div id="cap32" class="clip cap" data-start="34.4" data-duration="0.86" data-track-index="8" style="z-index:99"><span>มีงานวิจัยเล็กๆ</span></div>
+<div id="cap33" class="clip cap" data-start="35.26" data-duration="0.94" data-track-index="8" style="z-index:99"><span>ชิ้นนึงพบว่า</span></div>
+<div id="cap34" class="clip cap" data-start="36.2" data-duration="0.62" data-track-index="8" style="z-index:99"><span>ตอนเป็นหวัด</span></div>
+<div id="cap35" class="clip cap" data-start="36.82" data-duration="0.76" data-track-index="8" style="z-index:99"><span>ข้างที่ตันอยู่</span></div>
+<div id="cap36" class="clip cap" data-start="37.58" data-duration="0.8" data-track-index="8" style="z-index:99"><span>จะตันกว่าปกติ</span></div>
+<div id="cap37" class="clip cap" data-start="38.38" data-duration="0.52" data-track-index="8" style="z-index:99"><span><b>เยอะ</b></span></div>
+<div id="cap38" class="clip cap" data-start="38.9" data-duration="0.6" data-track-index="8" style="z-index:99"><span>เราเลยรู้สึก</span></div>
+<div id="cap39" class="clip cap" data-start="39.5" data-duration="0.58" data-track-index="8" style="z-index:99"><span>ได้<b>ชัด</b></span></div>
+<div id="cap40" class="clip cap" data-start="40.08" data-duration="0.42" data-track-index="8" style="z-index:99"><span>แล้วตอนนี้</span></div>
+<div id="cap41" class="clip cap" data-start="40.5" data-duration="0.7" data-track-index="8" style="z-index:99"><span>ของเพื่อนๆ</span></div>
+<div id="cap42" class="clip cap" data-start="41.2" data-duration="0.98" data-track-index="8" style="z-index:99"><span>ข้างไหน<b>โล่งกว่า</b></span></div>
+<div id="cap43" class="clip cap" data-start="42.18" data-duration="2.0" data-track-index="8" style="z-index:99"><span>พิมพ์มาคำเดียว</span></div>
 <div id="scan"></div>
 </div>
 <script>
@@ -263,7 +266,7 @@ function drawScope(cv, mode, p, t) {
 function scope(sid, mode, st, d) {
   const cv = document.getElementById(sid + "-cv"), xl = document.getElementById(sid + "-x");
   const o = { p: 0 };
-  const sweep = (mode === "intro" || mode === "blank") ? Math.min(d, 2.2) : Math.max(1.2, d - 0.4);
+  const sweep = (mode === "intro" || mode === "blank") ? Math.min(d, 2.2) : Math.max(1.0, d - 0.25);
   tl.fromTo(o, { p: 0.0 }, { p: 1, duration: sweep, ease: "none", onUpdate: () => {
     drawScope(cv, mode, o.p, 0);
     if (xl) {
@@ -300,57 +303,55 @@ function nose(sid, mode, st, d) {
 }
 
 tl.fromTo("#hook-img",{scale:1.7,transformOrigin:"51% 44%"},{scale:2.21,duration:2.44,ease:"power1.in"},0.0);
-tl.fromTo("#nost-v",{x:-24,scale:1.45,transformOrigin:"50% 0%"},{x:24,scale:1.45,duration:2.52,ease:"none"},2.44);
+tl.fromTo("#nost-v",{x:-24,scaleX:1.45,scaleY:1.45,transformOrigin:"50% 0%"},{x:24,scaleX:1.45,scaleY:1.45,duration:2.52,ease:"none"},2.44);
 tl.fromTo("#nost-lr .chip",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.3,stagger:0.18,ease:"back.out(2.4)"},2.52);
 tl.set("#nost-lr .chip",{opacity:0},0);
-tl.fromTo("#air-v",{x:-24,scale:1.06,transformOrigin:"50% 50%"},{x:24,scale:1.06,duration:2.42,ease:"none"},4.96);
+tl.fromTo("#air-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:2.42,ease:"none"},4.96);
 tl.fromTo("#air-lr .chip",{opacity:0,y:30},{opacity:1,y:0,duration:0.25,stagger:0.12,ease:"power3.out"},5.06);
 tl.set("#air-cl",{innerHTML:"ซ้าย <b>แน่น</b>"},6.17); tl.set("#air-cr",{innerHTML:"ขวา <b>โล่ง</b>"},6.17);
 tl.fromTo("#air-lr .chip",{scale:1.15},{scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false},6.17);
-scope("q1","intro",7.38,1.54);
+tl.fromTo("#q1-img",{x:-30,scale:1.25,transformOrigin:"68% 40%"},{x:30,scale:1.25,duration:2.86,ease:"none"},7.38);
 tl.fromTo("#q1-q span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(2.2)"},7.43);
 tl.fromTo("#q1-q .qn",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25,ease:"power3.out"},7.43);
 tl.to("#q1-q span",{scale:1.05,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},8.18);
-tl.fromTo("#anat-card",{y:60,opacity:0},{y:0,opacity:1,duration:0.35,ease:"power3.out"},8.92);
-tl.fromTo("#anat-card",{x:-10},{x:10,duration:2.24,ease:"none"},8.92);
-tl.fromTo("#anat .an-hi ellipse",{opacity:0},{opacity:1,duration:0.3,stagger:0.25},9.42);
-tl.to("#anat .an-hi ellipse",{opacity:0.45,duration:0.45,yoyo:true,repeat:2,ease:"sine.inOut"},10.02);
+tl.fromTo("#anat-card",{y:60,opacity:0},{y:0,opacity:1,duration:0.35,ease:"power3.out"},10.24);
+tl.fromTo("#anat-card",{x:-10},{x:10,duration:0.92,ease:"none"},10.24);
+tl.fromTo("#anat .an-hi ellipse",{opacity:0},{opacity:1,duration:0.3,stagger:0.25},10.74);
+tl.to("#anat .an-hi ellipse",{opacity:0.45,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},11.34);
 tl.fromTo("#anat-lab",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"},10.32);
-nose("swell","swell",11.16,2.86);
-tl.fromTo("#q2-v",{x:-24,scale:1.06,transformOrigin:"50% 50%"},{x:24,scale:1.06,duration:1.2,ease:"none"},14.02);
+nose("swell","swell",11.16,1.94);
+tl.fromTo("#stuffy-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:0.92,ease:"none"},13.1);
+tl.fromTo("#q2-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:1.2,ease:"none"},14.02);
 tl.fromTo("#q2-q span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(2.2)"},14.07);
 tl.fromTo("#q2-q .qn",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25,ease:"power3.out"},14.07);
 tl.to("#q2-q span",{scale:1.05,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},14.82);
 scope("cycle","cycle",15.22,1.56);
 tl.fromTo("#cycle-note",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},15.82);
-tl.fromTo("#back-v",{x:-24,scale:1.06,transformOrigin:"50% 50%"},{x:24,scale:1.06,duration:1.8,ease:"none"},16.78);
+tl.fromTo("#back-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:1.8,ease:"none"},16.78);
 tl.fromTo("#back-lr .chip",{opacity:0,y:30},{opacity:1,y:0,duration:0.25,stagger:0.12,ease:"power3.out"},16.880000000000003);
 tl.set("#back-cl",{innerHTML:"ซ้าย <b>โล่ง</b>"},17.68); tl.set("#back-cr",{innerHTML:"ขวา <b>แน่น</b>"},17.68);
 tl.fromTo("#back-lr .chip",{scale:1.15},{scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false},17.68);
-tl.fromTo("#q3-card",{y:60,opacity:0},{y:0,opacity:1,duration:0.35,ease:"power3.out"},18.58);
-tl.fromTo("#q3-card",{x:-10},{x:10,duration:1.24,ease:"none"},18.58);
-tl.fromTo("#q3 .an-hi ellipse",{opacity:0},{opacity:1,duration:0.3,stagger:0.25},19.08);
-tl.to("#q3 .an-hi ellipse",{opacity:0.45,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},19.68);
-tl.set("#q3-lab",{opacity:0},18.58);
+tl.fromTo("#q3-v",{x:-24,scaleX:-1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:-1.06,scaleY:1.06,duration:2.98,ease:"none"},18.58);
 tl.fromTo("#q3-q span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(2.2)"},18.63);
 tl.fromTo("#q3-q .qn",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25,ease:"power3.out"},18.63);
 tl.to("#q3-q span",{scale:1.05,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},19.38);
-nose("rest","alt",19.82,3.72);
-tl.fromTo("#one-img",{x:-30,scale:1.25,transformOrigin:"68% 40%"},{x:30,scale:1.25,duration:1.58,ease:"none"},23.54);
-tl.fromTo("#q4-v",{x:-24,scale:1.06,transformOrigin:"50% 50%"},{x:24,scale:1.06,duration:1.8,ease:"none"},25.12);
+nose("rest","alt",21.56,1.98);
+tl.fromTo("#one-img",{x:-30,scale:2.2,transformOrigin:"51% 40%"},{x:30,scale:2.2,duration:1.58,ease:"none"},23.54);
+tl.fromTo("#q4-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:1.8,ease:"none"},25.12);
 tl.fromTo("#q4-q span",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(2.2)"},25.17);
 tl.fromTo("#q4-q .qn",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25,ease:"power3.out"},25.17);
 tl.to("#q4-q span",{scale:1.05,duration:0.45,yoyo:true,repeat:1,ease:"sine.inOut"},25.92);
-scope("sum","sum",26.92,3.6);
+scope("sum","sum",26.92,2.04);
 tl.fromTo("#sum-note",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},27.520000000000003);
 tl.fromTo("#sum",{filter:"brightness(1)"},{filter:"brightness(1.8)",duration:0.12,yoyo:true,repeat:1,immediateRender:false},30.6);
-tl.fromTo("#norm-v",{x:-24,scale:1.06,transformOrigin:"50% 50%"},{x:24,scale:1.06,duration:0.94,ease:"none"},30.52);
-tl.fromTo("#cold-v",{x:-24,scale:1.06,transformOrigin:"50% 50%"},{x:24,scale:1.06,duration:2.9,ease:"none"},31.46);
-scope("study","cold",34.36,3.18);
-tl.fromTo("#study-note",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},34.96);
-tl.fromTo("#cold2-v",{x:-24,scale:1.06,transformOrigin:"50% 50%"},{x:24,scale:1.06,duration:2.5,ease:"none"},37.54);
-tl.fromTo("#cta-img",{x:-30,scale:1.5,transformOrigin:"51% 44%"},{x:30,scale:1.5,duration:5.73,ease:"none"},40.04);
-tl.fromTo("#cta-vote .vq",{opacity:0,y:-30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},40.14);
+tl.fromTo("#breathe-v",{x:-24,scaleX:-1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:-1.06,scaleY:1.06,duration:2.5,ease:"none"},28.96);
+tl.fromTo("#cold-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:3.76,ease:"none"},31.46);
+scope("study","cold",35.22,2.32);
+tl.fromTo("#study-note",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},35.82);
+tl.fromTo("#cold2-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:2.5,ease:"none"},37.54);
+tl.fromTo("#ask-v",{x:-24,scaleX:1.06,scaleY:1.06,transformOrigin:"50% 50%"},{x:24,scaleX:1.06,scaleY:1.06,duration:2.98,ease:"none"},40.04);
+tl.fromTo("#cta-img",{x:-30,scale:1.5,transformOrigin:"51% 44%"},{x:30,scale:1.5,duration:2.75,ease:"none"},43.02);
+tl.fromTo("#cta-vote .vq",{opacity:0,y:-30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},43.120000000000005);
 tl.fromTo("#cta-vote .vs",{opacity:0},{opacity:1,duration:0.3},42.22);
 tl.fromTo("#cta-vl",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},43.1);
 tl.fromTo("#cta-vr",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},43.82);
@@ -363,49 +364,46 @@ tl.fromTo("#cap0 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power
 tl.fromTo("#cap1 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},5.78);
 tl.fromTo("#cap2 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},6.3);
 tl.fromTo("#cap3 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},6.7);
-tl.fromTo("#cap4 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},8.96);
-tl.fromTo("#cap5 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},9.62);
-tl.fromTo("#cap6 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},10.28);
-tl.fromTo("#cap7 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},11.2);
-tl.fromTo("#cap8 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},11.66);
-tl.fromTo("#cap9 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},12.22);
-tl.fromTo("#cap10 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},13.14);
-tl.fromTo("#cap11 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},15.26);
-tl.fromTo("#cap12 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},15.84);
-tl.fromTo("#cap13 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},16.82);
-tl.fromTo("#cap14 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},17.36);
-tl.fromTo("#cap15 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},17.7);
-tl.fromTo("#cap16 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},19.86);
-tl.fromTo("#cap17 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},20.42);
-tl.fromTo("#cap18 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},20.9);
-tl.fromTo("#cap19 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},21.0);
-tl.fromTo("#cap20 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},21.6);
-tl.fromTo("#cap21 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},22.28);
-tl.fromTo("#cap22 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},22.84);
-tl.fromTo("#cap23 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},23.58);
-tl.fromTo("#cap24 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},24.18);
-tl.fromTo("#cap25 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},26.96);
-tl.fromTo("#cap26 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},27.26);
-tl.fromTo("#cap27 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},27.9);
-tl.fromTo("#cap28 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},29.0);
-tl.fromTo("#cap29 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},29.7);
-tl.fromTo("#cap30 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},30.56);
-tl.fromTo("#cap31 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},31.5);
-tl.fromTo("#cap32 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},32.399);
-tl.fromTo("#cap33 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},32.96);
-tl.fromTo("#cap34 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},33.54);
-tl.fromTo("#cap35 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},34.4);
-tl.fromTo("#cap36 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},35.26);
-tl.fromTo("#cap37 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},36.2);
-tl.fromTo("#cap38 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},36.82);
-tl.fromTo("#cap39 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},37.58);
-tl.fromTo("#cap40 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},38.38);
-tl.fromTo("#cap41 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},38.9);
-tl.fromTo("#cap42 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},39.5);
-tl.fromTo("#cap43 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},40.08);
-tl.fromTo("#cap44 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},40.5);
-tl.fromTo("#cap45 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},41.2);
-tl.fromTo("#cap46 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},42.18);
+tl.fromTo("#cap4 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},9.62);
+tl.fromTo("#cap5 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},10.28);
+tl.fromTo("#cap6 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},11.2);
+tl.fromTo("#cap7 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},11.66);
+tl.fromTo("#cap8 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},12.22);
+tl.fromTo("#cap9 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},13.14);
+tl.fromTo("#cap10 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},15.26);
+tl.fromTo("#cap11 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},15.84);
+tl.fromTo("#cap12 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},16.82);
+tl.fromTo("#cap13 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},17.36);
+tl.fromTo("#cap14 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},17.7);
+tl.fromTo("#cap15 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},20.9);
+tl.fromTo("#cap16 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},21.0);
+tl.fromTo("#cap17 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},21.6);
+tl.fromTo("#cap18 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},22.28);
+tl.fromTo("#cap19 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},22.84);
+tl.fromTo("#cap20 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},23.58);
+tl.fromTo("#cap21 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},24.18);
+tl.fromTo("#cap22 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},26.96);
+tl.fromTo("#cap23 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},27.26);
+tl.fromTo("#cap24 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},27.9);
+tl.fromTo("#cap25 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},29.0);
+tl.fromTo("#cap26 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},29.7);
+tl.fromTo("#cap27 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},30.56);
+tl.fromTo("#cap28 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},31.5);
+tl.fromTo("#cap29 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},32.399);
+tl.fromTo("#cap30 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},32.96);
+tl.fromTo("#cap31 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},33.54);
+tl.fromTo("#cap32 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},34.4);
+tl.fromTo("#cap33 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},35.26);
+tl.fromTo("#cap34 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},36.2);
+tl.fromTo("#cap35 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},36.82);
+tl.fromTo("#cap36 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},37.58);
+tl.fromTo("#cap37 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},38.38);
+tl.fromTo("#cap38 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},38.9);
+tl.fromTo("#cap39 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},39.5);
+tl.fromTo("#cap40 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},40.08);
+tl.fromTo("#cap41 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},40.5);
+tl.fromTo("#cap42 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},41.2);
+tl.fromTo("#cap43 span",{y:24,opacity:0},{y:0,opacity:1,duration:0.14,ease:"power3.out"},42.18);
 window.__timelines["main"] = tl;
 </script>
 </body>

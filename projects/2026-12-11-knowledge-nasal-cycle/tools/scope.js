@@ -79,7 +79,7 @@ function drawScope(cv, mode, p, t) {
 function scope(sid, mode, st, d) {
   const cv = document.getElementById(sid + "-cv"), xl = document.getElementById(sid + "-x");
   const o = { p: 0 };
-  const sweep = (mode === "intro" || mode === "blank") ? Math.min(d, 2.2) : Math.max(1.2, d - 0.4);
+  const sweep = (mode === "intro" || mode === "blank") ? Math.min(d, 2.2) : Math.max(1.0, d - 0.25);
   tl.fromTo(o, { p: 0.0 }, { p: 1, duration: sweep, ease: "none", onUpdate: () => {
     drawScope(cv, mode, o.p, 0);
     if (xl) {

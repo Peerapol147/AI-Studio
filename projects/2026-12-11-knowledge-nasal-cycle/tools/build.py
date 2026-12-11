@@ -59,22 +59,24 @@ SHOTS = [
     ("hook",   "เพื่อนๆ",              "photo", dict(src="nostril.jpg", pos="50% 30%", zoom=True, org="51% 44%", base=1.7, cred="ภาพ: ramjain / Pixabay")),
     ("nost",   "มีข้างนึงโล่ง",          "video", dict(src="face_up.mp4", ms=1.8, pos="50% 50%", hooklr=True, vscale=1.45, vorg="50% 0%", cred="วิดีโอ: Pixabay")),
     ("air",    "จมูกคนส่วนใหญ่",        "video", dict(src="face_up.mp4", ms=4.2, pos="50% 50%", lr=True, cred="วิดีโอ: Pixabay")),
-    ("q1",     "แล้วทำไมข้าง",          "scope", dict(mode="intro", q="ทำไมข้างนึง<br>ถึงโล่งกว่า?", qn=1)),
-    ("anat",   "ในจมูกเรามี",           "anat",  dict()),
+    ("q1",     "แล้วทำไมข้าง",          "photo", dict(src="lake.jpg", pos="64% 30%", org="68% 40%", base=1.25, q="ทำไมข้างนึง<br>ถึงโล่งกว่า?", qn=1, cred="ภาพ: anuppanthi / Pixabay")),
+    ("anat",   "เหมือนฟองน้ำ",          "anat",  dict()),
     ("swell",  "พอเลือดไหล",            "nose",  dict(mode="swell")),
+    ("stuffy", "ลมก็ผ่านยาก",           "video", dict(src="cold.mp4", ms=0.4, pos="50% 50%", cred="วิดีโอ: Pixabay")),
     ("q2",     "แล้วมันสลับกัน",          "video", dict(src="face_up.mp4", ms=5.4, pos="50% 50%", q="มันสลับกัน<br>จริงเหรอ?", qn=2, cred="วิดีโอ: Pixabay")),
     ("cycle",  "จริงครับ",              "scope", dict(mode="cycle")),
     ("back",   "ข้างที่แน่นก็",           "video", dict(src="face_up.mp4", ms=1.4, pos="50% 50%", lr=True, lrswap=True, cred="วิดีโอ: Pixabay")),
-    ("q3",     "แต่ทำไมต้องสลับ",        "anat",  dict(nolab=True, q="ทำไม<br>ต้องสลับ?", qn=3)),
-    ("rest",   "ยังไม่มีใคร",            "nose",  dict(mode="alt")),
-    ("one",    "ไม่ต้องรับลม",           "photo", dict(src="lake.jpg", pos="64% 30%", org="68% 40%", base=1.25, cred="ภาพ: anuppanthi / Pixabay")),
+    ("q3",     "แต่ทำไมต้องสลับ",        "video", dict(src="face_up.mp4", ms=0.3, pos="50% 50%", flip=True, q="ทำไม<br>ต้องสลับ?", qn=3, cred="วิดีโอ: Pixabay")),
+    ("rest",   "เดาว่า",                "nose",  dict(mode="alt")),
+    ("one",    "ไม่ต้องรับลม",           "photo", dict(src="nostril.jpg", pos="50% 30%", org="51% 40%", base=2.2, cred="ภาพ: ramjain / Pixabay")),
     ("q4",     "แล้วทำไมปกติ",          "video", dict(src="phone.mp4", ms=0.5, pos="50% 50%", q="ทำไมปกติ<br>ไม่ค่อยรู้ตัว?", qn=4, cred="วิดีโอ: Pixabay")),
     ("sum",    "ก็เพราะข้าง",            "scope", dict(mode="sum")),
-    ("norm",   "ยกเว้นตอนเดียว",          "video", dict(src="face_up.mp4", ms=6.0, pos="50% 50%", cred="วิดีโอ: Pixabay")),
+    ("breathe","เราเลยหายใจ",           "video", dict(src="face_up.mp4", ms=3.0, pos="50% 50%", flip=True, cred="วิดีโอ: Pixabay")),
     ("cold",   "ก็คือตอนเป็นหวัด",       "video", dict(src="cold.mp4", ms=1.2, pos="55% 50%", cred="วิดีโอ: Pixabay")),
-    ("study",  "มีงานวิจัย",             "scope", dict(mode="cold")),
-    ("cold2",  "จะตันกว่าปกติ",            "video", dict(src="cold.mp4", ms=3.6, pos="55% 50%", cred="วิดีโอ: Pixabay")),
-    ("cta",    "แล้วตอนนี้",             "photo", dict(src="nostril.jpg", pos="50% 30%", org="51% 44%", base=1.5, vote=True, cred="ภาพ: ramjain / Pixabay")),
+    ("study",  "ชิ้นนึงพบว่า",            "scope", dict(mode="cold")),
+    ("cold2",  "จะตันกว่าปกติ",          "video", dict(src="cold.mp4", ms=3.6, pos="55% 50%", cred="วิดีโอ: Pixabay")),
+    ("ask",    "แล้วตอนนี้",             "video", dict(src="face_up.mp4", ms=4.6, pos="50% 50%", cred="วิดีโอ: Pixabay")),
+    ("cta",    "ข้างซ้าย",               "photo", dict(src="nostril.jpg", pos="50% 30%", org="51% 44%", base=1.5, vote=True, cred="ภาพ: ramjain / Pixabay")),
 ]
 LEAD = 0.08
 shots = []
@@ -113,7 +115,7 @@ QWIN = []
 for s in shots:
     if s.get("q"):
         q_end = None
-        QWIN.append((s["start"], s["start"] + min(s["dur"], 3.0)))
+        QWIN.append((s["start"], s["start"] + min(s["dur"], 1.9)))
 caps = [c for c in caps if not any(a - 0.05 <= c["t"] < b - 0.05 for a, b in QWIN)]
 for c in caps:  # ซับก่อนการ์ดคำถาม ต้องหายก่อนการ์ดขึ้น
     for a, b in QWIN:
@@ -147,8 +149,8 @@ for i, s in enumerate(shots):
             tw(f'tl.fromTo("#{sid}-img",{{x:-30,scale:{base},transformOrigin:"{org}"}},{{x:30,scale:{base},duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "video":
         els.append(f'<video id="{sid}-v" class="clip full" src="assets/{s["src"]}" data-start="{st}" data-duration="{d}" data-media-start="{s["ms"]}" data-track-index="2" muted playsinline style="object-position:{s["pos"]};z-index:{z}"></video>')
-        vs = s.get("vscale", 1.06); vo = s.get("vorg", "50% 50%")
-        tw(f'tl.fromTo("#{sid}-v",{{x:-24,scale:{vs},transformOrigin:"{vo}"}},{{x:24,scale:{vs},duration:{d},ease:"none"}},{st});')
+        vs = s.get("vscale", 1.06); vo = s.get("vorg", "50% 50%"); sx = -vs if s.get("flip") else vs
+        tw(f'tl.fromTo("#{sid}-v",{{x:-24,scaleX:{sx},scaleY:{vs},transformOrigin:"{vo}"}},{{x:24,scaleX:{sx},scaleY:{vs},duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "scope":
         els.append(f'<div id="{sid}" class="clip shot scope" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    f'<div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div>'
@@ -204,7 +206,7 @@ for i, s in enumerate(shots):
         tw(f'tl.set("#{sid}-cl",{{innerHTML:"ซ้าย <b>{A}</b>"}},{st + h}); tl.set("#{sid}-cr",{{innerHTML:"ขวา <b>{B}</b>"}},{st + h});')
         tw(f'tl.fromTo("#{sid}-lr .chip",{{scale:1.15}},{{scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{st + h});')
     if s.get("q"):
-        qd = round(min(d, 3.0), 3)
+        qd = round(min(d, 1.9), 3)
         els.append(f'<div id="{sid}-q" class="clip qcard" data-start="{st}" data-duration="{qd}" data-track-index="5" style="z-index:97">'
                    f'<div class="qn">คำถามที่ {s["qn"]}/4</div><span>{s["q"]}</span></div>')
         tw(f'tl.fromTo("#{sid}-q span",{{scale:0.7,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(2.2)"}},{st + 0.05});')
