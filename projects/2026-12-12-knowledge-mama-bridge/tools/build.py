@@ -31,7 +31,7 @@ CAN = [  # (mode, start, end, params)
     ("section", A("แต่ความทน") - 0.08, A("ต้องใช้มาม่าเกือบ") - 0.08, {}),
     ("big",     A("ต้องใช้มาม่าเกือบ") - 0.08, A("แล้วรถเก๋ง") - 0.08, dict(t_cap=A("รับได้ราว"))),
     ("sim",     A("คันละตัน") - 0.08, A("แล้วรถเมล์") - 0.08, dict(scene="cars", t0=A("คันละตัน") - 0.08, big=1)),
-    ("sim",     BUS_START,      A("มาม่าเส้นหยิก") - 0.08, dict(scene="buses", t0=BUS_START, big=1)),
+    ("sim",     BUS_START,      A("มาม่าเส้นหยิก") - 0.08, dict(scene="buses", t0=BUS_START, big=1, hud_end=A("ทั้งหมดนี้") - 0.05)),
     ("more",    A("ของจริงน่าจะ") - 0.08, A("เพื่อนๆ") - 0.08, {}),
     ("end",     A("เพื่อนๆ") - 0.08, DUR, {}),
 ]
@@ -43,7 +43,7 @@ SHOTS = [
          label="สมมติ: เส้นมาม่าแข็งเท่าพาสต้า", cred="ภาพ: viarami / Pixabay"),
     dict(id="traffic", kind="video", src="pixabay-30001.mp4", start=A("แล้วรถเก๋ง") - 0.08, end=A("คันละตัน") - 0.08, ms=2.0,
          q="แล้วรถเก๋งล่ะ?", cred="วิดีโอ: Expatsiam / Pixabay"),
-    dict(id="bus", kind="video", src="pixabay-3514.mp4", start=A("แล้วรถเมล์") - 0.08, end=BUS_START, ms=5.9,
+    dict(id="bus", kind="video", src="pixabay-3514.mp4", start=A("แล้วรถเมล์") - 0.08, end=BUS_START, ms=1.7,
          q="แล้วรถเมล์ล่ะ?", cred="วิดีโอ: josemdelaa / Pixabay"),
     dict(id="cmp", kind="compare", start=A("มาม่าเส้นหยิก") - 0.08, end=A("ของจริงน่าจะ") - 0.08,
          cred="ภาพ: ponce_photography, viarami / Pixabay"),

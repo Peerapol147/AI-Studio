@@ -17,11 +17,11 @@ A = f"""<!doctype html><html><head><meta charset=utf-8><style>{css}</style></hea
 <div class=t style="top:430px;font-size:92px"><span style="background:#d92b1c;border:6px solid #fff">รถเมล์ขึ้นได้กี่คัน?</span></div>
 <div class=arrow style="left:600px;top:1380px">← เส้นมาม่าล้วน</div>
 <script>{'const SIM=' + SIM + ';const TLD={can:[],dur:1};'}{JS}
-document.fonts.load('900 60px Kanit').then(()=>{{bg(0);const sc=SIM.scenes.buses;const f=sc.frames[95];
+document.fonts.load('900 60px Kanit').then(()=>{{bg(0);const sc=SIM.scenes.buses;const f=sc.frames[40];
 C.save();C.translate(0,180);canal(0,true);const P=f.p.map(q=>[q[0],DY+q[1]]);SIM.mem.forEach((m,i)=>member(P[m[0]],P[m[1]],Math.min(f.r[i]*1.25,1.1),24,'noodle',1,i));
-for(const r of f.rid){{if(r[3]==='bus'&&r[0]>SIM.X0-40)drawBus(r[0],DY+r[1],r[2]);}}waterTop(0);
+const f1=sc.frames[40];for(const r of f1.rid){{if(r[3]==='bus'&&r[0]>SIM.X0-40)drawBus(r[0],DY+r[1],r[2]);}}txt('?',760,DY-60,150,'#ffcf3a',{{lw:22}});waterTop(0);
 for(let i=0;i<7;i++)drawPack(170+i*125,DY-290-30*hash(i),88,(hash(i+4)-0.5)*0.6);C.restore();
-C.save();C.strokeStyle='#ffcf3a';C.lineWidth=10;C.lineCap='round';C.beginPath();C.moveTo(640,1400);C.quadraticCurveTo(560,1330,520,1215);C.stroke();C.restore();
+C.save();C.strokeStyle='#ffcf3a';C.lineWidth=10;C.lineCap='round';C.beginPath();C.moveTo(640,1400);C.quadraticCurveTo(520,1320,470,1175);C.stroke();C.restore();
 document.title='ready';}});</script></body></html>"""
 B = f"""<!doctype html><html><head><meta charset=utf-8><style>{css}</style></head><body>
 <img class=ph src="file://{P}/cover/noodle.jpg" style="left:0;top:620px;width:1080px;height:720px">

@@ -70,7 +70,8 @@
    {
     "scene": "buses",
     "t0": 32.283,
-    "big": 1
+    "big": 1,
+    "hud_end": 36.67
    }
   ],
   [
@@ -126,7 +127,7 @@
    "src": "pixabay-3514.mp4",
    "start": 30.88,
    "end": 32.283,
-   "ms": 5.9,
+   "ms": 1.7,
    "q": "แล้วรถเมล์ล่ะ?",
    "cred": "วิดีโอ: josemdelaa / Pixabay",
    "dur": 1.403

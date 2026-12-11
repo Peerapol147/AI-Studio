@@ -196,7 +196,8 @@ function sceneSim(t, p) {
   const sc = SIM.scenes[p.scene], n = sc.frames.length;
   const fi = clamp(Math.floor((t - p.t0) * SIM.fps), 0, n - 1), f = sc.frames[fi];
   const shake = sc.fail_frame !== null && fi >= sc.fail_frame && fi < sc.fail_frame + 10 ? 10 * Math.sin(fi * 2.7) * (1 - (fi - sc.fail_frame) / 10) : 0;
-  C.save(); C.translate(shake, shake * 0.6);
+  const pz = p.hud_end && t > p.hud_end ? 1 + 0.12 * ease((t - p.hud_end) / 2.0) : 1;
+  C.save(); C.translate(shake, shake * 0.6); C.translate(540, DY + 120); C.scale(pz, pz); C.translate(-540, -DY - 120);
   canal(t, !!p.big);
   const P = f.p.map(q => [q[0], DY + q[1]]);
   SIM.mem.forEach((m, i) => { if (!f.dead.includes(i)) member(P[m[0]], P[m[1]], f.r[i], p.big ? 22 : 14, "noodle", 1, i); });
@@ -214,6 +215,7 @@ function sceneSim(t, p) {
   C.restore();
   const failed = sc.fail_frame !== null && fi >= sc.fail_frame;
   const rmax = failed ? 1.3 : f.rmax;
+  if (p.hud_end && t > p.hud_end) return;
   gauge(rmax, 575);
   if (p.scene === "people") {
     const nP = f.rid.length; txt(`คนบนสะพาน ${nP} คน  ≈ ${Math.round(nP * 58.786)} กก.`, 540, 690, 52, nP >= 8 ? "#ff6b5f" : "#fff");
@@ -306,12 +308,13 @@ function sceneMore(t, a) {
     const y = 1240 - row * 50 - lerp(300, 0, ease((tc - t0) / 0.25));
     drawPack(130 + col * 92 + (row % 2) * 30, y, 80, (hash(i) - 0.5) * 0.4);
   }
-  txt("อย่างน้อย", 540, 450, 70, "#fff");
-  txt("17,855 ห่อ", 540, 580, 140, "#ffcf3a", { lw: 22 });
+  txt("ตัวเลขในคลิป = สมมติเส้นแข็งเท่าพาสต้า", 540, 400, 40, "#cfe0ff", { w: 700, lw: 6 });
+  txt("สะพานจำลอง ≈ 18 ห่อ", 540, 490, 70, "#ffcf3a", { lw: 12 });
+  txt("ใหญ่ 10 เท่า ≈ 2 หมื่นห่อ", 540, 580, 70, "#ffcf3a", { lw: 12 });
   const s = 1 + 0.08 * Math.sin(tc * 9);
-  C.save(); C.translate(540, 760); C.scale(s, s); txt("+ อีกเท่าไหร่?", 0, 0, 84, "#ff6b5f", { lw: 14 }); C.restore();
+  C.save(); C.translate(540, 700); C.scale(s, s); txt("ของจริงน่าจะมากกว่านี้?", 0, 0, 70, "#ff6b5f", { lw: 12 }); C.restore();
   // ลูกศรขึ้น
-  C.fillStyle = "#ff6b5f"; const ay = 900 - 20 * Math.abs(Math.sin(tc * 4));
+  C.fillStyle = "#ff6b5f"; const ay = 840 - 20 * Math.abs(Math.sin(tc * 4));
   C.beginPath(); C.moveTo(540, ay - 60); C.lineTo(600, ay); C.lineTo(565, ay); C.lineTo(565, ay + 60); C.lineTo(515, ay + 60); C.lineTo(515, ay); C.lineTo(480, ay); C.closePath(); C.fill();
 }
 function sceneEnd(t, a) {
@@ -344,9 +347,9 @@ function render(t) {
   else if (mode === "end") sceneEnd(t, a);
 }
 
-document.fonts.load('900 60px Kanit').then(()=>{bg(0);const sc=SIM.scenes.buses;const f=sc.frames[95];
+document.fonts.load('900 60px Kanit').then(()=>{bg(0);const sc=SIM.scenes.buses;const f=sc.frames[40];
 C.save();C.translate(0,180);canal(0,true);const P=f.p.map(q=>[q[0],DY+q[1]]);SIM.mem.forEach((m,i)=>member(P[m[0]],P[m[1]],Math.min(f.r[i]*1.25,1.1),24,'noodle',1,i));
-for(const r of f.rid){if(r[3]==='bus'&&r[0]>SIM.X0-40)drawBus(r[0],DY+r[1],r[2]);}waterTop(0);
+const f1=sc.frames[40];for(const r of f1.rid){if(r[3]==='bus'&&r[0]>SIM.X0-40)drawBus(r[0],DY+r[1],r[2]);}txt('?',760,DY-60,150,'#ffcf3a',{lw:22});waterTop(0);
 for(let i=0;i<7;i++)drawPack(170+i*125,DY-290-30*hash(i),88,(hash(i+4)-0.5)*0.6);C.restore();
-C.save();C.strokeStyle='#ffcf3a';C.lineWidth=10;C.lineCap='round';C.beginPath();C.moveTo(640,1400);C.quadraticCurveTo(560,1330,520,1215);C.stroke();C.restore();
+C.save();C.strokeStyle='#ffcf3a';C.lineWidth=10;C.lineCap='round';C.beginPath();C.moveTo(640,1400);C.quadraticCurveTo(520,1320,470,1175);C.stroke();C.restore();
 document.title='ready';});</script></body></html>
