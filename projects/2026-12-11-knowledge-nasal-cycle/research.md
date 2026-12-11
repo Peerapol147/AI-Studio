@@ -109,3 +109,7 @@
 | Nasal cavity - anterior view.jpg (มุมหน้า / concha) | Anatomist90 | CC BY-SA 3.0 (ต้องใส่เครดิต + แชร์แบบเดียวกัน) https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Nasal_cavity_-_anterior_view.jpg |
 - ภาพ MRI nasal cycle: หมวด Commons "Nasal cavity" ไม่มีไฟล์ชื่อ nasal cycle (ค้นแล้วไม่พบ) ยังไม่ได้ค้นเพิ่มใน Radiopaedia/Open-i
 - ใส่เครดิตภาพทั้งสามในซับ/วิดีโอ/upload.md; ห้ามใช้ภาพที่มีโลโก้
+
+## เพิ่มโดยผู้กำกับ (ตรวจข้อ "หวัด")
+- ผลค้นหาอ้าง Eccles และคณะ 1996 Acta Oto-Laryngologica "Changes in the Amplitude of the Nasal Cycle Associated with Symptoms of Acute Upper Respiratory Tract Infection": "a significant increase in the amplitude of the changes in resistance when the subjects had symptoms of URTI with one nasal passage often becoming severely congested" ⚠️ เปิดต้นฉบับไม่ได้ (scilit/cardiff/ebi ถูกบล็อก, PMC ติด captcha)
+- ข้อสรุปใช้ในบท: พูดได้แค่ในรูป "ประสบการณ์/คำถาม" เช่น "ตอนเป็นหวัด เคยเป็นไหม จมูกตันอยู่ข้างเดียว" + "นักวิจัยเชื่อว่าตอนป่วย การผลัดนี้แรงขึ้น เลยรู้สึกชัด" (ระบุ "เชื่อว่า/งานวิจัยหนึ่งพบ") ห้ามพูดเป็นข้อเท็จจริงเด็ดขาด
