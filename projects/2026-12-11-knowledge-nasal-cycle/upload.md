@@ -11,10 +11,10 @@
 คลิปนี้เป็นความรู้ทั่วไป ไม่ใช่การตรวจหรือวินิจฉัยโรค
 
 แหล่งข้อมูล:
-- Pendolino AL และคณะ 2019 "The nasal cycle: a comprehensive review" (Rhinology Online / PMC7207008)
-- Kahana-Zweig R และคณะ 2016 "Measuring and characterizing the human nasal cycle" PLoS One
-- Beule AG 2010 "Funktionen und Funktionsstörungen der respiratorischen Schleimhaut der Nase" (review, nasal cycle 70-90%)
-- Eccles R และคณะ 1996 Acta Oto-Laryngologica (การสลับตอนเป็นหวัด, งานวิจัยขนาดเล็ก)
+- Kahana-Zweig R และคณะ (2016) Measuring and Characterizing the Human Nasal Cycle. PLoS One 11(10):e0162918
+- Beule AG (2011) Physiology and pathophysiology of respiratory mucosa of the nose and the paranasal sinuses. GMS Curr Top Otorhinolaryngol Head Neck Surg 9:Doc07
+- Pendolino AL, Scarpa B, Ottaviano G (2019) Relationship Between Nasal Cycle, Nasal Symptoms and Nasal Cytology. Am J Rhinol Allergy 33(6):644-649
+- Eccles R และคณะ (1996) Changes in the amplitude of the nasal cycle associated with symptoms of acute upper respiratory tract infection. Acta Oto-Laryngologica (งานวิจัยขนาดเล็ก)
 
 เครดิตภาพ/เสียง:
 - ภาพคนปิดจมูก: ramjain / Pixabay · ภาพริมทะเลสาบ: anuppanthi / Pixabay · วิดีโอ: Pixabay (Pixabay Content License)
