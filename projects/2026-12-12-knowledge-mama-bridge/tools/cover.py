@@ -15,7 +15,7 @@ A = f"""<!doctype html><html><head><meta charset=utf-8><style>{css}</style></hea
 <canvas id=cv width=1080 height=1920></canvas>
 <div class=t style="top:150px;font-size:104px;line-height:1.15">ถ้าเอา<span style="color:#ffcf3a;padding:0">มาม่า</span><br>มาทำสะพาน</div>
 <div class=t style="top:430px;font-size:92px"><span style="background:#d92b1c;border:6px solid #fff">รถเมล์ขึ้นได้กี่คัน?</span></div>
-<div class=arrow style="left:600px;top:1380px">← เส้นมาม่าล้วน</div>
+<div class=arrow style="left:600px;top:1380px">เส้นมาม่าล้วน</div>
 <script>{'const SIM=' + SIM + ';const TLD={can:[],dur:1};'}{JS}
 document.fonts.load('900 60px Kanit').then(()=>{{bg(0);const sc=SIM.scenes.buses;const f=sc.frames[40];
 C.save();C.translate(0,180);canal(0,true);const P=f.p.map(q=>[q[0],DY+q[1]]);SIM.mem.forEach((m,i)=>member(P[m[0]],P[m[1]],Math.min(f.r[i]*1.25,1.1),24,'noodle',1,i));
