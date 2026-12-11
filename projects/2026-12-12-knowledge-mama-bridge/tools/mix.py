@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""มิกซ์: vo.mp3 + bgm.wav (ต่ำกว่าพูด --gap LU วัดจริง) + sfx.wav (หัก/น้ำกระจาย/whoosh เฉพาะเหตุการณ์บนจอ)
+-> master -14 LUFS, TP <= -1.5  ใช้: python3 tools/mix.py [--gap 19.5] -> assets/audio/mix.wav + MIX.md"""
+import json, subprocess, re, argparse, os
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(P)
+ap = argparse.ArgumentParser(); ap.add_argument("--gap", type=float, default=19.5); ap.add_argument("--sfx", type=float, default=-9); a = ap.parse_args()
+DUR = json.load(open("assets/audio/timeline.json"))["dur"]
+def lufs(path):
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", out)[-1])
+vo_I, _ = lufs("assets/audio/vo.mp3"); bgm_I, _ = lufs("assets/audio/bgm.wav")
+g = (vo_I - a.gap) - bgm_I
+fc = (f"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad=whole_dur={DUR}[vo];"
+      f"[1:a]aresample=48000,volume={g:.2f}dB,atrim=0:{DUR}[bg];"
+      f"[2:a]aresample=48000,volume={a.sfx}dB,atrim=0:{DUR}[fx];"
+      f"[vo][bg][fx]amix=inputs=3:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.4:attack=2:release=60:level=false[m]")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/audio/vo.mp3", "-i", "assets/audio/bgm.wav", "-i", "assets/audio/sfx.wav",
+                "-filter_complex", fc, "-map", "[m]", "-c:a", "pcm_s16le", "assets/audio/premix.wav"], check=True)
+out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", "assets/audio/premix.wav", "-af", "loudnorm=I=-14:TP=-2.2:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+s = json.loads(out[out.rfind("{"):])
+filt = (f"loudnorm=I=-14:TP=-2.2:LRA=11:measured_I={s['input_i']}:measured_TP={s['input_tp']}:measured_LRA={s['input_lra']}"
+        f":measured_thresh={s['input_thresh']}:offset={s['target_offset']}:linear=true,aresample=48000")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/audio/premix.wav", "-af", filt, "-c:a", "pcm_s16le", "assets/audio/mix.wav"], check=True)
+I, TP = lufs("assets/audio/mix.wav")
+ev = json.load(open("assets/audio/sfx_events.json"))
+open("assets/audio/MIX.md", "w").write(
+    f"# Mix\n- VO {vo_I:.1f} LUFS, BGM (สังเคราะห์เอง tools/make_bgm.py 124 BPM D minor, เงียบ 0.6 วิตอนสะพานพัง) ตั้งไว้ {vo_I - a.gap:.1f} LUFS = ต่ำกว่าพูด {a.gap} LU (gain {g:+.1f} dB)\n"
+    f"- SFX สังเคราะห์เอง (tools/make_sfx.py) {a.sfx} dB: " + ", ".join(f"{k} {t:.2f}s" for k, t, _ in ev) + "\n"
+    f"- master: {I:.1f} LUFS integrated, true peak {TP:.1f} dBFS (เป้า -14 / <= -1.5)\n")
+print(open("assets/audio/MIX.md").read())

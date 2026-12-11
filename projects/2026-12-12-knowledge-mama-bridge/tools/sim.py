@@ -84,7 +84,7 @@ def peak_r(events, dur, scale=1.0):
         t = fi / FPS; loads = []
         for e in events:
             if t < e["t_in"]: continue
-            p = min(1.0, (t - e["t_in"]) / e.get("walk", 0.6)); p = 1 - (1 - p) ** 3
+            p = min(1.0, (t - e["t_in"]) / e.get("walk", 0.6)); p = p if e.get("lin") else 1 - (1 - p) ** 3
             x = e["x_from"] + (e["x_to"] - e["x_from"]) * p
             if X0 <= x <= X1: loads.append((x, e["w"]))
         if loads:
@@ -183,7 +183,7 @@ def scenario(name, events, dur, cap_scale, vis_k, kind, seed):
         t = fi / FPS; loads = []; rid = []
         for e in events:
             if t < e["t_in"]: continue
-            p = min(1.0, (t - e["t_in"]) / e.get("walk", 0.6)); p = 1 - (1 - p) ** 3
+            p = min(1.0, (t - e["t_in"]) / e.get("walk", 0.6)); p = p if e.get("lin") else 1 - (1 - p) ** 3
             x = e["x_from"] + (e["x_to"] - e["x_from"]) * p
             rid.append((x, e))
             if X0 <= x <= X1: loads.append((x, e["w"]))
@@ -215,23 +215,34 @@ def scenario(name, events, dur, cap_scale, vis_k, kind, seed):
     return dict(name=name, frames=frames, fail_frame=fail_at, kind=kind)
 
 
+BUS3_FROM = 1100.0
+BUS3_T = 1.63
+
+
 def main():
     out = dict(fps=FPS, nodes=NODES.round(1).tolist(), mem=MEM, L0=L0.round(1).tolist(), X0=X0, X1=X1, H=H,
                water=WATER, bed=BED, scenes={})
     # tension/compression signs under uniform load (ฉากอธิบาย ดึง/ดัน)
     _, Fu = solve([(X0 + PW * (i + 0.5), 1.0) for i in range(NP)])
+    uc, _ = solve([(X0 + SPAN / 2, 1.0)])
+    out["u_center"] = (uc / np.abs(uc[:, 1]).max()).round(4).tolist()      # รูปแอ่นตอนแขวนน้ำหนักกลางสะพาน (ปรับให้สูงสุด = 1)
     out["sign"] = [1 if f > 1e-9 else (-1 if f < -1e-9 else 0) for f in Fu]
 
-    # --- people: 7 คน ไหว คนที่ 8 (ยืนกลางสะพาน) พัง ---
+    def sag_k(loads, sc, px):
+        u, F = solve(loads); r = ratios(F, sc).max()
+        return px / np.abs(u[:, 1]).max() / r            # ratio 1 -> แอ่น px พิกเซล
+
+    # --- people: 7 คน ไหว คนที่ 8 (ยืนกลางสะพาน) พัง --- (ฉากเริ่ม 15.60 ในคลิป)
     xs = [X0 + SPAN * (k + 0.5) / 7 for k in range(7)]
     order = [3, 2, 4, 1, 5, 0, 6]
-    ppl = [dict(t_in=0.35 + 0.42 * j, x_from=xs[order[j]] + (35 if order[j] == 3 else 0), x_to=xs[order[j]] + (35 if order[j] == 3 else 0), w=1.0, kind="person", walk=0.55) for j in range(7)]
-    ppl.append(dict(t_in=0.35 + 0.42 * 7, x_from=X0 + SPAN / 2 - 35, x_to=X0 + SPAN / 2 - 35, w=1.0, kind="person", walk=0.55))
-    scale = peak_r(ppl, 6.0) / (8 * 58.786 / 443.58)   # คนที่ 8: 470.3/443.58 = 1.06
-    print("people: peak 7 ->", round(peak_r(ppl[:7], 6.0, scale), 3), " 8 ->", round(peak_r(ppl, 6.0, scale), 3))
-    out["scenes"]["people"] = scenario("people", ppl, 6.0, scale, vis_k=0.0, kind="person", seed=3)
+    xp = [xs[order[j]] + (35 if order[j] == 3 else 0) for j in range(7)] + [X0 + SPAN / 2 - 35]
+    ppl = [dict(t_in=0.15 + 0.15 * j, x_from=xp[j], x_to=xp[j], w=1.0, kind="person", walk=0.3) for j in range(7)]
+    ppl.append(dict(t_in=1.45, x_from=xp[7], x_to=xp[7], w=1.0, kind="person", walk=0.3))
+    scale = peak_r(ppl, 4.0) / (8 * 58.786 / 443.58)   # คนที่ 8: 470.3/443.58 = 1.06
+    print("people: peak 7 ->", round(peak_r(ppl[:7], 4.0, scale), 3), " 8 ->", round(peak_r(ppl, 4.0, scale), 3))
+    out["scenes"]["people"] = scenario("people", ppl, 4.0, scale, vis_k=sag_k([(x, 1.0) for x in xp], scale, 30), kind="person", seed=3)
 
-    # --- cars: 43 คัน ไหว (ratio ~0.95) ---
+    # --- cars: 43 คัน ไหว (ratio ~0.95) --- (ฉากเริ่ม 28.60)
     cars = []; slots = []
     for row in range(6):
         for c in range(8):
@@ -239,15 +250,13 @@ def main():
     cl = [(x, 1.0) for x, _ in slots]
     scale_c = calib_scale(cl, 0.95)
     for j, (x, row) in enumerate(slots):
-        cars.append(dict(t_in=0.2 + 0.055 * j, x_from=x, x_to=x, w=1.0, kind=f"car{row}", walk=0.01))
-    out["scenes"]["cars"] = scenario("cars", cars, 4.2, scale_c, vis_k=0, kind="car", seed=5)
+        cars.append(dict(t_in=0.25 + 0.03 * j, x_from=x, x_to=x, w=1.0, kind=f"car{row}", walk=0.12))
+    out["scenes"]["cars"] = scenario("cars", cars, 2.5, scale_c, vis_k=sag_k(cl, scale_c, 30), kind="car", seed=5)
 
     # --- buses: 2 คันไหว คันที่ 3 พัง (18 ตัน/คัน, พิกัด 43.4 ตัน) ---
     bl = 260.0; bx = [X0 + 20 + bl / 2 + k * (bl + 20) for k in range(3)]
     order_b = [1, 0, 2]
-    two = [(bx[order_b[0]] + dx, 0.5) for dx in (-90, 90)] + [(bx[order_b[1]] + dx, 0.5) for dx in (-90, 90)]
-    buses = [dict(t_in=0.3 + 1.0 * j, x_from=-200, x_to=bx[order_b[j]], w=1.0, kind="bus", walk=0.8) for j in range(3)]
-    # bus load = 2 axles
+    buses = [dict(t_in=[0.0, 0.9, BUS3_T][j], x_from=bx[order_b[j]] - [900, 900, BUS3_FROM][j], x_to=bx[order_b[j]], w=1.0, kind="bus", walk=[0.9, 0.9, 6.0][j], lin=(j == 2)) for j in range(3)]
     def bus_events():
         ev = []
         for b in buses:
@@ -256,13 +265,11 @@ def main():
                 e["kind"] = "bus" if dx < 0 else "busaxle"; ev.append(e)
         return ev
     ev = bus_events()
-    scale_b = peak_r(ev[:4], 5.6) / (36000 / 43376)        # 2 คัน = 36/43.4 ของพิกัด
-    print("buses: 2 ->", round(peak_r(ev[:4], 5.6, scale_b), 3), " 3 ->", round(peak_r(ev, 5.6, scale_b), 3))
-    out["scenes"]["buses"] = scenario("buses", ev, 5.6, scale_b, vis_k=0, kind="bus", seed=9)
+    scale_b = peak_r(ev[:4], 6.8) / (36000 / 43376)        # 2 คัน = 36/43.4 ของพิกัด
+    print("buses: 2 ->", round(peak_r(ev[:4], 6.8, scale_b), 3), " 3 ->", round(peak_r(ev, 6.8, scale_b), 3))
+    two = [(bx[order_b[k]] + dx, 0.5) for k in range(2) for dx in (-90, 90)]
+    out["scenes"]["buses"] = scenario("buses", ev, 6.8, scale_b, vis_k=sag_k(two, scale_b, 30), kind="bus", seed=9)
 
-    # vis deflection: set per scene so that ratio 1 -> ~38 px mid-span sag; recompute with vis_k
-    for key, sc_ in (("people", scale), ("cars", scale_c), ("buses", scale_b)):
-        pass
     os.makedirs(f"{P}/video/assets", exist_ok=True)
     json.dump(out, open(f"{P}/video/assets/sim.json", "w"), separators=(",", ":"))
     for k, v in out["scenes"].items():
