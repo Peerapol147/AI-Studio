@@ -56,7 +56,7 @@ def at(phrase, from_start=False):
 
 # ---------- shots: (id, cue, kind, params) ----------
 SHOTS = [
-    ("hook",   "เพื่อนๆ",              "photo", dict(src="nostril.jpg", pos="52% 16%", zoom=True)),
+    ("hook",   "เพื่อนๆ",              "photo", dict(src="nostril.jpg", pos="50% 30%", zoom=True, org="51% 44%", base=1.7, hooklr=True)),
     ("air",    "จมูกคนส่วนใหญ่",        "video", dict(src="face_up.mp4", ms=0.3, pos="50% 50%", lr=True)),
     ("q1",     "แล้วทำไมข้าง",          "scope", dict(mode="intro", q="ทำไมข้างนึง<br>ถึงโล่งกว่า?", qn=1)),
     ("anat",   "ในจมูกเรามี",           "anat",  dict()),
@@ -65,11 +65,11 @@ SHOTS = [
     ("cycle",  "จริงครับ",              "scope", dict(mode="cycle")),
     ("q3",     "แต่ทำไมต้องสลับ",        "nose",  dict(mode="still", q="ทำไม<br>ต้องสลับ?", qn=3)),
     ("rest",   "ยังไม่มีใคร",            "nose",  dict(mode="alt")),
-    ("q4",     "แล้วทำไมปกติ",          "photo", dict(src="lake.jpg", pos="64% 30%", q="ทำไมปกติ<br>ไม่ค่อยรู้ตัว?", qn=4)),
+    ("q4",     "แล้วทำไมปกติ",          "photo", dict(src="lake.jpg", pos="64% 30%", org="68% 40%", base=1.25, q="ทำไมปกติ<br>ไม่ค่อยรู้ตัว?", qn=4)),
     ("sum",    "ก็เพราะข้าง",            "scope", dict(mode="sum")),
     ("cold",   "ก็คือตอนเป็นหวัด",       "video", dict(src="cold.mp4", ms=1.2, pos="55% 50%")),
     ("study",  "มีงานวิจัย",             "scope", dict(mode="cold")),
-    ("cta",    "แล้วตอนนี้",             "photo", dict(src="nostril.jpg", pos="50% 30%", vote=True)),
+    ("cta",    "แล้วตอนนี้",             "photo", dict(src="nostril.jpg", pos="50% 30%", org="51% 44%", base=1.5, vote=True)),
 ]
 LEAD = 0.08
 shots = []
@@ -109,7 +109,10 @@ for s in shots:
     if s.get("q"):
         q_end = None
         QWIN.append((s["start"], s["start"] + min(s["dur"], 3.0)))
-caps = [c for c in caps if not any(a <= c["t"] < b - 0.05 for a, b in QWIN)]
+caps = [c for c in caps if not any(a - 0.05 <= c["t"] < b - 0.05 for a, b in QWIN)]
+for c in caps:  # ซับก่อนการ์ดคำถาม ต้องหายก่อนการ์ดขึ้น
+    for a, b in QWIN:
+        if c["t"] < a: c["end"] = round(min(c["end"], a), 3)
 
 T_HOOK_END = next(s for s in shots if s["id"] == "air")["start"]
 T_SWELL = at("มันก็พองขึ้น", from_start=True)
@@ -132,21 +135,22 @@ for i, s in enumerate(shots):
     if s["kind"] == "photo":
         els.append(f'<div id="{sid}" class="clip shot" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    f'<img id="{sid}-img" class="full" src="assets/{s["src"]}" style="object-position:{s["pos"]}" alt=""></div>')
+        org = s.get("org", "50% 50%"); base = s.get("base", 1.08)
         if s.get("zoom"):
-            tw(f'tl.fromTo("#{sid}-img",{{scale:1.0}},{{scale:1.28,duration:{d},ease:"power1.in"}},{st});')
+            tw(f'tl.fromTo("#{sid}-img",{{scale:{base},transformOrigin:"{org}"}},{{scale:{base * 1.3:.2f},duration:{d},ease:"power1.in"}},{st});')
         else:
-            tw(f'tl.fromTo("#{sid}-img",{{x:-30,scale:1.08}},{{x:30,scale:1.08,duration:{d},ease:"none"}},{st});')
+            tw(f'tl.fromTo("#{sid}-img",{{x:-30,scale:{base},transformOrigin:"{org}"}},{{x:30,scale:{base},duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "video":
         els.append(f'<video id="{sid}-v" class="clip full" src="assets/{s["src"]}" data-start="{st}" data-duration="{d}" data-media-start="{s["ms"]}" data-track-index="2" muted playsinline style="object-position:{s["pos"]};z-index:{z}"></video>')
         tw(f'tl.fromTo("#{sid}-v",{{x:-24,scale:1.06}},{{x:24,scale:1.06,duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "scope":
         els.append(f'<div id="{sid}" class="clip shot scope" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    f'<div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div>'
-                   f'<canvas id="{sid}-cv" width="1000" height="1000" class="sc-cv"></canvas>'
-                   f'<div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span>'
-                   + ('<span class="lg s">● รวม 2 ข้าง</span>' if s["mode"] == "sum" else '') + '</div>'
+                   f'<canvas id="{sid}-cv" width="1000" height="1000" class="sc-cv"></canvas>' +
+                   (f'<div class="sc-leg"><span class="lg l">● ซ้าย</span><span class="lg r">● ขวา</span>'
+                   + ('<span class="lg s">● รวม 2 ข้าง</span>' if s["mode"] == "sum" else '') + '</div>' if s["mode"] not in ("intro", "blank") else '') +
                    f'<div class="sc-x" id="{sid}-x"></div>'
-                   + (f'<div class="sc-note" id="{sid}-note">{"ทุกๆ ประมาณ 1.5-4 ชม. (แต่ละคนไม่เท่ากัน)" if s["mode"] == "cycle" else "รวมแล้ว ≈ เท่าเดิม" if s["mode"] == "sum" else "งานวิจัยเล็กๆ (ปี 1996)" if s["mode"] == "cold" else ""}</div>' if s["mode"] in ("cycle", "sum", "cold") else '')
+                   + (f'<div class="sc-note" id="{sid}-note">{"1 รอบ ≈ 1.5-4 ชม. (แต่ละคนต่างกัน)" if s["mode"] == "cycle" else "รวมแล้ว ≈ เท่าเดิม" if s["mode"] == "sum" else "งานวิจัยเล็กๆ (ปี 1996)" if s["mode"] == "cold" else ""}</div>' if s["mode"] in ("cycle", "sum", "cold") else '')
                    + '</div>')
         tw(f'scope("{sid}","{s["mode"]}",{st},{d});')
         if s["mode"] in ("cycle", "sum", "cold"):
@@ -178,6 +182,12 @@ for i, s in enumerate(shots):
                    '</svg>'
                    f'<div class="ntag" id="{sid}-tag"></div></div>')
         tw(f'nose("{sid}","{s["mode"]}",{st},{d});')
+    if s.get("hooklr"):
+        t_q = at("มีข้างนึงโล่ง", from_start=True)
+        els.append(f'<div id="{sid}-lr" class="clip lr hk" data-start="{st}" data-duration="{d}" data-track-index="4" style="z-index:90">'
+                   f'<div class="chip l">ซ้าย <b>?</b></div><div class="chip r">ขวา <b>?</b></div></div>')
+        tw(f'tl.fromTo("#{sid}-lr .chip",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.3,stagger:0.18,ease:"back.out(2.4)"}},{t_q});')
+        tw(f'tl.set("#{sid}-lr .chip",{{opacity:0}},0);')
     if s.get("lr"):
         els.append(f'<div id="{sid}-lr" class="clip lr" data-start="{st}" data-duration="{d}" data-track-index="4" style="z-index:90">'
                    f'<div class="chip l" id="{sid}-cl">ซ้าย <b>โล่ง</b></div><div class="chip r" id="{sid}-cr">ขวา <b>แน่น</b></div></div>')

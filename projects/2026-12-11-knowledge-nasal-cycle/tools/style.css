@@ -41,7 +41,7 @@ img.full { display: block; }
 .sc-leg { position: absolute; top: 1250px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 40px; }
 .sc-leg .lg { margin: 0 18px; } .lg.l { color: #5dffb0; } .lg.r { color: #ff8a65; } .lg.s { color: #e8f4ff; }
 .sc-x { position: absolute; top: 1172px; right: 70px; font-weight: 700; font-size: 38px; color: rgba(232,244,255,0.85); }
-.sc-note { position: absolute; left: 60px; right: 60px; top: 1690px; text-align: center; font-weight: 900; font-size: 52px; color: #06121a;
+.sc-note { position: absolute; left: 60px; right: 60px; top: 1690px; text-align: center; font-weight: 900; font-size: 46px; color: #06121a;
   background: #5dffb0; border-radius: 20px; padding: 6px 20px 14px; }
 
 /* anatomy card */
@@ -77,3 +77,5 @@ img.full { display: block; }
 
 .credit { position: absolute; left: 40px; bottom: 40px; font-weight: 700; font-size: 26px; color: rgba(255,255,255,0.7); text-shadow: 0 2px 6px #000; }
 .vote .vs { display: none; }
+
+.lr.hk { top: 1180px; }
