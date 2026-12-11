@@ -56,20 +56,25 @@ def at(phrase, from_start=False):
 
 # ---------- shots: (id, cue, kind, params) ----------
 SHOTS = [
-    ("hook",   "เพื่อนๆ",              "photo", dict(src="nostril.jpg", pos="50% 30%", zoom=True, org="51% 44%", base=1.7, hooklr=True)),
-    ("air",    "จมูกคนส่วนใหญ่",        "video", dict(src="face_up.mp4", ms=0.3, pos="50% 50%", lr=True)),
+    ("hook",   "เพื่อนๆ",              "photo", dict(src="nostril.jpg", pos="50% 30%", zoom=True, org="51% 44%", base=1.7, cred="ภาพ: ramjain / Pixabay")),
+    ("nost",   "มีข้างนึงโล่ง",          "video", dict(src="face_up.mp4", ms=1.8, pos="50% 50%", hooklr=True, vscale=1.45, vorg="50% 0%", cred="วิดีโอ: Pixabay")),
+    ("air",    "จมูกคนส่วนใหญ่",        "video", dict(src="face_up.mp4", ms=4.2, pos="50% 50%", lr=True, cred="วิดีโอ: Pixabay")),
     ("q1",     "แล้วทำไมข้าง",          "scope", dict(mode="intro", q="ทำไมข้างนึง<br>ถึงโล่งกว่า?", qn=1)),
     ("anat",   "ในจมูกเรามี",           "anat",  dict()),
     ("swell",  "พอเลือดไหล",            "nose",  dict(mode="swell")),
-    ("q2",     "แล้วมันสลับกัน",          "scope", dict(mode="blank", q="มันสลับกัน<br>จริงเหรอ?", qn=2)),
+    ("q2",     "แล้วมันสลับกัน",          "video", dict(src="face_up.mp4", ms=5.4, pos="50% 50%", q="มันสลับกัน<br>จริงเหรอ?", qn=2, cred="วิดีโอ: Pixabay")),
     ("cycle",  "จริงครับ",              "scope", dict(mode="cycle")),
-    ("q3",     "แต่ทำไมต้องสลับ",        "nose",  dict(mode="still", q="ทำไม<br>ต้องสลับ?", qn=3)),
+    ("back",   "ข้างที่แน่นก็",           "video", dict(src="face_up.mp4", ms=1.4, pos="50% 50%", lr=True, lrswap=True, cred="วิดีโอ: Pixabay")),
+    ("q3",     "แต่ทำไมต้องสลับ",        "anat",  dict(nolab=True, q="ทำไม<br>ต้องสลับ?", qn=3)),
     ("rest",   "ยังไม่มีใคร",            "nose",  dict(mode="alt")),
-    ("q4",     "แล้วทำไมปกติ",          "photo", dict(src="lake.jpg", pos="64% 30%", org="68% 40%", base=1.25, q="ทำไมปกติ<br>ไม่ค่อยรู้ตัว?", qn=4)),
+    ("one",    "ไม่ต้องรับลม",           "photo", dict(src="lake.jpg", pos="64% 30%", org="68% 40%", base=1.25, cred="ภาพ: anuppanthi / Pixabay")),
+    ("q4",     "แล้วทำไมปกติ",          "video", dict(src="phone.mp4", ms=0.5, pos="50% 50%", q="ทำไมปกติ<br>ไม่ค่อยรู้ตัว?", qn=4, cred="วิดีโอ: Pixabay")),
     ("sum",    "ก็เพราะข้าง",            "scope", dict(mode="sum")),
-    ("cold",   "ก็คือตอนเป็นหวัด",       "video", dict(src="cold.mp4", ms=1.2, pos="55% 50%")),
+    ("norm",   "ยกเว้นตอนเดียว",          "video", dict(src="face_up.mp4", ms=6.0, pos="50% 50%", cred="วิดีโอ: Pixabay")),
+    ("cold",   "ก็คือตอนเป็นหวัด",       "video", dict(src="cold.mp4", ms=1.2, pos="55% 50%", cred="วิดีโอ: Pixabay")),
     ("study",  "มีงานวิจัย",             "scope", dict(mode="cold")),
-    ("cta",    "แล้วตอนนี้",             "photo", dict(src="nostril.jpg", pos="50% 30%", org="51% 44%", base=1.5, vote=True)),
+    ("cold2",  "จะตันกว่าปกติ",            "video", dict(src="cold.mp4", ms=3.6, pos="55% 50%", cred="วิดีโอ: Pixabay")),
+    ("cta",    "แล้วตอนนี้",             "photo", dict(src="nostril.jpg", pos="50% 30%", org="51% 44%", base=1.5, vote=True, cred="ภาพ: ramjain / Pixabay")),
 ]
 LEAD = 0.08
 shots = []
@@ -142,7 +147,8 @@ for i, s in enumerate(shots):
             tw(f'tl.fromTo("#{sid}-img",{{x:-30,scale:{base},transformOrigin:"{org}"}},{{x:30,scale:{base},duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "video":
         els.append(f'<video id="{sid}-v" class="clip full" src="assets/{s["src"]}" data-start="{st}" data-duration="{d}" data-media-start="{s["ms"]}" data-track-index="2" muted playsinline style="object-position:{s["pos"]};z-index:{z}"></video>')
-        tw(f'tl.fromTo("#{sid}-v",{{x:-24,scale:1.06}},{{x:24,scale:1.06,duration:{d},ease:"none"}},{st});')
+        vs = s.get("vscale", 1.06); vo = s.get("vorg", "50% 50%")
+        tw(f'tl.fromTo("#{sid}-v",{{x:-24,scale:{vs},transformOrigin:"{vo}"}},{{x:24,scale:{vs},duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "scope":
         els.append(f'<div id="{sid}" class="clip shot scope" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    f'<div class="sc-head"><span class="dot"></span>ลมเข้าจมูก · ภาพอธิบาย</div>'
@@ -167,7 +173,8 @@ for i, s in enumerate(shots):
         tw(f'tl.fromTo("#{sid}-card",{{x:-10}},{{x:10,duration:{d},ease:"none"}},{st});')
         tw(f'tl.fromTo("#{sid} .an-hi ellipse",{{opacity:0}},{{opacity:1,duration:0.3,stagger:0.25}},{st + 0.5});')
         tw(f'tl.to("#{sid} .an-hi ellipse",{{opacity:0.45,duration:0.45,yoyo:true,repeat:{max(1, int(d / 0.9))},ease:"sine.inOut"}},{st + 1.1});')
-        tw(f'tl.fromTo("#{sid}-lab",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{at("เหมือนฟองน้ำ", from_start=True)});')
+        if s.get("nolab"): tw(f'tl.set("#{sid}-lab",{{opacity:0}},{st});')
+        else: tw(f'tl.fromTo("#{sid}-lab",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{at("เหมือนฟองน้ำ", from_start=True)});')
     elif s["kind"] == "nose":
         els.append(f'<div id="{sid}" class="clip shot nose" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    f'<div class="sc-head"><span class="dot"></span>หน้าตัดจมูก มองจากด้านหน้า · ภาพอธิบาย</div>'
@@ -190,10 +197,11 @@ for i, s in enumerate(shots):
         tw(f'tl.set("#{sid}-lr .chip",{{opacity:0}},0);')
     if s.get("lr"):
         els.append(f'<div id="{sid}-lr" class="clip lr" data-start="{st}" data-duration="{d}" data-track-index="4" style="z-index:90">'
-                   f'<div class="chip l" id="{sid}-cl">ซ้าย <b>โล่ง</b></div><div class="chip r" id="{sid}-cr">ขวา <b>แน่น</b></div></div>')
+                   f'<div class="chip l" id="{sid}-cl">ซ้าย <b>{"แน่น" if s.get("lrswap") else "โล่ง"}</b></div><div class="chip r" id="{sid}-cr">ขวา <b>{"โล่ง" if s.get("lrswap") else "แน่น"}</b></div></div>')
         h = round(d / 2, 2)
         tw(f'tl.fromTo("#{sid}-lr .chip",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.25,stagger:0.12,ease:"power3.out"}},{st + 0.1});')
-        tw(f'tl.set("#{sid}-cl",{{innerHTML:"ซ้าย <b>แน่น</b>"}},{st + h}); tl.set("#{sid}-cr",{{innerHTML:"ขวา <b>โล่ง</b>"}},{st + h});')
+        A, B = ("โล่ง", "แน่น") if s.get("lrswap") else ("แน่น", "โล่ง")
+        tw(f'tl.set("#{sid}-cl",{{innerHTML:"ซ้าย <b>{A}</b>"}},{st + h}); tl.set("#{sid}-cr",{{innerHTML:"ขวา <b>{B}</b>"}},{st + h});')
         tw(f'tl.fromTo("#{sid}-lr .chip",{{scale:1.15}},{{scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{st + h});')
     if s.get("q"):
         qd = round(min(d, 3.0), 3)
@@ -213,11 +221,9 @@ for i, s in enumerate(shots):
         tw(f'tl.to("#{sid}-vrow .vbtn",{{scale:1.06,duration:0.4,yoyo:true,repeat:3,ease:"sine.inOut"}},{T_RIGHT + 0.5});')
 
 # credit strip on photo/video shots
-CRED = {"hook": "ภาพ: ramjain / Pixabay", "cta": "ภาพ: ramjain / Pixabay", "q4": "ภาพ: anuppanthi / Pixabay",
-        "air": "วิดีโอ: Pixabay", "cold": "วิดีโอ: Pixabay"}
-for s in shots:
-    if s["id"] in CRED and s["id"] != "hook":
-        els.append(f'<div class="clip credit" data-start="{s["start"]}" data-duration="{s["dur"]}" data-track-index="6" style="z-index:95">{CRED[s["id"]]}</div>')
+for s_ in shots:
+    if s_.get("cred"):
+        els.append(f'<div id="{s_["id"]}-cred" class="clip credit" data-start="{s_["start"]}" data-duration="{s_["dur"]}" data-track-index="6" style="z-index:95">{s_["cred"]}</div>')
 
 # frame-0 title (= ชื่อคลิป) + "ไม่ได้ป่วย" badge
 els.append(f'<div id="title0" class="clip title0" data-start="0" data-duration="{T_HOOK_END}" data-track-index="7" style="z-index:98">'
@@ -225,8 +231,9 @@ els.append(f'<div id="title0" class="clip title0" data-start="0" data-duration="
            '<div class="t0c" id="t0c">ส่วนใหญ่ไม่ได้ป่วยนะ</div></div>')
 tw(f'tl.fromTo("#t0c",{{opacity:0.0,scale:1.3}},{{opacity:1,scale:1,duration:0.25,ease:"back.out(2)",immediateRender:false}},{T_NOTSICK});')
 tw('tl.set("#t0c",{opacity:0},0);')
+T_NOST = next(s for s in shots if s["id"] == "nost")["start"]
+tw(f'tl.to("#title0",{{scale:0.72,y:-70,transformOrigin:"50% 0%",duration:0.25,ease:"power2.out"}},{T_NOST});')
 tw(f'tl.to("#title0",{{opacity:0,y:-40,duration:0.2,ease:"power2.in"}},{round(T_HOOK_END - 0.2, 3)});')
-els.append(f'<div class="clip credit" data-start="0" data-duration="{T_HOOK_END}" data-track-index="6" style="z-index:95">ภาพ: ramjain / Pixabay</div>')
 
 for i, c in enumerate(caps):
     els.append(f'<div id="cap{i}" class="clip cap" data-start="{c["t"]}" data-duration="{round(c["end"] - c["t"], 3)}" data-track-index="8" style="z-index:99"><span>{c["html"]}</span></div>')

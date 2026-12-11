@@ -13,9 +13,24 @@
    "zoom": true,
    "org": "51% 44%",
    "base": 1.7,
+   "cred": "ภาพ: ramjain / Pixabay",
+   "end": 2.44,
+   "dur": 2.44
+  },
+  {
+   "id": "nost",
+   "cue": "มีข้างนึงโล่ง",
+   "start": 2.44,
+   "kind": "video",
+   "src": "face_up.mp4",
+   "ms": 1.8,
+   "pos": "50% 50%",
    "hooklr": true,
+   "vscale": 1.45,
+   "vorg": "50% 0%",
+   "cred": "วิดีโอ: Pixabay",
    "end": 4.96,
-   "dur": 4.96
+   "dur": 2.52
   },
   {
    "id": "air",
@@ -23,9 +38,10 @@
    "start": 4.96,
    "kind": "video",
    "src": "face_up.mp4",
-   "ms": 0.3,
+   "ms": 4.2,
    "pos": "50% 50%",
    "lr": true,
+   "cred": "วิดีโอ: Pixabay",
    "end": 7.38,
    "dur": 2.42
   },
@@ -61,10 +77,13 @@
    "id": "q2",
    "cue": "แล้วมันสลับกัน",
    "start": 14.02,
-   "kind": "scope",
-   "mode": "blank",
+   "kind": "video",
+   "src": "face_up.mp4",
+   "ms": 5.4,
+   "pos": "50% 50%",
    "q": "มันสลับกัน<br>จริงเหรอ?",
    "qn": 2,
+   "cred": "วิดีโอ: Pixabay",
    "end": 15.22,
    "dur": 1.2
   },
@@ -74,15 +93,29 @@
    "start": 15.22,
    "kind": "scope",
    "mode": "cycle",
+   "end": 16.78,
+   "dur": 1.56
+  },
+  {
+   "id": "back",
+   "cue": "ข้างที่แน่นก็",
+   "start": 16.78,
+   "kind": "video",
+   "src": "face_up.mp4",
+   "ms": 1.4,
+   "pos": "50% 50%",
+   "lr": true,
+   "lrswap": true,
+   "cred": "วิดีโอ: Pixabay",
    "end": 18.58,
-   "dur": 3.36
+   "dur": 1.8
   },
   {
    "id": "q3",
    "cue": "แต่ทำไมต้องสลับ",
    "start": 18.58,
-   "kind": "nose",
-   "mode": "still",
+   "kind": "anat",
+   "nolab": true,
    "q": "ทำไม<br>ต้องสลับ?",
    "qn": 3,
    "end": 19.82,
@@ -94,20 +127,33 @@
    "start": 19.82,
    "kind": "nose",
    "mode": "alt",
-   "end": 25.12,
-   "dur": 5.3
+   "end": 23.54,
+   "dur": 3.72
   },
   {
-   "id": "q4",
-   "cue": "แล้วทำไมปกติ",
-   "start": 25.12,
+   "id": "one",
+   "cue": "ไม่ต้องรับลม",
+   "start": 23.54,
    "kind": "photo",
    "src": "lake.jpg",
    "pos": "64% 30%",
    "org": "68% 40%",
    "base": 1.25,
+   "cred": "ภาพ: anuppanthi / Pixabay",
+   "end": 25.12,
+   "dur": 1.58
+  },
+  {
+   "id": "q4",
+   "cue": "แล้วทำไมปกติ",
+   "start": 25.12,
+   "kind": "video",
+   "src": "phone.mp4",
+   "ms": 0.5,
+   "pos": "50% 50%",
    "q": "ทำไมปกติ<br>ไม่ค่อยรู้ตัว?",
    "qn": 4,
+   "cred": "วิดีโอ: Pixabay",
    "end": 26.92,
    "dur": 1.8
   },
@@ -117,8 +163,20 @@
    "start": 26.92,
    "kind": "scope",
    "mode": "sum",
+   "end": 30.52,
+   "dur": 3.6
+  },
+  {
+   "id": "norm",
+   "cue": "ยกเว้นตอนเดียว",
+   "start": 30.52,
+   "kind": "video",
+   "src": "face_up.mp4",
+   "ms": 6.0,
+   "pos": "50% 50%",
+   "cred": "วิดีโอ: Pixabay",
    "end": 31.46,
-   "dur": 4.54
+   "dur": 0.94
   },
   {
    "id": "cold",
@@ -128,6 +186,7 @@
    "src": "cold.mp4",
    "ms": 1.2,
    "pos": "55% 50%",
+   "cred": "วิดีโอ: Pixabay",
    "end": 34.36,
    "dur": 2.9
   },
@@ -137,8 +196,20 @@
    "start": 34.36,
    "kind": "scope",
    "mode": "cold",
+   "end": 37.54,
+   "dur": 3.18
+  },
+  {
+   "id": "cold2",
+   "cue": "จะตันกว่าปกติ",
+   "start": 37.54,
+   "kind": "video",
+   "src": "cold.mp4",
+   "ms": 3.6,
+   "pos": "55% 50%",
+   "cred": "วิดีโอ: Pixabay",
    "end": 40.04,
-   "dur": 5.68
+   "dur": 2.5
   },
   {
    "id": "cta",
@@ -150,6 +221,7 @@
    "org": "51% 44%",
    "base": 1.5,
    "vote": true,
+   "cred": "ภาพ: ramjain / Pixabay",
    "end": 45.77,
    "dur": 5.73
   }
