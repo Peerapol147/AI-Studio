@@ -1,0 +1,6 @@
+assets/audio/premix.wav
+video/assets/
+video/node_modules/
+video/.hyperframes/
+renders/render.log
+renders/draft.mp4
