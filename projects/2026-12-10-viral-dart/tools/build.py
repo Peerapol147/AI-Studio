@@ -58,7 +58,7 @@ SHOTS = [
     ("small",    "แต่ยานลำนี้",              "video", dict(src="dart_anim.mp4", ms=0.0, pos="72% 50%", tag="ยาน DART หนัก 570 กก.")),
     ("target",   "ส่วนหินที่นาซ่า",           "draco", dict(ms=30.0, rate=2.5, reticle=True, tag="หินเป้า กว้าง ~160 ม.", zs=1.9)),
     ("doubt",    "แล้วยานเล็กแค่นี้",         "video", dict(src="dart_anim.mp4", ms=3.4, pos="40% 50%", q="ยานเล็กแค่นี้<br>ดันหินยักษ์ได้จริงเหรอ?")),
-    ("moon",     "แถมหินก้อนนี้",            "video", dict(src="orbit_anim.mp4", ms=0.3, pos="47% 50%", zoom0=1.25, tag="หินคู่นี้ไม่มีภัยต่อโลก")),
+    ("moon",     "แถมหินก้อนนี้",            "video", dict(src="orbit_anim.mp4", ms=0.3, pos="50% 50%", zoom0=1.7, fit=True, tag="หินคู่นี้ไม่มีภัยต่อโลก")),
     ("aim",      "แล้วจะชนโดน",             "draco", dict(ms=46.0, rate=3.0, reticle=True, zs=1.5, q="จะชนโดนไหม?")),
     ("approach", "ดูนี่",                   "draco", dict(ms=58.0, rate=8.0)),
     ("last",     "ภาพนี้ถ่าย",              "draco", dict(ms=91.2, rate=0.0, last=True)),
@@ -141,15 +141,18 @@ for i, s in enumerate(shots):
                 tw(f'tl.fromTo("#{sid}-v",{{scale:1.0}},{{scale:1.22,duration:{d},ease:"power1.in"}},{st});')
         # HUD readouts tick from media time
         ms, r = s["ms"], (rate or 0)
-        tw(f'hudSeg("{sid}",{st},{d},{ms},{r});' if not s.get("last") else f'hudFix("{sid}","12","2.0");')
+        if s.get("last"): tw(f'hudFix("{sid}","12","2");')
         if s.get("reticle"):
             els.append(f'<div id="{sid}-ret" class="clip reticle" data-start="{st}" data-duration="{d}" data-track-index="3" style="z-index:{z+40}"><i></i><i></i><i></i><i></i></div>')
             tw(f'tl.fromTo("#{sid}-ret",{{scale:1.8,opacity:0,rotation:45}},{{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"}},{st});')
             tw(f'tl.to("#{sid}-ret",{{scale:0.92,duration:0.12,yoyo:true,repeat:3,ease:"sine.inOut"}},{st+0.5});')
     elif s["kind"] == "video":
-        els.append(f'<video id="{sid}-v" class="clip fullv" src="assets/{s["src"]}" data-start="{st}" data-duration="{d}" data-media-start="{s["ms"]}" data-track-index="2" muted playsinline style="object-position:{s["pos"]};z-index:{z}"></video>')
+        els.append(f'<video id="{sid}-v" class="clip fullv" src="assets/{s["src"]}" data-start="{st}" data-duration="{d}" data-media-start="{s["ms"]}" data-track-index="2" muted playsinline style="object-position:{s["pos"]};z-index:{z}{';object-fit:contain;transform-origin:50% 50%' if s.get('fit') else ''}"></video>')
         z0 = s.get("zoom0", 1.0)
-        tw(f'tl.fromTo("#{sid}-v",{{x:-18,scale:{z0},transformOrigin:"50% 0%"}},{{x:18,scale:{z0},duration:{d},ease:"none"}},{st});')
+        if s.get("fit"):
+            tw(f'tl.fromTo("#{sid}-v",{{scale:{z0},transformOrigin:"50% 50%"}},{{scale:{z0*1.12:.2f},duration:{d},ease:"none"}},{st});')
+        else:
+            tw(f'tl.fromTo("#{sid}-v",{{x:-18,scale:{z0},transformOrigin:"50% 0%"}},{{x:18,scale:{z0},duration:{d},ease:"none"}},{st});')
     elif s["kind"] == "lost":
         els.append(f'<div id="{sid}" class="clip shot lost" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    f'<div class="noise" id="{sid}-noise"></div><div class="lostbox" id="{sid}-box">● สัญญาณขาด</div></div>')
@@ -169,6 +172,8 @@ for i, s in enumerate(shots):
                    '</div>')
         rx, ry = (352, 139) if res else (380, 150)
         tw(f'orbitMoon("#{sid}-moon",{st},{d},{rx},{ry});')
+        tw(f'tl.fromTo("#{sid} .osvg",{{scale:0.9}},{{scale:1.15,duration:{d},ease:"none"}},{st});')
+        tw(f'tl.fromTo("#{sid}-clock",{{scale:1}},{{scale:1.08,duration:0.5,yoyo:true,repeat:{max(1,int(d/1.0)-1)},ease:"sine.inOut"}},{st});')
         if res:
             tw(f'tl.set("#{sid}-ckv",{{textContent:"11 ชม. 23 นาที"}},{t_result});')
             tw(f'tl.fromTo("#{sid}-delta",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)"}},{t_result});')
@@ -182,7 +187,7 @@ for i, s in enumerate(shots):
         t_h1 = at("นาทีเดียว", from_start=True); t_h2 = at("เกินครึ่งชั่วโมง", from_start=True)
         els.append(f'<div id="{sid}" class="clip shot orbit" data-start="{st}" data-duration="{d}" data-track-index="1" style="z-index:{z}">'
                    '<div class="hp-t">เวลาที่ 1 รอบสั้นลง</div>'
-                   f'<div class="hp-row" id="{sid}-r1"><div class="hp-l">นาซ่าหวัง</div><div class="hp-bar a" id="{sid}-b1"></div><div class="hp-v">73 วิ</div></div>'
+                   f'<div class="hp-row" id="{sid}-r1"><div class="hp-l">นาซ่าหวัง</div><div class="hp-bar a" id="{sid}-b1"></div><div class="hp-v">~1 นาที (73 วิ)</div></div>'
                    f'<div class="hp-row" id="{sid}-r2"><div class="hp-l">ได้จริง</div><div class="hp-bar b" id="{sid}-b2"></div><div class="hp-v y">32 นาที</div></div>'
                    f'<img class="hp-img" id="{sid}-img" src="assets/hubble_tail.jpg" alt=""><div class="hp-cap">ภาพฮับเบิลหลังชน: เศษหินลากหางยาว</div></div>')
         tw(f'tl.fromTo("#{sid}-r1",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.3,ease:"power3.out"}},{st+0.05});')
@@ -212,7 +217,7 @@ for i, s in enumerate(shots):
 # HUD frame for draco shots (one per draco shot)
 for s in shots:
     if s["kind"] == "draco" and s["id"] not in ("cta",):
-        els.append(f'<div id="{s["id"]}-hud" class="clip hud{" notop" if s["id"]=="hook" else ""}" data-start="{s["start"]}" data-duration="{s["dur"]}" data-track-index="6" style="z-index:96">'
+        els.append(f'<div id="{s["id"]}-hud" class="clip hud{" notop" if s["id"] in ("hook","flight") else ""}{"" if s.get("last") else " nonum"}" data-start="{s["start"]}" data-duration="{s["dur"]}" data-track-index="6" style="z-index:96">'
                    '<div class="hud-top"><span class="rec">●</span> DART · กล้อง DRACO <span class="live">ภาพจริง</span></div>'
                    f'<div class="hud-bot"><div><small>ห่าง</small><b class="hud-dist">--</b><small>กม.</small></div><div><small>ก่อนชน</small><b class="hud-tm">--</b><small>วิ</small></div></div>'
                    '<svg class="br tl" viewBox="0 0 80 80"><path d="M2 78V2h76"/></svg><svg class="br tr" viewBox="0 0 80 80"><path d="M2 2h76v76"/></svg>'
@@ -224,7 +229,7 @@ t0end = next(s for s in shots if s["id"] == "small")["start"]
 els.append(f'<div id="title0" class="clip title0" data-start="0" data-duration="{t0end}" data-track-index="7" style="z-index:98">'
            '<div class="t0a">ถ้ามีหินยักษ์พุ่งมาชนโลก</div><div class="t0b">เราจะรอดไหม</div>'
            '<div class="t0c" id="t0c">นาซ่าลองให้แล้ว<br>โดยการเอายานพุ่งชนมันเลย</div></div>')
-tw(f'tl.fromTo("#t0c",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.3,ease:"power3.out"}},{at("นาซ่าลองให้", from_start=True)});')
+tw(f'tl.fromTo("#t0c",{{scale:1.0}},{{scale:1.08,duration:0.35,yoyo:true,repeat:1,ease:"sine.inOut"}},{at("นาซ่าลองให้", from_start=True)});')
 tw(f'tl.to("#title0",{{opacity:0,y:-40,duration:0.2,ease:"power2.in"}},{round(t0end-0.2,3)});')
 
 # captions

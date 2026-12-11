@@ -83,3 +83,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .hp-v { font: 900 72px "PromptX"; color: #fff; } .hp-v.y { color: var(--yellow); }
 .hp-img { position: absolute; left: 0; top: 1000px; width: 1080px; height: 560px; object-fit: cover; }
 .hp-cap { position: absolute; left: 0; right: 0; top: 1570px; text-align: center; font: 700 40px "PromptX"; color: #cfd8e3; }
+
+.hud.nonum .hud-bot { display: none; }
+.hp-v { font-size: 64px; }
