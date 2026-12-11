@@ -66,16 +66,17 @@ function drawBus(x, y, ang) {   // x,y = ล้อหลัง
 }
 // ---------- scenery ----------
 function canal(t, big) {
-  const top = DY + 6, wy = DY + SIM.water, bed = DY + SIM.bed + 30;
-  // water (โปร่งให้เห็นคลองจริงข้างหลัง)
-  C.fillStyle = "rgba(18,58,92,0.55)"; C.fillRect(SIM.X0 - 10, wy, SIM.X1 - SIM.X0 + 20, bed - wy);
-  // banks
-  for (const [x0, x1, s] of [[-20, SIM.X0 + 4, 1], [SIM.X1 - 4, 1100, -1]]) {   // ตอม่อคอนกรีตริมคลอง
-    const g = C.createLinearGradient(0, top, 0, wy + 60); g.addColorStop(0, "rgba(150,160,175,0.95)"); g.addColorStop(1, "rgba(90,100,115,0.0)");
-    C.fillStyle = g; C.beginPath(); const xe = s > 0 ? x1 : x0;
-    C.moveTo(x0, top); C.lineTo(x1, top); C.lineTo(xe + s * 30, wy + 60); C.lineTo(s > 0 ? x0 : x1, wy + 60); C.closePath(); C.fill();
+  const top = DY + 6, wy = DY + SIM.water;
+  // น้ำในคลอง (ระหว่างกำแพงสองฝั่ง ถึงล่างจอ) โปร่งให้เห็นคลองจริงข้างหลัง
+  const gw = C.createLinearGradient(0, wy, 0, 1920); gw.addColorStop(0, "rgba(30,90,135,0.72)"); gw.addColorStop(1, "rgba(10,40,70,0.9)");
+  C.fillStyle = gw; C.fillRect(SIM.X0, wy, SIM.X1 - SIM.X0, 1920 - wy);
+  // กำแพงคลองคอนกรีตสองฝั่ง (ทึบ ถึงล่างจอ)
+  for (const [x0, x1] of [[-20, SIM.X0 + 4], [SIM.X1 - 4, 1100]]) {
+    const g = C.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#6b7789"); g.addColorStop(1, "#8794a6");
+    C.fillStyle = g; C.fillRect(x0, top, x1 - x0, 1920 - top);
     C.fillStyle = COL.bankTop; C.fillRect(x0, top - 6, x1 - x0, 14);
-    C.strokeStyle = "rgba(255,255,255,0.18)"; C.lineWidth = 2; for (let k = 1; k < 4; k++) { C.beginPath(); C.moveTo(x0, top + k * 70); C.lineTo(x1, top + k * 70); C.stroke(); }
+    C.strokeStyle = "rgba(0,0,0,0.18)"; C.lineWidth = 2;
+    for (let k = 1; k < 13; k++) { C.beginPath(); C.moveTo(x0, top + k * 70); C.lineTo(x1, top + k * 70); C.stroke(); }
   }
   if (big) {   // บ้านริมคลองตัวเล็ก ให้เห็นว่าสะพานใหญ่
     for (let i = 0; i < 7; i++) {
@@ -87,8 +88,8 @@ function canal(t, big) {
   }
 }
 function waterTop(t) {
-  const wy = DY + SIM.water, bed = DY + SIM.bed + 30;
-  C.fillStyle = COL.water; C.fillRect(SIM.X0 - 6, wy, SIM.X1 - SIM.X0 + 12, bed - wy);
+  const wy = DY + SIM.water;
+  C.fillStyle = "rgba(30,90,135,0.5)"; C.fillRect(SIM.X0, wy, SIM.X1 - SIM.X0, 1920 - wy);
   C.strokeStyle = "rgba(180,225,255,0.55)"; C.lineWidth = 3;
   for (let k = 0; k < 3; k++) { C.beginPath();
     for (let x = SIM.X0; x <= SIM.X1; x += 12) { const y = wy + 4 + k * 26 + 4 * Math.sin(x / 40 + t * 3 + k); x === SIM.X0 ? C.moveTo(x, y) : C.lineTo(x, y); }
