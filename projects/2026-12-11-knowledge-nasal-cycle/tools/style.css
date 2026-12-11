@@ -1,0 +1,79 @@
+@font-face { font-family: "Noto Sans Thai"; font-weight: 700; src: url(assets/fonts/noto-sans-thai-thai-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Noto Sans Thai"; font-weight: 900; src: url(assets/fonts/noto-sans-thai-thai-900-normal.woff2) format("woff2"); }
+@font-face { font-family: "Noto Sans Thai"; font-weight: 700; src: url(assets/fonts/noto-sans-thai-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Noto Sans Thai"; font-weight: 900; src: url(assets/fonts/noto-sans-thai-latin-900-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06121a; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noto Sans Thai", sans-serif; color: #e8f4ff;
+  background: radial-gradient(120% 80% at 50% 35%, #0c2230 0%, #06121a 70%); }
+.shot, .full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.full { object-fit: cover; }
+img.full { display: block; }
+#scan { position: absolute; inset: 0; pointer-events: none; z-index: 200;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px); }
+
+/* frame 0 title */
+.title0 { position: absolute; left: 0; right: 0; top: 150px; text-align: center; padding: 0 50px; }
+.title0 .t0a, .title0 .t0b { display: inline-block; font-weight: 900; font-size: 92px; line-height: 1.25; color: #fff;
+  background: rgba(6,18,26,0.82); padding: 6px 30px 14px; border-radius: 22px; margin: 8px 0; border-left: 12px solid #5dffb0; }
+.title0 .t0b { border-left-color: #ff8a65; }
+.title0 em { font-style: normal; color: #5dffb0; }
+.title0 .t0c { margin-top: 26px; display: inline-block; font-weight: 900; font-size: 66px; color: #06121a; background: #5dffb0; padding: 4px 30px 12px; border-radius: 999px; }
+
+/* captions: lower third, white on dark pill with mint underline */
+.cap { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; }
+.cap span { display: inline-block; font-weight: 900; font-size: 88px; line-height: 1.3; color: #fff; padding: 4px 34px 16px;
+  background: rgba(6,18,26,0.78); border-radius: 20px; border-bottom: 8px solid #5dffb0; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+.cap b { color: #5dffb0; font-weight: 900; }
+
+/* question card (บันไดคำถาม) */
+.qcard { position: absolute; left: 0; right: 0; top: 1220px; text-align: center; }
+.qcard .qn { display: inline-block; font-weight: 700; font-size: 40px; color: #06121a; background: #ff8a65; padding: 2px 24px 8px; border-radius: 999px; margin-bottom: 18px; }
+.qcard span { display: block; margin: 0 70px; font-weight: 900; font-size: 96px; line-height: 1.22; color: #fff; padding: 22px 20px 34px;
+  background: rgba(6,18,26,0.9); border: 6px solid #ff8a65; border-radius: 34px; box-shadow: 0 0 60px rgba(255,138,101,0.35); }
+
+/* scope monitor */
+.scope .sc-head, .nose .sc-head { position: absolute; top: 120px; left: 60px; right: 60px; font-weight: 700; font-size: 38px; color: rgba(232,244,255,0.7);
+  border-bottom: 2px solid rgba(93,255,176,0.25); padding-bottom: 14px; }
+.sc-head .dot { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #5dffb0; margin-right: 16px; box-shadow: 0 0 16px #5dffb0; vertical-align: 2px; }
+.sc-cv { position: absolute; left: 40px; top: 230px; width: 1000px; height: 1000px; border: 3px solid rgba(93,255,176,0.35); border-radius: 26px;
+  background: radial-gradient(90% 90% at 40% 40%, rgba(16,48,52,0.85), rgba(4,12,16,0.95)); box-shadow: inset 0 0 80px rgba(0,0,0,0.7); }
+.sc-leg { position: absolute; top: 1250px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 40px; }
+.sc-leg .lg { margin: 0 18px; } .lg.l { color: #5dffb0; } .lg.r { color: #ff8a65; } .lg.s { color: #e8f4ff; }
+.sc-x { position: absolute; top: 1172px; right: 70px; font-weight: 700; font-size: 38px; color: rgba(232,244,255,0.85); }
+.sc-note { position: absolute; left: 60px; right: 60px; top: 1690px; text-align: center; font-weight: 900; font-size: 52px; color: #06121a;
+  background: #5dffb0; border-radius: 20px; padding: 6px 20px 14px; }
+
+/* anatomy card */
+.anat .an-card { position: absolute; left: 90px; top: 250px; width: 900px; height: 932px; background: #fff; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 0 0 6px rgba(93,255,176,0.6), 0 30px 80px rgba(0,0,0,0.5); }
+.anat .an-card img, .anat .an-hi { position: absolute; inset: 0; width: 100%; height: 100%; }
+.an-hi ellipse { fill: rgba(255,77,109,0.28); stroke: #ff4d6d; stroke-width: 6; }
+.an-lab { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; font-weight: 900; font-size: 64px; color: #ff8a65; line-height: 1.15; }
+.an-lab small { font-size: 40px; color: rgba(232,244,255,0.75); }
+
+/* nose schematic */
+.nsvg { position: absolute; left: 40px; top: 220px; width: 1000px; height: 1000px; }
+.nsvg .wall { fill: none; stroke: #e8f4ff; stroke-width: 14; stroke-linecap: round; opacity: 0.85; }
+.nsvg .air path { fill: none; stroke-width: 10; stroke-dasharray: 30 30; stroke-linecap: round; }
+.nsvg .air.l path { stroke: #5dffb0; } .nsvg .air.r path { stroke: #ff8a65; }
+.nsvg .turb { fill: #c76a7a; stroke: #ffd6dd; stroke-width: 5; }
+.nsvg .nl { font-weight: 900; font-size: 54px; text-anchor: middle; } .nl.l { fill: #5dffb0; } .nl.r { fill: #ff8a65; }
+.ntag { position: absolute; left: 60px; right: 60px; top: 1250px; text-align: center; font-weight: 900; font-size: 58px; color: #fff; }
+
+/* L/R chips over face video */
+.lr { position: absolute; left: 0; right: 0; top: 1040px; display: flex; justify-content: center; gap: 40px; }
+.chip { font-weight: 900; font-size: 58px; padding: 6px 34px 14px; border-radius: 999px; background: rgba(6,18,26,0.85); }
+.chip.l { color: #5dffb0; border: 5px solid #5dffb0; } .chip.r { color: #ff8a65; border: 5px solid #ff8a65; }
+.chip b { color: #fff; }
+
+/* vote */
+.vote { position: absolute; left: 0; right: 0; top: 160px; text-align: center; }
+.vote .vq { display: inline-block; font-weight: 900; font-size: 84px; color: #fff; background: rgba(6,18,26,0.85); padding: 6px 34px 16px; border-radius: 24px; }
+.vote .vrow { margin-top: 860px; display: flex; justify-content: center; gap: 44px; }
+.vbtn { font-weight: 900; font-size: 84px; padding: 10px 46px 22px; border-radius: 30px; color: #06121a; }
+.vbtn.l { background: #5dffb0; } .vbtn.r { background: #ff8a65; }
+.vote .vs { margin-top: 30px; font-weight: 700; font-size: 52px; color: #fff; text-shadow: 0 3px 12px #000; }
+
+.credit { position: absolute; left: 40px; bottom: 40px; font-weight: 700; font-size: 26px; color: rgba(255,255,255,0.7); text-shadow: 0 2px 6px #000; }
+.vote .vs { display: none; }
