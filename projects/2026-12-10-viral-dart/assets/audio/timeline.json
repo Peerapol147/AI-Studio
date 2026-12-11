@@ -71,11 +71,10 @@
    "id": "moon",
    "start": 13.26,
    "kind": "video",
-   "src": "orbit_anim.mp4",
+   "src": "orbit_tall.mp4",
    "ms": 0.3,
    "pos": "50% 50%",
-   "zoom0": 1.1,
-   "fit": true,
+   "zoom0": 1.0,
    "tag": "หินคู่นี้ไม่มีภัยต่อโลก",
    "end": 18.6,
    "dur": 5.34

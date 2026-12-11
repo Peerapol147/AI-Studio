@@ -58,7 +58,7 @@ SHOTS = [
     ("small",    "แต่ยานลำนี้",              "video", dict(src="dart_anim.mp4", ms=0.0, pos="72% 50%", tag="ยาน DART หนัก 570 กก.")),
     ("target",   "ส่วนหินที่นาซ่า",           "draco", dict(ms=30.0, rate=2.5, reticle=True, tag="หินเป้า กว้าง ~160 ม.", zs=1.9)),
     ("doubt",    "แล้วยานเล็กแค่นี้",         "video", dict(src="dart_anim.mp4", ms=3.4, pos="40% 50%", q="ยานเล็กแค่นี้<br>ดันหินยักษ์ได้จริงเหรอ?")),
-    ("moon",     "แถมหินก้อนนี้",            "video", dict(src="orbit_anim.mp4", ms=0.3, pos="50% 50%", zoom0=1.1, fit=True, tag="หินคู่นี้ไม่มีภัยต่อโลก")),
+    ("moon",     "แถมหินก้อนนี้",            "video", dict(src="orbit_tall.mp4", ms=0.3, pos="50% 50%", zoom0=1.0, tag="หินคู่นี้ไม่มีภัยต่อโลก")),
     ("aim",      "แล้วจะชนโดน",             "draco", dict(ms=46.0, rate=3.0, reticle=True, zs=1.5, q="จะชนโดนไหม?")),
     ("approach", "ดูนี่",                   "draco", dict(ms=58.0, rate=8.0)),
     ("last",     "ภาพนี้ถ่าย",              "draco", dict(ms=91.2, rate=0.0, last=True)),
@@ -167,13 +167,16 @@ for i, s in enumerate(shots):
                    + (f'<ellipse cx="0" cy="0" rx="352" ry="139" class="orb-new" id="{sid}-new"/>' if res else '') +
                    f'<circle cx="0" cy="0" r="120" fill="url(#g{sid})"/><text x="0" y="-175" class="olab">ดิดิมอส 780 ม.</text>'
                    f'<g id="{sid}-moon"><circle cx="{352 if res else 380}" cy="0" r="30" fill="#bdbdbd"/></g></svg>'
-                   f'<div class="clock" id="{sid}-clock"><span class="ck-l">1 รอบใช้เวลา</span><span class="ck-v" id="{sid}-ckv">{"11 ชม. 55 นาที" if not res else "11 ชม. 55 นาที"}</span></div>'
+                   f'<div class="clock" id="{sid}-clock"><span class="ck-l">{"จับเวลา 1 รอบ" if not res else "1 รอบใช้เวลา"}</span><span class="ck-v" id="{sid}-ckv">{"11 ชม. 55 นาที" if not res else "11 ชม. 55 นาที"}</span></div>'
                    + (f'<div class="delta" id="{sid}-delta">−32 นาที</div>' if res else f'<div class="goal" id="{sid}-goal">หลังชน เวลาเปลี่ยน = โดนดันจริง</div>') +
                    '</div>')
         rx, ry = (352, 139) if res else (380, 150)
         tw(f'orbitMoon("#{sid}-moon",{st},{d},{rx},{ry});')
         tw(f'tl.fromTo("#{sid} .osvg",{{scale:0.9}},{{scale:1.15,duration:{d},ease:"none"}},{st});')
-        tw(f'tl.fromTo("#{sid}-clock",{{scale:1}},{{scale:1.08,duration:0.5,yoyo:true,repeat:{max(1,int(d/1.0)-1)},ease:"sine.inOut"}},{st});')
+        if not res:
+            tw(f'lapClock("#{sid}-ckv",{st+0.3},{max(1.0,d-0.8)});')
+            s_lbl = "จับเวลา 1 รอบ"
+        tw(f'tl.fromTo("#{sid}-clock",{{scale:1}},{{scale:1.06,duration:0.5,yoyo:true,repeat:{max(1,int(d/1.0)-1)},ease:"sine.inOut"}},{st});')
         if res:
             tw(f'tl.set("#{sid}-ckv",{{textContent:"11 ชม. 23 นาที"}},{t_result});')
             tw(f'tl.fromTo("#{sid}-delta",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)"}},{t_result});')
@@ -275,6 +278,10 @@ function hudSeg(id, st, d, ms, rate) {{
     hud.querySelector(".hud-dist").textContent = (left * KMS).toLocaleString("en-US", {{ maximumFractionDigits: 0 }});
     hud.querySelector(".hud-tm").textContent = left.toFixed(1);
   }} }}, st);
+}}
+function lapClock(q, st, d) {{
+  const o = {{ v: 0 }}, el = document.querySelector(q);
+  tl.fromTo(o, {{ v: 0 }}, {{ v: 715, duration: d, ease: "power1.inOut", onUpdate: () => {{ const m = Math.round(o.v); el.textContent = Math.floor(m / 60) + " ชม. " + (m % 60) + " นาที"; }} }}, st);
 }}
 function countTo(q, a, b, st, d) {{
   const o = {{ v: a }}, el = document.querySelector(q);
